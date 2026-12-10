@@ -140,6 +140,16 @@ categories) and the user-editable writing rules (`NotePrompt.system`). Re-tested
 (llama.cpp, greedy): both notes keep the format and reuse the existing categories ("Travel",
 "Casa"); the Italian one now keeps "signora Rossi" but still writes "dieci o quindici metri".
 
+*2026-12-10, the model cache.* LiteRT-LM writes a cache on the first load (CPU: XNNPACK's
+repacked weights, `<model>_<mtime>_<size>.xnnpack_cache`). Measured with the LiteRT-LM 0.20.1
+Python package on x86, Gemma 4 E2B: **788 MB** of cache; first load 4.5 s, later loads 0.3 s,
+peak memory 1.3 GB; with `cacheDir = ":nocache"`: 11 s and **3.5 GB** (the weights are repacked
+in RAM instead of read from the file). EmbeddingGemma 2: 71 MB of cache; Vela-1.0: 442 MB. On
+LjL's phone the first version filled the disk while writing the cache (0 bytes left, app closed).
+Now (`ai/Model.kt`): the cache is made only if it leaves 300 MB free, is marked complete after a
+successful load, incomplete caches are deleted at start, and downloads need room for the model,
+its cache and the 300 MB.
+
 ### Runtime: LiteRT-LM or llama.cpp
 
 | | LiteRT-LM | llama.cpp |

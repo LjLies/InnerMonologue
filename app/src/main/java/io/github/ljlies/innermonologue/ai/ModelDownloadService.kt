@@ -11,7 +11,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.IBinder
-import android.os.StatFs
 import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
@@ -95,9 +94,11 @@ class ModelDownloadService : Service() {
             part.delete()
             have = 0
         }
-        val free = StatFs(Model.dir(this).path).availableBytes
-        if (free < model.size - have + SPARE_BYTES) {
-            throw IOException(getString(R.string.download_no_space, size(model.size - have + SPARE_BYTES)))
+        // Room for the rest of the download and the cache made on first use, and some to spare
+        val needed = model.size - have + model.cacheBytes + Model.RESERVE_BYTES
+        val free = Model.freeBytes(Model.dir(this))
+        if (free < needed) {
+            throw IOException(getString(R.string.download_no_space, size(needed), size(free), size(Model.RESERVE_BYTES)))
         }
         model.set(Model.State.Downloading(have, model.size))
         if (have < model.size) {
@@ -197,7 +198,6 @@ class ModelDownloadService : Service() {
         private const val TAG = "ModelDownload"
         private const val ACTION_CANCEL = "cancel"
         private const val EXTRA_MODEL = "model"
-        private const val SPARE_BYTES = 300L * 1024 * 1024
 
         fun start(context: Context, model: Model) {
             model.set(Model.State.Downloading(model.partial(context).length(), model.size))

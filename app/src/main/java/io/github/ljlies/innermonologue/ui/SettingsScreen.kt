@@ -181,7 +181,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
             ConfirmDialog(
                 stringResource(
                     if (m == Model.WRITER) R.string.download_confirm else R.string.download_confirm_search,
-                    m.title, ModelDownloadService.size(m.size),
+                    m.title, ModelDownloadService.size(m.size), ModelDownloadService.size(m.cacheBytes),
                 ),
                 yes = stringResource(R.string.download),
                 onYes = { dialog = null; ModelDownloadService.start(context, m) }, onNo = { dialog = null },
@@ -254,7 +254,17 @@ private fun ModelRow(which: Model, model: Model.State, onDownload: () -> Unit, o
                 FilledTonalButton(onClick = onDownload) { Text(stringResource(R.string.retry)) }
             }
             Model.State.Installed -> {
-                Text(stringResource(R.string.model_installed, ModelDownloadService.size(which.size)), style = MaterialTheme.typography.bodyMedium)
+                val context = LocalContext.current
+                val cache = remember { which.cacheSize(context) }
+                Text(
+                    if (cache > 0) stringResource(R.string.model_installed_cache, ModelDownloadService.size(which.size), ModelDownloadService.size(cache))
+                    else stringResource(R.string.model_installed, ModelDownloadService.size(which.size)),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (cache == 0L && !remember { which.cacheFits(context) }) Text(
+                    stringResource(R.string.model_no_cache_room, ModelDownloadService.size(which.cacheBytes + Model.RESERVE_BYTES)),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,
+                )
                 OutlinedButton(onClick = onDelete) { Text(stringResource(R.string.delete)) }
             }
         }

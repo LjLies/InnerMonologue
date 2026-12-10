@@ -124,11 +124,13 @@
     <string name="model_verifying">Controllo del download…</string>
     <string name="model_failed">Il download non è riuscito: %1$s</string>
     <string name="model_installed">Installato (%1$s)</string>
+    <string name="model_installed_cache">Installato (%1$s, più %2$s di cache)</string>
+    <string name="model_no_cache_room">Spazio libero insufficiente per la sua cache (servono %1$s): si carica più lentamente e usa molta più memoria.</string>
     <string name="download">Scarica</string>
-    <string name="download_confirm">%1$s verrà scaricato da Hugging Face (%2$s; consigliato il Wi-Fi). Mentre riordina una nota usa circa 1,6 GB di memoria.</string>
+    <string name="download_confirm">%1$s verrà scaricato da Hugging Face (%2$s; consigliato il Wi-Fi). La prima volta che viene usato crea anche una cache di circa %3$s, che lo fa caricare più in fretta e con meno memoria. Mentre riordina una nota usa circa 1,6 GB di memoria.</string>
     <string name="delete_model_confirm">Eliminare il modello linguistico? Le note restano; le nuove non verranno riordinate finché non lo scarichi di nuovo.</string>
     <string name="download_title">Download di %1$s</string>
-    <string name="download_no_space">Spazio libero insufficiente: servono %1$s.</string>
+    <string name="download_no_space">Spazio libero insufficiente: il download e la cache creata al primo uso richiedono %1$s, lasciando %3$s liberi per il telefono, e ce ne sono %2$s.</string>
     <string name="download_incomplete">Il download è incompleto.</string>
     <string name="download_corrupt">Il file scaricato è danneggiato ed è stato eliminato.</string>
 
@@ -153,7 +155,7 @@
     <string name="settings_search_desc">Un piccolo modello che funziona sul telefono trova le note in base all\'argomento, anche quando non ricordi le parole: «medicina di mia madre» trova la nota sulla pastiglia della mamma.</string>
     <string name="settings_smart_search">Ricerca per significato</string>
     <string name="settings_smart_search_desc">Prima le note che contengono le tue parole, poi quelle di significato vicino</string>
-    <string name="download_confirm_search">%1$s verrà scaricato da Hugging Face (%2$s).</string>
+    <string name="download_confirm_search">%1$s verrà scaricato da Hugging Face (%2$s) e la prima volta che viene usato crea una cache di circa %3$s.</string>
     <string name="delete_search_model_confirm">Eliminare il modello di ricerca? Le note verranno trovate solo in base alle parole.</string>
     <string name="instructions_reset">Ripristina</string>
     <string name="instructions_desc">Quello che viene detto al modello linguistico su come scrivere una nota da quello che hai detto. Le modifiche valgono per le note riordinate da ora in poi; una nota si può riordinare di nuovo dal suo menu.</string>

@@ -43,15 +43,15 @@ object SearchModel {
         if (!Model.SEARCH.installed(context)) return@withContext null
         mutex.withLock {
             try {
-                val e = engine ?: EmbeddingEngine(
-                    EmbeddingEngineConfig(
-                        modelPath = Model.SEARCH.file(context).absolutePath,
-                        backend = Backend.CPU(),
-                        cacheDir = context.cacheDir.absolutePath,
-                    ),
-                ).also {
-                    it.initialize()
-                    engine = it
+                val e = engine ?: run {
+                    val cache = Model.SEARCH.cacheSetting(context)
+                    EmbeddingEngine(
+                        EmbeddingEngineConfig(modelPath = Model.SEARCH.file(context).absolutePath, backend = Backend.CPU(), cacheDir = cache),
+                    ).also {
+                        it.initialize()
+                        Model.SEARCH.cacheOk(context, cache)
+                        engine = it
+                    }
                 }
                 closeLater()
                 normalize(e.computeEmbedding(listOf(InputData.Text(text)), EmbeddingOptions(normalize = true)).embedding)

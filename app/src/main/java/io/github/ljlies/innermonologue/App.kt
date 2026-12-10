@@ -7,6 +7,7 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.audio.Recorder
 import io.github.ljlies.innermonologue.audio.Wav
 import io.github.ljlies.innermonologue.data.NoteStore
@@ -19,6 +20,8 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         store = NoteStore(this)
+        // Caches half-written when the app was killed: they only take room
+        Model.entries.forEach { it.deleteIncompleteCache(this) }
         createChannels()
         recoverInterrupted()
     }

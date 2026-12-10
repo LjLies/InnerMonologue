@@ -4,6 +4,7 @@
 package io.github.ljlies.innermonologue.ai
 
 import android.content.Context
+import android.os.StatFs
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,19 +23,24 @@ enum class Model(
     private val revision: String,
     val size: Long,
     val sha256: String,
+    /**
+     * Room LiteRT-LM's cache of the model takes (CPU: XNNPACK's repacked weights), with a margin.
+     * Measured on x86 (docs/research.md §2): Gemma 4 E2B 788 MB, EmbeddingGemma 2 71 MB.
+     */
+    val cacheBytes: Long,
 ) {
     /** Gemma 4 E2B (Apache-2.0): titles, categories and tidy text. */
     WRITER(
         "Gemma 4 E2B", "gemma-4-E2B-it.litertlm", "litert-community/gemma-4-E2B-it-litert-lm",
         "0cf3bf1bda4b23e529296ca85ea8ba97807e027c", 2_588_147_712L,
-        "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c",
+        "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c", 950_000_000L,
     ),
 
     /** EmbeddingGemma 2, text 270M (Apache-2.0): search by meaning. */
     SEARCH(
         "EmbeddingGemma 2", "embeddinggemma-2-text-270m.litertlm", "litert-community/embeddinggemma-2-text-270m-litert-lm",
         "9be6e8b90982095dc05c2bd162e4b954ee4dbac7", 164_626_432L,
-        "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+        "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb", 100_000_000L,
     );
 
     val url: String get() = "https://huggingface.co/$repo/resolve/$revision/$fileName"
@@ -46,8 +52,60 @@ enum class Model(
     fun delete(context: Context) {
         file(context).delete()
         partial(context).delete()
+        deleteCache(context)
         refresh(context)
     }
+
+    /*
+     * The cache. LiteRT-LM writes it on the first load, next to nothing else, in [cacheDir]; it
+     * makes later loads take a fraction of a second and, on the CPU, under half the memory (the
+     * weights are read from it instead of being repacked in RAM). But it's big, and filling the
+     * disk crashes the app and leaves the phone with no space at all (LjL, 2026-12-10). So:
+     * - it's only made when it leaves [RESERVE_BYTES] free; otherwise the model runs without one;
+     * - it counts as complete once a load has succeeded with it ([cacheOk] marker); anything
+     *   else found at start (a load cut short) is deleted.
+     */
+
+    private fun cacheFiles(context: Context): List<File> =
+        cacheDir(context).listFiles()?.filter { it.name.startsWith(fileName) && it.name != okMarkerName } ?: emptyList()
+
+    private val okMarkerName get() = "$fileName.ok"
+
+    private fun okMarker(context: Context) = File(cacheDir(context), okMarkerName)
+
+    fun cacheSize(context: Context): Long = cacheFiles(context).sumOf { it.length() }
+
+    fun deleteCache(context: Context) {
+        cacheFiles(context).forEach { it.delete() }
+        okMarker(context).delete()
+    }
+
+    /**
+     * The cache setting for loading the model: its cache folder if the cache is complete, or if
+     * there's room to make it; LiteRT-LM's ":nocache" if not.
+     */
+    fun cacheSetting(context: Context): String {
+        val dir = cacheDir(context)
+        if (okMarker(context).exists() && cacheFiles(context).isNotEmpty()) return dir.path
+        deleteCache(context) // leftovers of a load cut short
+        return if (freeBytes(dir) >= cacheBytes + RESERVE_BYTES) dir.path else NO_CACHE
+    }
+
+    /** After a successful load with [setting]: the cache is complete. */
+    fun cacheOk(context: Context, setting: String) {
+        if (setting != NO_CACHE && cacheFiles(context).isNotEmpty()) okMarker(context).createNewFile()
+    }
+
+    /** At start: deletes caches that never completed (the app was killed while writing them). */
+    fun deleteIncompleteCache(context: Context) {
+        if (!okMarker(context).exists()) cacheFiles(context).forEach { it.delete() }
+        // Version 0.1.0-alpha1 put the cache straight in the cache folder, with no marker
+        context.cacheDir.listFiles()?.filter { it.isFile && it.name.startsWith(fileName) }?.forEach { it.delete() }
+    }
+
+    /** Whether the model has a complete cache, or there's room to make one when it's next loaded. */
+    fun cacheFits(context: Context): Boolean =
+        okMarker(context).exists() || freeBytes(cacheDir(context)) >= cacheBytes + RESERVE_BYTES
 
     /** Download progress and the installed state, for the screens. */
     sealed interface State {
@@ -75,7 +133,13 @@ enum class Model(
     }
 
     companion object {
+        /** What must stay free on the phone, whatever the app downloads or caches. */
+        const val RESERVE_BYTES = 300L * 1000 * 1000
+        const val NO_CACHE = ":nocache"
+
         fun dir(context: Context) = File(context.filesDir, "models").apply { mkdirs() }
+        fun cacheDir(context: Context) = File(context.cacheDir, "models").apply { mkdirs() }
+        fun freeBytes(dir: File): Long = runCatching { StatFs(dir.path).availableBytes }.getOrDefault(0L)
 
         fun refreshAll(context: Context) = entries.forEach { it.refresh(context) }
     }
