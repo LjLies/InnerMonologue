@@ -1,0 +1,330 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.record
+
+import android.Manifest
+import android.app.Notification
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.pm.ServiceInfo
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.SystemClock
+import android.util.Log
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
+import io.github.ljlies.innermonologue.App
+import io.github.ljlies.innermonologue.MainActivity
+import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.audio.Recorder
+import io.github.ljlies.innermonologue.audio.WavWriter
+import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.store
+import io.github.ljlies.innermonologue.transcribe.Engines
+import io.github.ljlies.innermonologue.transcribe.LiveListener
+import io.github.ljlies.innermonologue.transcribe.LiveSession
+import io.github.ljlies.innermonologue.transcribe.TranscriptResult
+import io.github.ljlies.innermonologue.work.ProcessingService
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import java.io.File
+
+/** What the recorder is doing, for the screen. */
+data class RecordingState(
+    val phase: Phase = Phase.IDLE,
+    val noteId: Long = 0,
+    /** [SystemClock.elapsedRealtime] when recording started. */
+    val startedAt: Long = 0,
+    val durationMs: Long = 0,
+    val levelDb: Float = -90f,
+    /** What the speech engine heard so far. */
+    val text: String = "",
+    /** False when no speech engine is set up: only the audio is recorded. */
+    val transcribing: Boolean = false,
+    /** The note just finished, to show it; cleared by the screen. */
+    val finishedNoteId: Long? = null,
+    /** Why recording couldn't start or stopped, if it did. */
+    val error: String? = null,
+) {
+    enum class Phase { IDLE, RECORDING, FINISHING }
+}
+
+/**
+ * Records a note: the microphone goes to the note's WAV file and, at the same time, to the
+ * chosen speech engine. When the user is done, the engine finishes the text; then the note goes
+ * on to [ProcessingService] (transcription from the file if the live one fell short, tidying).
+ */
+class RecordingService : Service(), LiveListener {
+    private val main = Handler(Looper.getMainLooper())
+    private var recorder: Recorder? = null
+    private var wav: WavWriter? = null
+    private var live: LiveSession? = null
+    private var noteId = 0L
+    private var lastLevelAt = 0L
+    private var lastSyncAt = 0L
+    private val timeout = Runnable { live?.cancel(); live = null; save(null, complete = false, problem = null) }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_START -> start()
+            ACTION_STOP -> stop()
+            ACTION_DISCARD -> discard()
+        }
+        return START_NOT_STICKY
+    }
+
+    private fun start() {
+        if (_state.value.phase != RecordingState.Phase.IDLE) {
+            promote()
+            return
+        }
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            _state.value = RecordingState(error = getString(R.string.error_no_mic_permission))
+            stopSelf()
+            return
+        }
+        promote()
+        val settings = Settings(this)
+        val created = System.currentTimeMillis()
+        val file = File(store.audioDir, "note-$created.wav")
+        val writer = try {
+            WavWriter(file, Recorder.SAMPLE_RATE, 1)
+        } catch (e: Exception) {
+            fail(getString(R.string.error_cannot_save))
+            return
+        }
+        wav = writer
+        noteId = store.add(Note(id = 0, created = created, audio = file.name, stage = Stage.RECORDING))
+        val engine = Engines.find(this, settings.engine)
+        live = engine?.let {
+            runCatching {
+                Engines.open(this, it).startLive(settings.noteLanguage.ifBlank { null }, Recorder.SAMPLE_RATE, this)
+            }.onFailure { e -> Log.w(TAG, "No live transcription", e) }.getOrNull()
+        }
+        val session = live
+        val rec = Recorder(
+            onAudio = { buf, len, level -> onAudio(writer, session, buf, len, level) },
+            onError = { main.post { if (_state.value.phase == RecordingState.Phase.RECORDING) stop(getString(R.string.error_mic_stopped)) } },
+        )
+        try {
+            rec.start()
+        } catch (e: Exception) {
+            Log.e(TAG, "Couldn't record", e)
+            session?.cancel()
+            live = null
+            writer.close()
+            store.delete(noteId)
+            fail(getString(R.string.error_mic_busy))
+            return
+        }
+        recorder = rec
+        _state.value = RecordingState(
+            phase = RecordingState.Phase.RECORDING, noteId = noteId,
+            startedAt = SystemClock.elapsedRealtime(), transcribing = session != null,
+        )
+    }
+
+    /** On the recorder's thread. */
+    private fun onAudio(writer: WavWriter, session: LiveSession?, buf: ByteArray, len: Int, level: Float) {
+        writer.write(buf, len)
+        session?.write(buf, len)
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastSyncAt > 2000) {
+            lastSyncAt = now
+            runCatching { writer.sync() }
+        }
+        if (now - lastLevelAt > 80) {
+            lastLevelAt = now
+            main.post { _state.value = _state.value.copy(levelDb = level) }
+        }
+    }
+
+    /** Done: stop the microphone, let the engine finish, save the note. */
+    private fun stop(problem: String? = null) {
+        if (_state.value.phase != RecordingState.Phase.RECORDING) return
+        recorder?.stop()
+        recorder = null
+        val writer = wav ?: return
+        wav = null
+        runCatching { writer.close() }
+        val durationMs = writer.dataBytes * 1000 / (Recorder.SAMPLE_RATE * 2)
+        if (durationMs < MIN_DURATION_MS) {
+            live?.cancel()
+            live = null
+            store.delete(noteId)
+            finishService(null)
+            return
+        }
+        store.update(noteId) { it.copy(durationMs = durationMs, transcript = _state.value.text) }
+        _state.value = _state.value.copy(phase = RecordingState.Phase.FINISHING, durationMs = durationMs, error = problem)
+        val session = live
+        if (session == null) {
+            save(null, complete = false, problem = if (Engines.find(this, Settings(this).engine) == null) NO_ENGINE else null)
+        } else {
+            session.finish()
+            // Engines keep up while recording; give the slower ones time for the last stretch
+            main.postDelayed(timeout, maxOf(FINISH_TIMEOUT_MS, durationMs / 2))
+        }
+    }
+
+    private fun discard() {
+        main.removeCallbacks(timeout)
+        recorder?.stop()
+        recorder = null
+        live?.cancel()
+        live = null
+        wav?.let { runCatching { it.close() } }
+        wav = null
+        if (noteId != 0L) store.delete(noteId)
+        finishService(null)
+    }
+
+    override fun onText(text: String) {
+        _state.value = _state.value.copy(text = text)
+    }
+
+    override fun onEnd(result: TranscriptResult, complete: Boolean) {
+        if (_state.value.phase == RecordingState.Phase.RECORDING) {
+            // The engine gave up while recording continues: the file will be transcribed
+            // afterwards. Cancelling releases the session's thread, which waits for the end of
+            // the audio, and makes it drop what the recorder still hands it.
+            live?.cancel()
+            live = null
+            _state.value = _state.value.copy(text = result.text.ifBlank { _state.value.text }, transcribing = false)
+            return
+        }
+        live = null
+        save(result, complete, null)
+    }
+
+    override fun onFailed(message: String) {
+        if (_state.value.phase == RecordingState.Phase.RECORDING) {
+            live?.cancel()
+            live = null
+            _state.value = _state.value.copy(transcribing = false)
+            return
+        }
+        live = null
+        save(null, complete = false, problem = message)
+    }
+
+    /**
+     * Saves what the engine heard. If it heard the whole recording, the note goes on to be
+     * tidied; if not, the recording is transcribed again from its file.
+     */
+    private fun save(result: TranscriptResult?, complete: Boolean, problem: String?) {
+        main.removeCallbacks(timeout)
+        if (_state.value.phase != RecordingState.Phase.FINISHING) return
+        val heard = result?.text?.ifBlank { null } ?: _state.value.text
+        val whole = result != null && complete
+        store.update(noteId) {
+            it.copy(
+                transcript = heard,
+                segments = if (whole) result.segments else emptyList(),
+                stage = if (whole) Stage.TIDYING else Stage.TRANSCRIBING,
+                problem = problem,
+            )
+        }
+        ProcessingService.start(this)
+        finishService(noteId)
+    }
+
+    private fun finishService(finishedNote: Long?) {
+        _state.value = RecordingState(finishedNoteId = finishedNote, error = _state.value.error)
+        noteId = 0
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    private fun fail(message: String) {
+        _state.value = RecordingState(error = message)
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    private fun promote() {
+        ServiceCompat.startForeground(this, App.NOTIFY_RECORDING, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+    }
+
+    private fun notification(): Notification {
+        val open = PendingIntent.getActivity(
+            this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        fun action(action: String, code: Int) = PendingIntent.getService(
+            this, code, Intent(this, RecordingService::class.java).setAction(action),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        return NotificationCompat.Builder(this, App.CHANNEL_RECORDING)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(getString(R.string.notify_recording))
+            .setContentText(getString(R.string.notify_recording_text))
+            .setContentIntent(open)
+            .setOngoing(true)
+            .setUsesChronometer(true)
+            .setWhen(System.currentTimeMillis())
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
+            .addAction(0, getString(R.string.done), action(ACTION_STOP, 1))
+            .addAction(0, getString(R.string.discard), action(ACTION_DISCARD, 2))
+            .build()
+    }
+
+    override fun onDestroy() {
+        main.removeCallbacks(timeout)
+        recorder?.stop()
+        wav?.let { runCatching { it.close() } }
+        super.onDestroy()
+    }
+
+    companion object {
+        private const val TAG = "RecordingService"
+        private const val ACTION_START = "start"
+        private const val ACTION_STOP = "stop"
+        private const val ACTION_DISCARD = "discard"
+        private const val MIN_DURATION_MS = 400L
+        private const val FINISH_TIMEOUT_MS = 30_000L
+
+        /** Marks a note waiting for a speech engine to be chosen (shown localised on the note). */
+        const val NO_ENGINE = "no-engine"
+
+        private val _state = MutableStateFlow(RecordingState())
+        val state: StateFlow<RecordingState> = _state.asStateFlow()
+
+        /** Starts a note; false if the microphone permission is missing (ask for it first). */
+        fun start(context: Context): Boolean {
+            // Checked here: a foreground service must not stop before it has gone foreground
+            if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                return false
+            }
+            send(context, ACTION_START, foreground = true)
+            return true
+        }
+        fun stop(context: Context) = send(context, ACTION_STOP)
+        fun discard(context: Context) = send(context, ACTION_DISCARD)
+
+        fun clearFinished() {
+            _state.value = _state.value.copy(finishedNoteId = null)
+        }
+
+        fun clearError() {
+            _state.value = _state.value.copy(error = null)
+        }
+
+        private fun send(context: Context, action: String, foreground: Boolean = false) {
+            val intent = Intent(context, RecordingService::class.java).setAction(action)
+            if (foreground) ContextCompat.startForegroundService(context, intent)
+            else if (_state.value.phase != RecordingState.Phase.IDLE) context.startService(intent)
+        }
+    }
+}

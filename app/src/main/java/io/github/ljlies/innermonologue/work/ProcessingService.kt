@@ -1,0 +1,236 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.work
+
+import android.app.Notification
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Build
+import android.os.IBinder
+import android.util.Log
+import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
+import io.github.ljlies.innermonologue.App
+import io.github.ljlies.innermonologue.MainActivity
+import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.ModelFile
+import io.github.ljlies.innermonologue.ai.NoteModel
+import io.github.ljlies.innermonologue.ai.NotePrompt
+import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.NoteStore
+import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.record.RecordingService
+import io.github.ljlies.innermonologue.store
+import io.github.ljlies.innermonologue.transcribe.Engines
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+
+/** What the processing is doing, for the screens. */
+data class Work(val noteId: Long, val step: Step, val text: String = "") {
+    enum class Step { TRANSCRIBING, LOADING_MODEL, TIDYING }
+}
+
+/**
+ * Takes notes the rest of the way: transcribes recordings whose live transcription fell short,
+ * then has the language model write the title, category and tidy text. Runs while there's
+ * something to do, newest note first, then stops (and unloads the model).
+ */
+class ProcessingService : Service() {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var job: Job? = null
+    private var model: NoteModel? = null
+
+    @Volatile
+    private var again = false
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
+        ServiceCompat.startForeground(this, App.NOTIFY_WORK, notification(), type)
+        again = true
+        if (job?.isActive != true) job = scope.launch {
+            try {
+                while (again) {
+                    again = false
+                    runQueue()
+                }
+            } finally {
+                model?.close()
+                model = null
+                _work.value = null
+                ServiceCompat.stopForeground(this@ProcessingService, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
+        }
+        return START_NOT_STICKY
+    }
+
+    private suspend fun runQueue() {
+        val store = store
+        // Notes that can't move on now (no engine, an error): left for the next run
+        val skipped = mutableSetOf<Long>()
+        while (true) {
+            val notes = store.notes.value
+            fun next(stage: Stage) = notes.firstOrNull { it.stage == stage && it.id !in skipped }
+            val note = next(Stage.TRANSCRIBING) ?: next(Stage.TIDYING) ?: return
+            // Not while it's still being recorded
+            if (RecordingService.state.value.noteId == note.id) {
+                skipped += note.id
+                continue
+            }
+            val moved = when (note.stage) {
+                Stage.TRANSCRIBING -> transcribe(store, note)
+                else -> tidy(store, note)
+            }
+            if (!moved) skipped += note.id
+        }
+    }
+
+    private suspend fun transcribe(store: NoteStore, note: Note): Boolean {
+        val settings = Settings(this)
+        val engine = Engines.find(this, settings.engine)
+        val file = store.audioFile(note)
+        if (engine == null || file == null || !file.exists()) {
+            store.update(note.id) { it.copy(problem = if (engine == null) RecordingService.NO_ENGINE else getString(R.string.problem_no_audio)) }
+            return false
+        }
+        _work.value = Work(note.id, Work.Step.TRANSCRIBING)
+        return try {
+            val result = Engines.open(this, engine).transcribeFile(file, settings.noteLanguage.ifBlank { null }) { text ->
+                _work.value = Work(note.id, Work.Step.TRANSCRIBING, text)
+            }
+            store.update(note.id) {
+                it.copy(
+                    transcript = result.text.ifBlank { it.transcript },
+                    segments = result.segments,
+                    stage = Stage.TIDYING,
+                    problem = null,
+                )
+            }
+            true
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Transcription failed", e)
+            store.update(note.id) { it.copy(problem = e.message ?: e.toString()) }
+            false
+        }
+    }
+
+    private suspend fun tidy(store: NoteStore, note: Note): Boolean {
+        val settings = Settings(this)
+        if (note.transcript.isBlank() || !settings.tidy || !ModelFile.installed(this)) {
+            store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
+            return true
+        }
+        return try {
+            val model = model ?: run {
+                _work.value = Work(note.id, Work.Step.LOADING_MODEL)
+                NoteModel.load(this, settings.gpu).also { model = it }
+            }
+            _work.value = Work(note.id, Work.Step.TIDYING)
+            val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
+            val parts = NotePrompt.chunks(note.transcript)
+            val first = NotePrompt.parse(
+                model.generate(NotePrompt.SYSTEM, NotePrompt.user(parts.first(), categories)) { text ->
+                    _work.value = Work(note.id, Work.Step.TIDYING, text)
+                },
+                categories,
+            )
+            val body = StringBuilder(first.body)
+            for (part in parts.drop(1)) {
+                val text = model.generate(NotePrompt.SYSTEM_CONTINUATION, NotePrompt.userContinuation(part)) { text ->
+                    _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
+                }
+                body.append("\n\n").append(NotePrompt.cleanBody(text))
+            }
+            if (body.isBlank()) throw IllegalStateException(getString(R.string.problem_empty_answer))
+            store.update(note.id) {
+                it.copy(
+                    title = first.title, body = body.toString().trim(),
+                    category = first.category.ifBlank { it.category }, tags = first.tags,
+                    stage = Stage.DONE, tidied = true, problem = null,
+                )
+            }
+            true
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            // Throwable: a model that can't load may fail with an Error from native code
+            Log.e(TAG, "Tidying failed", e)
+            store.update(note.id) { it.copy(stage = Stage.DONE, problem = getString(R.string.problem_tidy_failed, e.message ?: e.toString())) }
+            true
+        }
+    }
+
+    private fun notification(): Notification {
+        val open = PendingIntent.getActivity(
+            this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        return NotificationCompat.Builder(this, App.CHANNEL_WORK)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(getString(R.string.notify_working))
+            .setContentIntent(open)
+            .setOngoing(true)
+            .setSilent(true)
+            .build()
+    }
+
+    override fun onDestroy() {
+        scope.cancel()
+        model?.close()
+        model = null
+        _work.value = null
+        super.onDestroy()
+    }
+
+    companion object {
+        private const val TAG = "Processing"
+        private val _work = MutableStateFlow<Work?>(null)
+        val work: StateFlow<Work?> = _work.asStateFlow()
+
+        /** Queues every finished note the model hasn't tidied (e.g. once the model is installed). */
+        fun tidyAll(context: Context) {
+            val store = context.store
+            for (n in store.notes.value) {
+                if (n.stage == Stage.DONE && !n.tidied && n.transcript.isNotBlank()) {
+                    store.update(n.id) { it.copy(stage = Stage.TIDYING, problem = null) }
+                }
+            }
+            start(context)
+        }
+
+        /** Queues one note again: transcription from the recording if [transcribe], else tidying. */
+        fun redo(context: Context, noteId: Long, transcribe: Boolean) {
+            context.store.update(noteId) { it.copy(stage = if (transcribe) Stage.TRANSCRIBING else Stage.TIDYING, problem = null) }
+            start(context)
+        }
+
+        /** Starts processing if any note is waiting (call it when that may have changed). */
+        fun start(context: Context) {
+            // Notes waiting for a speech engine that isn't chosen can't move: don't start for them
+            val canTranscribe by lazy { Engines.find(context, Settings(context).engine) != null }
+            val waiting = context.store.notes.value.any {
+                it.stage == Stage.TIDYING || (it.stage == Stage.TRANSCRIBING && canTranscribe)
+            }
+            if (!waiting) return
+            runCatching {
+                ContextCompat.startForegroundService(context, Intent(context, ProcessingService::class.java))
+            }.onFailure { Log.w(TAG, "Couldn't start processing now", it) }
+        }
+    }
+}

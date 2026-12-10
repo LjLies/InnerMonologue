@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">InnerMonologue</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="more">More</string>
+    <string name="delete">Delete</string>
+    <string name="share">Share</string>
+    <string name="retry">Try again</string>
+    <string name="done">Done</string>
+    <string name="discard">Discard</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="settings">Settings</string>
+    <string name="untitled">Untitled note</string>
+    <string name="today_at">Today, %1$s</string>
+    <string name="yesterday_at">Yesterday, %1$s</string>
+
+    <!-- Entry points -->
+    <string name="tile_label">Voice note</string>
+    <string name="shortcut_record">New note</string>
+    <string name="shortcut_record_long">Speak a new note</string>
+
+    <!-- Notification channels and notifications -->
+    <string name="channel_recording">Recording</string>
+    <string name="channel_work">Transcribing and tidying</string>
+    <string name="channel_download">Language model download</string>
+    <string name="notify_recording">Listening</string>
+    <string name="notify_recording_text">Tap to see the note as you speak</string>
+    <string name="notify_working">Writing down your notes</string>
+
+    <!-- Notes list -->
+    <string name="speak">Speak</string>
+    <string name="all_notes">All</string>
+    <string name="search_hint">Search your notes</string>
+    <string name="search_clear">Clear the search</string>
+    <string name="search_voice">Search by voice</string>
+    <string name="search_voice_prompt">What are you looking for?</string>
+    <string name="search_nothing">No note matches.</string>
+    <string name="empty_title">Say what\'s on your mind</string>
+    <string name="empty_text">Tap Speak and talk. The recording is kept, written down, given a title and a category, and you can search for it later.</string>
+    <string name="setup_engine_title">Choose a speech engine</string>
+    <string name="setup_engine">Notes are recorded, but writing them down needs a speech app on the phone.</string>
+    <string name="setup_model_title">Tidy notes with the writing assistant</string>
+    <string name="setup_model">Download the language model to get titles, categories and tidy text.</string>
+    <string name="setup_model_downloading">The language model is downloading. Notes will be tidied once it\'s ready.</string>
+    <string name="setup_open_settings">Open Settings</string>
+
+    <!-- Note status -->
+    <string name="status_recording">Recording</string>
+    <string name="status_transcribing">Writing down what you said…</string>
+    <string name="status_loading_model">Getting the writing assistant ready…</string>
+    <string name="status_tidying">Tidying the note…</string>
+    <string name="status_waiting_transcription">Waiting to be written down</string>
+    <string name="status_waiting_tidy">Waiting to be tidied</string>
+    <string name="status_no_engine">Waiting for a speech engine</string>
+    <string name="status_no_engine_long">The recording is saved. Choose a speech engine in Settings and it will be written down.</string>
+    <string name="status_nothing_heard">Nothing was heard</string>
+    <string name="status_nothing_heard_long">The speech engine heard no words in this recording. You can still listen to it, or have it written down again from the menu.</string>
+    <string name="problem_no_audio">The recording is missing</string>
+    <string name="problem_empty_answer">The language model gave no answer</string>
+    <string name="problem_tidy_failed">Couldn\'t tidy the note: %1$s</string>
+
+    <!-- Recording -->
+    <string name="listening">Listening</string>
+    <string name="finishing">Writing it down</string>
+    <string name="record_hint">Start speaking. Your words will appear here.</string>
+    <string name="record_audio_only">Recording only: choose a speech engine in Settings to have notes written down.</string>
+    <string name="record_finishing_hint">The speech engine is finishing the last words…</string>
+    <string name="discard_confirm">Throw this recording away?</string>
+    <string name="error_no_mic_permission">InnerMonologue needs the microphone to record notes. You can allow it in the app\'s settings.</string>
+    <string name="error_mic_busy">The microphone couldn\'t be used. Is another app recording?</string>
+    <string name="error_mic_stopped">The microphone stopped working. What was recorded until then is saved.</string>
+    <string name="error_cannot_save">There\'s no room to save the recording.</string>
+
+    <!-- Note -->
+    <string name="what_you_said">What you said</string>
+    <string name="add_category">Add a category</string>
+    <string name="category">Category</string>
+    <string name="new_category">New category</string>
+    <string name="remove_category">Remove the category</string>
+    <string name="edit_title">Title</string>
+    <string name="edit_text">Edit the text</string>
+    <string name="redo_transcription">Write it down again</string>
+    <string name="redo_tidy">Tidy it again</string>
+    <string name="delete_confirm">Delete this note and its recording?</string>
+
+    <!-- Settings -->
+    <string name="settings_speech">Speech</string>
+    <string name="settings_engine">Speech engine</string>
+    <string name="settings_engine_none">None chosen</string>
+    <string name="settings_engine_none_installed">None installed</string>
+    <string name="settings_engine_help">InnerMonologue writes notes down with a speech app already on the phone, which works offline: an app offering Open Transcribe (such as Scrib, or Anti-Vocale with its Open Transcribe option turned on), or, on Android 13 and later, a speech recognition service that accepts recordings (such as Marmalade STT).</string>
+    <string name="settings_engine_test">Test the speech engine</string>
+    <string name="settings_engine_test_desc">Checks that it writes down a recording, not what the microphone hears</string>
+    <string name="engine_default">The phone\'s default speech service</string>
+    <string name="engine_kind_open">Open Transcribe app</string>
+    <string name="engine_kind_android">Android speech recognition service</string>
+    <string name="settings_note_language">Language of the notes</string>
+    <string name="note_language_auto">Let the speech engine decide</string>
+    <string name="settings_assistant">Writing assistant</string>
+    <string name="settings_assistant_desc">A language model that runs on the phone gives each note a title and a category, and turns what you said into tidy text, with bullet points where they help. Nothing is sent anywhere.</string>
+    <string name="settings_tidy">Tidy new notes</string>
+    <string name="settings_tidy_desc">Title, category and tidy text, once the model is installed</string>
+    <string name="settings_gpu">Use the graphics processor</string>
+    <string name="settings_gpu_desc">Faster on recent phones; on some, slower or freezes the screen. Falls back to the processor if it fails.</string>
+    <string name="settings_tidy_all">Tidy the other notes</string>
+    <plurals name="settings_tidy_all_desc">
+        <item quantity="one">%1$d note recorded before the model was installed</item>
+        <item quantity="other">%1$d notes recorded before the model was installed</item>
+    </plurals>
+    <string name="settings_general">General</string>
+    <string name="settings_record_on_open">Record when the app opens</string>
+    <string name="settings_record_on_open_desc">Opening InnerMonologue from the launcher starts a note straight away</string>
+    <string name="settings_language">App language</string>
+    <string name="language_system">System default</string>
+    <string name="settings_about_desc">Version, privacy and licence</string>
+
+    <!-- Model -->
+    <string name="model_missing">Not installed. Download: %1$s.</string>
+    <string name="model_downloading">Downloading: %1$s of %2$s</string>
+    <string name="model_verifying">Checking the download…</string>
+    <string name="model_failed">The download failed: %1$s</string>
+    <string name="model_installed">Installed (%1$s)</string>
+    <string name="download">Download</string>
+    <string name="download_confirm">%1$s will be downloaded from Hugging Face (%2$s; Wi-Fi recommended). While it tidies a note it uses about 1.6 GB of memory.</string>
+    <string name="delete_model_confirm">Delete the language model? Notes stay; new ones won\'t be tidied until it\'s downloaded again.</string>
+    <string name="download_title">Downloading %1$s</string>
+    <string name="download_no_space">Not enough free space: %1$s needed.</string>
+    <string name="download_incomplete">The download was incomplete.</string>
+    <string name="download_corrupt">The downloaded file is damaged; it was deleted.</string>
+
+    <!-- Engine test -->
+    <string name="test_running">Testing the speech engine…</string>
+    <string name="test_passed_title">It works</string>
+    <string name="test_failed_title">It doesn\'t work</string>
+    <string name="test_passed">The engine wrote down the test recording:\n\n“%1$s”</string>
+    <string name="test_used_mic">The engine listened to the microphone instead of the recording it was given. It can\'t write down notes: choose another one.</string>
+    <string name="test_mismatch">The engine didn\'t write down the test recording correctly.\n\nSaid: “%1$s”\nHeard: “%2$s”</string>
+    <string name="test_error">The engine failed: %1$s</string>
+    <string name="test_no_tts">The test needs the phone\'s text-to-speech, to say a sentence for the engine to write down, and there isn\'t one.</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_body">Speak a thought and InnerMonologue keeps it: the recording, the text of what you said, and a tidy note with a title and a category, so you can find it again later.</string>
+    <string name="about_privacy_title">Your notes stay on the phone</string>
+    <string name="about_privacy">Recordings and notes are kept on the phone only. The text is written by the speech app you choose, and tidied by a language model that runs on the phone. InnerMonologue goes online only to download that model, when you ask, from Hugging Face.</string>
+    <string name="about_how_title">How it works</string>
+    <string name="about_how">While you speak, the recording is saved and the speech app writes it down. When you\'re done, the language model (Gemma 4 E2B) gives the note a title and a category, and tidies the text. If the speech app or the model isn\'t ready, the recording waits and is processed later.</string>
+    <string name="about_license">InnerMonologue is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B model, both under the Apache License 2.0.</string>
+    <string name="about_source">Source code</string>
+</resources>

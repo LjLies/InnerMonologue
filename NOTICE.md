@@ -1,0 +1,28 @@
+# Licences and sources
+
+## Code
+
+InnerMonologue is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version. See [LICENSE](LICENSE).
+
+The Gradle wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is part of Gradle, under the
+Apache License 2.0.
+
+The Open Transcribe interface (`app/src/main/aidl/org/opentranscribe/api/`) is the contract
+published by [Scrib](https://github.com/23rd/Scrib) in its `CONTRACT.md`, under the GNU General
+Public License 3.0 or later; InnerMonologue uses it to talk to the transcription apps that
+implement it.
+
+The app's libraries (AndroidX, Jetpack Compose, Material components and icons, Kotlin) and Google
+AI Edge LiteRT-LM (`com.google.ai.edge.litertlm:litertlm-android`, which bundles its own
+third-party notices) are under the Apache License 2.0 and are fetched at build time, not included
+here.
+
+The microphone icons are drawn after Material Icons (Apache License 2.0).
+
+## The language model
+
+Gemma 4 E2B (Google DeepMind, Apache License 2.0), in the LiteRT-LM format published by Google
+at [litert-community/gemma-4-E2B-it-litert-lm](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm),
+is downloaded by the app at the user's request. It is neither in this repository nor in the app.

@@ -1,0 +1,315 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.ui
+
+import android.app.Activity
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.FabPosition
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.ModelFile
+import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.NoteStore
+import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.record.RecordingService
+import io.github.ljlies.innermonologue.store
+import io.github.ljlies.innermonologue.transcribe.Engines
+import io.github.ljlies.innermonologue.work.ProcessingService
+import io.github.ljlies.innermonologue.work.Work
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+@Composable
+fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> Unit) {
+    val context = LocalContext.current
+    val store = context.store
+    val notes by store.notes.collectAsState()
+    val work by ProcessingService.work.collectAsState()
+    val model by ModelFile.state.collectAsState()
+    var query by rememberSaveable { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf<String?>(null) }
+    val settings = remember { Settings(context) }
+    val noEngine = remember(notes) { Engines.find(context, settings.engine) == null }
+    val found by produceState<List<Long>?>(null, query, notes) {
+        value = if (query.isBlank()) null else withContext(Dispatchers.IO) { store.search(query) }
+    }
+    val shown = remember(notes, found, category) {
+        val byId = notes.associateBy { it.id }
+        (found?.mapNotNull { byId[it] } ?: notes).filter { category == null || it.category == category }
+    }
+    val voiceSearch = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { query = it }
+        }
+    }
+    val searchIntent = remember {
+        Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            .apply { settings.noteLanguage.ifBlank { null }?.let { putExtra(RecognizerIntent.EXTRA_LANGUAGE, it) } }
+    }
+    val canVoiceSearch = remember { searchIntent.resolveActivity(context.packageManager) != null }
+    val searchPrompt = stringResource(R.string.search_voice_prompt)
+
+    NotesScaffold(
+        notes = shown,
+        allNotes = notes,
+        work = work,
+        query = query,
+        onQuery = { query = it },
+        category = category,
+        onCategory = { category = it },
+        showEngineSetup = noEngine,
+        showModelSetup = settings.tidy && model !is ModelFile.State.Installed,
+        modelDownloading = model is ModelFile.State.Downloading || model is ModelFile.State.Verifying,
+        onVoiceSearch = if (canVoiceSearch) {
+            { voiceSearch.launch(Intent(searchIntent).putExtra(RecognizerIntent.EXTRA_PROMPT, searchPrompt)) }
+        } else null,
+        onRecord = onRecord,
+        onOpen = onOpen,
+        onSettings = onSettings,
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun NotesScaffold(
+    notes: List<Note>,
+    allNotes: List<Note>,
+    work: Work?,
+    query: String,
+    onQuery: (String) -> Unit,
+    category: String?,
+    onCategory: (String?) -> Unit,
+    showEngineSetup: Boolean,
+    showModelSetup: Boolean,
+    modelDownloading: Boolean,
+    onVoiceSearch: (() -> Unit)?,
+    onRecord: () -> Unit,
+    onOpen: (Long) -> Unit,
+    onSettings: () -> Unit,
+) {
+    val categories = remember(allNotes) { NoteStore.categoriesOf(allNotes) }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    IconButton(onClick = onSettings) {
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings))
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
+            )
+        },
+        floatingActionButton = {
+            ExtendedFloatingActionButton(
+                onClick = onRecord,
+                icon = { Icon(Icons.Filled.Mic, contentDescription = null, modifier = Modifier.size(28.dp)) },
+                text = { Text(stringResource(R.string.speak), style = MaterialTheme.typography.titleMedium) },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            )
+        },
+        floatingActionButtonPosition = FabPosition.Center,
+    ) { padding ->
+        LazyColumn(
+            Modifier.padding(padding).fillMaxSize(),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 112.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (allNotes.isNotEmpty()) item {
+                SearchField(query, onQuery, onVoiceSearch)
+            }
+            if (categories.isNotEmpty()) item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    item {
+                        FilterChip(selected = category == null, onClick = { onCategory(null) }, label = { Text(stringResource(R.string.all_notes)) })
+                    }
+                    items(categories) { c ->
+                        FilterChip(selected = category == c, onClick = { onCategory(if (category == c) null else c) }, label = { Text(c) })
+                    }
+                }
+            }
+            if (showEngineSetup) item {
+                SoftCard(container = MaterialTheme.colorScheme.tertiaryContainer) {
+                    Text(stringResource(R.string.setup_engine_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onTertiaryContainer)
+                    Text(stringResource(R.string.setup_engine), color = MaterialTheme.colorScheme.onTertiaryContainer)
+                    FilledTonalButton(onClick = onSettings) { Text(stringResource(R.string.setup_open_settings)) }
+                }
+            }
+            if (showModelSetup) item {
+                SoftCard(container = MaterialTheme.colorScheme.secondaryContainer) {
+                    Text(stringResource(R.string.setup_model_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    Text(
+                        stringResource(if (modelDownloading) R.string.setup_model_downloading else R.string.setup_model),
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                    if (!modelDownloading) FilledTonalButton(onClick = onSettings) { Text(stringResource(R.string.setup_open_settings)) }
+                }
+            }
+            if (allNotes.isEmpty()) item {
+                Column(Modifier.fillMaxWidth().padding(top = 48.dp, start = 24.dp, end = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                    Spacer(Modifier.size(8.dp))
+                    Text(
+                        stringResource(R.string.empty_text), style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+                    )
+                }
+            } else if (notes.isEmpty()) item {
+                Text(
+                    stringResource(R.string.search_nothing), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp),
+                )
+            }
+            items(notes, key = { it.id }) { note ->
+                NoteCard(note, work?.takeIf { it.noteId == note.id }) { onOpen(note.id) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch: (() -> Unit)?) {
+    TextField(
+        value = query,
+        onValueChange = onQuery,
+        modifier = Modifier.fillMaxWidth(),
+        placeholder = { Text(stringResource(R.string.search_hint)) },
+        leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+        trailingIcon = {
+            Row {
+                if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) {
+                    Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.search_clear))
+                }
+                if (onVoiceSearch != null) IconButton(onClick = onVoiceSearch) {
+                    Icon(Icons.Filled.Mic, contentDescription = stringResource(R.string.search_voice))
+                }
+            }
+        },
+        singleLine = true,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = TextFieldDefaults.colors(
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ),
+    )
+}
+
+@Composable
+fun NoteCard(note: Note, work: Work?, onClick: () -> Unit) {
+    SoftCard(onClick = onClick) {
+        Text(
+            note.displayTitle.ifBlank { stringResource(R.string.untitled) },
+            style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
+        val snippet = remember(note.displayBody) { snippet(note.displayBody) }
+        if (snippet.isNotBlank()) Text(
+            snippet, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 3, overflow = TextOverflow.Ellipsis,
+        )
+        StatusLine(note, work)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                formatWhen(note.created) + "  ·  " + formatDuration(note.durationMs),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            if (note.category.isNotBlank()) {
+                Spacer(Modifier.width(8.dp))
+                Label(note.category)
+            }
+        }
+    }
+}
+
+/** What's happening to the note, if anything. */
+@Composable
+fun StatusLine(note: Note, work: Work?) {
+    val text = when {
+        work?.step == Work.Step.TRANSCRIBING -> stringResource(R.string.status_transcribing)
+        work?.step == Work.Step.LOADING_MODEL -> stringResource(R.string.status_loading_model)
+        work?.step == Work.Step.TIDYING -> stringResource(R.string.status_tidying)
+        note.problem == RecordingService.NO_ENGINE -> stringResource(R.string.status_no_engine)
+        note.problem != null -> note.problem
+        note.stage == Stage.TRANSCRIBING -> stringResource(R.string.status_waiting_transcription)
+        note.stage == Stage.TIDYING -> stringResource(R.string.status_waiting_tidy)
+        note.stage == Stage.RECORDING -> stringResource(R.string.status_recording)
+        note.stage == Stage.DONE && note.transcript.isBlank() -> stringResource(R.string.status_nothing_heard)
+        else -> null
+    } ?: return
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (work != null) {
+            CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
+            Spacer(Modifier.width(8.dp))
+        }
+        val isProblem = work == null && note.problem != null
+        Text(
+            text, style = MaterialTheme.typography.labelLarge,
+            color = if (isProblem) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+            maxLines = 2, overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** The text of a note as a plain run, for a preview. */
+private fun snippet(body: String): String =
+    body.lines().map { it.trim().removePrefix("- ").removePrefix("#").trim() }.filter { it.isNotEmpty() }
+        .joinToString(" · ").replace("**", "")

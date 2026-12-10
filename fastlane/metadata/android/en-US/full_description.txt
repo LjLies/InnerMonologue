@@ -1,0 +1,16 @@
+Open the app and speak: it starts recording at once, from the launcher, a home screen shortcut or a Quick Settings tile. While you talk, your words appear on screen; when you tap Done, the note is saved with its recording.
+
+Then a language model running on the phone gives the note a title and a category, and turns what you said into tidy text: filler words and false starts go, self-corrections are applied, lists become bullet points. What you actually said stays with the note, and so does the recording, which you can play back.
+
+Notes can be searched by any word in them, or by voice, and filtered by category.
+
+<b>What it needs</b>
+• A speech app on the phone to write the notes down, working offline: an app offering the Open Transcribe interface (such as Scrib, or Anti-Vocale with that option turned on), or, on Android 13 and later, a speech recognition service that accepts recordings (such as Marmalade STT). A test in Settings checks that the chosen one works. Without one, notes are recorded and written down later, once one is set up.
+• For titles, categories and tidy text: the Gemma 4 E2B language model (2.6 GB), downloaded on request from Hugging Face. While it works it uses about 1.6 GB of memory, so a phone with 6 GB or more is recommended.
+• A 64-bit phone with Android 8 or later.
+
+<b>Privacy</b>
+Recordings and notes stay on the phone. The only network use is the download of the language model, when you ask for it.
+
+<b>Limitations</b>
+This is an early version. The tidy text is written by a small model and can contain mistakes: what you said and the recording are kept next to it. Recordings are stored uncompressed, about 2 MB per minute.

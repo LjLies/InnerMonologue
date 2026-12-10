@@ -1,0 +1,151 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.os.SystemClock
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onRoot
+import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.record.RecordingState
+import io.github.ljlies.innermonologue.ui.AboutScreen
+import io.github.ljlies.innermonologue.ui.InnerMonologueTheme
+import io.github.ljlies.innermonologue.ui.NoteScreen
+import io.github.ljlies.innermonologue.ui.NotesScaffold
+import io.github.ljlies.innermonologue.ui.RecordScreen
+import io.github.ljlies.innermonologue.ui.SettingsScreen
+import io.github.ljlies.innermonologue.work.Work
+import org.junit.Assume.assumeTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Renders the screens to PNGs for a look; only when -Pscreenshots=DIR is given. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xhdpi")
+class ScreenshotTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val hour = 3_600_000L
+    private val now = System.currentTimeMillis()
+
+    private val notes = listOf(
+        Note(
+            id = 4, created = now - hour / 6, durationMs = 41_000, stage = Stage.TIDYING,
+            transcript = "allora ehm stavo pensando alla questione del del giardino, cioè il problema è che le piante di pomodoro l'anno scorso si sono ammalate tutte",
+        ),
+        Note(
+            id = 3, created = now - 3 * hour, durationMs = 52_000, stage = Stage.DONE, tidied = true,
+            title = "Lisbon trip in March", category = "Travel", tags = listOf("lisbon", "flights"),
+            transcript = "okay so um I'm thinking about the the trip to Lisbon in March, so first thing I need to check is whether the flights from Milan are still cheap, I think last time it was like ninety euros, no wait, it was a hundred and twenty with the bag.",
+            body = "- Check flight prices from Milan: last time €120 with the bag.\n- Ask Marco for the name of the hotel near Alfama.\n- Check the ID card (no passport needed for Portugal).\n- Visit the Bertrand bookshop, supposedly the oldest in the world.\n- Day trip to Sintra if the weather is fine.",
+        ),
+        Note(
+            id = 2, created = now - 26 * hour, durationMs = 38_000, stage = Stage.DONE, tidied = true,
+            title = "Note sul giardino", category = "Casa",
+            transcript = "allora ehm stavo pensando alla questione del giardino",
+            body = "Le piante di pomodoro l'anno scorso si sono ammalate: forse peronospora, forse troppa acqua.\n\n- Comprare un fungicida a base di rame.\n- Spostare l'orto verso il muro, dove c'è più sole.\n- Comprare una prolunga da 15 metri per il tubo dell'acqua.\n- Piantare il basilico vicino ai pomodori, come consiglia la signora Rossi.\n- Potare la rosa prima della fine di febbraio.",
+        ),
+        Note(
+            id = 1, created = now - 5 * 24 * hour, durationMs = 12_000, stage = Stage.DONE, tidied = true,
+            title = "Call the dentist", category = "Health",
+            transcript = "remember to call the dentist to move the appointment to next week",
+            body = "Call the dentist to move the appointment to next week.",
+        ),
+    )
+
+    private fun shoot(name: String, dark: Boolean = false, content: @Composable () -> Unit) {
+        val dir = System.getProperty("screenshots")
+        assumeTrue(dir != null)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { InnerMonologueTheme(dark = dark) { content() } }
+        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        File(dir!!).mkdirs()
+        File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun list(name: String, dark: Boolean = false, query: String = "", shown: List<Note> = notes, setup: Boolean = false) =
+        shoot(name, dark) {
+            NotesScaffold(
+                notes = shown, allNotes = notes, work = Work(4, Work.Step.TIDYING), query = query, onQuery = {},
+                category = null, onCategory = {}, showEngineSetup = setup, showModelSetup = setup, modelDownloading = false,
+                onVoiceSearch = {}, onRecord = {}, onOpen = {}, onSettings = {},
+            )
+        }
+
+    @Test fun notes() = list("1_notes")
+
+    @Test fun notesDark() = list("1_notes_dark", dark = true)
+
+    @Test fun search() = list("2_search", query = "fungicida", shown = notes.filter { it.id == 2L })
+
+    @Test fun firstRun() = shoot("3_first_run") {
+        NotesScaffold(
+            notes = emptyList(), allNotes = emptyList(), work = null, query = "", onQuery = {}, category = null,
+            onCategory = {}, showEngineSetup = true, showModelSetup = true, modelDownloading = false,
+            onVoiceSearch = null, onRecord = {}, onOpen = {}, onSettings = {},
+        )
+    }
+
+    @Test fun recording() = shoot("4_recording") {
+        RecordScreen(
+            RecordingState(
+                phase = RecordingState.Phase.RECORDING, noteId = 5, startedAt = SystemClock.elapsedRealtime() - 23_000,
+                levelDb = -24f, transcribing = true,
+                text = "Allora, domani mattina devo ricordarmi di chiamare il dentista per spostare l'appuntamento, e poi passare in farmacia a prendere",
+            ),
+            onDone = {}, onDiscard = {},
+        )
+    }
+
+    @Test fun note() {
+        val store = RuntimeEnvironment.getApplication().store
+        val id = store.add(notes[2])
+        shoot("5_note") { NoteScreen(id, onBack = {}, onSettings = {}) }
+    }
+
+    @Test fun noteEnglishDark() {
+        val store = RuntimeEnvironment.getApplication().store
+        val id = store.add(notes[1])
+        shoot("5_note_dark", dark = true) { NoteScreen(id, onBack = {}, onSettings = {}) }
+    }
+
+    @Test fun settings() = shoot("6_settings") { SettingsScreen(onBack = {}, onAbout = {}) }
+
+    @Test fun about() = shoot("7_about") { AboutScreen(onBack = {}) }
+
+    /** The store icon: the adaptive icon's visible circle (the middle 72 of its 108 dp), 512 px. */
+    @Test fun icon() {
+        val dir = System.getProperty("screenshots")
+        assumeTrue(dir != null)
+        val context = RuntimeEnvironment.getApplication()
+        val size = 512
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        canvas.drawCircle(size / 2f, size / 2f, size / 2f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.launcher_background) })
+        val scale = size / 72f
+        val fg = context.getDrawable(R.drawable.ic_launcher_foreground)!!
+        val offset = (-18 * scale).toInt()
+        fg.setBounds(offset, offset, offset + (108 * scale).toInt(), offset + (108 * scale).toInt())
+        fg.draw(canvas)
+        File(dir!!).mkdirs()
+        File(dir, "icon.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+}

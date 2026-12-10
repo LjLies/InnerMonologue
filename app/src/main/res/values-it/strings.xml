@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Annulla</string>
+    <string name="back">Indietro</string>
+    <string name="more">Altro</string>
+    <string name="delete">Elimina</string>
+    <string name="share">Condividi</string>
+    <string name="retry">Riprova</string>
+    <string name="done">Fatto</string>
+    <string name="discard">Scarta</string>
+    <string name="play">Riproduci</string>
+    <string name="pause">Pausa</string>
+    <string name="settings">Impostazioni</string>
+    <string name="untitled">Nota senza titolo</string>
+    <string name="today_at">Oggi, %1$s</string>
+    <string name="yesterday_at">Ieri, %1$s</string>
+
+    <!-- Entry points -->
+    <string name="tile_label">Nota vocale</string>
+    <string name="shortcut_record">Nuova nota</string>
+    <string name="shortcut_record_long">Detta una nuova nota</string>
+
+    <!-- Notification channels and notifications -->
+    <string name="channel_recording">Registrazione</string>
+    <string name="channel_work">Trascrizione e riordino</string>
+    <string name="channel_download">Download del modello linguistico</string>
+    <string name="notify_recording">In ascolto</string>
+    <string name="notify_recording_text">Tocca per vedere la nota mentre parli</string>
+    <string name="notify_working">Sto scrivendo le tue note</string>
+
+    <!-- Notes list -->
+    <string name="speak">Parla</string>
+    <string name="all_notes">Tutte</string>
+    <string name="search_hint">Cerca nelle note</string>
+    <string name="search_clear">Cancella la ricerca</string>
+    <string name="search_voice">Cerca a voce</string>
+    <string name="search_voice_prompt">Cosa stai cercando?</string>
+    <string name="search_nothing">Nessuna nota corrisponde.</string>
+    <string name="empty_title">Di\' quello che hai in mente</string>
+    <string name="empty_text">Tocca Parla e parla. La registrazione viene conservata, trascritta, intitolata e messa in una categoria, e potrai ritrovarla con una ricerca.</string>
+    <string name="setup_engine_title">Scegli un motore vocale</string>
+    <string name="setup_engine">Le note vengono registrate, ma per trascriverle serve un\'app vocale sul telefono.</string>
+    <string name="setup_model_title">Riordina le note con l\'assistente di scrittura</string>
+    <string name="setup_model">Scarica il modello linguistico per avere titoli, categorie e testo in ordine.</string>
+    <string name="setup_model_downloading">Il modello linguistico si sta scaricando. Le note verranno riordinate quando sarà pronto.</string>
+    <string name="setup_open_settings">Apri le impostazioni</string>
+
+    <!-- Note status -->
+    <string name="status_recording">In registrazione</string>
+    <string name="status_transcribing">Sto trascrivendo quello che hai detto…</string>
+    <string name="status_loading_model">Sto preparando l\'assistente di scrittura…</string>
+    <string name="status_tidying">Sto riordinando la nota…</string>
+    <string name="status_waiting_transcription">In attesa di trascrizione</string>
+    <string name="status_waiting_tidy">In attesa di riordino</string>
+    <string name="status_no_engine">In attesa di un motore vocale</string>
+    <string name="status_no_engine_long">La registrazione è salvata. Scegli un motore vocale nelle impostazioni e verrà trascritta.</string>
+    <string name="status_nothing_heard">Non si è sentito niente</string>
+    <string name="status_nothing_heard_long">Il motore vocale non ha sentito parole in questa registrazione. Puoi comunque ascoltarla, o farla trascrivere di nuovo dal menu.</string>
+    <string name="problem_no_audio">Manca la registrazione</string>
+    <string name="problem_empty_answer">Il modello linguistico non ha risposto</string>
+    <string name="problem_tidy_failed">Non è stato possibile riordinare la nota: %1$s</string>
+
+    <!-- Recording -->
+    <string name="listening">In ascolto</string>
+    <string name="finishing">Sto trascrivendo</string>
+    <string name="record_hint">Comincia a parlare. Qui appariranno le tue parole.</string>
+    <string name="record_audio_only">Solo registrazione: scegli un motore vocale nelle impostazioni per avere le note trascritte.</string>
+    <string name="record_finishing_hint">Il motore vocale sta finendo le ultime parole…</string>
+    <string name="discard_confirm">Buttare via questa registrazione?</string>
+    <string name="error_no_mic_permission">InnerMonologue ha bisogno del microfono per registrare le note. Puoi consentirlo nelle impostazioni dell\'app.</string>
+    <string name="error_mic_busy">Non è stato possibile usare il microfono. Un\'altra app sta registrando?</string>
+    <string name="error_mic_stopped">Il microfono ha smesso di funzionare. Quello che era stato registrato è salvato.</string>
+    <string name="error_cannot_save">Non c\'è spazio per salvare la registrazione.</string>
+
+    <!-- Note -->
+    <string name="what_you_said">Quello che hai detto</string>
+    <string name="add_category">Aggiungi una categoria</string>
+    <string name="category">Categoria</string>
+    <string name="new_category">Nuova categoria</string>
+    <string name="remove_category">Togli la categoria</string>
+    <string name="edit_title">Titolo</string>
+    <string name="edit_text">Modifica il testo</string>
+    <string name="redo_transcription">Trascrivi di nuovo</string>
+    <string name="redo_tidy">Riordina di nuovo</string>
+    <string name="delete_confirm">Eliminare questa nota e la sua registrazione?</string>
+
+    <!-- Settings -->
+    <string name="settings_speech">Voce</string>
+    <string name="settings_engine">Motore vocale</string>
+    <string name="settings_engine_none">Nessuno scelto</string>
+    <string name="settings_engine_none_installed">Nessuno installato</string>
+    <string name="settings_engine_help">InnerMonologue trascrive le note con un\'app vocale già presente sul telefono, che funziona senza connessione: un\'app che offre Open Transcribe (come Scrib, o Anti-Vocale con l\'opzione Open Transcribe attivata) oppure, da Android 13, un servizio di riconoscimento vocale che accetta registrazioni (come Marmalade STT).</string>
+    <string name="settings_engine_test">Prova il motore vocale</string>
+    <string name="settings_engine_test_desc">Controlla che trascriva una registrazione, non quello che sente il microfono</string>
+    <string name="engine_default">Il servizio vocale predefinito del telefono</string>
+    <string name="engine_kind_open">App Open Transcribe</string>
+    <string name="engine_kind_android">Servizio di riconoscimento vocale di Android</string>
+    <string name="settings_note_language">Lingua delle note</string>
+    <string name="note_language_auto">Decide il motore vocale</string>
+    <string name="settings_assistant">Assistente di scrittura</string>
+    <string name="settings_assistant_desc">Un modello linguistico che funziona sul telefono dà a ogni nota un titolo e una categoria, e trasforma quello che hai detto in un testo in ordine, con elenchi puntati dove servono. Non viene inviato niente da nessuna parte.</string>
+    <string name="settings_tidy">Riordina le nuove note</string>
+    <string name="settings_tidy_desc">Titolo, categoria e testo in ordine, una volta installato il modello</string>
+    <string name="settings_gpu">Usa il processore grafico</string>
+    <string name="settings_gpu_desc">Più veloce sui telefoni recenti; su alcuni è più lento o blocca lo schermo. Se non funziona usa il processore.</string>
+    <string name="settings_tidy_all">Riordina le altre note</string>
+    <plurals name="settings_tidy_all_desc">
+        <item quantity="one">%1$d nota registrata prima di installare il modello</item>
+        <item quantity="many">%1$d di note registrate prima di installare il modello</item>
+        <item quantity="other">%1$d note registrate prima di installare il modello</item>
+    </plurals>
+    <string name="settings_general">Generali</string>
+    <string name="settings_record_on_open">Registra all\'apertura</string>
+    <string name="settings_record_on_open_desc">Aprendo InnerMonologue dal launcher si comincia subito una nota</string>
+    <string name="settings_language">Lingua dell\'app</string>
+    <string name="language_system">Predefinita di sistema</string>
+    <string name="settings_about_desc">Versione, privacy e licenza</string>
+
+    <!-- Model -->
+    <string name="model_missing">Non installato. Download: %1$s.</string>
+    <string name="model_downloading">Download: %1$s di %2$s</string>
+    <string name="model_verifying">Controllo del download…</string>
+    <string name="model_failed">Il download non è riuscito: %1$s</string>
+    <string name="model_installed">Installato (%1$s)</string>
+    <string name="download">Scarica</string>
+    <string name="download_confirm">%1$s verrà scaricato da Hugging Face (%2$s; consigliato il Wi-Fi). Mentre riordina una nota usa circa 1,6 GB di memoria.</string>
+    <string name="delete_model_confirm">Eliminare il modello linguistico? Le note restano; le nuove non verranno riordinate finché non lo scarichi di nuovo.</string>
+    <string name="download_title">Download di %1$s</string>
+    <string name="download_no_space">Spazio libero insufficiente: servono %1$s.</string>
+    <string name="download_incomplete">Il download è incompleto.</string>
+    <string name="download_corrupt">Il file scaricato è danneggiato ed è stato eliminato.</string>
+
+    <!-- Engine test -->
+    <string name="test_running">Prova del motore vocale…</string>
+    <string name="test_passed_title">Funziona</string>
+    <string name="test_failed_title">Non funziona</string>
+    <string name="test_passed">Il motore ha trascritto la registrazione di prova:\n\n«%1$s»</string>
+    <string name="test_used_mic">Il motore ha ascoltato il microfono invece della registrazione che gli è stata data. Non può trascrivere le note: scegline un altro.</string>
+    <string name="test_mismatch">Il motore non ha trascritto correttamente la registrazione di prova.\n\nDetto: «%1$s»\nSentito: «%2$s»</string>
+    <string name="test_error">Il motore non ha funzionato: %1$s</string>
+    <string name="test_no_tts">La prova ha bisogno della sintesi vocale del telefono, per dire una frase da far trascrivere al motore, e non ce n\'è una.</string>
+
+    <!-- About -->
+    <string name="about_title">Informazioni</string>
+    <string name="about_body">Di\' un pensiero e InnerMonologue lo conserva: la registrazione, il testo di quello che hai detto e una nota in ordine con titolo e categoria, per ritrovarla in seguito.</string>
+    <string name="about_privacy_title">Le tue note restano sul telefono</string>
+    <string name="about_privacy">Registrazioni e note sono conservate solo sul telefono. Il testo lo scrive l\'app vocale che scegli, e lo riordina un modello linguistico che funziona sul telefono. InnerMonologue va online solo per scaricare quel modello, quando lo chiedi, da Hugging Face.</string>
+    <string name="about_how_title">Come funziona</string>
+    <string name="about_how">Mentre parli, la registrazione viene salvata e l\'app vocale la trascrive. Quando hai finito, il modello linguistico (Gemma 4 E2B) dà alla nota un titolo e una categoria e riordina il testo. Se l\'app vocale o il modello non sono pronti, la registrazione aspetta e viene elaborata dopo.</string>
+    <string name="about_license">InnerMonologue è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e il modello Gemma 4 E2B, entrambi con la Apache License 2.0.</string>
+    <string name="about_source">Codice sorgente</string>
+</resources>

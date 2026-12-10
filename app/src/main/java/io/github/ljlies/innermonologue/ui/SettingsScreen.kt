@@ -1,0 +1,274 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.ui
+
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.ModelDownloadService
+import io.github.ljlies.innermonologue.ai.ModelFile
+import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.store
+import io.github.ljlies.innermonologue.transcribe.EngineInfo
+import io.github.ljlies.innermonologue.transcribe.EngineTest
+import io.github.ljlies.innermonologue.transcribe.Engines
+import io.github.ljlies.innermonologue.work.ProcessingService
+import kotlinx.coroutines.launch
+import java.util.Locale
+
+@Composable
+fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
+    val context = LocalContext.current
+    val s = remember { Settings(context) }
+    val scope = rememberCoroutineScope()
+    var engines by remember { mutableStateOf(Engines.list(context)) }
+    var engineId by remember { mutableStateOf(s.engine) }
+    var language by remember { mutableStateOf(s.noteLanguage) }
+    var recordOnOpen by remember { mutableStateOf(s.recordOnOpen) }
+    var tidy by remember { mutableStateOf(s.tidy) }
+    var gpu by remember { mutableStateOf(s.gpu) }
+    var dialog by remember { mutableStateOf<String?>(null) }
+    var testResult by remember { mutableStateOf<EngineTest.Outcome?>(null) }
+    var testing by remember { mutableStateOf(false) }
+    val model by ModelFile.state.collectAsState()
+    val notes by context.store.notes.collectAsState()
+    val untidied = notes.count { it.stage == Stage.DONE && !it.tidied && it.transcript.isNotBlank() }
+    LifecycleResumeEffect(Unit) {
+        engines = Engines.list(context)
+        ModelFile.refresh(context)
+        onPauseOrDispose { }
+    }
+    val engine = engines.firstOrNull { it.id == engineId }
+
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.settings), onBack) }) { padding ->
+        Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
+            SectionTitle(stringResource(R.string.settings_speech))
+            Row2(
+                stringResource(R.string.settings_engine),
+                engine?.let { engineLabel(it) } ?: stringResource(if (engines.isEmpty()) R.string.settings_engine_none_installed else R.string.settings_engine_none),
+            ) { dialog = "engine" }
+            if (engines.isEmpty() || engine == null) Text(
+                stringResource(R.string.settings_engine_help), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            if (engine != null) Row2(stringResource(R.string.settings_engine_test), stringResource(R.string.settings_engine_test_desc)) {
+                testing = true
+                scope.launch {
+                    testResult = EngineTest.run(context, engine, language)
+                    testing = false
+                }
+            }
+            Row2(stringResource(R.string.settings_note_language), noteLanguageName(language)) { dialog = "language" }
+
+            SectionTitle(stringResource(R.string.settings_assistant))
+            Text(
+                stringResource(R.string.settings_assistant_desc), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            ModelRow(model, onDownload = { dialog = "download" }, onCancel = { ModelDownloadService.cancel(context) }, onDelete = { dialog = "delete_model" })
+            SwitchRow(stringResource(R.string.settings_tidy), stringResource(R.string.settings_tidy_desc), tidy) {
+                tidy = it
+                s.tidy = it
+            }
+            SwitchRow(stringResource(R.string.settings_gpu), stringResource(R.string.settings_gpu_desc), gpu) {
+                gpu = it
+                s.gpu = it
+            }
+            if (model is ModelFile.State.Installed && tidy && untidied > 0) Row2(
+                stringResource(R.string.settings_tidy_all), pluralStringResource(R.plurals.settings_tidy_all_desc, untidied, untidied),
+            ) { ProcessingService.tidyAll(context) }
+
+            SectionTitle(stringResource(R.string.settings_general))
+            SwitchRow(stringResource(R.string.settings_record_on_open), stringResource(R.string.settings_record_on_open_desc), recordOnOpen) {
+                recordOnOpen = it
+                s.recordOnOpen = it
+            }
+            Row2(stringResource(R.string.settings_language), languageLabel()) { dialog = "app_language" }
+            Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onClick = onAbout)
+            Spacer(Modifier.size(24.dp))
+        }
+    }
+
+    when (dialog) {
+        "engine" -> EngineDialog(engines, engineId) { picked ->
+            dialog = null
+            if (picked != null) {
+                engineId = picked.id
+                s.engine = picked.id
+                // Notes waiting for an engine can now be transcribed
+                ProcessingService.start(context)
+            }
+        }
+        "language" -> ChoiceDialog(stringResource(R.string.settings_note_language), Settings.NOTE_LANGUAGES, language, { noteLanguageName(it) }) {
+            language = it
+            s.noteLanguage = it
+            dialog = null
+        }
+        "app_language" -> {
+            val current = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
+            ChoiceDialog(stringResource(R.string.settings_language), listOf("", "en", "it"), current, { appLanguageName(it) }) {
+                dialog = null
+                AppCompatDelegate.setApplicationLocales(
+                    if (it.isEmpty()) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it),
+                )
+            }
+        }
+        "download" -> ConfirmDialog(
+            stringResource(R.string.download_confirm, ModelFile.NAME, ModelDownloadService.gb(ModelFile.SIZE)),
+            yes = stringResource(R.string.download),
+            onYes = { dialog = null; ModelDownloadService.start(context) }, onNo = { dialog = null },
+        )
+        "delete_model" -> ConfirmDialog(
+            stringResource(R.string.delete_model_confirm), yes = stringResource(R.string.delete),
+            onYes = { dialog = null; ModelFile.delete(context) }, onNo = { dialog = null },
+        )
+    }
+    if (testing) AlertDialog(
+        onDismissRequest = {},
+        text = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(24.dp))
+                Spacer(Modifier.width(16.dp))
+                Text(stringResource(R.string.test_running))
+            }
+        },
+        confirmButton = {},
+    )
+    testResult?.let { result ->
+        AlertDialog(
+            onDismissRequest = { testResult = null },
+            title = { Text(stringResource(if (result is EngineTest.Outcome.Passed) R.string.test_passed_title else R.string.test_failed_title)) },
+            text = { Text(testText(result)) },
+            confirmButton = { TextButton(onClick = { testResult = null }) { Text(stringResource(R.string.ok)) } },
+        )
+    }
+}
+
+@Composable
+private fun testText(result: EngineTest.Outcome): String = when (result) {
+    is EngineTest.Outcome.Passed -> stringResource(R.string.test_passed, result.heard)
+    is EngineTest.Outcome.UsedMicrophone -> stringResource(R.string.test_used_mic)
+    is EngineTest.Outcome.Mismatch -> stringResource(R.string.test_mismatch, result.expected, result.heard.ifBlank { "—" })
+    is EngineTest.Outcome.Failed -> stringResource(R.string.test_error, result.message)
+    EngineTest.Outcome.NoSpeechSynthesis -> stringResource(R.string.test_no_tts)
+}
+
+@Composable
+private fun ModelRow(model: ModelFile.State, onDownload: () -> Unit, onCancel: () -> Unit, onDelete: () -> Unit) {
+    SoftCard(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+        Text(ModelFile.NAME, style = MaterialTheme.typography.titleMedium)
+        when (model) {
+            ModelFile.State.Missing -> {
+                Text(stringResource(R.string.model_missing, ModelDownloadService.gb(ModelFile.SIZE)), style = MaterialTheme.typography.bodyMedium)
+                FilledTonalButton(onClick = onDownload) { Text(stringResource(R.string.download)) }
+            }
+            is ModelFile.State.Downloading -> {
+                Text(
+                    stringResource(R.string.model_downloading, ModelDownloadService.gb(model.bytes), ModelDownloadService.gb(model.total)),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                LinearProgressIndicator(
+                    progress = { if (model.total > 0) model.bytes.toFloat() / model.total else 0f },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
+            }
+            ModelFile.State.Verifying -> {
+                Text(stringResource(R.string.model_verifying), style = MaterialTheme.typography.bodyMedium)
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+            }
+            is ModelFile.State.Failed -> {
+                Text(stringResource(R.string.model_failed, model.message), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                FilledTonalButton(onClick = onDownload) { Text(stringResource(R.string.retry)) }
+            }
+            ModelFile.State.Installed -> {
+                Text(stringResource(R.string.model_installed, ModelDownloadService.gb(ModelFile.SIZE)), style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = onDelete) { Text(stringResource(R.string.delete)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EngineDialog(engines: List<EngineInfo>, selected: String?, onPick: (EngineInfo?) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onPick(null) },
+        title = { Text(stringResource(R.string.settings_engine)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (engines.isEmpty()) Text(stringResource(R.string.settings_engine_help))
+                for (e in engines) Row(
+                    Modifier.fillMaxWidth().selectable(selected = e.id == selected, onClick = { onPick(e) }).padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = e.id == selected, onClick = { onPick(e) })
+                    Column {
+                        Text(engineLabel(e), style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            stringResource(if (e.kind == EngineInfo.Kind.OPEN_TRANSCRIBE) R.string.engine_kind_open else R.string.engine_kind_android),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { onPick(null) }) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+@Composable
+private fun engineLabel(e: EngineInfo): String =
+    if (e.kind == EngineInfo.Kind.RECOGNIZER && e.component == null) stringResource(R.string.engine_default) else e.label
+
+@Composable
+private fun noteLanguageName(tag: String): String =
+    if (tag.isEmpty()) stringResource(R.string.note_language_auto)
+    else Locale.forLanguageTag(tag).let { it.getDisplayLanguage(it).replaceFirstChar { c -> c.titlecase(it) } }
+
+@Composable
+private fun appLanguageName(tag: String): String = when (tag) {
+    "en" -> "English"
+    "it" -> "Italiano"
+    else -> stringResource(R.string.language_system)
+}
+
+@Composable
+private fun languageLabel(): String = appLanguageName(AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2))

@@ -1,0 +1,100 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.mutableStateOf
+import androidx.core.content.ContextCompat
+import androidx.core.content.edit
+import io.github.ljlies.innermonologue.ai.ModelFile
+import io.github.ljlies.innermonologue.record.RecordingService
+import io.github.ljlies.innermonologue.record.RecordingState
+import io.github.ljlies.innermonologue.ui.AppRoot
+import io.github.ljlies.innermonologue.ui.InnerMonologueTheme
+import io.github.ljlies.innermonologue.work.ProcessingService
+
+class MainActivity : AppCompatActivity() {
+    /** Shown when the microphone permission was refused. */
+    private val micRefused = mutableStateOf(false)
+
+    private val askPermissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        if (granted[Manifest.permission.RECORD_AUDIO] == true) {
+            micRefused.value = false
+            RecordingService.start(this)
+        } else if (granted.containsKey(Manifest.permission.RECORD_AUDIO)) {
+            micRefused.value = true
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        ModelFile.refresh(this)
+        setContent {
+            InnerMonologueTheme {
+                AppRoot(micRefused = micRefused.value, onRecord = ::record, onDismissMicRefused = { micRefused.value = false })
+            }
+        }
+        if (savedInstanceState == null) handle(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handle(intent)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Anything left waiting (an engine chosen since, a recording saved after a crash…)
+        ProcessingService.start(this)
+    }
+
+    /** The launcher (with "record on open"), the shortcut and the tile start a note at once. */
+    private fun handle(intent: Intent?) {
+        val fromLauncher = intent?.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
+        if (intent?.action == ACTION_RECORD || (fromLauncher && Settings(this).recordOnOpen)) record()
+        setIntent(Intent(this, MainActivity::class.java))
+    }
+
+    private fun record() {
+        if (RecordingService.state.value.phase != RecordingState.Phase.IDLE) return
+        val wanted = buildList {
+            if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                add(Manifest.permission.RECORD_AUDIO)
+            }
+            if (Build.VERSION.SDK_INT >= 33 &&
+                ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED &&
+                !notificationsAsked()
+            ) {
+                add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+        if (Manifest.permission.RECORD_AUDIO in wanted) {
+            askPermissions.launch(wanted.toTypedArray())
+        } else {
+            if (wanted.isNotEmpty()) askPermissions.launch(wanted.toTypedArray())
+            RecordingService.start(this)
+        }
+    }
+
+    /** The notification permission is asked once; it's optional. */
+    private fun notificationsAsked(): Boolean {
+        val prefs = getSharedPreferences("state", MODE_PRIVATE)
+        val asked = prefs.getBoolean("notifications_asked", false)
+        if (!asked) prefs.edit { putBoolean("notifications_asked", true) }
+        return asked
+    }
+
+    companion object {
+        const val ACTION_RECORD = "io.github.ljlies.innermonologue.RECORD"
+    }
+}

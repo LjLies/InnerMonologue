@@ -1,0 +1,97 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue
+
+import io.github.ljlies.innermonologue.ai.NotePrompt
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class NotePromptTest {
+    @Test
+    fun parsesTheAskedFormat() {
+        // Gemma 4 E2B's actual answer to the Lisbon test note (docs/research.md), in the asked format
+        val out = """
+            TITLE: Lisbon Trip Planning
+            CATEGORY: travel
+            TAGS: lisbon, flights, #hotel
+            NOTE:
+            - Check flight prices from Milan. Last time, they were €120 with a bag.
+            - Ask Marco about a good hotel near Alfama.
+            * Check the ID card.
+        """.trimIndent()
+        val p = NotePrompt.parse(out, listOf("Travel", "Work"))
+        assertEquals("Lisbon Trip Planning", p.title)
+        assertEquals("Travel", p.category) // existing spelling reused
+        assertEquals(listOf("lisbon", "flights", "hotel"), p.tags)
+        assertEquals(
+            "- Check flight prices from Milan. Last time, they were €120 with a bag.\n" +
+                "- Ask Marco about a good hotel near Alfama.\n- Check the ID card.",
+            p.body,
+        )
+    }
+
+    @Test
+    fun toleratesMarkdownItalianLabelsAndNoNoteLabel() {
+        val out = """
+            **Titolo:** "Note sul giardino".
+            **Categoria**: giardino, orto
+            Tags: nessuno
+
+            - Comprare un fungicida a base di rame.
+            - Comprare una prolunga da 15 metri.
+        """.trimIndent()
+        val p = NotePrompt.parse(out, listOf("Giardinaggio"))
+        assertEquals("Note sul giardino", p.title)
+        assertEquals("Giardino", p.category)
+        assertEquals(emptyList<String>(), p.tags)
+        assertEquals("- Comprare un fungicida a base di rame.\n- Comprare una prolunga da 15 metri.", p.body)
+    }
+
+    @Test
+    fun categoryMatchIgnoresCaseAndAccents() {
+        assertEquals("Città", NotePrompt.matchCategory("citta", listOf("Lavoro", "Città")))
+        assertEquals("Nuova", NotePrompt.matchCategory("Nuova", listOf("Lavoro")))
+    }
+
+    @Test
+    fun bodyLabelOnItsOwnLineKeepsLaterLabelLikeLines() {
+        val p = NotePrompt.parse("TITLE: X\nNOTE:\nNote: this line belongs to the note", emptyList())
+        assertEquals("Note: this line belongs to the note", p.body)
+    }
+
+    @Test
+    fun cutsRepeatedLines() {
+        // The loop Qwen3.5-2B fell into in our test (docs/research.md)
+        val looping = "- Consiglio Rossi: basilico.\n" + "- **Dov'è il basilico**: vicino ai pomodori.\n".repeat(4)
+        assertEquals("- Consiglio Rossi: basilico.\n- **Dov'è il basilico**: vicino ai pomodori.", NotePrompt.cutLoop(looping))
+        assertNull(NotePrompt.cutLoop("- a\n- b\n- c"))
+    }
+
+    @Test
+    fun cutsARepeatedStretch() {
+        val stretch = "lorem ipsum dolor sit amet ".repeat(4) // 108 characters, repeating
+        val text = "Start. " + stretch + stretch
+        val cut = NotePrompt.cutLoop(text)
+        assertTrue(cut != null && cut.length < text.length)
+    }
+
+    @Test
+    fun chunksAtSentenceEnds() {
+        val sentence = "Questa è una frase di prova abbastanza lunga. "
+        val text = sentence.repeat(300) // ~14 000 characters
+        val parts = NotePrompt.chunks(text, 6000)
+        assertTrue(parts.size in 3..4)
+        assertTrue(parts.all { it.length <= 6000 && it.endsWith(".") })
+        assertEquals(text.trim().replace(" ", ""), parts.joinToString("").replace(" ", ""))
+        assertEquals(listOf("Short."), NotePrompt.chunks("Short."))
+    }
+
+    @Test
+    fun userPromptListsCategories() {
+        assertTrue(NotePrompt.user("ciao", emptyList()).contains("(none yet)"))
+        assertTrue(NotePrompt.user("ciao", listOf("A", "B")).contains("Existing categories: A, B"))
+    }
+}

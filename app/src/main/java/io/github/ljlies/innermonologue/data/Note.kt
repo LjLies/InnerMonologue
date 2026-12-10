@@ -1,0 +1,79 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.data
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** A timed piece of the transcript, when the speech engine gives timings (Open Transcribe). */
+data class Segment(val startMs: Long, val endMs: Long, val text: String)
+
+/** Where a note is on its way from recording to a tidy written note. */
+enum class Stage {
+    /** Being recorded now (or the app was killed while recording: recovered at start). */
+    RECORDING,
+
+    /** The recording waits to be transcribed from its file. */
+    TRANSCRIBING,
+
+    /** The transcript waits for the language model. */
+    TIDYING,
+
+    /** Nothing left to do. [Note.tidied] says whether the model wrote the title and text. */
+    DONE,
+}
+
+data class Note(
+    val id: Long,
+    val created: Long,
+    val durationMs: Long = 0,
+    /** File name of the recording in the audio folder, or null if it was deleted. */
+    val audio: String? = null,
+    /** What the speech engine heard. */
+    val transcript: String = "",
+    val segments: List<Segment> = emptyList(),
+    val title: String = "",
+    /** The tidy note: plain text, "- " bullets, "## " headings (see ui/NoteText.kt). */
+    val body: String = "",
+    val category: String = "",
+    val tags: List<String> = emptyList(),
+    val stage: Stage = Stage.RECORDING,
+    val tidied: Boolean = false,
+    /** Why the last step couldn't be done (shown on the note), if it couldn't. */
+    val problem: String? = null,
+) {
+    /** The title to show: the model's, or the first words of what was said. */
+    val displayTitle: String
+        get() = title.ifBlank { transcript.firstWords(7) }
+
+    /** The text to show: the tidy note, or the transcript until there is one. */
+    val displayBody: String
+        get() = body.ifBlank { transcript }
+
+    companion object {
+        fun segmentsToJson(list: List<Segment>): String = JSONArray().apply {
+            for (s in list) put(JSONObject().put("s", s.startMs).put("e", s.endMs).put("t", s.text))
+        }.toString()
+
+        fun segmentsFromJson(json: String?): List<Segment> = runCatching {
+            val a = JSONArray(json ?: return emptyList())
+            List(a.length()) { a.getJSONObject(it).let { o -> Segment(o.getLong("s"), o.getLong("e"), o.getString("t")) } }
+        }.getOrDefault(emptyList())
+
+        fun tagsToJson(list: List<String>): String = JSONArray(list).toString()
+
+        fun tagsFromJson(json: String?): List<String> = runCatching {
+            val a = JSONArray(json ?: return emptyList())
+            List(a.length()) { a.getString(it) }
+        }.getOrDefault(emptyList())
+    }
+}
+
+/** The first [n] words of the text, with an ellipsis if there were more. */
+fun String.firstWords(n: Int): String {
+    val words = trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    if (words.isEmpty()) return ""
+    val head = words.take(n).joinToString(" ").trimEnd(',', ';', ':', '.')
+    return if (words.size > n) "$head…" else head
+}

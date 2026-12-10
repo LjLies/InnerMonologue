@@ -1,0 +1,210 @@
+# Research notes
+
+What was checked before and while building InnerMonologue, with sources, so decisions can be
+revisited without redoing the work. Dated entries; newest findings are added at the end of each
+section. Measurements are ours unless a source is named.
+
+## 1. Transcribing with a speech engine already on the phone
+
+The app records audio and must turn it into text without shipping its own speech model.
+
+### Android's own API: `SpeechRecognizer` + `EXTRA_AUDIO_SOURCE` (Android 13+)
+
+*2026-12-10*
+
+- Since API 33 a caller can hand a `RecognitionService` audio instead of the microphone:
+  `RecognizerIntent.EXTRA_AUDIO_SOURCE` (a `ParcelFileDescriptor`), with
+  `EXTRA_AUDIO_SOURCE_ENCODING`, `_SAMPLING_RATE`, `_CHANNEL_COUNT`. The audio is **raw PCM**:
+  the caller decodes its own files.
+- Permission check (read in AOSP `core/java/android/speech/RecognitionService.java`, the
+  android13-release, android14-release and main branches): with the extra, the *preflight*
+  `RECORD_AUDIO` check is skipped, but `checkPermissionAndStartDataDelivery()` still checks the
+  caller's `RECORD_AUDIO` unless the service created an attribution context for the caller
+  (`createContext(ContextParams…setNextAttributionSource(…))`) during `onStartListening`.
+  Marmalade does that; others may not. InnerMonologue holds `RECORD_AUDIO` anyway, and only
+  transcribes while it is in the foreground or running its microphone foreground service.
+- **There is no capability flag.** A service that ignores the extra opens the microphone instead
+  and transcribes the room. Transcribro has this open as soupslurpr/Transcribro#107. Whether
+  Google's own recognizer honours the extra: no reliable evidence either way (searched
+  2026-12-10); must be tested on a device.
+- Detecting a service that ignores the extra: `AudioManager.getActiveRecordingConfigurations()`
+  lists other apps' recordings to any app, anonymised (AOSP
+  `RecordingActivityMonitor.anonymizeForPublicConsumption` keeps every entry, only strips the
+  client). If a new recording appears while a test clip is being fed to the service, the service
+  opened the microphone. InnerMonologue's engine test does this.
+- **Marmalade STT** (app.marmalade.stt, MIT, read at 1.2.3): honours the extra
+  (`MarmaladeRecognitionService`, `StreamCapture`): 8/16/24/32-bit integer or float PCM, 1-8
+  channels, 8-192 kHz, at most 1 h of audio; a regular file is read unpaced to its end; a pipe is
+  read as written. With `EXTRA_SEGMENTED_SESSION = EXTRA_AUDIO_SOURCE` the session runs until the
+  stream closes (`OneShotEnd.AudioEnd`), sending `onSegmentResults` per utterance. A stream that
+  delivers nothing for 10 s ends the request (`IDLE_TIMEOUT_MS`). No timestamps.
+- Phones of interest: Pixel 7a (Android 13+ from the start) and OnePlus 8T (got OxygenOS 13,
+  i.e. API 33, in November 2022), so both have the API.
+
+### Open Transcribe (`org.opentranscribe.api`)
+
+*2026-12-10*
+
+- A small AIDL contract (Scrib's `CONTRACT.md`, contract version 5): `transcribe(pfd, request,
+  callback)` takes an **encoded** file (any container the provider can decode), optional time
+  range; `openStream(request, callback)` + `write(pcm, len)` (blocking backpressure) +
+  `endOfStream()` for live 16-bit PCM. Callbacks: cumulative progress, timed segments
+  (start/end ms), one terminal result or error. No dangerous permission needed. Clients must let
+  the user choose the provider (don't auto-bind) and gate `openStream` on
+  `getCapabilities().streaming`.
+- Implementations found (GitHub code search and web search, 2026-12-10):
+  - **Scrib** (`org.scrib.transcriber`, F-Droid, GPL-3.0), **Scrib Max** and **Scrib Remote**
+    (GitHub releases): contract v5, streaming with per-utterance progress and timestamps.
+  - **Transcriber** (bradlinder fork of Scrib): same package name as Scrib, so it replaces it.
+  - **Anti-Vocale** (`com.antivocale.app`, F-Droid, Apache-2.0): provider ships **disabled**
+    (user turns it on in its settings); reports contract v3; `openStream` is "buffered" (text
+    only at the end); ignores v4's segment duration and v5's ranges.
+  - Clients: Forkgram, Forkgram Classic, DevGram.
+- Scrib's CONTRACT.md says "no FOSS recognizer honours" `EXTRA_AUDIO_SOURCE`: out of date,
+  Marmalade does.
+
+### Recording while transcribing
+
+Most apps either record and transcribe later, or transcribe live and keep no audio. Doing both:
+the app owns the microphone (`AudioRecord`, in a microphone foreground service), writes each
+buffer to the audio file and also queues it for the transcriber (never blocking the capture
+thread). Android route: a pipe as `EXTRA_AUDIO_SOURCE` with a segmented session. Open Transcribe
+route: `openStream`/`write`. Because the audio is kept, a note can be transcribed again later from
+the file (another engine, or after a live session that ended early).
+
+## 2. Tidying, titling and classifying: the language model
+
+Task: turn a stream-of-consciousness transcript into a written note (fillers and false starts
+removed, self-corrections applied, bullets where there are lists), with a title and a category,
+in the speaker's language (Italian and English at least). Must be GPL-3.0-compatible
+(Apache-2.0, MIT).
+
+### Licences (Hugging Face model metadata, 2026-12-10)
+
+| Model | Licence | Usable |
+|---|---|---|
+| Qwen3.5 0.8B / 2B / 4B, Qwen3 1.7B / 4B | Apache-2.0 | yes |
+| Gemma 4 E2B / E4B | Apache-2.0 (new with Gemma 4) | yes |
+| SmolLM3-3B, Granite 4.0 1B | Apache-2.0 | yes |
+| Phi-4-mini | MIT | yes |
+| Gemma 3 / 3n, EmbeddingGemma (1) | Gemma terms | no |
+| Llama 3.2 | Llama community licence | no |
+| LFM2.5 | LFM Open License 1.0 | no |
+
+### Rewrite test (ours, 2026-12-10)
+
+llama.cpp (commit cb25b1e) on a 4-vCPU x86 cloud VM, Q4 GGUF files, same system prompt, two
+invented rambling notes with self-corrections (English: a Lisbon trip, "ninety euros, no wait, a
+hundred and twenty"; Italian: a vegetable garden, "dieci metri, anzi quindici"). Speeds are only
+comparable with each other, not with phones.
+
+| Model | File | Prompt / output tok/s | Result |
+|---|---|---|---|
+| Qwen3.5-0.8B Q4_K_M | 0.53 GB | ~335 / 26 | No title; inverted facts ("no need for ID card", "10-12 metri"), dropped a name. Unusable. |
+| Qwen3.5-2B Q4_K_M | 1.28 GB | ~150 / 12 | Facts mostly right; sloppy format ("**Titolato**:", duplicated list); looped once at temperature 0.3 |
+| Gemma 4 E2B Q4_0 | 2.84 GB | ~250-366 / 11-17 | Good; kept "10 o 15 metri" (correction not applied), dropped "signora Rossi" |
+| Qwen3.5-4B Q4_K_M | 2.74 GB | ~50-60 / 5-6 | Best: all corrections applied, names kept, clean titles |
+
+Peak memory under llama.cpp (4096-token context): Gemma 4 E2B **4.3 GB**, Qwen3.5-4B 5.5 GB,
+Qwen3.5-2B 2.6 GB.
+
+Dictation-cleanup fine-tunes (all Apache-2.0, mostly English-only, "keep the speaker's wording",
+no titles or restructuring), tested on the same notes:
+- `spokenly/cleanup-1` (Qwen3-0.6B base; en de es fr zh ru ja): English dropped "euros";
+  Italian (untrained) applied the correction.
+- `Muesli-HQ/qwen35-0.8b-muesli-cleanup-v12` (English only): English good; Italian left almost
+  as is and introduced "troppo acqua".
+- Cleanup first, then Qwen3.5-0.8B to restructure: still no title, still invented meaning.
+
+### Phone figures (from LiteRT model cards, read 2026-12-10)
+
+| Model, runtime | Device, backend | Prefill / decode tok/s | Memory |
+|---|---|---|---|
+| Gemma 4 E2B, LiteRT-LM (Google) | Galaxy S26 Ultra CPU | 557 / 46.9 | 1.7 GB |
+| | Galaxy S26 Ultra GPU | 3808 / 52.1 | 0.7 GB |
+| | "Arm 2.3 & 2.8 GHz" CPU | 260 / 35 | 1.6 GB |
+| | Raspberry Pi 5 CPU | 133 / 7.6 | 1.5 GB |
+| Qwen3.5-4B, LiteRT-LM (community) | Pixel 8a CPU | 22 / 6.3 | 4.4 GB |
+| | Galaxy S26 CPU | 179 / 8.9 | 5.5 GB |
+| Qwen3.5-2B, LiteRT-LM (community) | Galaxy S26 CPU | 567 / 22.9 | 3.2 GB |
+| | Galaxy S26 GPU (OpenCL) | 308 / 19.2 (93 s init) | 4.2 GB |
+
+No published figures for Tensor G2 (Pixel 7a) or Snapdragon 865 (OnePlus 8T).
+
+**Decision (2026-12-10): Gemma 4 E2B as the default model, on LiteRT-LM.** Close to Qwen3.5-4B
+in quality on our test, several times faster, about a third of the memory. Qwen3.5-4B is a
+possible "careful" option for 12 GB phones.
+
+### Runtime: LiteRT-LM or llama.cpp
+
+| | LiteRT-LM | llama.cpp |
+|---|---|---|
+| Licence | Apache-2.0; GPU engine ML Drift public (google-ai-edge/ml-drift, Apache-2.0, ~770 C++ files) | MIT |
+| Android artifact | `com.google.ai.edge.litertlm:litertlm-android` on Google Maven (0.20.1: one 10.8 MB JNI library per ABI, minSdk 24) | built from source with the NDK |
+| ABIs | arm64-v8a, x86_64 only | also armeabi-v7a |
+| Third-party licences in the AAR | Apache, MIT, BSD, zlib, MPL-2.0 (Eigen), Boost, Unicode: all GPLv3-compatible | |
+| Models | `.litertlm` conversions only (Gemma, Qwen3/3.5, Phi-4-mini, SmolLM, Granite, LFM2 exist) | nearly every open model, many quantisations |
+| Gemma 4 E2B memory | ~1.6 GB (Google) | 4.3 GB (ours) |
+| GPU | OpenCL/WebGPU via ML Drift; big gains on recent Adreno; may freeze the UI on some phones (Knotwork); NPU needs chip-specific files | OpenCL backend officially Adreno 750+; on older Adreno often slower than CPU |
+| On F-Droid | Knotwork, Anti-Vocale (prebuilt Maven AAR accepted) | Diktafon, NekoChat |
+
+The source repo also carries prebuilt `libwebgpu_dawn.so` and `libGemmaModelConstraintProvider.so`
+(not in the AAR). Decision: **LiteRT-LM**, CPU backend by default, GPU as an option with CPU
+fallback.
+
+### Fine-tuned `.litertlm` models (Hugging Face search, 2026-12-10)
+
+- `alexc09/Qwen3.5-0.8B-Tags-Gist-Summary-LiteRT` (Apache-2.0, 0.89 GB int8, 4k context): picks
+  0-5 tags from a list of existing tags (may suggest new ones) and a ≤45-character gist, as JSON;
+  also key points and overviews for long recordings. Languages: en zh es fr ja ko, **not
+  Italian**; the author warns summaries "sometimes mix up facts". Its training data and pipeline
+  are public (`alexc09/Qwen3.5-0.8B-Tags-Gist-Summary`, `pipeline/`): a starting point for a
+  fine-tune of our own.
+- `Muesli-HQ/gemma4-e2b-muesli-cleanup-v12-litert` (Apache-2.0, 2.9 GB): dictation cleanup,
+  English only.
+- `alya84/noteflow-qwen3.5-0.8b-litertlm` (Apache-2.0): RAG answers over notes, English/Malay.
+- A bundleable (≤ 0.5 GB) multilingual note tidier would most likely need our own fine-tune:
+  LoRA on Qwen3.5-0.8B with ~10^5 synthetic pairs is what the cleanup projects above did.
+
+### Embeddings (for semantic search), candidates
+
+Apache/MIT: multilingual-e5-small (MIT, ~120 MB at 8-bit), Qwen3-Embedding-0.6B (Apache),
+paraphrase-multilingual-MiniLM-L12-v2, granite-embedding-107m-multilingual, nomic-embed-text-v2,
+snowflake-arctic-embed-m-v2.0 (Apache), bge-m3 (MIT). LiteRT-LM has an `EmbeddingEngine`;
+`litert-community` has EmbeddingGemma 2 270M (0.16 GB; card says Apache-2.0, original gated, not
+verified) and Vela-1.0 encoder (Apache-2.0, multilingual). Not chosen yet; search is keyword
+(SQLite FTS) for now.
+
+## 3. Related apps
+
+- **Anti-Vocale** (Apache-2.0): transcription app with Gemma 4 E2B/E4B on LiteRT-LM for
+  "text transformation and enrichment" (recap, action items, minutes, custom prompt) and even
+  for transcription (Gemma 4 takes audio). Its "tight fit" RAM warning is a heuristic
+  (`DeviceCompatibility`: budget = max(2.5 × file size, 1.2 GB); tight if RAM < 1.25 × budget),
+  so every 8 GB phone is "tight" for Gemma 4 E2B. Lessons in its `LlmManager`: a fresh
+  conversation per job (a shared one ran out of state entries), greedy sampling for deterministic
+  output, careful native cancellation, a repetition-loop guard.
+- **Knotwork** (Apache-2.0): LiteRT-LM 0.19 with GPU; GPU decode ~5× CPU on a Galaxy S25 Ultra;
+  dropped the NPU option (it ran on CPU 3× slower); GPU can freeze the screen on some phones.
+- **Diktafon** (MIT): whisper.cpp + llama.cpp, Qwen3 1.7B Q8 default, 4B on 6 GB+ phones;
+  summaries and titles per "cassette".
+- **Notely Voice** (GPL-3.0): downloads Whisper models; its "summary" is extractive TF-IDF, no LLM.
+- **Polished Recognition**: voice keyboard that tidies text with remote models the user
+  configures.
+
+## 4. Distribution
+
+- LjL-Droid publishes the GitHub release APK; GitHub release assets may be up to 2 GiB.
+- F-Droid ships APKs up to ~1.5 GB, and accepted ~0.5 GB APKs with bundled models
+  (OpenPlants; Mobile Maia, whose recipe runs `git lfs pull` and checks the model's hash) without
+  an anti-feature. No partial updates: a bundled model is downloaded again on every update.
+- Apps that download models from Hugging Face get the NonFreeNet anti-feature (Diktafon,
+  NekoChat, Knotwork); accepted for InnerMonologue.
+
+## 5. To measure on a device
+
+- Gemma 4 E2B on LiteRT-LM, CPU and GPU, on the Pixel 7a and the OnePlus 8T: speed, memory,
+  whether the GPU path works at all (OpenCL availability on Tensor/Mali).
+- Which recognition services honour `EXTRA_AUDIO_SOURCE` (Google's, Marmalade, others), via the
+  in-app engine test.
+- Quality of tidying in Italian on real voice notes; prompt adjustments.
