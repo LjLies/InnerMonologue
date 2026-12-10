@@ -51,6 +51,10 @@ data class Note(
     val displayBody: String
         get() = body.ifBlank { transcript }
 
+    /** What search by meaning looks at: the title and the text. */
+    val searchText: String
+        get() = (displayTitle + "\n" + displayBody).trim()
+
     companion object {
         fun segmentsToJson(list: List<Segment>): String = JSONArray().apply {
             for (s in list) put(JSONObject().put("s", s.startMs).put("e", s.endMs).put("t", s.text))

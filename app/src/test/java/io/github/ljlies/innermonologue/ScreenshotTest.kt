@@ -18,6 +18,7 @@ import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.record.RecordingState
 import io.github.ljlies.innermonologue.ui.AboutScreen
 import io.github.ljlies.innermonologue.ui.InnerMonologueTheme
+import io.github.ljlies.innermonologue.ui.InstructionsScreen
 import io.github.ljlies.innermonologue.ui.NoteScreen
 import io.github.ljlies.innermonologue.ui.NotesScaffold
 import io.github.ljlies.innermonologue.ui.RecordScreen
@@ -95,6 +96,26 @@ class ScreenshotTest {
     @Test fun notesDark() = list("1_notes_dark", dark = true)
 
     @Test fun search() = list("2_search", query = "fungicida", shown = notes.filter { it.id == 2L })
+
+    @Test fun searchByMeaning() = shoot("2_search_meaning") {
+        NotesScaffold(
+            notes = emptyList(), related = notes.filter { it.id == 2L }, allNotes = notes, work = null,
+            query = "orto e verdure", onQuery = {}, category = null, onCategory = {}, showEngineSetup = false,
+            showModelSetup = false, modelDownloading = false, onVoiceSearch = {}, onRecord = {}, onOpen = {}, onSettings = {},
+        )
+    }
+
+    @Test fun instructions() = shoot("8_instructions") { InstructionsScreen(onBack = {}) }
+
+    /** The buttons' labels stay on one line with a large font (they used to wrap: "Discar/d"). */
+    @Test
+    @Config(fontScale = 1.3f, qualifiers = "w360dp-h780dp-xhdpi")
+    fun recordingLargeFont() = shoot("4_recording_large_font", dark = true) {
+        RecordScreen(
+            RecordingState(phase = RecordingState.Phase.RECORDING, noteId = 5, startedAt = SystemClock.elapsedRealtime() - 2_000, transcribing = true),
+            onDone = {}, onDiscard = {},
+        )
+    }
 
     @Test fun firstRun() = shoot("3_first_run") {
         NotesScaffold(

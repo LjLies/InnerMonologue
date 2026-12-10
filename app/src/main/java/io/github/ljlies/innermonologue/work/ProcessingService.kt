@@ -19,7 +19,9 @@ import io.github.ljlies.innermonologue.App
 import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
-import io.github.ljlies.innermonologue.ai.ModelFile
+import io.github.ljlies.innermonologue.ai.Model
+import io.github.ljlies.innermonologue.ai.SearchModel
+import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.ai.NoteModel
 import io.github.ljlies.innermonologue.ai.NotePrompt
 import io.github.ljlies.innermonologue.data.Note
@@ -67,6 +69,10 @@ class ProcessingService : Service() {
                 while (again) {
                     again = false
                     runQueue()
+                    // The model is done with: free its memory before the (small) search model
+                    model?.close()
+                    model = null
+                    index()
                 }
             } finally {
                 model?.close()
@@ -97,6 +103,17 @@ class ProcessingService : Service() {
                 else -> tidy(store, note)
             }
             if (!moved) skipped += note.id
+        }
+    }
+
+    /** Makes the search model's vectors of notes that have none, or whose text changed. */
+    private suspend fun index() {
+        if (!indexing(this)) return
+        val store = store
+        for (note in store.needingVectors(Search::key)) {
+            if (again) return // new notes to process first
+            val vector = SearchModel.embed(this, note.searchText) ?: return
+            store.setVector(note.id, Search.key(note), vector)
         }
     }
 
@@ -133,7 +150,7 @@ class ProcessingService : Service() {
 
     private suspend fun tidy(store: NoteStore, note: Note): Boolean {
         val settings = Settings(this)
-        if (note.transcript.isBlank() || !settings.tidy || !ModelFile.installed(this)) {
+        if (note.transcript.isBlank() || !settings.tidy || !Model.WRITER.installed(this)) {
             store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
             return true
         }
@@ -144,16 +161,17 @@ class ProcessingService : Service() {
             }
             _work.value = Work(note.id, Work.Step.TIDYING)
             val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
+            val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
             val parts = NotePrompt.chunks(note.transcript)
             val first = NotePrompt.parse(
-                model.generate(NotePrompt.SYSTEM, NotePrompt.user(parts.first(), categories)) { text ->
+                model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories)) { text ->
                     _work.value = Work(note.id, Work.Step.TIDYING, text)
                 },
                 categories,
             )
             val body = StringBuilder(first.body)
             for (part in parts.drop(1)) {
-                val text = model.generate(NotePrompt.SYSTEM_CONTINUATION, NotePrompt.userContinuation(part)) { text ->
+                val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part)) { text ->
                     _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
                 }
                 body.append("\n\n").append(NotePrompt.cleanBody(text))
@@ -203,6 +221,9 @@ class ProcessingService : Service() {
         private val _work = MutableStateFlow<Work?>(null)
         val work: StateFlow<Work?> = _work.asStateFlow()
 
+        /** Whether notes are indexed for search by meaning. */
+        private fun indexing(context: Context) = Settings(context).smartSearch && Model.SEARCH.installed(context)
+
         /** Queues every finished note the model hasn't tidied (e.g. once the model is installed). */
         fun tidyAll(context: Context) {
             val store = context.store
@@ -227,7 +248,7 @@ class ProcessingService : Service() {
             val waiting = context.store.notes.value.any {
                 it.stage == Stage.TIDYING || (it.stage == Stage.TRANSCRIBING && canTranscribe)
             }
-            if (!waiting) return
+            if (!waiting && !(indexing(context) && context.store.needingVectors(Search::key).isNotEmpty())) return
             runCatching {
                 ContextCompat.startForegroundService(context, Intent(context, ProcessingService::class.java))
             }.onFailure { Log.w(TAG, "Couldn't start processing now", it) }

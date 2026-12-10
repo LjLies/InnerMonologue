@@ -8,6 +8,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -48,6 +50,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.record.RecordingState
 import kotlinx.coroutines.delay
@@ -123,15 +126,19 @@ fun RecordScreen(state: RecordingState, onDone: () -> Unit, onDiscard: () -> Uni
                     onClick = { if (elapsed > 5000) confirmDiscard = true else onDiscard() },
                     enabled = recording,
                     modifier = Modifier.weight(1f).height(64.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp),
                 ) {
                     Icon(Icons.Filled.Delete, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.discard), style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.width(6.dp))
+                    ButtonLabel(stringResource(R.string.discard))
                 }
-                Button(onClick = onDone, enabled = recording, modifier = Modifier.weight(1.4f).height(64.dp)) {
+                Button(
+                    onClick = onDone, enabled = recording, modifier = Modifier.weight(1.4f).height(64.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                ) {
                     Icon(Icons.Filled.Check, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.done), style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.width(6.dp))
+                    ButtonLabel(stringResource(R.string.done))
                 }
             }
         }
@@ -139,5 +146,15 @@ fun RecordScreen(state: RecordingState, onDone: () -> Unit, onDiscard: () -> Uni
     if (confirmDiscard) ConfirmDialog(
         stringResource(R.string.discard_confirm), yes = stringResource(R.string.discard),
         onYes = { confirmDiscard = false; onDiscard() }, onNo = { confirmDiscard = false },
+    )
+}
+
+/** One line, shrinking with large font sizes rather than wrapping ("Discar/d"). */
+@Composable
+private fun ButtonLabel(text: String) {
+    val style = MaterialTheme.typography.titleMedium
+    Text(
+        text, style = style, maxLines = 1,
+        autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = style.fontSize),
     )
 }

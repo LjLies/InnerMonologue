@@ -21,8 +21,10 @@ here.
 
 The microphone icons are drawn after Material Icons (Apache License 2.0).
 
-## The language model
+## The models
 
-Gemma 4 E2B (Google DeepMind, Apache License 2.0), in the LiteRT-LM format published by Google
-at [litert-community/gemma-4-E2B-it-litert-lm](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm),
-is downloaded by the app at the user's request. It is neither in this repository nor in the app.
+Gemma 4 E2B and EmbeddingGemma 2 text 270M (Google DeepMind, Apache License 2.0), in the
+LiteRT-LM format published by Google at
+[litert-community/gemma-4-E2B-it-litert-lm](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm)
+and [litert-community/embeddinggemma-2-text-270m-litert-lm](https://huggingface.co/litert-community/embeddinggemma-2-text-270m-litert-lm),
+are downloaded by the app at the user's request. They are neither in this repository nor in the app.

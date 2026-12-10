@@ -146,11 +146,17 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
         )
         "title" -> TextDialog(stringResource(R.string.edit_title), note.displayTitle, singleLine = true) { new ->
             dialog = null
-            if (new != null) store.update(note.id) { it.copy(title = new.trim()) }
+            if (new != null) {
+                store.update(note.id) { it.copy(title = new.trim()) }
+                ProcessingService.start(context) // search index
+            }
         }
         "text" -> TextDialog(stringResource(R.string.edit_text), note.displayBody, singleLine = false) { new ->
             dialog = null
-            if (new != null) store.update(note.id) { it.copy(body = new.trim()) }
+            if (new != null) {
+                store.update(note.id) { it.copy(body = new.trim()) }
+                ProcessingService.start(context) // search index
+            }
         }
         "category" -> CategoryDialog(note.category, NoteStore.categoriesOf(notes)) { new ->
             dialog = null

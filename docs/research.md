@@ -135,6 +135,11 @@ No published figures for Tensor G2 (Pixel 7a) or Snapdragon 865 (OnePlus 8T).
 in quality on our test, several times faster, about a third of the memory. Qwen3.5-4B is a
 possible "careful" option for 12 GB phones.
 
+*2026-12-10, prompt split.* The prompt was split into a fixed part (answer format, language,
+categories) and the user-editable writing rules (`NotePrompt.system`). Re-tested on Gemma 4 E2B
+(llama.cpp, greedy): both notes keep the format and reuse the existing categories ("Travel",
+"Casa"); the Italian one now keeps "signora Rossi" but still writes "dieci o quindici metri".
+
 ### Runtime: LiteRT-LM or llama.cpp
 
 | | LiteRT-LM | llama.cpp |
@@ -166,14 +171,43 @@ fallback.
 - A bundleable (≤ 0.5 GB) multilingual note tidier would most likely need our own fine-tune:
   LoRA on Qwen3.5-0.8B with ~10^5 synthetic pairs is what the cleanup projects above did.
 
-### Embeddings (for semantic search), candidates
+### Embeddings (search by meaning)
 
-Apache/MIT: multilingual-e5-small (MIT, ~120 MB at 8-bit), Qwen3-Embedding-0.6B (Apache),
+*2026-12-10.* Candidates under Apache/MIT: multilingual-e5-small (MIT), Qwen3-Embedding-0.6B,
 paraphrase-multilingual-MiniLM-L12-v2, granite-embedding-107m-multilingual, nomic-embed-text-v2,
-snowflake-arctic-embed-m-v2.0 (Apache), bge-m3 (MIT). LiteRT-LM has an `EmbeddingEngine`;
-`litert-community` has EmbeddingGemma 2 270M (0.16 GB; card says Apache-2.0, original gated, not
-verified) and Vela-1.0 encoder (Apache-2.0, multilingual). Not chosen yet; search is keyword
-(SQLite FTS) for now.
+snowflake-arctic-embed-m-v2.0 (Apache), bge-m3 (MIT). Already in LiteRT-LM format (so they run
+on the app's runtime, through its `EmbeddingEngine`):
+
+- **EmbeddingGemma 2, text 270M** (`litert-community/embeddinggemma-2-text-270m-litert-lm`):
+  **Apache-2.0**, ungated, unlike EmbeddingGemma 1's Gemma terms (Google AI docs, ai.google.dev/gemma/docs/embeddinggemma;
+  mixed-news.com and others on the October 2026 release). 165 MB (int4), 768-d (Matryoshka down to
+  128), up to 8192 tokens. Google's figures: 27 ms per text on a Galaxy S26 Ultra CPU, ~330 MB.
+- **Vela-1.0 Encoder 307M** (`litert-community/Vela-1.0-Encoder-307M-Embedding-LiteRT`,
+  Apache-2.0): ModernBERT, 624 MB (fp16). Card languages: en ar es ja zh (no Italian listed).
+  Card's figures: 473 ms per 128-token text on a Pixel 8a CPU.
+
+Our test (LiteRT-LM 0.20.1 Python package, the same `.litertlm` files, x86 CPU): 24 invented
+notes (12 Italian, 12 English) and 36 queries that paraphrase a note without its key words, 8 of
+them across languages (`tools/embedding_test.py`; queries such as "visita odontoiatrica" → the dentist
+note, "pet injections" → the cat's vaccination, "viaggio a Lisbona" → the English Lisbon note).
+
+| | Right note first | In the top 3 | Time per note here |
+|---|---|---|---|
+| Keyword search (FTS4, words as prefixes) | 1/36 | 1/36 | — |
+| EmbeddingGemma 2, plain text | **34/36** | 35/36 | 42 ms |
+| EmbeddingGemma 2, with task prefixes ("task: search result \| query:", "title: … \| text:") | 34/36 | 34/36 | 43 ms |
+| Vela-1.0 | 35/36 | 36/36 | 72 ms |
+
+(The keyword row is low by design: the queries avoid the notes' words.) EmbeddingGemma 2 missed
+"che cosa avevo detto sulla macchina?" (rank 3) and "gomma bucata" (rank 11) for the English tyre
+note; Vela missed "condo meeting". Scores are compressed: right notes 0.68-0.83, the best wrong
+one 0.62-0.75, every wrong one 0.62 median; a nonsense query ("zzz qwerty") reaches 0.67, and
+single words ("pane", "febbraio") don't find their note by meaning.
+
+**Decision: EmbeddingGemma 2, plain text, hybrid search**: notes containing the words first, then
+up to 5 by meaning with a score ≥ 0.68 and within 0.08 of the best (`data/Search.kt`). Vela ties
+within the noise of 36 queries at 4× the size and an order of magnitude slower on phones. The
+thresholds need tuning on real notes.
 
 ## 3. Related apps
 
@@ -201,7 +235,14 @@ verified) and Vela-1.0 encoder (Apache-2.0, multilingual). Not chosen yet; searc
 - Apps that download models from Hugging Face get the NonFreeNet anti-feature (Diktafon,
   NekoChat, Knotwork); accepted for InnerMonologue.
 
-## 5. To measure on a device
+## 5. On a device
+
+*2026-12-10, first try by LjL:* a list of books to buy, spoken in a rambling way ("uhm, let's
+see, I need to find the notes, so okay, here they are…"), came out as a neat bulleted list.
+Recording, transcription and tidying work end to end on the phone. The "Discard" label wrapped
+at a large font size (fixed: labels shrink to one line).
+
+Still to measure:
 
 - Gemma 4 E2B on LiteRT-LM, CPU and GPU, on the Pixel 7a and the OnePlus 8T: speed, memory,
   whether the GPU path works at all (OpenCL availability on Tensor/Mali).

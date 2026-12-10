@@ -142,13 +142,30 @@
     <string name="test_error">Il motore non ha funzionato: %1$s</string>
     <string name="test_no_tts">La prova ha bisogno della sintesi vocale del telefono, per dire una frase da far trascrivere al motore, e non ce n\'è una.</string>
 
+    <!-- Search and instructions -->
+    <string name="setup_search_title">Trova le note per argomento</string>
+    <string name="setup_search">Scarica il modello di ricerca (165 MB) per trovare le note in base al significato, non solo alle parole.</string>
+    <string name="search_related">Di significato vicino</string>
+    <string name="settings_instructions">Come vengono scritte le note</string>
+    <string name="settings_instructions_default">Le istruzioni dell\'app</string>
+    <string name="settings_instructions_custom">Le tue istruzioni</string>
+    <string name="settings_search">Ricerca</string>
+    <string name="settings_search_desc">Un piccolo modello che funziona sul telefono trova le note in base all\'argomento, anche quando non ricordi le parole: «medicina di mia madre» trova la nota sulla pastiglia della mamma.</string>
+    <string name="settings_smart_search">Ricerca per significato</string>
+    <string name="settings_smart_search_desc">Prima le note che contengono le tue parole, poi quelle di significato vicino</string>
+    <string name="download_confirm_search">%1$s verrà scaricato da Hugging Face (%2$s).</string>
+    <string name="delete_search_model_confirm">Eliminare il modello di ricerca? Le note verranno trovate solo in base alle parole.</string>
+    <string name="instructions_reset">Ripristina</string>
+    <string name="instructions_desc">Quello che viene detto al modello linguistico su come scrivere una nota da quello che hai detto. Le modifiche valgono per le note riordinate da ora in poi; una nota si può riordinare di nuovo dal suo menu.</string>
+    <string name="instructions_fixed">Al modello vengono sempre chiesti anche un titolo, una categoria e dei tag, nella lingua della nota: all\'app servono in quella forma.</string>
+
     <!-- About -->
     <string name="about_title">Informazioni</string>
     <string name="about_body">Di\' un pensiero e InnerMonologue lo conserva: la registrazione, il testo di quello che hai detto e una nota in ordine con titolo e categoria, per ritrovarla in seguito.</string>
     <string name="about_privacy_title">Le tue note restano sul telefono</string>
-    <string name="about_privacy">Registrazioni e note sono conservate solo sul telefono. Il testo lo scrive l\'app vocale che scegli, e lo riordina un modello linguistico che funziona sul telefono. InnerMonologue va online solo per scaricare quel modello, quando lo chiedi, da Hugging Face.</string>
+    <string name="about_privacy">Registrazioni e note sono conservate solo sul telefono. Il testo lo scrive l\'app vocale che scegli, lo riordina un modello linguistico che funziona sul telefono, e la ricerca usa un altro piccolo modello sul telefono. InnerMonologue va online solo per scaricare quei modelli, quando lo chiedi, da Hugging Face.</string>
     <string name="about_how_title">Come funziona</string>
     <string name="about_how">Mentre parli, la registrazione viene salvata e l\'app vocale la trascrive. Quando hai finito, il modello linguistico (Gemma 4 E2B) dà alla nota un titolo e una categoria e riordina il testo. Se l\'app vocale o il modello non sono pronti, la registrazione aspetta e viene elaborata dopo.</string>
-    <string name="about_license">InnerMonologue è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e il modello Gemma 4 E2B, entrambi con la Apache License 2.0.</string>
+    <string name="about_license">InnerMonologue è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e i modelli Gemma 4 E2B ed EmbeddingGemma 2, tutti con la Apache License 2.0.</string>
     <string name="about_source">Codice sorgente</string>
 </resources>

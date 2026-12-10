@@ -44,7 +44,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.ModelDownloadService
-import io.github.ljlies.innermonologue.ai.ModelFile
+import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.EngineInfo
@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -> Unit = {}) {
     val context = LocalContext.current
     val s = remember { Settings(context) }
     val scope = rememberCoroutineScope()
@@ -65,15 +65,18 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
     var recordOnOpen by remember { mutableStateOf(s.recordOnOpen) }
     var tidy by remember { mutableStateOf(s.tidy) }
     var gpu by remember { mutableStateOf(s.gpu) }
+    var smartSearch by remember { mutableStateOf(s.smartSearch) }
+    var asked by remember { mutableStateOf<Model?>(null) }
     var dialog by remember { mutableStateOf<String?>(null) }
     var testResult by remember { mutableStateOf<EngineTest.Outcome?>(null) }
     var testing by remember { mutableStateOf(false) }
-    val model by ModelFile.state.collectAsState()
+    val writer by Model.WRITER.state.collectAsState()
+    val searcher by Model.SEARCH.state.collectAsState()
     val notes by context.store.notes.collectAsState()
     val untidied = notes.count { it.stage == Stage.DONE && !it.tidied && it.transcript.isNotBlank() }
     LifecycleResumeEffect(Unit) {
         engines = Engines.list(context)
-        ModelFile.refresh(context)
+        Model.refreshAll(context)
         onPauseOrDispose { }
     }
     val engine = engines.firstOrNull { it.id == engineId }
@@ -103,7 +106,10 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                 stringResource(R.string.settings_assistant_desc), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
-            ModelRow(model, onDownload = { dialog = "download" }, onCancel = { ModelDownloadService.cancel(context) }, onDelete = { dialog = "delete_model" })
+            ModelRow(
+                Model.WRITER, writer, onDownload = { asked = Model.WRITER; dialog = "download" },
+                onCancel = { ModelDownloadService.cancel(context) }, onDelete = { asked = Model.WRITER; dialog = "delete_model" },
+            )
             SwitchRow(stringResource(R.string.settings_tidy), stringResource(R.string.settings_tidy_desc), tidy) {
                 tidy = it
                 s.tidy = it
@@ -112,9 +118,29 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                 gpu = it
                 s.gpu = it
             }
-            if (model is ModelFile.State.Installed && tidy && untidied > 0) Row2(
+            Row2(
+                stringResource(R.string.settings_instructions),
+                stringResource(if (s.writingStyle == null) R.string.settings_instructions_default else R.string.settings_instructions_custom),
+                onClick = onInstructions,
+            )
+            if (writer is Model.State.Installed && tidy && untidied > 0) Row2(
                 stringResource(R.string.settings_tidy_all), pluralStringResource(R.plurals.settings_tidy_all_desc, untidied, untidied),
             ) { ProcessingService.tidyAll(context) }
+
+            SectionTitle(stringResource(R.string.settings_search))
+            Text(
+                stringResource(R.string.settings_search_desc), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            )
+            ModelRow(
+                Model.SEARCH, searcher, onDownload = { asked = Model.SEARCH; dialog = "download" },
+                onCancel = { ModelDownloadService.cancel(context) }, onDelete = { asked = Model.SEARCH; dialog = "delete_model" },
+            )
+            SwitchRow(stringResource(R.string.settings_smart_search), stringResource(R.string.settings_smart_search_desc), smartSearch) {
+                smartSearch = it
+                s.smartSearch = it
+                if (it) ProcessingService.start(context) // index what isn't yet
+            }
 
             SectionTitle(stringResource(R.string.settings_general))
             SwitchRow(stringResource(R.string.settings_record_on_open), stringResource(R.string.settings_record_on_open_desc), recordOnOpen) {
@@ -151,15 +177,23 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit) {
                 )
             }
         }
-        "download" -> ConfirmDialog(
-            stringResource(R.string.download_confirm, ModelFile.NAME, ModelDownloadService.gb(ModelFile.SIZE)),
-            yes = stringResource(R.string.download),
-            onYes = { dialog = null; ModelDownloadService.start(context) }, onNo = { dialog = null },
-        )
-        "delete_model" -> ConfirmDialog(
-            stringResource(R.string.delete_model_confirm), yes = stringResource(R.string.delete),
-            onYes = { dialog = null; ModelFile.delete(context) }, onNo = { dialog = null },
-        )
+        "download" -> asked?.let { m ->
+            ConfirmDialog(
+                stringResource(
+                    if (m == Model.WRITER) R.string.download_confirm else R.string.download_confirm_search,
+                    m.title, ModelDownloadService.size(m.size),
+                ),
+                yes = stringResource(R.string.download),
+                onYes = { dialog = null; ModelDownloadService.start(context, m) }, onNo = { dialog = null },
+            )
+        }
+        "delete_model" -> asked?.let { m ->
+            ConfirmDialog(
+                stringResource(if (m == Model.WRITER) R.string.delete_model_confirm else R.string.delete_search_model_confirm),
+                yes = stringResource(R.string.delete),
+                onYes = { dialog = null; m.delete(context) }, onNo = { dialog = null },
+            )
+        }
     }
     if (testing) AlertDialog(
         onDismissRequest = {},
@@ -192,17 +226,17 @@ private fun testText(result: EngineTest.Outcome): String = when (result) {
 }
 
 @Composable
-private fun ModelRow(model: ModelFile.State, onDownload: () -> Unit, onCancel: () -> Unit, onDelete: () -> Unit) {
+private fun ModelRow(which: Model, model: Model.State, onDownload: () -> Unit, onCancel: () -> Unit, onDelete: () -> Unit) {
     SoftCard(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
-        Text(ModelFile.NAME, style = MaterialTheme.typography.titleMedium)
+        Text(which.title, style = MaterialTheme.typography.titleMedium)
         when (model) {
-            ModelFile.State.Missing -> {
-                Text(stringResource(R.string.model_missing, ModelDownloadService.gb(ModelFile.SIZE)), style = MaterialTheme.typography.bodyMedium)
+            Model.State.Missing -> {
+                Text(stringResource(R.string.model_missing, ModelDownloadService.size(which.size)), style = MaterialTheme.typography.bodyMedium)
                 FilledTonalButton(onClick = onDownload) { Text(stringResource(R.string.download)) }
             }
-            is ModelFile.State.Downloading -> {
+            is Model.State.Downloading -> {
                 Text(
-                    stringResource(R.string.model_downloading, ModelDownloadService.gb(model.bytes), ModelDownloadService.gb(model.total)),
+                    stringResource(R.string.model_downloading, ModelDownloadService.size(model.bytes), ModelDownloadService.size(model.total)),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 LinearProgressIndicator(
@@ -211,16 +245,16 @@ private fun ModelRow(model: ModelFile.State, onDownload: () -> Unit, onCancel: (
                 )
                 OutlinedButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
             }
-            ModelFile.State.Verifying -> {
+            Model.State.Verifying -> {
                 Text(stringResource(R.string.model_verifying), style = MaterialTheme.typography.bodyMedium)
                 LinearProgressIndicator(Modifier.fillMaxWidth())
             }
-            is ModelFile.State.Failed -> {
+            is Model.State.Failed -> {
                 Text(stringResource(R.string.model_failed, model.message), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                 FilledTonalButton(onClick = onDownload) { Text(stringResource(R.string.retry)) }
             }
-            ModelFile.State.Installed -> {
-                Text(stringResource(R.string.model_installed, ModelDownloadService.gb(ModelFile.SIZE)), style = MaterialTheme.typography.bodyMedium)
+            Model.State.Installed -> {
+                Text(stringResource(R.string.model_installed, ModelDownloadService.size(which.size)), style = MaterialTheme.typography.bodyMedium)
                 OutlinedButton(onClick = onDelete) { Text(stringResource(R.string.delete)) }
             }
         }

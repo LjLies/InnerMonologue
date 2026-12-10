@@ -86,6 +86,27 @@ class NoteStoreTest {
     }
 
     @Test
+    fun vectorsAreKeptPerTextAndDroppedWithTheNote() {
+        val a = add(1000, "Dentista", "Spostare l'appuntamento")
+        val b = add(2000, "Spesa", "- Latte")
+        val key = { n: Note -> "m:" + n.searchText.hashCode() }
+        assertEquals(setOf(a, b), store.needingVectors(key).map { it.id }.toSet())
+        store.setVector(a, key(store.get(a)!!), floatArrayOf(1f, 0f))
+        assertEquals(listOf(b), store.needingVectors(key).map { it.id })
+        assertEquals(setOf(a), store.vectors(key).keys)
+        // Changing the text makes the vector outdated
+        store.update(a) { it.copy(body = "Spostare l'appuntamento a martedì") }
+        assertEquals(setOf(a, b), store.needingVectors(key).map { it.id }.toSet())
+        assertTrue(store.vectors(key).isEmpty())
+        store.setVector(a, key(store.get(a)!!), floatArrayOf(0f, 1f))
+        store.delete(a)
+        assertTrue(store.vectors(key).isEmpty())
+        // Notes still on their way aren't indexed yet
+        store.add(Note(0, 3000, transcript = "in arrivo", stage = Stage.TIDYING))
+        assertEquals(listOf(b), store.needingVectors(key).map { it.id })
+    }
+
+    @Test
     fun displayFallsBackToTheTranscript() {
         val n = Note(0, 0, transcript = "domani devo ricordarmi di chiamare il dentista per spostare l'appuntamento")
         assertEquals("domani devo ricordarmi di chiamare il dentista…", n.displayTitle)

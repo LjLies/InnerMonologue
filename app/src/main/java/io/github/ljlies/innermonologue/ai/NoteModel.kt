@@ -78,7 +78,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
          * back to the CPU if the GPU won't start.
          */
         fun load(context: Context, gpu: Boolean): NoteModel {
-            val path = ModelFile.file(context).absolutePath
+            val path = Model.WRITER.file(context).absolutePath
             fun engine(backend: Backend) = Engine(
                 EngineConfig(
                     modelPath = path,

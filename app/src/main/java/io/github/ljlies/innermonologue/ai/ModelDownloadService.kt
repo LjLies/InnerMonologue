@@ -21,11 +21,13 @@ import io.github.ljlies.innermonologue.App
 import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.work.ProcessingService
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import java.io.File
@@ -34,11 +36,12 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
-import kotlinx.coroutines.currentCoroutineContext
+import java.util.concurrent.ConcurrentLinkedQueue
 
-/** Downloads the language model ([ModelFile]), resuming a broken download, and checks it. */
+/** Downloads the [Model]s asked for, one after the other, resuming broken downloads, and checks them. */
 class ModelDownloadService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val queue = ConcurrentLinkedQueue<Model>()
     private var job: Job? = null
     private var lastNotified = 0L
 
@@ -48,23 +51,34 @@ class ModelDownloadService : Service() {
         if (intent?.action == ACTION_CANCEL) {
             job?.cancel()
             job = null
-            ModelFile.set(ModelFile.State.Missing)
-            ModelFile.refresh(this)
+            queue.clear()
+            Model.entries.forEach { if (it.state.value !is Model.State.Installed) it.set(Model.State.Missing) }
+            Model.refreshAll(this)
             stop()
             return START_NOT_STICKY
         }
-        ServiceCompat.startForeground(this, App.NOTIFY_DOWNLOAD, notification(0, 0), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        val model = intent?.getStringExtra(EXTRA_MODEL)?.let { runCatching { Model.valueOf(it) }.getOrNull() }
+        ServiceCompat.startForeground(this, App.NOTIFY_DOWNLOAD, notification(model ?: Model.WRITER, 0, 0), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        if (model != null && model !in queue) queue.add(model)
         if (job?.isActive != true) job = scope.launch {
             try {
-                download()
-                ModelFile.set(ModelFile.State.Installed)
-                // Notes waiting to be tidied can now be
-                ProcessingService.tidyAll(this@ModelDownloadService)
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.e(TAG, "Download failed", e)
-                ModelFile.set(ModelFile.State.Failed(e.message ?: e.toString()))
+                while (true) {
+                    val next = queue.poll() ?: break
+                    try {
+                        download(next)
+                        next.set(Model.State.Installed)
+                        when (next) {
+                            // Notes waiting to be tidied, or indexed, can now be
+                            Model.WRITER -> ProcessingService.tidyAll(this@ModelDownloadService)
+                            Model.SEARCH -> ProcessingService.start(this@ModelDownloadService)
+                        }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Download of ${next.name} failed", e)
+                        next.set(Model.State.Failed(e.message ?: e.toString()))
+                    }
+                }
             } finally {
                 stop()
             }
@@ -72,21 +86,22 @@ class ModelDownloadService : Service() {
         return START_NOT_STICKY
     }
 
-    private suspend fun download() {
-        val target = ModelFile.file(this)
-        val part = ModelFile.partial(this)
-        if (ModelFile.installed(this)) return
+    private suspend fun download(model: Model) {
+        val target = model.file(this)
+        val part = model.partial(this)
+        if (model.installed(this)) return
         var have = if (part.exists()) part.length() else 0L
-        if (have > ModelFile.SIZE) {
+        if (have > model.size) {
             part.delete()
             have = 0
         }
-        val free = StatFs(ModelFile.dir(this).path).availableBytes
-        if (free < ModelFile.SIZE - have + SPARE_BYTES) {
-            throw IOException(getString(R.string.download_no_space, gb(ModelFile.SIZE - have + SPARE_BYTES)))
+        val free = StatFs(Model.dir(this).path).availableBytes
+        if (free < model.size - have + SPARE_BYTES) {
+            throw IOException(getString(R.string.download_no_space, size(model.size - have + SPARE_BYTES)))
         }
-        if (have < ModelFile.SIZE) {
-            val conn = URL(ModelFile.URL).openConnection() as HttpURLConnection
+        model.set(Model.State.Downloading(have, model.size))
+        if (have < model.size) {
+            val conn = URL(model.url).openConnection() as HttpURLConnection
             conn.connectTimeout = 30_000
             conn.readTimeout = 60_000
             conn.setRequestProperty("User-Agent", "InnerMonologue")
@@ -101,7 +116,6 @@ class ModelDownloadService : Service() {
                     FileOutputStream(part, have > 0).use { out ->
                         val buf = ByteArray(1 shl 16)
                         var bytes = have
-                        ModelFile.set(ModelFile.State.Downloading(bytes, ModelFile.SIZE))
                         while (true) {
                             currentCoroutineContext().ensureActive()
                             val n = input.read(buf)
@@ -111,8 +125,8 @@ class ModelDownloadService : Service() {
                             val now = SystemClock.elapsedRealtime()
                             if (now - lastNotified > 500) {
                                 lastNotified = now
-                                ModelFile.set(ModelFile.State.Downloading(bytes, ModelFile.SIZE))
-                                notify(bytes, ModelFile.SIZE)
+                                model.set(Model.State.Downloading(bytes, model.size))
+                                notify(model, bytes, model.size)
                             }
                         }
                     }
@@ -121,9 +135,9 @@ class ModelDownloadService : Service() {
                 conn.disconnect()
             }
         }
-        if (part.length() != ModelFile.SIZE) throw IOException(getString(R.string.download_incomplete))
-        ModelFile.set(ModelFile.State.Verifying)
-        if (sha256(part) != ModelFile.SHA256) {
+        if (part.length() != model.size) throw IOException(getString(R.string.download_incomplete))
+        model.set(Model.State.Verifying)
+        if (sha256(part) != model.sha256) {
             part.delete()
             throw IOException(getString(R.string.download_corrupt))
         }
@@ -144,11 +158,11 @@ class ModelDownloadService : Service() {
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    private fun notify(bytes: Long, total: Long) {
-        getSystemService(NotificationManager::class.java).notify(App.NOTIFY_DOWNLOAD, notification(bytes, total))
+    private fun notify(model: Model, bytes: Long, total: Long) {
+        getSystemService(NotificationManager::class.java).notify(App.NOTIFY_DOWNLOAD, notification(model, bytes, total))
     }
 
-    private fun notification(bytes: Long, total: Long): Notification {
+    private fun notification(model: Model, bytes: Long, total: Long): Notification {
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
@@ -159,8 +173,8 @@ class ModelDownloadService : Service() {
         val percent = if (total > 0) (bytes * 100 / total).toInt() else 0
         return NotificationCompat.Builder(this, App.CHANNEL_DOWNLOAD)
             .setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle(getString(R.string.download_title, ModelFile.NAME))
-            .setContentText(if (total > 0) "${gb(bytes)} / ${gb(total)}" else null)
+            .setContentTitle(getString(R.string.download_title, model.title))
+            .setContentText(if (total > 0) "${size(bytes)} / ${size(total)}" else null)
             .setProgress(100, percent, total == 0L)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -182,17 +196,22 @@ class ModelDownloadService : Service() {
     companion object {
         private const val TAG = "ModelDownload"
         private const val ACTION_CANCEL = "cancel"
+        private const val EXTRA_MODEL = "model"
         private const val SPARE_BYTES = 300L * 1024 * 1024
 
-        fun start(context: Context) {
-            ModelFile.set(ModelFile.State.Downloading(ModelFile.partial(context).length(), ModelFile.SIZE))
-            ContextCompat.startForegroundService(context, Intent(context, ModelDownloadService::class.java))
+        fun start(context: Context, model: Model) {
+            model.set(Model.State.Downloading(model.partial(context).length(), model.size))
+            ContextCompat.startForegroundService(
+                context, Intent(context, ModelDownloadService::class.java).putExtra(EXTRA_MODEL, model.name),
+            )
         }
 
+        /** Cancels all downloads (what was downloaded is kept, to resume later). */
         fun cancel(context: Context) {
             context.startService(Intent(context, ModelDownloadService::class.java).setAction(ACTION_CANCEL))
         }
 
-        fun gb(bytes: Long): String = "%.1f GB".format(bytes / 1e9)
+        /** "2.6 GB", "165 MB". */
+        fun size(bytes: Long): String = if (bytes >= 1_000_000_000) "%.1f GB".format(bytes / 1e9) else "%d MB".format(bytes / 1_000_000)
     }
 }

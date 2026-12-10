@@ -37,6 +37,16 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("gpu", false)
         set(v) = prefs.edit { putBoolean("gpu", v) }
 
+    /** Search by meaning too (with the search model), not only by words. */
+    var smartSearch: Boolean
+        get() = prefs.getBoolean("smart_search", true)
+        set(v) = prefs.edit { putBoolean("smart_search", v) }
+
+    /** The user's own instructions on how to write the note, or null for the default ones. */
+    var writingStyle: String?
+        get() = prefs.getString("writing_style", null)?.takeIf { it.isNotBlank() }
+        set(v) = prefs.edit { putString("writing_style", v?.takeIf { it.isNotBlank() }) }
+
     companion object {
         /** Note languages offered; "" is "let the engine decide". */
         val NOTE_LANGUAGES = listOf("", "en-US", "it-IT", "es-ES", "fr-FR", "de-DE", "pt-PT")

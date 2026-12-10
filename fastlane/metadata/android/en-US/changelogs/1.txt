@@ -1,1 +1,1 @@
-First release: record a voice note at once (launcher, shortcut, Quick Settings tile) while a speech app on the phone writes it down; an on-device language model gives it a title, a category and tidy text. Notes can be searched and played back.
+First release: record a voice note at once (launcher, shortcut, Quick Settings tile) while a speech app on the phone writes it down; an on-device language model gives it a title, a category and tidy text, following instructions you can change. Notes can be searched by their words or their meaning, and played back.

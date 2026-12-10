@@ -143,13 +143,30 @@
     <string name="test_error">The engine failed: %1$s</string>
     <string name="test_no_tts">The test needs the phone\'s text-to-speech, to say a sentence for the engine to write down, and there isn\'t one.</string>
 
+    <!-- Search and instructions -->
+    <string name="setup_search_title">Find notes by what they\'re about</string>
+    <string name="setup_search">Download the search model (165 MB) to find notes by their meaning, not only by their words.</string>
+    <string name="search_related">Close in meaning</string>
+    <string name="settings_instructions">How notes are written</string>
+    <string name="settings_instructions_default">The app\'s instructions</string>
+    <string name="settings_instructions_custom">Your own instructions</string>
+    <string name="settings_search">Search</string>
+    <string name="settings_search_desc">A small model that runs on the phone finds notes by what they\'re about, even when you don\'t remember the words: \"pet injections\" finds the note about the cat\'s vaccination.</string>
+    <string name="settings_smart_search">Search by meaning</string>
+    <string name="settings_smart_search_desc">Notes containing your words come first, then the ones close in meaning</string>
+    <string name="download_confirm_search">%1$s will be downloaded from Hugging Face (%2$s).</string>
+    <string name="delete_search_model_confirm">Delete the search model? Notes will be found by their words only.</string>
+    <string name="instructions_reset">Reset</string>
+    <string name="instructions_desc">What the language model is told about writing a note from what you said. Changes apply to the notes tidied from now on; a note can be tidied again from its menu.</string>
+    <string name="instructions_fixed">The model is always also asked for a title, a category and tags, in the language of the note: the app needs them in that form.</string>
+
     <!-- About -->
     <string name="about_title">About</string>
     <string name="about_body">Speak a thought and InnerMonologue keeps it: the recording, the text of what you said, and a tidy note with a title and a category, so you can find it again later.</string>
     <string name="about_privacy_title">Your notes stay on the phone</string>
-    <string name="about_privacy">Recordings and notes are kept on the phone only. The text is written by the speech app you choose, and tidied by a language model that runs on the phone. InnerMonologue goes online only to download that model, when you ask, from Hugging Face.</string>
+    <string name="about_privacy">Recordings and notes are kept on the phone only. The text is written by the speech app you choose, tidied by a language model that runs on the phone, and searched with another small model on the phone. InnerMonologue goes online only to download those models, when you ask, from Hugging Face.</string>
     <string name="about_how_title">How it works</string>
     <string name="about_how">While you speak, the recording is saved and the speech app writes it down. When you\'re done, the language model (Gemma 4 E2B) gives the note a title and a category, and tidies the text. If the speech app or the model isn\'t ready, the recording waits and is processed later.</string>
-    <string name="about_license">InnerMonologue is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B model, both under the Apache License 2.0.</string>
+    <string name="about_license">InnerMonologue is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B and EmbeddingGemma 2 models, all under the Apache License 2.0.</string>
     <string name="about_source">Source code</string>
 </resources>

@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 /**
  * The notes, in SQLite, with a full-text index (FTS4) over title, text, transcript, category and
@@ -76,7 +78,9 @@ class NoteStore(context: Context, name: String? = "notes.db") {
             helper.writableDatabase.transaction {
                 delete("notes", "id = ?", arrayOf(id.toString()))
                 delete("notes_fts", "docid = ?", arrayOf(id.toString()))
+                delete("vectors", "note_id = ?", arrayOf(id.toString()))
             }
+            vectorCache?.remove(id)
         }
         reload()
     }
@@ -95,6 +99,48 @@ class NoteStore(context: Context, name: String? = "notes.db") {
             } catch (e: SQLiteException) {
                 emptyList()
             }
+        }
+    }
+
+    /**
+     * Search by meaning: the vectors of the notes' text ([Note.searchText]), made by the search
+     * model, with a key telling which text and model each was made from.
+     */
+    private var vectorCache: MutableMap<Long, Pair<String, FloatArray>>? = null
+
+    private fun vectorMap(): MutableMap<Long, Pair<String, FloatArray>> = synchronized(lock) {
+        vectorCache ?: helper.readableDatabase.query("vectors", null, null, null, null, null, null).use { c ->
+            val map = HashMap<Long, Pair<String, FloatArray>>()
+            while (c.moveToNext()) map[c.getLong(0)] = c.getString(1) to blobToFloats(c.getBlob(2))
+            map
+        }.also { vectorCache = it }
+    }
+
+    /** The vectors made with [key], by note id. */
+    fun vectors(key: (Note) -> String): Map<Long, FloatArray> {
+        val map = vectorMap()
+        return notes.value.mapNotNull { n -> map[n.id]?.takeIf { it.first == key(n) }?.let { n.id to it.second } }.toMap()
+    }
+
+    /** The notes whose vector is missing or was made from other text or another model ([key]). */
+    fun needingVectors(key: (Note) -> String): List<Note> {
+        val map = vectorMap()
+        return notes.value.filter { n -> n.stage == Stage.DONE && n.searchText.isNotBlank() && map[n.id]?.first != key(n) }
+    }
+
+    fun setVector(id: Long, key: String, vector: FloatArray) {
+        synchronized(lock) {
+            if (get(id) == null) return
+            helper.writableDatabase.insertWithOnConflict(
+                "vectors", null,
+                ContentValues().apply {
+                    put("note_id", id)
+                    put("key", key)
+                    put("vec", floatsToBlob(vector))
+                },
+                SQLiteDatabase.CONFLICT_REPLACE,
+            )
+            vectorMap()[id] = key to vector
         }
     }
 
@@ -157,7 +203,7 @@ class NoteStore(context: Context, name: String? = "notes.db") {
         )
     }
 
-    private class Helper(context: Context, name: String?) : SQLiteOpenHelper(context, name, null, 1) {
+    private class Helper(context: Context, name: String?) : SQLiteOpenHelper(context, name, null, 2) {
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL(
                 """CREATE TABLE notes (
@@ -184,12 +230,27 @@ class NoteStore(context: Context, name: String? = "notes.db") {
             } catch (e: SQLiteException) {
                 db.execSQL("CREATE VIRTUAL TABLE notes_fts USING fts4($columns)")
             }
+            createVectors(db)
         }
 
-        override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+        override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+            if (oldVersion < 2) createVectors(db)
+        }
+
+        private fun createVectors(db: SQLiteDatabase) {
+            db.execSQL("CREATE TABLE vectors (note_id INTEGER PRIMARY KEY, key TEXT NOT NULL, vec BLOB NOT NULL)")
+        }
     }
 
     companion object {
+        fun floatsToBlob(v: FloatArray): ByteArray =
+            ByteBuffer.allocate(v.size * 4).order(ByteOrder.LITTLE_ENDIAN).apply { asFloatBuffer().put(v) }.array()
+
+        fun blobToFloats(b: ByteArray): FloatArray {
+            val fb = ByteBuffer.wrap(b).order(ByteOrder.LITTLE_ENDIAN).asFloatBuffer()
+            return FloatArray(fb.remaining()).also { fb.get(it) }
+        }
+
         /** An FTS4 MATCH expression requiring every word of [input] as a prefix, or null if it has none. */
         fun ftsQuery(input: String): String? {
             val words = Regex("[\\p{L}\\p{N}]+").findAll(input.lowercase()).map { it.value }.toList()

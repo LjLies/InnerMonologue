@@ -61,17 +61,17 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
-import io.github.ljlies.innermonologue.ai.ModelFile
+import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
+import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.Engines
 import io.github.ljlies.innermonologue.work.ProcessingService
 import io.github.ljlies.innermonologue.work.Work
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
 
 @Composable
 fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> Unit) {
@@ -79,17 +79,24 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     val store = context.store
     val notes by store.notes.collectAsState()
     val work by ProcessingService.work.collectAsState()
-    val model by ModelFile.state.collectAsState()
+    val writer by Model.WRITER.state.collectAsState()
+    val searcher by Model.SEARCH.state.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
     val settings = remember { Settings(context) }
     val noEngine = remember(notes) { Engines.find(context, settings.engine) == null }
-    val found by produceState<List<Long>?>(null, query, notes) {
-        value = if (query.isBlank()) null else withContext(Dispatchers.IO) { store.search(query) }
+    val found by produceState<Search.Results?>(null, query, notes) {
+        if (query.isBlank()) {
+            value = null
+            return@produceState
+        }
+        delay(SEARCH_DELAY_MS) // while typing
+        value = Search.run(context, query)
     }
-    val shown = remember(notes, found, category) {
+    val (shown, related) = remember(notes, found, category) {
         val byId = notes.associateBy { it.id }
-        (found?.mapNotNull { byId[it] } ?: notes).filter { category == null || it.category == category }
+        fun pick(ids: List<Long>) = ids.mapNotNull { byId[it] }.filter { category == null || it.category == category }
+        found?.let { pick(it.exact) to pick(it.related) } ?: (notes.filter { category == null || it.category == category } to emptyList())
     }
     val voiceSearch = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
@@ -106,6 +113,7 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
 
     NotesScaffold(
         notes = shown,
+        related = related,
         allNotes = notes,
         work = work,
         query = query,
@@ -113,8 +121,9 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         category = category,
         onCategory = { category = it },
         showEngineSetup = noEngine,
-        showModelSetup = settings.tidy && model !is ModelFile.State.Installed,
-        modelDownloading = model is ModelFile.State.Downloading || model is ModelFile.State.Verifying,
+        showModelSetup = settings.tidy && writer !is Model.State.Installed,
+        modelDownloading = writer.busy,
+        showSearchSetup = settings.smartSearch && writer is Model.State.Installed && searcher !is Model.State.Installed && !searcher.busy,
         onVoiceSearch = if (canVoiceSearch) {
             { voiceSearch.launch(Intent(searchIntent).putExtra(RecognizerIntent.EXTRA_PROMPT, searchPrompt)) }
         } else null,
@@ -128,6 +137,7 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
 @Composable
 fun NotesScaffold(
     notes: List<Note>,
+    related: List<Note> = emptyList(),
     allNotes: List<Note>,
     work: Work?,
     query: String,
@@ -137,6 +147,7 @@ fun NotesScaffold(
     showEngineSetup: Boolean,
     showModelSetup: Boolean,
     modelDownloading: Boolean,
+    showSearchSetup: Boolean = false,
     onVoiceSearch: (() -> Unit)?,
     onRecord: () -> Unit,
     onOpen: (Long) -> Unit,
@@ -201,6 +212,13 @@ fun NotesScaffold(
                     if (!modelDownloading) FilledTonalButton(onClick = onSettings) { Text(stringResource(R.string.setup_open_settings)) }
                 }
             }
+            if (showSearchSetup) item {
+                SoftCard(container = MaterialTheme.colorScheme.secondaryContainer) {
+                    Text(stringResource(R.string.setup_search_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    Text(stringResource(R.string.setup_search), color = MaterialTheme.colorScheme.onSecondaryContainer)
+                    FilledTonalButton(onClick = onSettings) { Text(stringResource(R.string.setup_open_settings)) }
+                }
+            }
             if (allNotes.isEmpty()) item {
                 Column(Modifier.fillMaxWidth().padding(top = 48.dp, start = 24.dp, end = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(stringResource(R.string.empty_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
@@ -210,7 +228,7 @@ fun NotesScaffold(
                         color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                     )
                 }
-            } else if (notes.isEmpty()) item {
+            } else if (notes.isEmpty() && related.isEmpty()) item {
                 Text(
                     stringResource(R.string.search_nothing), style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp),
@@ -218,6 +236,12 @@ fun NotesScaffold(
             }
             items(notes, key = { it.id }) { note ->
                 NoteCard(note, work?.takeIf { it.noteId == note.id }) { onOpen(note.id) }
+            }
+            if (related.isNotEmpty()) {
+                item { SectionTitle(stringResource(R.string.search_related)) }
+                items(related, key = { "related-${it.id}" }) { note ->
+                    NoteCard(note, work?.takeIf { it.noteId == note.id }) { onOpen(note.id) }
+                }
             }
         }
     }
@@ -313,3 +337,8 @@ fun StatusLine(note: Note, work: Work?) {
 private fun snippet(body: String): String =
     body.lines().map { it.trim().removePrefix("- ").removePrefix("#").trim() }.filter { it.isNotEmpty() }
         .joinToString(" · ").replace("**", "")
+
+private const val SEARCH_DELAY_MS = 300L
+
+/** A download in progress or being checked. */
+val Model.State.busy: Boolean get() = this is Model.State.Downloading || this is Model.State.Verifying

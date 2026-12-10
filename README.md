@@ -24,8 +24,9 @@ Italian).
    note a title, a category (reusing yours) and tags, and turns the transcript into tidy text:
    fillers and false starts gone, self-corrections applied, bullets for lists. The transcript and
    the recording stay with the note.
-4. **Found again.** Full-text search over titles, text, transcripts and categories (accents
-   ignored), by typing or by voice; filters by category.
+4. **Found again.** By words (full-text, accents ignored) and by meaning (EmbeddingGemma 2 on
+   the phone: "pet injections" finds the note about the cat's vaccination, across Italian and
+   English too), typed or spoken; filters by category.
 
 ## What it needs
 
@@ -37,7 +38,9 @@ Italian).
     as [Marmalade STT](https://f-droid.org/packages/app.marmalade.stt/). Many don't (they listen to
     the microphone instead): **Settings → Test the speech engine** checks.
 - For tidying: the Gemma 4 E2B model, 2.6 GB, downloaded on request from Hugging Face (pinned
-  revision, SHA-256 checked); about 1.6 GB of memory while it works.
+  revision, SHA-256 checked); about 1.6 GB of memory while it works. The instructions it follows
+  can be changed in Settings.
+- For search by meaning: EmbeddingGemma 2 (165 MB), downloaded the same way.
 - A 64-bit phone (arm64 or x86_64; LiteRT-LM has no 32-bit build), Android 8+.
 
 ## Installing
@@ -51,10 +54,9 @@ Releases are **pre-releases** for now.
 
 ## Status
 
-First version, not yet tried on a phone: everything builds, the unit tests pass, the screens are
-rendered in tests. What still has to be measured on real phones is in
-[docs/research.md §5](docs/research.md#5-to-measure-on-a-device); what's planned is in
-[docs/design.md](docs/design.md#next).
+Early. First tried on a phone on 2026-12-10: recording, transcription and tidying work end to
+end. Still to measure on real phones, and what's planned:
+[docs/research.md §5](docs/research.md#5-on-a-device), [docs/design.md](docs/design.md#next).
 
 ## Documentation
 

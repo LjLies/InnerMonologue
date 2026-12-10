@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import io.github.ljlies.innermonologue.ai.ModelFile
+import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.record.RecordingState
 import io.github.ljlies.innermonologue.ui.AppRoot
@@ -38,7 +38,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        ModelFile.refresh(this)
+        Model.refreshAll(this)
         setContent {
             InnerMonologueTheme {
                 AppRoot(micRefused = micRefused.value, onRecord = ::record, onDismissMicRefused = { micRefused.value = false })

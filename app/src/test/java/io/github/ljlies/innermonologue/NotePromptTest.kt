@@ -90,6 +90,15 @@ class NotePromptTest {
     }
 
     @Test
+    fun systemPromptKeepsTheFormatAroundAnyStyle() {
+        val custom = NotePrompt.system("- Write it as a haiku.")
+        assertTrue(custom.contains("TITLE:") && custom.contains("CATEGORY:") && custom.contains("NOTE:"))
+        assertTrue(custom.endsWith("How to write the note:\n- Write it as a haiku."))
+        assertTrue(NotePrompt.system().contains(NotePrompt.DEFAULT_STYLE))
+        assertTrue(NotePrompt.systemContinuation("- Short.").endsWith("- Short."))
+    }
+
+    @Test
     fun userPromptListsCategories() {
         assertTrue(NotePrompt.user("ciao", emptyList()).contains("(none yet)"))
         assertTrue(NotePrompt.user("ciao", listOf("A", "B")).contains("Existing categories: A, B"))
