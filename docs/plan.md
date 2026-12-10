@@ -1,0 +1,103 @@
+# Plan
+
+What's next, in the order proposed (2026-12-10). Each part says what's known, the design, the
+risks, and roughly what it costs to build. Findings go to research.md as they're made; decisions
+to design.md.
+
+## A. Asking your notes
+
+**Can you type or say "find me that note where I talked about the dentist"?** Mostly yes,
+already. The search model embeds the whole sentence, and the topic dominates the filler: in the
+test (research.md §2) "what did I say about my mum's pills?" and "cosa volevo fare con il gatto
+dal veterinario?" found their notes first; "che cosa avevo detto sulla macchina?" came third. Word
+search, on the other hand, needs every word to match, so a whole sentence finds nothing by words.
+
+Design:
+- **Questions get an answer.** When the query is a sentence or a question (several words, "?",
+  "find", "cosa", "quando"…), Gemma is asked, after the results are shown: the 5 best notes
+  (hybrid search) and the question go in, an answer comes out, citing the notes it used
+  (labelled format like the tidy prompt, or JSON with LiteRT-LM's `ResponseFormat`). Shown as a
+  card above the results; the cited notes open with a tap. "When is the dentist?" → "Next
+  Tuesday (note of 9 Dec)".
+- **Better retrieval for sentences**: Gemma could also turn the question into keywords for the
+  word search ("dentist", "dentista"); try it, keep it only if it helps on a test set.
+- Word search stops requiring every word when the query is long (any word, ranked by matches).
+
+Cost: Gemma loads in 0.3 s with its cache; reading 5 notes (~1500 tokens) and answering takes
+seconds on a phone CPU: the results show at once, the answer streams in. Build: small/medium.
+
+## B. To-dos, reminders, crossing off
+
+Design:
+- **Understanding what a voice note is.** After transcription, Gemma classifies it and extracts
+  actions, as JSON constrained by a schema (LiteRT-LM `ResponseFormat.json`; to check that
+  constrained decoding works with Gemma 4 E2B on Android): a plain note; a **to-do list** (items);
+  a **reminder** (what, when); **done** ("I've done that thing about the books, cross it off");
+  or a mix.
+- **Dates computed by the app, not the model.** Small models are unreliable at date arithmetic,
+  so the model only says what was said, in a fixed form: day (today / tomorrow / +N days /
+  weekday / date), time ("11:00", "morning"), and what the event's day is relative to. "Remind me
+  tomorrow at eleven that I have to go to the dentist the next day" → reminder: tomorrow 11:00;
+  text: "Dentist" + event day: reminder day + 1 → the app writes "Dentist, Friday 12 December".
+  The prompt carries today's date, weekday and time. Rules for gaps: "eleven" → 11:00; a time
+  already past → the next one; no time → 9:00.
+- **Never silently wrong**: the note shows what was understood ("Reminder: Thu 11 Dec, 11:00 —
+  Dentist on Fri 12") with Change and Cancel, right after the note is tidied.
+- **Reminders**: AlarmManager exact alarms (`USE_EXACT_ALARM`: reminders are the app's core
+  function; re-scheduled after reboot and time changes); a notification with Done, Snooze, Open.
+- **To-dos**: a note's items become checkable; a "To do" filter lists open items of every note.
+- **Crossing off by voice**: the "done" description is matched against open to-dos (search
+  model vectors of each item, then Gemma picks); if one clearly matches, it's crossed off with
+  Undo (snackbar and notification); if several could, the app asks which. The voice command is
+  kept, marked as a command, out of the main list.
+- Data: `todos` (note, text, done time, vector), `reminders` (note or to-do, time, state).
+
+Risks: classification mistakes (a note taken as a command): the confirmation card and Undo cover
+them; test on real Italian and English phrasing. Build: the largest part.
+
+## C. CPU or GPU, decided by the app
+
+Design:
+- After the model is installed, and from Settings ("Test speed"), a benchmark runs **in a separate
+  process** (a `:bench` service), so a GPU that crashes or hangs in native code takes down only
+  that process: load, a fixed 512-token prompt, 64 tokens of answer, first on the CPU, then on
+  the GPU.
+- **Screen freeze check**: while the GPU runs, the app's UI (showing the test's progress) times
+  its frames (`Choreographer`); gaps over half a second mean the GPU starves the screen
+  (Knotwork's known problem): GPU rejected.
+- The GPU is chosen if it works, doesn't freeze the screen, and is clearly faster (≥ 1.3×);
+  stored per model and LiteRT-LM version. Settings: Automatic (the result) / CPU / GPU.
+- The GPU has its own program cache: it counts against the free-space rule too.
+
+Build: medium.
+
+## D. Following the recording: tap a word, see what's being said
+
+What engines give (research.md §1):
+- **Open Transcribe** (Scrib): a timing per sentence (`onTranscriptionSegment`). Scrib has word
+  timings internally but the contract doesn't carry them.
+- **Android speech services**, Android 14+: per-word timings exist in the API
+  (`EXTRA_REQUEST_WORD_TIMING` → `RECOGNITION_PARTS`, `RecognitionPart.getTimestampMillis`), but
+  they're optional; Marmalade doesn't send them; Google's: to check.
+- **Live Android sessions**: when each sentence arrives, the app knows how far the recording was:
+  a rough sentence timing, for any service.
+
+Design (no speech recognition of our own):
+- Always keep timed sentences: exact where the engine gives them, estimated otherwise (marked as
+  such). Ask for word timings where the API allows them, and use them when they come.
+- "What you said" shows the sentences; **tap a word → playback jumps** to its sentence (or its
+  word, with word timings). **While playing**, the current sentence is highlighted, and within it
+  the word estimated by its position (by characters; usually within a word or two).
+
+Exact words for any engine, later: forced alignment of the transcript to the audio with a small
+CTC model (wav2vec2/MMS family: licences and sizes to check), or our own optional speech
+recognition (whisper.cpp or sherpa-onnx, both give word timings). Also worth proposing upstream:
+a word-timing callback in the Open Transcribe contract, since Scrib already has the timings.
+
+Build: medium for the approximate version.
+
+## Estimate
+
+A + C + D (approximate) + B together: about 170-200k tokens of work with tests, screenshots and
+docs, B being half of it. That fits a 200k budget only without surprises, so: compact first, then
+build in the order A, B, C, D, committing after each.

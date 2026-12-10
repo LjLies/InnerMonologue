@@ -61,6 +61,10 @@ start (`App.recoverInterrupted`).
 
 ## Next
 
+The detailed plan for the next parts (asking your notes, to-dos and reminders, CPU/GPU
+choice, following the recording) is in [plan.md](plan.md). Other ideas:
+
+
 - Measure on the Pixel 7a and the OnePlus 8T (research.md §5), and adjust the prompt on real
   Italian notes.
 - Tune the search thresholds on real notes; split long notes into several vectors.
