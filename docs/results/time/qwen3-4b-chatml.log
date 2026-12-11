@@ -41,3 +41,86 @@ WRONG 'el sábado a las diez'                     -> '2026-12-11 10:00'     (202
 WRONG 'esta noche a las once'                    -> '2026-12-11 23:00'     (2026-12-10 23:00)
 14 of 40 right, 5.0 s each
 === qwen3-4b-2507 template --calendar
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+WRONG 'venerdì alle cinque'                      -> '2026-12-11 05:00'     (2026-12-11 17:00)
+ok    'in twenty minutes'                        -> '2026-12-10 15:40'     
+ok    'on Wednesday evening'                     -> '2026-12-16 19:00'     
+ok    'il 15 dicembre'                           -> '2026-12-15 09:00'     
+WRONG 'dopodomani mattina'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+ok    'lunedì prossimo alle nove'                -> '2026-12-14 09:00'     
+WRONG 'at 7 tonight'                             -> '2026-12-11 23:00'     (2026-12-10 19:00)
+ok    'domani alle 8 e mezza'                    -> '2026-12-11 08:30'     
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+WRONG 'ten minutes from now'                     -> '2026-12-10 15:20'     (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 15:20'     (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> '2026-12-10 16:20'     (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:20'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-10 00:00'     (2026-12-10 23:00)
+ok    'tra due giorni'                           -> '2026-12-12 09:00'     
+ok    'this time next week'                      -> '2026-12-17 15:20'     
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 21:04'     (2026-12-10 21:15)
+ok    'at half past four'                        -> '2026-12-10 16:30'     
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+WRONG 'next Saturday at noon'                    -> '2026-12-19 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 16:20'     (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> '2026-12-14 15:00'     (2026-12-12 15:00)
+ok    'sabato prossimo alle dieci di mattina'    -> '2026-12-12 10:00'     
+WRONG 'morgen um halb neun'                      -> '2026-12-14 09:30'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 15:55'     (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> '2026-12-14 09:00'     (2026-12-12 09:00)
+ok    'nächsten Montag um zehn'                  -> '2026-12-14 10:00'     
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 15:55'     (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> '2026-12-14 09:00'     (2026-12-12 09:00)
+ok    'vendredi à 17h'                           -> '2026-12-11 17:00'     
+WRONG 'dans deux heures'                         -> '2026-12-10 15:20'     (2026-12-10 17:20)
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-11 09:14'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 15:55'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-13 15:00'     (2026-12-12 15:00)
+ok    'el sábado a las diez'                     -> '2026-12-12 10:00'     
+ok    'esta noche a las once'                    -> '2026-12-10 23:00'     
+19 of 40 right, 8.2 s each
+=== qwen3-4b-2507 template --tool
+WRONG "tomorrow at eleven o'clock"               -> no call   (2026-12-11 11:00)
+WRONG 'venerdì alle cinque'                      -> no call   (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> no call   (2026-12-10 15:40)
+WRONG 'on Wednesday evening'                     -> no call   (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> no call   (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> no call   (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> no call   (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> no call   (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> no call   (2026-12-11 08:30)
+WRONG 'in 10 minutes'                            -> no call   (2026-12-10 15:30)
+WRONG 'ten minutes from now'                     -> no call   (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> no call   (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> no call   (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> no call   (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> no call   (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> no call   (2026-12-12 09:00)
+WRONG 'this time next week'                      -> no call   (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> no call   (2026-12-10 21:15)
+WRONG 'at half past four'                        -> no call   (2026-12-10 16:30)
+WRONG 'same time tomorrow'                       -> no call   (2026-12-11 15:20)
+WRONG 'domani alla stessa ora'                   -> no call   (2026-12-11 15:20)
+WRONG 'next Saturday at noon'                    -> no call   (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> no call   (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> no call   (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> no call   (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> no call   (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> no call   (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> no call   (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> no call   (2026-12-14 10:00)
+WRONG 'heute Abend um sieben'                    -> no call   (2026-12-10 19:00)
+WRONG 'demain à midi'                            -> no call   (2026-12-11 12:00)
+WRONG "dans trois quarts d'heure"                -> no call   (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> no call   (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> no call   (2026-12-11 17:00)
+WRONG 'dans deux heures'                         -> no call   (2026-12-10 17:20)
+WRONG 'mañana a las nueve y cuarto'              -> no call   (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> no call   (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> no call   (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> no call   (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> no call   (2026-12-10 23:00)
+0 of 40 right, 4.1 s each

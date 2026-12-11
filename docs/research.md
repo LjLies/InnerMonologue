@@ -392,6 +392,13 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   instead). **Gemma 4 E4B: 33 alone, 36 with the calendar, 38 with the tool** (2.1 / 3.0 / 6.0 s
   each): the best by far, added to the app as a second writing model to try (`Model.WRITER_LARGE`,
   3.7 GB, cache 2.1 GB). The tool isn't in the app yet: reminders still go through `When`.
+- **The calculator's fields as a JSON answer** (`--json`: the same fields and examples in the
+  instructions, the answer one JSON object; code does the sums): **Gemma 4 E4B 40 of 40 (3.3 s),
+  Gemma 4 E2B 35 (1.4 s)**, Ministral 3 3B 35 (8.8 s), Phi-4-mini 34 (5.6 s), Qwen2.5 1.5B 18
+  (2.7 s). Better than the real tool for every model that has one (E2B 28, E4B 38), and it works
+  with models whose chat template has no tools. Qwen3 4B Instruct 2507 with `chatml.jinja`: 14
+  alone, 19 with the calendar, 0 with the tool. **This is the way to build reminder times**
+  (plan.md E), with E2B already good enough to replace `When`'s patterns.
 - Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
   the jumps between wordings are the model's sensitivity, not chance.
 - Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke

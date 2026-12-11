@@ -148,10 +148,11 @@ Build: medium for the approximate version.
   (research.md §2). Decided with LjL: one set of English prompts, the language named, rather than
   translations to keep in step and test for every language. If English titles still show up,
   next try naming the language in the instructions too; translation only as a last resort.
-- **Reminder times by the calculator tool** (`tools/time_test.py --tool`): with Gemma 4 E4B, 38
-  of 40 in five languages, against 21 for E2B with today's way. If E4B holds up on the phones,
-  build it into the app (LiteRT-LM tool calling, `ToolChoice.Required`, a lenient reader of calls
-  the runtime can't parse); it would replace `When`'s language patterns.
+- **Reminder times as JSON fields, counted by code** (`tools/time_test.py --json`): Gemma 4 E2B
+  35 of 40 in five languages (1.4 s), E4B 40 of 40, against 21 for E2B with today's way and
+  28/38 with a real tool. Next to build: a second, narrow request for each reminder (the
+  phrase and the note in, the JSON fields out), the sums in Kotlin as in `resolve()`; it
+  replaces `When`'s language patterns. No tool calling needed.
 - The reminder check ("only if the note asks for one") stays as it is: in the tests Gemma adds
   reminders nobody asked for ("Mia sorella deve andare dal medico martedì") more often than it
   misses ones that were asked for.
