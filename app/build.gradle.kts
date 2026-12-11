@@ -31,8 +31,8 @@ android {
         applicationId = "io.github.ljlies.innermonologue"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-alpha1"
+        versionCode = 2
+        versionName = "0.1.0-alpha2"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/InnerMonologue\"")
         buildConfigField("String", "LITERTLM_VERSION", "\"$litertlm\"")
         // LiteRT-LM, the language model runtime, ships only these two
