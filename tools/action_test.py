@@ -10,6 +10,7 @@ are checked by eye (docs/research.md section 6).
 
 PROMPT.txt is ActionPrompt.SYSTEM; --empty gives the model no open to-dos.
 """
+import re
 import sys
 import time
 
@@ -56,11 +57,13 @@ def main():
         conv = engine.create_conversation(
             system_message=system,
             sampler_config=litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0),
+            extra_context={"enable_thinking": False},  # Qwen3; ignored by the others
             max_output_tokens=300,
         )
         start = time.time()
         answer = conv.send_message(f"Open to-dos:\n{todos}\n\nVoice note:\n{note}")
-        text = "".join(getattr(c, "text", "") for c in answer.contents)
+        text = "".join(c.get("text", "") for c in answer["content"])
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
         print(f"--- [{i}] {note}\n    expected: {expected}  ({time.time() - start:.1f} s)")
         print("\n".join("    " + line for line in text.strip().splitlines()))
         conv.close()
