@@ -1,0 +1,30 @@
+--- [0] list=False bullets=0 OK (11.7s)
+    TITLE: Conversazione su Marco e il suo futuro
+    CATEGORY: Ideas
+    TAGS: lavoro, ceramica, amico, futuro
+    NOTE:
+    Oggi ho parlato con Marco al bar e mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari. Adesso vuole aprire un laboratorio di ceramica con sua sorella. Mi è sembrato contento, cioè molto più tranquillo dell'ultima volta. Mi ha detto di passare a trovarlo quando aprono, forse a marzo.
+--- [2] list=False bullets=0 OK (9.8s)
+    TITLE: Idea per racconto di un guardiano
+    CATEGORY: Ideas
+    TAGS: scrittura, racconto, Sardegna, faro
+    NOTE:
+    Mi è venuta un'idea per il racconto. Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste. Cioè, le lettere arrivano, ma il mittente è morto da trent'anni, e alla fine si scopre che le scrive lui stesso nel sonno. Potrebbe essere ambientato in Sardegna, vicino a Capo Caccia.
+--- [4] list=False bullets=0 OK (6.0s)
+    TITLE: Sentimenti e passeggiate mattutine
+    CATEGORY: Ideas
+    TAGS: umore, passeggiate, sole, routine
+    NOTE:
+    Mi sento un po' giù in questi giorni, forse è il buio. Alle cinque è già notte e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina quando c'è il sole, anche solo mezz'ora.
+--- [6] list=True bullets=0 WRONG (7.0s)
+    TITLE: Lista della spesa
+    CATEGORY: Shopping
+    TAGS: spesa, alimentari, pulizia
+    NOTE:
+    Devo comprare il latte, le uova e il pane integrale. No, aspetta, il pane normale. Poi mi servono la carta igienica e il detersivo per i piatti.
+--- [8] list=True bullets=0 WRONG (9.0s)
+    TITLE: Istruzioni per montare una mensola
+    CATEGORY: Home
+    TAGS: montaggio, mensola, istruzioni, bricolage
+    NOTE:
+    Per montare la mensola, prima fai i buchi con il trapano punta da sei. Poi metti i tasselli, poi avviti le staffe e alla fine appoggia la mensola e la fissi con le viti piccole da sotto.

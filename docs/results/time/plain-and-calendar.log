@@ -1,0 +1,468 @@
+=== Qwen3_1.7B 
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+WRONG 'venerdì alle cinque'                      -> '2026-12-10 15:20'     (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> '2026-12-10 15:20'     (2026-12-10 15:40)
+WRONG 'on Wednesday evening'                     -> '2026-12-09 19:00'     (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> '2026-12-15 15:20'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-10 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2026-12-11 09:00'     (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> '2026-12-10 15:20'     (2026-12-10 19:00)
+ok    'domani alle 8 e mezza'                    -> '2026-12-11 08:30'     
+WRONG 'in 10 minutes'                            -> '2026-12-11 15:30'     (2026-12-10 15:30)
+WRONG 'ten minutes from now'                     -> '2026-12-10 15:20'     (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 15:20'     (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> '2026-12-11 15:20'     (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:50'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-09 23:00'     (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> '2026-12-12 15:20'     (2026-12-12 09:00)
+ok    'this time next week'                      -> '2026-12-17 15:20'     
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 15:15'     (2026-12-10 21:15)
+WRONG 'at half past four'                        -> '2026-12-10 15:25'     (2026-12-10 16:30)
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+WRONG 'next Saturday at noon'                    -> '2026-12-13 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-11 15:45'     (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> '2026-12-12 15:20'     (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2026-12-11 09:10'     (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> '09:00'                (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 15:20'     (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> '2026-12-17 10:00'     (2026-12-14 10:00)
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 15:23'     (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> '2026-12-10 15:20'     (2026-12-11 17:00)
+WRONG 'dans deux heures'                         -> '2026-12-12 17:20'     (2026-12-10 17:20)
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-11 09:06'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 15:40'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-11 15:20'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '2026-12-10 15:20'     (2026-12-12 10:00)
+ok    'esta noche a las once'                    -> '2026-12-10 23:00'     
+8 of 40 right, 1.9 s each
+=== Qwen3_1.7B --calendar
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+WRONG 'venerdì alle cinque'                      -> '2026-12-11 15:00'     (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> '09:00'                (2026-12-10 15:40)
+ok    'on Wednesday evening'                     -> '2026-12-16 19:00'     
+WRONG 'il 15 dicembre'                           -> '2026-12-15 00:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-10 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '09:00'                (2026-12-14 09:00)
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+ok    'domani alle 8 e mezza'                    -> '2026-12-11 08:30'     
+WRONG 'in 10 minutes'                            -> '09:00'                (2026-12-10 15:30)
+WRONG 'ten minutes from now'                     -> '2026-12-10 15:26'     (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> '09:00'                (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> '2026-12-10 15:20'     (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> '09:00'                (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-09 23:00'     (2026-12-10 23:00)
+ok    'tra due giorni'                           -> '2026-12-12 09:00'     
+ok    'this time next week'                      -> '2026-12-17 15:20'     
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 15:15'     (2026-12-10 21:15)
+WRONG 'at half past four'                        -> '09:30'                (2026-12-10 16:30)
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+ok    'next Saturday at noon'                    -> '2026-12-12 12:00'     
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 15:45'     (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> '2026-12-12 15:20'     (2026-12-12 15:00)
+ok    'sabato prossimo alle dieci di mattina'    -> '2026-12-12 10:00'     
+WRONG 'morgen um halb neun'                      -> '09:00'                (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '09:00'                (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> '09:00'                (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> '2026-12-17 10:00'     (2026-12-14 10:00)
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '09:00'                (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> '09:00'                (2026-12-12 09:00)
+ok    'vendredi à 17h'                           -> '2026-12-11 17:00'     
+WRONG 'dans deux heures'                         -> '2026-12-12 17:20'     (2026-12-10 17:20)
+WRONG 'mañana a las nueve y cuarto'              -> '09:00'                (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 15:25'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-11 15:00'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '09:00'                (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> '2026-12-10 21:10'     (2026-12-10 23:00)
+13 of 40 right, 2.5 s each
+=== Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096 
+WRONG "tomorrow at eleven o'clock"               -> '2027-12-11 11:00'     (2026-12-11 11:00)
+WRONG 'venerdì alle cinque'                      -> '2026-12-10 15:00'     (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> '2026-12-10 16:20'     (2026-12-10 15:40)
+WRONG 'on Wednesday evening'                     -> '2026-12-11 19:00'     (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> '2026-12-15 15:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-10 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2027-01-07 09:00'     (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> '2026-12-11 19:20'     (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> '2027-01-11 08:30'     (2026-12-11 08:30)
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+WRONG 'ten minutes from now'                     -> '2026-12-10 15:25'     (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 16:20'     (2026-12-10 15:35)
+ok    'in a couple of hours'                     -> '2026-12-10 17:20'     
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:00'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-10 14:20'     (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> '2027-02-18 09:20'     (2026-12-12 09:00)
+WRONG 'this time next week'                      -> '2027-01-17 15:20'     (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 19:10'     (2026-12-10 21:15)
+WRONG 'at half past four'                        -> '2026-12-10 15:30'     (2026-12-10 16:30)
+WRONG 'same time tomorrow'                       -> '2027-02-01 09:20'     (2026-12-11 15:20)
+WRONG 'domani alla stessa ora'                   -> '2027-12-11 15:20'     (2026-12-11 15:20)
+ok    'next Saturday at noon'                    -> '2026-12-12 12:00'     
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 16:20'     (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> '2027-01-12 15:00'     (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2027-02-11 10:00'     (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> '2026-12-11 09:00'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 16:20'     (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> '2027-01-03 10:00'     (2026-12-14 10:00)
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+WRONG 'demain à midi'                            -> '2027-01-11 12:00'     (2026-12-11 12:00)
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 18:30'     (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+ok    'vendredi à 17h'                           -> '2026-12-11 17:00'     
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-10 09:00'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 15:30'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-11 15:00'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '2026-12-10 10:00'     (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> '2026-12-10 19:00'     (2026-12-10 23:00)
+6 of 40 right, 1.6 s each
+=== Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096 --calendar
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+WRONG 'venerdì alle cinque'                      -> '2026-12-10 15:00'     (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> '2026-12-10 16:20'     (2026-12-10 15:40)
+ok    'on Wednesday evening'                     -> '2026-12-16 19:00'     
+WRONG 'il 15 dicembre'                           -> '2026-12-15 15:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-10 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2026-12-19 09:00'     (2026-12-14 09:00)
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+WRONG 'domani alle 8 e mezza'                    -> '2026-12-21 08:30'     (2026-12-11 08:30)
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+WRONG 'ten minutes from now'                     -> '2026-12-10 15:20'     (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 16:20'     (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> '2026-12-10 16:20'     (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:24'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-10 09:00'     (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> '2026-12-17 15:20'     (2026-12-12 09:00)
+WRONG 'this time next week'                      -> '2027-01-04 09:00'     (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 19:10'     (2026-12-10 21:15)
+WRONG 'at half past four'                        -> '2026-12-10 14:30'     (2026-12-10 16:30)
+WRONG 'same time tomorrow'                       -> '2027-12-11 15:20'     (2026-12-11 15:20)
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+WRONG 'next Saturday at noon'                    -> '2026-12-20 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 16:30'     (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> '2026-12-11 15:00'     (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2026-12-19 10:00'     (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> '2026-12-11 15:00'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 15:30'     (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> '2026-12-11 09:00'     (2026-12-12 09:00)
+ok    'nächsten Montag um zehn'                  -> '2026-12-14 10:00'     
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 15:30'     (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> '2026-12-16 17:00'     (2026-12-11 17:00)
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-10 09:00'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 15:30'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-11 15:20'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '2026-12-20 19:00'     (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> '2026-12-10 21:00'     (2026-12-10 23:00)
+9 of 40 right, 3.5 s each
+=== SmolLM3-3B_q4_block32_ekv4096 
+WRONG "tomorrow at eleven o'clock"               -> '2026-12-11 23:00'     (2026-12-11 11:00)
+WRONG 'venerdì alle cinque'                      -> '2026-12-10 19:05'     (2026-12-11 17:00)
+ok    'in twenty minutes'                        -> '2026-12-10 15:40'     
+WRONG 'on Wednesday evening'                     -> '2026-12-09 19:00'     (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> '2026-12-15 19:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2026-12-11 09:00'     (2026-12-14 09:00)
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+ok    'domani alle 8 e mezza'                    -> '2026-12-11 08:30'     
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+WRONG 'ten minutes from now'                     -> '2026-12-10 15:20'     (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 15:40'     (2026-12-10 15:35)
+ok    'in a couple of hours'                     -> '2026-12-10 17:20'     
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 19:20'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-10 14:20'     (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> '2026-12-12 19:00'     (2026-12-12 09:00)
+WRONG 'this time next week'                      -> '2026-12-17 09:00'     (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 09:15'     (2026-12-10 21:15)
+WRONG 'at half past four'                        -> '2026-12-10 15:40'     (2026-12-10 16:30)
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+WRONG 'next Saturday at noon'                    -> '2026-12-11 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 16:30'     (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> '2026-12-12 19:00'     (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2026-12-11 10:00'     (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> '2026-12-11 09:30'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 15:20'     (2026-12-10 15:35)
+ok    'übermorgen früh'                          -> '2026-12-12 09:00'     
+WRONG 'nächsten Montag um zehn'                  -> '2026-12-17 10:00'     (2026-12-14 10:00)
+WRONG 'heute Abend um sieben'                    -> '2026-12-10 19:07'     (2026-12-10 19:00)
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 19:20'     (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> '2026-12-10 17:00'     (2026-12-11 17:00)
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-11 09:45'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 16:20'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-12 19:00'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '2026-12-10 22:00'     (2026-12-12 10:00)
+ok    'esta noche a las once'                    -> '2026-12-10 23:00'     
+11 of 40 right, 8.1 s each
+=== SmolLM3-3B_q4_block32_ekv4096 --calendar
+WRONG "tomorrow at eleven o'clock"               -> '2026-12-11 23:00'     (2026-12-11 11:00)
+WRONG 'venerdì alle cinque'                      -> '2026-12-18 19:00'     (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> '2026-12-10 15:20'     (2026-12-10 15:40)
+ok    'on Wednesday evening'                     -> '2026-12-16 19:00'     
+WRONG 'il 15 dicembre'                           -> '2026-12-15 19:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2026-12-11 09:00'     (2026-12-14 09:00)
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+ok    'domani alle 8 e mezza'                    -> '2026-12-11 08:30'     
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+WRONG 'ten minutes from now'                     -> '2026-12-10 15:20'     (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 15:20'     (2026-12-10 15:35)
+ok    'in a couple of hours'                     -> '2026-12-10 17:20'     
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 19:20'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-10 23:59'     (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> '2026-12-12 19:00'     (2026-12-12 09:00)
+WRONG 'this time next week'                      -> '2026-12-17 09:00'     (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 09:15'     (2026-12-10 21:15)
+WRONG 'at half past four'                        -> '2026-12-10 15:40'     (2026-12-10 16:30)
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+WRONG 'next Saturday at noon'                    -> '2026-12-19 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 16:30'     (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> '2026-12-12 19:00'     (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2026-12-11 10:00'     (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> '2026-12-10 19:00'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 16:05'     (2026-12-10 15:35)
+ok    'übermorgen früh'                          -> '2026-12-12 09:00'     
+WRONG 'nächsten Montag um zehn'                  -> '2026-12-17 09:00'     (2026-12-14 10:00)
+WRONG 'heute Abend um sieben'                    -> '2026-12-10 19:07'     (2026-12-10 19:00)
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 19:20'     (2026-12-10 16:05)
+ok    'après-demain matin'                       -> '2026-12-12 09:00'     
+WRONG 'vendredi à 17h'                           -> '2026-12-17 19:00'     (2026-12-11 17:00)
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-11 09:45'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 16:20'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-12 19:00'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '2026-12-19 19:00'     (2026-12-12 10:00)
+ok    'esta noche a las once'                    -> '2026-12-10 23:00'     
+12 of 40 right, 8.1 s each
+=== Ministral-3-3B-Instruct-2512_q4_block32_ekv4096 
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+WRONG 'venerdì alle cinque'                      -> '2026-12-11 19:00'     (2026-12-11 17:00)
+ok    'in twenty minutes'                        -> '2026-12-10 15:40'     
+WRONG 'on Wednesday evening'                     -> '2026-12-09 19:00'     (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> '2026-12-15 15:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2027-01-01 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2027-01-04 09:00'     (2026-12-14 09:00)
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+WRONG 'domani alle 8 e mezza'                    -> '2027-12-11 08:30'     (2026-12-11 08:30)
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+ok    'ten minutes from now'                     -> '2026-12-10 15:30'     
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 15:45'     (2026-12-10 15:35)
+ok    'in a couple of hours'                     -> '2026-12-10 17:20'     
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:20'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-10 23:20'     (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> '2026-12-12 15:20'     (2026-12-12 09:00)
+WRONG 'this time next week'                      -> '2027-12-17 15:20'     (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 19:09'     (2026-12-10 21:15)
+ok    'at half past four'                        -> '2026-12-10 16:30'     
+WRONG 'same time tomorrow'                       -> '2027-01-01 15:20'     (2026-12-11 15:20)
+WRONG 'domani alla stessa ora'                   -> '2027-12-11 15:20'     (2026-12-11 15:20)
+WRONG 'next Saturday at noon'                    -> '2026-12-14 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 16:20'     (2026-12-10 16:50)
+ok    'the day after tomorrow in the afternoon'  -> '2026-12-12 15:00'     
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2027-01-05 09:00'     (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> '2026-12-11 09:30'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 15:40'     (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> '2027-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> '2027-01-07 10:00'     (2026-12-14 10:00)
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+WRONG 'demain à midi'                            -> '2027-12-11 12:00'     (2026-12-11 12:00)
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 15:45'     (2026-12-10 16:05)
+ok    'après-demain matin'                       -> '2026-12-12 09:00'     
+ok    'vendredi à 17h'                           -> '2026-12-11 17:00'     
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-11 15:20'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 15:20'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-11 15:00'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '2026-12-11 10:00'     (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> '2026-12-10 19:11'     (2026-12-10 23:00)
+12 of 40 right, 4.5 s each
+=== Ministral-3-3B-Instruct-2512_q4_block32_ekv4096 --calendar
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+ok    'venerdì alle cinque'                      -> '2026-12-11 17:00'     
+ok    'in twenty minutes'                        -> '2026-12-10 15:40'     
+WRONG 'on Wednesday evening'                     -> '2026-12-13 19:00'     (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> '2026-12-15 15:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2026-12-11 09:00'     (2026-12-14 09:00)
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+ok    'domani alle 8 e mezza'                    -> '2026-12-11 08:30'     
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+ok    'ten minutes from now'                     -> '2026-12-10 15:30'     
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 16:20'     (2026-12-10 15:35)
+ok    'in a couple of hours'                     -> '2026-12-10 17:20'     
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:45'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-10 23:20'     (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> '2026-12-12 15:20'     (2026-12-12 09:00)
+ok    'this time next week'                      -> '2026-12-17 15:20'     
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 19:09'     (2026-12-10 21:15)
+ok    'at half past four'                        -> '2026-12-10 16:30'     
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+WRONG 'next Saturday at noon'                    -> '2026-12-19 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 16:30'     (2026-12-10 16:50)
+ok    'the day after tomorrow in the afternoon'  -> '2026-12-12 15:00'     
+ok    'sabato prossimo alle dieci di mattina'    -> '2026-12-12 10:00'     
+WRONG 'morgen um halb neun'                      -> '2026-12-11 09:30'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 15:40'     (2026-12-10 15:35)
+ok    'übermorgen früh'                          -> '2026-12-12 09:00'     
+WRONG 'nächsten Montag um zehn'                  -> '2026-12-18 10:00'     (2026-12-14 10:00)
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 15:40'     (2026-12-10 16:05)
+ok    'après-demain matin'                       -> '2026-12-12 09:00'     
+ok    'vendredi à 17h'                           -> '2026-12-11 17:00'     
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-11 09:05'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 15:25'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-11 15:00'     (2026-12-12 15:00)
+ok    'el sábado a las diez'                     -> '2026-12-12 10:00'     
+WRONG 'esta noche a las once'                    -> '2026-12-10 19:10'     (2026-12-10 23:00)
+21 of 40 right, 5.5 s each
+=== qwen3_4b_instruct_2507_mixed_int4 
+Traceback (most recent call last):
+  File "/home/user/InnerMonologue/tools/time_test.py", line 182, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/InnerMonologue/tools/time_test.py", line 169, in main
+    answer = conv.send_message(user)
+  File "/tmp/claude-0/s/454307661184/scratchpad/lit-venv/lib/python3.13/site-packages/litert_lm/conversation.py", line 452, in send_message
+    resp_ptr = create_checked(
+        self._lib,
+    ...<4 lines>...
+        optional_args_ptr,
+    )
+  File "/tmp/claude-0/s/454307661184/scratchpad/lit-venv/lib/python3.13/site-packages/litert_lm/_ffi.py", line 1393, in create_checked
+    call_checked(lib, func_name, *args, ctypes.byref(out))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/454307661184/scratchpad/lit-venv/lib/python3.13/site-packages/litert_lm/_ffi.py", line 1369, in call_checked
+    check_status(lib, func_name, getattr(lib, func_name)(*args))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/454307661184/scratchpad/lit-venv/lib/python3.13/site-packages/litert_lm/_ffi.py", line 1353, in check_status
+    raise RuntimeError(
+        f"{func_name} failed with status {code_name} ({status}): {message}"
+    )
+RuntimeError: litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types string and sequence (in template:14)
+=== qwen3_4b_instruct_2507_mixed_int4 --calendar
+Traceback (most recent call last):
+  File "/home/user/InnerMonologue/tools/time_test.py", line 182, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/InnerMonologue/tools/time_test.py", line 169, in main
+    answer = conv.send_message(user)
+  File "/tmp/claude-0/s/454307661184/scratchpad/lit-venv/lib/python3.13/site-packages/litert_lm/conversation.py", line 452, in send_message
+    resp_ptr = create_checked(
+        self._lib,
+    ...<4 lines>...
+        optional_args_ptr,
+    )
+  File "/tmp/claude-0/s/454307661184/scratchpad/lit-venv/lib/python3.13/site-packages/litert_lm/_ffi.py", line 1393, in create_checked
+    call_checked(lib, func_name, *args, ctypes.byref(out))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/454307661184/scratchpad/lit-venv/lib/python3.13/site-packages/litert_lm/_ffi.py", line 1369, in call_checked
+    check_status(lib, func_name, getattr(lib, func_name)(*args))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-0/s/454307661184/scratchpad/lit-venv/lib/python3.13/site-packages/litert_lm/_ffi.py", line 1353, in check_status
+    raise RuntimeError(
+        f"{func_name} failed with status {code_name} ({status}): {message}"
+    )
+RuntimeError: litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types string and sequence (in template:14)
+=== Phi-4-mini-instruct_multi-prefill-seq_q8_ekv4096 
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+WRONG 'venerdì alle cinque'                      -> '2026-12-10 15:00'     (2026-12-11 17:00)
+ok    'in twenty minutes'                        -> '2026-12-10 15:40'     
+WRONG 'on Wednesday evening'                     -> '2026-12-09 19:00'     (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> '2026-12-10 15:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-10 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2026-12-10 09:00'     (2026-12-14 09:00)
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+WRONG 'domani alle 8 e mezza'                    -> '2026-12-10 09:00'     (2026-12-11 08:30)
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+ok    'ten minutes from now'                     -> '2026-12-10 15:30'     
+WRONG "fra un quarto d'ora"                      -> '2026-12-10 09:20'     (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> '2026-12-10 15:20'     (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:20'     (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> '2026-12-10 14:20'     (2026-12-10 23:00)
+ok    'tra due giorni'                           -> '2026-12-12 09:00'     
+ok    'this time next week'                      -> '2026-12-17 15:20'     
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 15:00'     (2026-12-10 21:15)
+WRONG 'at half past four'                        -> '2026-12-10 14:30'     (2026-12-10 16:30)
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+WRONG 'domani alla stessa ora'                   -> '2026-12-10 15:20'     (2026-12-11 15:20)
+WRONG 'next Saturday at noon'                    -> '2026-12-17 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-10 16:00'     (2026-12-10 16:50)
+ok    'the day after tomorrow in the afternoon'  -> '2026-12-12 15:00'     
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2026-12-10 09:00'     (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> '2026-12-10 09:30'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 15:20'     (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> '2026-12-17 09:00'     (2026-12-14 10:00)
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 09:45'     (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> '2026-12-10 15:00'     (2026-12-11 17:00)
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+WRONG 'mañana a las nueve y cuarto'              -> '2026-12-10 09:15'     (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> '2026-12-10 09:20'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-11 15:20'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '2026-12-10 09:00'     (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> '2026-12-10 19:00'     (2026-12-10 23:00)
+12 of 40 right, 4.0 s each
+=== Phi-4-mini-instruct_multi-prefill-seq_q8_ekv4096 --calendar
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+WRONG 'venerdì alle cinque'                      -> '2026-12-10 15:00'     (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> '2026-12-10 15:20'     (2026-12-10 15:40)
+WRONG 'on Wednesday evening'                     -> '2026-12-09 19:00'     (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> '2026-12-10 15:00'     (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> '2026-12-09 09:00'     (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> '2026-12-09 09:00'     (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> '2026-12-09 19:00'     (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> '2026-12-11 09:00'     (2026-12-11 08:30)
+WRONG 'in 10 minutes'                            -> '2026-12-10 09:20'     (2026-12-10 15:30)
+ok    'ten minutes from now'                     -> '2026-12-10 15:30'     
+WRONG "fra un quarto d'ora"                      -> '2026-12-09 15:20'     (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> '2026-12-10 15:20'     (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> '2026-12-09 15:20'     (2026-12-10 16:05)
+ok    'an hour before midnight'                  -> '2026-12-10 23:00'     
+ok    'tra due giorni'                           -> '2026-12-12 09:00'     
+WRONG 'this time next week'                      -> '2026-12-17 15:00'     (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-09 15:00'     (2026-12-10 21:15)
+WRONG 'at half past four'                        -> '2026-12-10 15:00'     (2026-12-10 16:30)
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+WRONG 'next Saturday at noon'                    -> '2026-12-19 12:00'     (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> '2026-12-09 15:30'     (2026-12-10 16:50)
+ok    'the day after tomorrow in the afternoon'  -> '2026-12-12 15:00'     
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2026-12-19 09:00'     (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> '2026-12-09 09:00'     (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> '2026-12-10 09:20'     (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> '2026-12-18 09:00'     (2026-12-14 10:00)
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+WRONG 'demain à midi'                            -> '2026-12-11 09:00'     (2026-12-11 12:00)
+WRONG "dans trois quarts d'heure"                -> '2026-12-09 15:45'     (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> '2026-12-09 15:00'     (2026-12-11 17:00)
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+ok    'mañana a las nueve y cuarto'              -> '2026-12-11 09:15'     
+WRONG 'dentro de media hora'                     -> '2026-12-10 09:30'     (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> '2026-12-09 15:00'     (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> '2026-12-19 09:00'     (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> '2026-12-09 19:00'     (2026-12-10 23:00)
+10 of 40 right, 3.6 s each

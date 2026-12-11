@@ -1,0 +1,126 @@
+=== gemma-4-E4B 
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+ok    'venerdì alle cinque'                      -> '2026-12-11 17:00'     
+ok    'in twenty minutes'                        -> '2026-12-10 15:40'     
+WRONG 'on Wednesday evening'                     -> '2026-12-09 19:00'     (2026-12-16 19:00)
+ok    'il 15 dicembre'                           -> '2026-12-15 09:00'     
+WRONG 'dopodomani mattina'                       -> '2026-12-11 09:00'     (2026-12-12 09:00)
+ok    'lunedì prossimo alle nove'                -> '2026-12-14 09:00'     
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+ok    'domani alle 8 e mezza'                    -> '2026-12-11 08:30'     
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+ok    'ten minutes from now'                     -> '2026-12-10 15:30'     
+ok    "fra un quarto d'ora"                      -> '2026-12-10 15:35'     
+ok    'in a couple of hours'                     -> '2026-12-10 17:20'     
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:45'     (2026-12-10 16:05)
+ok    'an hour before midnight'                  -> '2026-12-10 23:00'     
+WRONG 'tra due giorni'                           -> '2026-12-12 15:20'     (2026-12-12 09:00)
+ok    'this time next week'                      -> '2026-12-17 15:20'     
+WRONG 'stasera verso le nove e un quarto'        -> '2026-12-10 19:15'     (2026-12-10 21:15)
+ok    'at half past four'                        -> '2026-12-10 16:30'     
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+ok    'next Saturday at noon'                    -> '2026-12-12 12:00'     
+ok    "tra un'ora e mezza"                       -> '2026-12-10 16:50'     
+ok    'the day after tomorrow in the afternoon'  -> '2026-12-12 15:00'     
+ok    'sabato prossimo alle dieci di mattina'    -> '2026-12-12 10:00'     
+ok    'morgen um halb neun'                      -> '2026-12-11 08:30'     
+ok    'in einer Viertelstunde'                   -> '2026-12-10 15:35'     
+ok    'übermorgen früh'                          -> '2026-12-12 09:00'     
+ok    'nächsten Montag um zehn'                  -> '2026-12-14 10:00'     
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 16:50'     (2026-12-10 16:05)
+ok    'après-demain matin'                       -> '2026-12-12 09:00'     
+ok    'vendredi à 17h'                           -> '2026-12-11 17:00'     
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+ok    'mañana a las nueve y cuarto'              -> '2026-12-11 09:15'     
+WRONG 'dentro de media hora'                     -> '2026-12-10 16:20'     (2026-12-10 15:50)
+ok    'pasado mañana por la tarde'               -> '2026-12-12 15:00'     
+ok    'el sábado a las diez'                     -> '2026-12-12 10:00'     
+ok    'esta noche a las once'                    -> '2026-12-10 23:00'     
+33 of 40 right, 2.1 s each
+=== gemma-4-E4B --calendar
+ok    "tomorrow at eleven o'clock"               -> '2026-12-11 11:00'     
+ok    'venerdì alle cinque'                      -> '2026-12-11 17:00'     
+ok    'in twenty minutes'                        -> '2026-12-10 15:40'     
+ok    'on Wednesday evening'                     -> '2026-12-16 19:00'     
+ok    'il 15 dicembre'                           -> '2026-12-15 09:00'     
+ok    'dopodomani mattina'                       -> '2026-12-12 09:00'     
+ok    'lunedì prossimo alle nove'                -> '2026-12-14 09:00'     
+ok    'at 7 tonight'                             -> '2026-12-10 19:00'     
+ok    'domani alle 8 e mezza'                    -> '2026-12-11 08:30'     
+ok    'in 10 minutes'                            -> '2026-12-10 15:30'     
+ok    'ten minutes from now'                     -> '2026-12-10 15:30'     
+ok    "fra un quarto d'ora"                      -> '2026-12-10 15:35'     
+ok    'in a couple of hours'                     -> '2026-12-10 17:20'     
+WRONG "tra tre quarti d'ora"                     -> '2026-12-10 15:40'     (2026-12-10 16:05)
+ok    'an hour before midnight'                  -> '2026-12-10 23:00'     
+ok    'tra due giorni'                           -> '2026-12-12 09:00'     
+ok    'this time next week'                      -> '2026-12-17 15:20'     
+ok    'stasera verso le nove e un quarto'        -> '2026-12-10 21:15'     
+ok    'at half past four'                        -> '2026-12-10 16:30'     
+ok    'same time tomorrow'                       -> '2026-12-11 15:20'     
+ok    'domani alla stessa ora'                   -> '2026-12-11 15:20'     
+ok    'next Saturday at noon'                    -> '2026-12-12 12:00'     
+ok    "tra un'ora e mezza"                       -> '2026-12-10 16:50'     
+ok    'the day after tomorrow in the afternoon'  -> '2026-12-12 15:00'     
+WRONG 'sabato prossimo alle dieci di mattina'    -> '2026-12-19 10:00'     (2026-12-12 10:00)
+ok    'morgen um halb neun'                      -> '2026-12-11 08:30'     
+ok    'in einer Viertelstunde'                   -> '2026-12-10 15:35'     
+ok    'übermorgen früh'                          -> '2026-12-12 09:00'     
+ok    'nächsten Montag um zehn'                  -> '2026-12-14 10:00'     
+ok    'heute Abend um sieben'                    -> '2026-12-10 19:00'     
+ok    'demain à midi'                            -> '2026-12-11 12:00'     
+WRONG "dans trois quarts d'heure"                -> '2026-12-10 16:20'     (2026-12-10 16:05)
+ok    'après-demain matin'                       -> '2026-12-12 09:00'     
+ok    'vendredi à 17h'                           -> '2026-12-11 17:00'     
+ok    'dans deux heures'                         -> '2026-12-10 17:20'     
+ok    'mañana a las nueve y cuarto'              -> '2026-12-11 09:15'     
+WRONG 'dentro de media hora'                     -> '2026-12-10 16:20'     (2026-12-10 15:50)
+ok    'pasado mañana por la tarde'               -> '2026-12-12 15:00'     
+ok    'el sábado a las diez'                     -> '2026-12-12 10:00'     
+ok    'esta noche a las once'                    -> '2026-12-10 23:00'     
+36 of 40 right, 3.0 s each
+=== gemma-4-E4B --tool
+ok    "tomorrow at eleven o'clock"               -> 2026-12-11 11:00 
+ok    'venerdì alle cinque'                      -> 2026-12-11 17:00 
+ok    'in twenty minutes'                        -> 2026-12-10 15:40 
+ok    'on Wednesday evening'                     -> 2026-12-16 19:00 
+ok    'il 15 dicembre'                           -> 2026-12-15 09:00 
+ok    'dopodomani mattina'                       -> 2026-12-12 09:00 
+ok    'lunedì prossimo alle nove'                -> 2026-12-14 09:00 
+ok    'at 7 tonight'                             -> 2026-12-10 19:00 
+ok    'domani alle 8 e mezza'                    -> 2026-12-11 08:30 
+ok    'in 10 minutes'                            -> 2026-12-10 15:30 
+ok    'ten minutes from now'                     -> 2026-12-10 15:30 
+ok    "fra un quarto d'ora"                      -> 2026-12-10 15:35 
+ok    'in a couple of hours'                     -> 2026-12-10 17:20 
+ok    "tra tre quarti d'ora"                     -> 2026-12-10 16:05 
+ok    'an hour before midnight'                  -> 2026-12-10 23:00 
+ok    'tra due giorni'                           -> 2026-12-12 09:00 
+ok    'this time next week'                      -> 2026-12-17 15:20 
+ok    'stasera verso le nove e un quarto'        -> 2026-12-10 21:15 
+ok    'at half past four'                        -> 2026-12-10 16:30 
+ok    'same time tomorrow'                       -> 2026-12-11 15:20 
+ok    'domani alla stessa ora'                   -> 2026-12-11 15:20 
+ok    'next Saturday at noon'                    -> 2026-12-12 12:00 
+ok    "tra un'ora e mezza"                       -> 2026-12-10 16:50 
+ok    'the day after tomorrow in the afternoon'  -> 2026-12-12 15:00 
+ok    'sabato prossimo alle dieci di mattina'    -> 2026-12-12 10:00 
+ok    'morgen um halb neun'                      -> 2026-12-11 08:30 
+ok    'in einer Viertelstunde'                   -> 2026-12-10 15:35 
+ok    'übermorgen früh'                          -> 2026-12-12 09:00 
+ok    'nächsten Montag um zehn'                  -> 2026-12-14 10:00 
+ok    'heute Abend um sieben'                    -> 2026-12-10 19:00 
+ok    'demain à midi'                            -> 2026-12-11 12:00 
+ok    "dans trois quarts d'heure"                -> 2026-12-10 16:05 
+ok    'après-demain matin'                       -> 2026-12-12 09:00 
+ok    'vendredi à 17h'                           -> 2026-12-11 17:00 
+ok    'dans deux heures'                         -> 2026-12-10 17:20 
+WRONG 'mañana a las nueve y cuarto'              -> 2026-05-15 09:15  {'days_later': 1, 'date': '15/05', 'clock': '9:15'} (2026-12-11 09:15)
+ok    'dentro de media hora'                     -> 2026-12-10 15:50 
+ok    'pasado mañana por la tarde'               -> 2026-12-12 15:00 
+WRONG 'el sábado a las diez'                     -> 2026-12-11 10:00  {'weekday': 'sábado', 'clock': '10'} (2026-12-12 10:00)
+ok    'esta noche a las once'                    -> 2026-12-10 23:00 
+38 of 40 right, 6.0 s each

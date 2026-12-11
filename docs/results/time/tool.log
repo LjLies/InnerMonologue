@@ -1,0 +1,294 @@
+=== TOOL gemma-4-E2B-it.litertlm
+WRONG "tomorrow at eleven o'clock"               -> 2026-12-10 16:20  {'hours_later': 1, 'part_of_day': 'evening'} (2026-12-11 11:00)
+WRONG 'venerdì alle cinque'                      -> 2026-12-11 19:00  {'hours_later': 5, 'weekday': 'friday', 'part_of_day': 'evening'} (2026-12-11 17:00)
+ok    'in twenty minutes'                        -> 2026-12-10 15:40 
+ok    'on Wednesday evening'                     -> 2026-12-16 19:00 
+ok    'il 15 dicembre'                           -> 2026-12-15 09:00 
+WRONG 'dopodomani mattina'                       -> 2026-12-11 09:00  {'days_later': 1, 'part_of_day': 'morning'} (2026-12-12 09:00)
+ok    'lunedì prossimo alle nove'                -> 2026-12-14 09:00 
+WRONG 'at 7 tonight'                             -> 2026-12-11 15:20  {'part_of_day': 'evening', 'same_time': True} (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> 2026-12-10 20:30  {'clock': '8:30', 'part_of_day': 'evening'} (2026-12-11 08:30)
+ok    'in 10 minutes'                            -> 2026-12-10 15:30 
+ok    'ten minutes from now'                     -> 2026-12-10 15:30 
+ok    "fra un quarto d'ora"                      -> 2026-12-10 15:35 
+ok    'in a couple of hours'                     -> 2026-12-10 17:20 
+WRONG "tra tre quarti d'ora"                     -> 2026-12-10 15:35  {'minutes_later': 15} (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> 2026-12-11 15:20  {'part_of_day': 'midnight', 'same_time': True} (2026-12-10 23:00)
+ok    'tra due giorni'                           -> 2026-12-12 09:00 
+ok    'this time next week'                      -> 2026-12-17 15:20 
+ok    'stasera verso le nove e un quarto'        -> 2026-12-10 21:15 
+ok    'at half past four'                        -> 2026-12-10 16:30 
+ok    'same time tomorrow'                       -> 2026-12-11 15:20 
+ok    'domani alla stessa ora'                   -> 2026-12-11 15:20 
+ok    'next Saturday at noon'                    -> 2026-12-12 12:00 
+ok    "tra un'ora e mezza"                       -> 2026-12-10 16:50 
+ok    'the day after tomorrow in the afternoon'  -> 2026-12-12 15:00 
+WRONG 'sabato prossimo alle dieci di mattina'    -> no call   (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> 2026-12-10 09:00  {'minutes_later': 30, 'weekday': 'tomorrow', 'part_of_day': 'morning'} (2026-12-11 08:30)
+ok    'in einer Viertelstunde'                   -> 2026-12-10 15:35 
+ok    'übermorgen früh'                          -> 2026-12-12 09:00 
+WRONG 'nächsten Montag um zehn'                  -> 2026-12-14 09:00  {'weekday': 'monday', 'part_of_day': 'morning'} (2026-12-14 10:00)
+ok    'heute Abend um sieben'                    -> 2026-12-10 19:00 
+ok    'demain à midi'                            -> 2026-12-11 12:00 
+ok    "dans trois quarts d'heure"                -> 2026-12-10 16:05 
+ok    'après-demain matin'                       -> 2026-12-12 09:00 
+ok    'vendredi à 17h'                           -> 2026-12-11 17:00 
+ok    'dans deux heures'                         -> 2026-12-10 17:20 
+ok    'mañana a las nueve y cuarto'              -> 2026-12-11 09:15 
+ok    'dentro de media hora'                     -> 2026-12-10 15:50 
+ok    'pasado mañana por la tarde'               -> 2026-12-12 15:00 
+WRONG 'el sábado a las diez'                     -> 2026-12-12 22:00  {'weekday': 'saturday', 'clock': '10', 'part_of_day': 'evening'} (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> 2026-12-10 16:20  {'hours_later': 1, 'part_of_day': 'evening', 'same_time': True} (2026-12-10 23:00)
+28 of 40 right, 2.1 s each
+=== TOOL Ministral-3-3B-Instruct-2512_q4_block32_ekv4096.litertlm
+WRONG "tomorrow at eleven o'clock"               -> no call   (2026-12-11 11:00)
+WRONG 'venerdì alle cinque'                      -> no call   (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> no call   (2026-12-10 15:40)
+WRONG 'on Wednesday evening'                     -> no call   (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> no call   (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> no call   (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> no call   (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> no call   (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> no call   (2026-12-11 08:30)
+WRONG 'in 10 minutes'                            -> no call   (2026-12-10 15:30)
+WRONG 'ten minutes from now'                     -> no call   (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> no call   (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> no call   (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> no call   (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> no call   (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> no call   (2026-12-12 09:00)
+WRONG 'this time next week'                      -> no call   (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> no call   (2026-12-10 21:15)
+WRONG 'at half past four'                        -> no call   (2026-12-10 16:30)
+WRONG 'same time tomorrow'                       -> no call   (2026-12-11 15:20)
+WRONG 'domani alla stessa ora'                   -> no call   (2026-12-11 15:20)
+WRONG 'next Saturday at noon'                    -> no call   (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> no call   (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> no call   (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> no call   (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> no call   (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> no call   (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> no call   (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> no call   (2026-12-14 10:00)
+WRONG 'heute Abend um sieben'                    -> no call   (2026-12-10 19:00)
+WRONG 'demain à midi'                            -> no call   (2026-12-11 12:00)
+WRONG "dans trois quarts d'heure"                -> no call   (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> no call   (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> no call   (2026-12-11 17:00)
+WRONG 'dans deux heures'                         -> no call   (2026-12-10 17:20)
+WRONG 'mañana a las nueve y cuarto'              -> no call   (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> no call   (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> no call   (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> no call   (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> no call   (2026-12-10 23:00)
+0 of 40 right, 7.1 s each
+=== TOOL Phi-4-mini-instruct_multi-prefill-seq_q8_ekv4096.litertlm
+WRONG "tomorrow at eleven o'clock"               -> no call   (2026-12-11 11:00)
+WRONG 'venerdì alle cinque'                      -> no call   (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> no call   (2026-12-10 15:40)
+WRONG 'on Wednesday evening'                     -> no call   (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> no call   (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> no call   (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> no call   (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> no call   (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> no call   (2026-12-11 08:30)
+WRONG 'in 10 minutes'                            -> no call   (2026-12-10 15:30)
+WRONG 'ten minutes from now'                     -> no call   (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> no call   (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> no call   (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> no call   (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> no call   (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> no call   (2026-12-12 09:00)
+WRONG 'this time next week'                      -> no call   (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> no call   (2026-12-10 21:15)
+WRONG 'at half past four'                        -> no call   (2026-12-10 16:30)
+WRONG 'same time tomorrow'                       -> no call   (2026-12-11 15:20)
+WRONG 'domani alla stessa ora'                   -> no call   (2026-12-11 15:20)
+WRONG 'next Saturday at noon'                    -> no call   (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> no call   (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> no call   (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> no call   (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> no call   (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> no call   (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> no call   (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> no call   (2026-12-14 10:00)
+WRONG 'heute Abend um sieben'                    -> no call   (2026-12-10 19:00)
+WRONG 'demain à midi'                            -> no call   (2026-12-11 12:00)
+WRONG "dans trois quarts d'heure"                -> no call   (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> no call   (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> no call   (2026-12-11 17:00)
+WRONG 'dans deux heures'                         -> no call   (2026-12-10 17:20)
+WRONG 'mañana a las nueve y cuarto'              -> no call   (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> no call   (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> no call   (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> no call   (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> no call   (2026-12-10 23:00)
+0 of 40 right, 7.6 s each
+=== TOOL Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm
+ok    "tomorrow at eleven o'clock"               -> 2026-12-11 11:00 
+ok    'venerdì alle cinque'                      -> 2026-12-11 17:00 
+ok    'in twenty minutes'                        -> 2026-12-10 15:40 
+ok    'on Wednesday evening'                     -> 2026-12-16 19:00 
+ok    'il 15 dicembre'                           -> 2026-12-15 09:00 
+WRONG 'dopodomani mattina'                       -> 2026-12-14 09:00  {'days_later': 1, 'weekday': 'monday', 'part_of_day': 'morning'} (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> 2026-12-11 09:00  {'weekday': 'lunedì', 'clock': '9', 'part_of_day': 'notti'} (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> 2026-12-11 15:20  {'clock': '7', 'part_of_day': 'evening', 'same_time': True} (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> 2026-12-14 20:30  {'weekday': 'monday', 'clock': '8:30', 'part_of_day': 'evening'} (2026-12-11 08:30)
+ok    'in 10 minutes'                            -> 2026-12-10 15:30 
+ok    'ten minutes from now'                     -> 2026-12-10 15:30 
+WRONG "fra un quarto d'ora"                      -> 2026-12-11 06:20  {'hours_later': 15} (2026-12-10 15:35)
+ok    'in a couple of hours'                     -> 2026-12-10 17:20 
+WRONG "tra tre quarti d'ora"                     -> 2026-12-12 12:20  {'hours_later': 45} (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> 2026-12-10 14:20  {'minutes_later': -60, 'part_of_day': 'midnight'} (2026-12-10 23:00)
+ok    'tra due giorni'                           -> 2026-12-12 09:00 
+WRONG 'this time next week'                      -> no call   (2026-12-17 15:20)
+ok    'stasera verso le nove e un quarto'        -> 2026-12-10 21:15 
+ok    'at half past four'                        -> 2026-12-10 16:30 
+WRONG 'same time tomorrow'                       -> no call   (2026-12-11 15:20)
+WRONG 'domani alla stessa ora'                   -> 2026-12-14 15:20  {'weekday': 'next monday', 'part_of_day': 'noon', 'same_time': True} (2026-12-11 15:20)
+WRONG 'next Saturday at noon'                    -> 2026-12-12 15:20  {'weekday': 'saturday', 'part_of_day': 'noon', 'same_time': True} (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> 2026-12-10 17:00  {'clock': '17', 'part_of_day': 'evening'} (2026-12-10 16:50)
+ok    'the day after tomorrow in the afternoon'  -> 2026-12-12 15:00 
+WRONG 'sabato prossimo alle dieci di mattina'    -> no call   (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> 2026-12-10 21:30  {'clock': '9:30', 'part_of_day': 'afternoon'} (2026-12-11 08:30)
+ok    'in einer Viertelstunde'                   -> 2026-12-10 15:35 
+WRONG 'übermorgen früh'                          -> 2026-12-14 15:20  {'weekday': 'next monday', 'part_of_day': 'morning', 'same_time': True} (2026-12-12 09:00)
+ok    'nächsten Montag um zehn'                  -> 2026-12-14 10:00 
+ok    'heute Abend um sieben'                    -> 2026-12-10 19:00 
+WRONG 'demain à midi'                            -> 2026-12-14 00:00  {'weekday': 'monday', 'part_of_day': 'midnight'} (2026-12-11 12:00)
+WRONG "dans trois quarts d'heure"                -> 2026-12-12 12:20  {'hours_later': 45} (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> 2026-12-11 09:00  {'days_later': 1, 'weekday': 'friday', 'part_of_day': 'morning'} (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> 2026-12-10 17:00  {'clock': '17', 'part_of_day': 'evening'} (2026-12-11 17:00)
+ok    'dans deux heures'                         -> 2026-12-10 17:20 
+WRONG 'mañana a las nueve y cuarto'              -> 2026-12-10 21:30  {'clock': '9:30', 'part_of_day': 'afternoon'} (2026-12-11 09:15)
+ok    'dentro de media hora'                     -> 2026-12-10 15:50 
+WRONG 'pasado mañana por la tarde'               -> 2026-12-11 15:00  {'days_later': 1, 'part_of_day': 'afternoon'} (2026-12-12 15:00)
+ok    'el sábado a las diez'                     -> 2026-12-12 10:00 
+WRONG 'esta noche a las once'                    -> 2026-12-11 15:20  {'clock': '11', 'part_of_day': 'evening', 'same_time': True} (2026-12-10 23:00)
+18 of 40 right, 4.4 s each
+=== TOOL Qwen3_1.7B.litertlm
+ok    "tomorrow at eleven o'clock"               -> 2026-12-11 11:00 
+WRONG 'venerdì alle cinque'                      -> 2026-12-10 17:00  {'weekday': 'venerdì', 'clock': '5'} (2026-12-11 17:00)
+ok    'in twenty minutes'                        -> 2026-12-10 15:40 
+ERROR Exceeded recurring tool call limit of 25
+WRONG 'il 15 dicembre'                           -> 2026-12-11 09:00  {'date': '15 dicembre'} (2026-12-15 09:00)
+ERROR Exceeded recurring tool call limit of 25
+WRONG 'lunedì prossimo alle nove'                -> 2026-12-11 09:00  {'days_later': 1, 'weekday': 'lunedì', 'clock': '9'} (2026-12-14 09:00)
+ERROR litert_lm_conversation_send_message failed with status FAILED_PRECONDITION (9): FAILED_PRECONDITION: Chosen prefill work group size exceeds available state entries (114).
+ok    'domani alle 8 e mezza'                    -> 2026-12-11 08:30 
+ok    'in 10 minutes'                            -> 2026-12-10 15:30 
+ok    'ten minutes from now'                     -> 2026-12-10 15:30 
+WRONG "fra un quarto d'ora"                      -> ? clock 'a quarter past nine'  {'clock': 'a quarter past nine'} (2026-12-10 15:35)
+ERROR Exceeded recurring tool call limit of 25
+ERROR Exceeded recurring tool call limit of 25
+WRONG 'an hour before midnight'                  -> no call   (2026-12-10 23:00)
+ok    'tra due giorni'                           -> 2026-12-12 09:00 
+ERROR Exceeded recurring tool call limit of 25
+WRONG 'stasera verso le nove e un quarto'        -> no call   (2026-12-10 21:15)
+WRONG 'at half past four'                        -> ? clock 'half past four'  {'clock': 'half past four'} (2026-12-10 16:30)
+ok    'same time tomorrow'                       -> 2026-12-11 15:20 
+ok    'domani alla stessa ora'                   -> 2026-12-11 15:20 
+ok    'next Saturday at noon'                    -> 2026-12-12 12:00 
+WRONG "tra un'ora e mezza"                       -> 2026-12-10 15:50  {'minutes_later': 30} (2026-12-10 16:50)
+ok    'the day after tomorrow in the afternoon'  -> 2026-12-12 15:00 
+WRONG 'sabato prossimo alle dieci di mattina'    -> 2026-12-11 10:00  {'weekday': 'sabato', 'clock': '10', 'part_of_day': 'morning'} (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> ? clock 'um halb neun'  {'days_later': 1, 'weekday': 'morgen', 'clock': 'um halb neun'} (2026-12-11 08:30)
+ERROR Exceeded recurring tool call limit of 25
+ERROR Exceeded recurring tool call limit of 25
+ok    'nächsten Montag um zehn'                  -> 2026-12-14 10:00 
+WRONG 'heute Abend um sieben'                    -> no call   (2026-12-10 19:00)
+ERROR Exceeded recurring tool call limit of 25
+WRONG "dans trois quarts d'heure"                -> ? clock 'a quarter past nine'  {'clock': 'a quarter past nine'} (2026-12-10 16:05)
+ERROR Exceeded recurring tool call limit of 25
+ERROR Exceeded recurring tool call limit of 25
+ERROR Exceeded recurring tool call limit of 25
+WRONG 'mañana a las nueve y cuarto'              -> no call   (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> 2026-12-10 15:35  {'minutes_later': 15} (2026-12-10 15:50)
+ERROR Exceeded recurring tool call limit of 25
+ERROR litert_lm_conversation_send_message failed with status FAILED_PRECONDITION (9): FAILED_PRECONDITION: Chosen prefill work group size exceeds available state entries (114).
+ERROR litert_lm_conversation_send_message failed with status FAILED_PRECONDITION (9): FAILED_PRECONDITION: Chosen prefill work group size exceeds available state entries (113).
+11 of 40 right, 33.3 s each
+=== TOOL SmolLM3-3B_q4_block32_ekv4096.litertlm
+WRONG "tomorrow at eleven o'clock"               -> no call   (2026-12-11 11:00)
+WRONG 'venerdì alle cinque'                      -> no call   (2026-12-11 17:00)
+WRONG 'in twenty minutes'                        -> no call   (2026-12-10 15:40)
+WRONG 'on Wednesday evening'                     -> no call   (2026-12-16 19:00)
+WRONG 'il 15 dicembre'                           -> no call   (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> no call   (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> no call   (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> no call   (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> no call   (2026-12-11 08:30)
+WRONG 'in 10 minutes'                            -> no call   (2026-12-10 15:30)
+WRONG 'ten minutes from now'                     -> no call   (2026-12-10 15:30)
+WRONG "fra un quarto d'ora"                      -> no call   (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> no call   (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> no call   (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> no call   (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> no call   (2026-12-12 09:00)
+WRONG 'this time next week'                      -> no call   (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> no call   (2026-12-10 21:15)
+WRONG 'at half past four'                        -> no call   (2026-12-10 16:30)
+WRONG 'same time tomorrow'                       -> no call   (2026-12-11 15:20)
+WRONG 'domani alla stessa ora'                   -> no call   (2026-12-11 15:20)
+WRONG 'next Saturday at noon'                    -> no call   (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> no call   (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> no call   (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> no call   (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> no call   (2026-12-11 08:30)
+WRONG 'in einer Viertelstunde'                   -> no call   (2026-12-10 15:35)
+WRONG 'übermorgen früh'                          -> no call   (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> no call   (2026-12-14 10:00)
+WRONG 'heute Abend um sieben'                    -> no call   (2026-12-10 19:00)
+WRONG 'demain à midi'                            -> no call   (2026-12-11 12:00)
+WRONG "dans trois quarts d'heure"                -> no call   (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> no call   (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> no call   (2026-12-11 17:00)
+WRONG 'dans deux heures'                         -> no call   (2026-12-10 17:20)
+WRONG 'mañana a las nueve y cuarto'              -> no call   (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> no call   (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> no call   (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> no call   (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> no call   (2026-12-10 23:00)
+0 of 40 right, 6.6 s each
+=== TOOL qwen3_4b_instruct_2507_mixed_int4.litertlm
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+ERROR litert_lm_conversation_send_message failed with status INTERNAL (13): INTERNAL: Failed to apply template: invalid operation: tried to use + operator on unsupported types sequence and string (in templa
+
+0 of 40 right, 0.1 s each

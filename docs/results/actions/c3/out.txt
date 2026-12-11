@@ -1,0 +1,10 @@
+    REMIND: in 10 minutes | turn off the oven
+    REMIND: in 10 minutes | call Anna back
+    REMIND: in 15 minutes | togliere la torta dal forno
+    REMIND: in 2 hours | take the medicine
+    REMIND: in 30 minutes | uscire
+    REMIND: midnight | lock the door
+    REMIND: two days later | innaffiare le piante
+    REMIND: this time next week | check the bill
+    REMIND: tonight 21:15 | chiamare la nonna
+    REMIND: half past four | pick up the kids

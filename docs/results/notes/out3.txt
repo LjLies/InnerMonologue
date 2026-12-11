@@ -1,0 +1,81 @@
+--- [0] list=False bullets=5 WRONG (5.2s)
+    TITLE: Marco apre laboratorio di ceramica
+    CATEGORY: Idee
+    TAGS: lavoro, ceramica, Marco, futuro
+    NOTE:
+    - Oggi ho parlato con Marco al bar.
+    - Mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari.
+    - Adesso vuole aprire un laboratorio di ceramica con sua sorella.
+    - Mi è sembrato contento, molto più tranquillo dell'ultima volta.
+    - Mi ha detto di passare a trovarlo quando aprono, forse a marzo.
+--- [1] list=False bullets=0 OK (4.8s)
+    TITLE: Sourdough Failure Reasons
+    CATEGORY: Home
+    TAGS: Baking, Sourdough, Kitchen, Tips
+    NOTE:
+    I was thinking about why the sourdough didn't rise this time.
+    I think it's because the kitchen was colder, like sixteen degrees instead of twenty.
+    The starter was maybe a bit old too.
+    I fed it two days before instead of the night before.
+    Next time I should probably feed it the night before and leave the dough near the radiator.
+--- [2] list=False bullets=0 OK (5.0s)
+    TITLE: Idea per racconto di guardiano del faro
+    CATEGORY: Idee
+    TAGS: scrittura, racconto, Sardegna, faro
+    NOTE:
+    Mi è venuta un'idea per il racconto.
+    Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste.
+    Le lettere arrivano ma il mittente è morto da trent'anni.
+    Alla fine si scopre che lo scrive lui stesso nel sonno.
+    Potrebbe essere ambientato in Sardegna, vicino a Capo Caccia.
+--- [3] list=False bullets=0 OK (3.9s)
+    TITLE: Landlord Meeting Update
+    CATEGORY: Home
+    TAGS: landlord, boiler, rent, repair
+    NOTE:
+    The meeting with the landlord went fine.
+    He said the boiler will be replaced next week, probably Wednesday.
+    The rent stays the same until June.
+    He was nice about the leak.
+    He said it wasn't our fault and he will pay for the ceiling repair too.
+--- [4] list=False bullets=0 OK (4.2s)
+    TITLE: Sentimenti e passeggiate mattutine
+    CATEGORY: Idee
+    TAGS: umore, passeggiate, sole, routine
+    NOTE:
+    Mi sento un po' giù in questi giorni. Forse è il buio, alle cinque è già notte, e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina quando c'è il sole, anche solo mezz'ora.
+--- [5] list=False bullets=0 OK (3.3s)
+    TITLE: Grandma's Wi-Fi Password
+    CATEGORY: Ideas
+    TAGS: Wi-Fi, Password, Memory, Date
+    NOTE:
+    Remember that the Wi-Fi password at Grandma's is the name of her first dog, Bobby, then the year she moved there, nineteen seventy-eight, all together, capital B.
+--- [6] list=True bullets=0 WRONG (3.3s)
+    TITLE: Shopping List for Groceries
+    CATEGORY: Spesa
+    TAGS: Grocery, Shopping, Food, Household
+    NOTE:
+    Devo comprare il latte, le uova, il pane integrale, e poi il pane normale, la carta igienica e il detersivo per i piatti.
+--- [7] list=True bullets=5 OK (3.6s)
+    TITLE: Books I Want to Read
+    CATEGORY: Ideas
+    TAGS: reading, books, recommendations, literature
+    NOTE:
+    I want to read the following books:
+    - The Remains of the Day by Ishiguro
+    - Piranesi
+    - The one by Susanna Clarke
+    - The new Le Guin collection
+    - Maybe Middlemarch, but that one is long.
+--- [8] list=True bullets=0 WRONG (3.8s)
+    TITLE: Montaggio Mensola Passo Passo
+    CATEGORY: Casa
+    TAGS: Istruzioni, Montaggio, Fai da te, DIY
+    NOTE:
+    Per montare la mensola, prima fai i buchi col trapano puntando da sei. Poi metti i tasselli. Poi avviti le staffe e alla fine appoggia la mensola e la fissi con le viti piccole da sotto.
+--- [9] list=False bullets=0 OK (4.4s)
+    TITLE: Session Handoff Reminder
+    CATEGORY: Ideas
+    TAGS: session, memory, Claude, hold off
+    NOTE:
+    Try to remember what was the session handoff. I was thinking I do from Claude where there was something in an older session. That was compacted but is still there in the text. I want a new session to do after it learns about it. It was something I held off for a while as the session was doing other stuff.
