@@ -208,3 +208,8 @@ Follow-ups with LjL (same day):
 - 7: which 30 are sent: the first 30 of `store.openItems()` (order to check). A further model
   call to tell whether a note reports something done would cost time: to measure.
 - Later (not now): **sorting the notes list**, with a sort button next to the settings cogwheel.
+- **Before changing what the time request reads:** build a larger battery of realistic whole
+  notes (not one template sentence) and score every way on it: the first request's "when" only,
+  the note only, both, and the first request giving the JSON fields itself (one pass, untested).
+  The evidence so far is thin and mixed (bare phrases 35/40; template notes 36 vs 32; LjL's three
+  "tre quarti" notes 0/3 vs 3/3), so no switch on it alone.
