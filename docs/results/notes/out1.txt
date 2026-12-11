@@ -1,0 +1,132 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x334f1960, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=976, num_signatures=4
+INFO: [magic_number_utils.cc:110]   signature=decode, subgraph_index=0, num_tensors=2703, num_inputs=35, num_outputs=32, num_ops=2068
+INFO: [magic_number_utils.cc:110]   signature=prefill_1024, subgraph_index=1, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+INFO: [magic_number_utils.cc:110]   signature=prefill_128, subgraph_index=2, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+INFO: [magic_number_utils.cc:110]   signature=verify, subgraph_index=3, num_tensors=2887, num_inputs=35, num_outputs=32, num_ops=2243
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [magic_number_utils.cc:552] 439 tensors of signature decode have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:552] 271 tensors of signature prefill_1024 have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:552] 270 tensors of signature prefill_128 have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:552] 444 tensors of signature verify have been updated for magic number  32003 to target number 4096
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:110]   signature=embedder, subgraph_index=0, num_tensors=16, num_inputs=1, num_outputs=1, num_ops=8
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:110]   signature=eoi, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2541] Tracked constant output tensor eoi_embedding with locked address
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:110]   signature=eoa, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2541] Tracked constant output tensor eoa_embedding with locked address
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:110]   signature=per_layer_embedder, subgraph_index=0, num_tensors=83, num_inputs=1, num_outputs=1, num_ops=42
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x38c6abd0, name=GPU WebGPU
+INFO: [gpu_registry.cc:121] Statically linked GPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x3789fea0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+--- [0] list=False bullets=5 WRONG (5.3s)
+    TITLE: Marco's New Ceramic Workshop Plan
+    CATEGORY: Ideas
+    TAGS: work, ceramics, plans, friend
+    NOTE:
+    - Oggi ho parlato con Marco al bar.
+    - Mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari.
+    - Adesso vuole aprire un laboratorio di ceramica con sua sorella.
+    - Mi è sembrato contento, molto più tranquillo dell'ultima volta.
+    - Mi ha detto di passare a trovarlo quando aprono, forse a marzo.
+--- [1] list=False bullets=3 WRONG (4.4s)
+    TITLE: Sourdough Failure Reasons and Fixes
+    CATEGORY: Ideas
+    TAGS: Baking, Sourdough, Kitchen Tips, Troubleshooting
+    NOTE:
+    - The sourdough didn't rise because the kitchen was colder, around sixteen degrees instead of twenty.
+    - The starter might have been a bit old because it was fed two days before instead of the night before.
+    - Next time, the speaker should feed the starter the night before and leave the dough near the radiator.
+--- [2] list=False bullets=0 OK (4.8s)
+    TITLE: Idea per Racconto Faro Sardegna
+    CATEGORY: Ideas
+    TAGS: scrittura, racconto, faro, Sardegna
+    NOTE:
+    Mi è venuta un'idea per il racconto.
+    Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste.
+    Le lettere arrivano, ma il mittente è morto da trent'anni.
+    Alla fine si scopre che scrive lui stesso nel sonno.
+    Potrebbe essere ambientato in Sardegna, vicino a Capo Caccia.
+--- [3] list=False bullets=4 WRONG (4.1s)
+    TITLE: Landlord Meeting Update
+    CATEGORY: Home
+    TAGS: landlord, boiler, rent, repair
+    NOTE: - Today's meeting with the landlord went fine.
+    - He said the boiler will be replaced next week, probably Wednesday.
+    - The rent stays the same until June.
+    - He was nice about the leak, saying it wasn't our fault and he will pay for the ceiling repair too.
+--- [4] list=False bullets=0 OK (4.0s)
+    TITLE: Feeling Down and Need for Walks
+    CATEGORY: Ideas
+    TAGS: mood, health, routine, sunlight
+    NOTE:
+    Mi sento un po' giù in questi giorni. Forse è il buio, perché alle cinque è già notte e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina quando c'è il sole, anche solo mezz'ora.
+--- [5] list=False bullets=0 OK (3.7s)
+    TITLE: Grandma's Wi-Fi Password Details
+    CATEGORY: Home
+    TAGS: Wi-Fi, Password, Memory, Date
+    NOTE:
+    Remember that the Wi-Fi password at Grandma's is the name of her first dog, Bobby, combined with the year she moved there, nineteen seventy-eight, all together, capital B.
+--- [6] list=True bullets=5 OK (3.4s)
+    TITLE: Shopping List for Groceries
+    CATEGORY: Shopping
+    TAGS: groceries, shopping list, household items
+    NOTE:
+    - I need to buy milk.
+    - I need to buy eggs.
+    - I need to buy whole wheat bread, not regular bread.
+    - I need to buy toilet paper.
+    - I need to buy dish soap.
+--- [7] list=True bullets=6 OK (3.6s)
+    TITLE: Books I Want to Read
+    CATEGORY: Ideas
+    TAGS: reading, books, recommendations, literature
+    NOTE:
+    - Books I want to read:
+        - The Remains of the Day by Ishiguro
+        - Piranesi
+        - The one by Susanna Clarke
+        - The new Le Guin collection
+        - Middlemarch, but that one is long.
+--- [8] list=True bullets=4 OK (4.0s)
+    TITLE: Mensola installation steps
+    CATEGORY: Home
+    TAGS: DIY, Furniture, Instructions, Woodworking
+    NOTE:
+    - To install the shelf, first make the holes with the drill, using a size six bit.
+    - Then, put in the anchors.
+    - Next, screw in the brackets.
+    - Finally, place the shelf and secure it with the small screws from underneath.
+--- [9] list=False bullets=0 OK (4.5s)
+    TITLE: Session Handoff Reminder
+    CATEGORY: Ideas
+    TAGS: session, claude, memory, hold off
+    NOTE:
+    Try to remember what was the session handoff. I was thinking I do from Claude where there was something in an older session. It was compacted but is still there in the text. I want a new session to do after it learns about it. It was something I held off for a while as the session was doing other stuff.
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x334f1960, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x3789fea0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x38c6abd0, name=GPU WebGPU

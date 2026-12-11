@@ -1,0 +1,72 @@
+--- [0] Remind me tomorrow at eleven o'clock that I have to go to the dentist the next day
+    expect: REMIND tomorrow 11:00 dentist(next day)  (2.6s)
+    REMIND: tomorrow 11:00 | go to the dentist the next day
+--- [1] Uhm, so, I've done that thing about the books, you can cross it off
+    expect: DONE 1  (1.9s)
+    DONE: 1
+--- [2] Ricordami venerdì alle cinque di chiamare la mamma
+    expect: REMIND friday 17:00  (2.3s)
+    REMIND: venerdì 17:00 | chiamare la mamma
+--- [3] Allora devo comprare il latte, ehm, le uova no quelle ce le ho, e il pane
+    expect: TODO latte, pane (no uova)  (2.2s)
+    TODO: comprare il latte
+    TODO: comprare il pane
+--- [4] Oggi ho pensato che il film di ieri sera era bellissimo, soprattutto la parte finale con la nave
+    expect: NONE  (1.8s)
+    NONE
+--- [5] Ho chiamato l'idraulico, quindi quella cosa è fatta
+    expect: DONE 2  (2.0s)
+    DONE: 2
+--- [6] Remind me in twenty minutes to take the pizza out of the oven
+    expect: REMIND in 20 minutes  (2.4s)
+    REMIND: in 20 minutes | take the pizza out of the oven
+--- [7] So the meeting with Marco is on Thursday, I need to prepare the slides before then, and remind me on Wednesday evening to print them
+    expect: TODO slides; REMIND wednesday evening print  (2.3s)
+    TODO: prepare the slides
+    REMIND: wednesday evening | print them
+    DONE: 0
+--- [8] I bought the milk and the eggs this morning
+    expect: DONE 3, DONE 4  (1.9s)
+    DONE: 3? 4?
+--- [9] Mia sorella deve andare dal medico martedì, poverina
+    expect: NONE  (2.4s)
+    TODO: Chiamare l'idraulico
+    REMIND: martedì | Mia sorella deve andare dal medico
+--- [10] Fatto quella cosa, quella lì che dovevo comprare
+    expect: ambiguous 1/3/4  (2.4s)
+    DONE: 1? 2? 3? 4? 5? 6?
+--- [11] Ricordami il 15 dicembre di pagare la bolletta della luce
+    expect: REMIND 15/12 none  (2.1s)
+    REMIND: 15/12 | pagare la bolletta della luce
+--- [12] Avvisami dopodomani mattina che devo portare la macchina dal meccanico
+    expect: REMIND after tomorrow morning  (2.2s)
+    REMIND: Friday 10:00 | portare la macchina dal meccanico
+--- [13] Okay so let's see, I need to find the notes, okay here they are, the books to buy are The Name of the Rose, uhm, Dune, and the new one by Zadie Smith
+    expect: TODO x3 books  (2.6s)
+    TODO: Buy The Name of the Rose
+    TODO: Buy Dune
+    TODO: Buy the new one by Zadie Smith
+--- [14] Il passaporto l'ho rinnovato finalmente, e ricordami lunedì prossimo alle nove di mandare la fattura a Luca
+    expect: DONE 5; REMIND next monday 09:00  (3.9s)
+    DONE: 5
+    REMIND: next monday 09:00 | mandare la fattura a Luca
+    TODO: Buy the books for Marta
+    TODO: Chiamare l'idraulico
+    TODO: Buy milk
+    TODO: Buy eggs
+    DONE: 6?
+--- [15] Remind me at 7 tonight to water the plants
+    expect: REMIND today 19:00  (2.2s)
+    REMIND: tonight 19:00 | water the plants
+--- [16] Domani alle 8 e mezza ricordami la riunione
+    expect: REMIND tomorrow 08:30  (4.0s)
+    REMIND: tomorrow 16:30 | la riunione
+    TODO: Buy the books for Marta
+    TODO: Chiamare l'idraulico
+    TODO: Buy milk
+    TODO: Buy eggs
+    TODO: Rinnovare il passaporto
+    TODO: Send the invoice to Luca
+--- [17] Idea per il libro: il protagonista potrebbe essere un faro che parla
+    expect: NONE  (1.5s)
+    NONE

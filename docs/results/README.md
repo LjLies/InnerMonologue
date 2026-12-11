@@ -1,0 +1,44 @@
+# Raw test results (2026-12-11)
+
+The prompts, scripts and model outputs behind docs/research.md §2, §6 and §7, kept because the
+cloud machine they ran on doesn't last. All runs: LiteRT-LM 0.20.1 Python package, x86 CPU,
+greedy decoding (top-k 1, temperature 0), so they repeat. The maintained versions of the tests
+are in `tools/` (`action_test.py`, `note_test.py`, `time_test.py`, `ask_test.py`); the scripts
+here are the scratch versions the experiments used.
+
+## time/ — working out reminder times (research.md §6)
+
+40 phrases in English, Italian, German, French, Spanish; "now" is Thursday 2026-12-10 15:20.
+Cases and the calculator's code: `tools/time_test.py`.
+
+- `plain-and-calendar.log`: each model asked for YYYY-MM-DD HH:MM itself, without and with
+  a calendar of the coming days (Qwen3 1.7B, Qwen2.5 1.5B, SmolLM3 3B, Ministral 3 3B, Qwen3 4B
+  Instruct 2507 [its own chat template fails], Phi-4-mini).
+- `tool.log`: the calculator tool (`--tool`) for every model; 0 means the model's chat template
+  has no tools. `gemma-4-E2B-tool-v3.log`: Gemma 4 E2B with the final field descriptions (28/40).
+- `gemma-4-E4B.log`: Gemma 4 E4B, alone / calendar / tool (33, 36, 38 of 40).
+- `qwen3-4b-chatml.log`: Qwen3 4B Instruct with `tools/chatml.jinja`.
+- `json.log`: the same fields asked for as a JSON answer (`--json`), for models without tools.
+- `run.py`, `forced.py`, `sanity.py`: earlier tool experiments (`when_is`, `remind_at` with
+  minutes only); `sess.py`, `sess2.py`, `two.py`: prefix caching (Session prefill + clone: same
+  answers 18/18, 0.86 s instead of 2.10 s).
+
+## actions/ — the to-do and reminder prompt (research.md §6)
+
+`p1.txt`…`p16.txt`: the prompt's versions in order (p6 was the first adopted; p12 is the one in
+0.1.0-alpha1 plus the "?" line of p16). `out-*.txt`: what Gemma 4 E2B answered with each.
+`cases.py`: 18 notes with 6 open to-dos; `cases2.py` / `c2/`: LjL's real notes ("same time
+tomorrow"); `c3/`: other ways of saying a time. Notable: p7 (tidy wording) and p13-p15 (copy the
+time as said) broke the book list; p9-p11 gave the model the date or time; p16 adds "?" for
+unsure (never used by the model).
+
+## notes/ — the tidy prompt: bullets and language (research.md §2)
+
+`s0.txt` (the old prompt) … `s7.txt`: bullet-rule wordings; `s6.txt` was adopted (8 of 10).
+`out*.txt`: the answers. `lang-base.txt`, `lang-named.txt`, `lang-it.txt`: Italian notes with
+English categories, told "same language" / told the language / with the prompt in Italian
+(`s6it.txt`).
+
+## ask/ — asking notes questions (research.md §7)
+
+The answer prompt's drafts and the script.

@@ -1,0 +1,70 @@
+--- [0] Remind me tomorrow at eleven o'clock that I have to go to the dentist the next day
+    REMIND: tomorrow 11:00 | go to the dentist
+--- [1] Uhm, so, I've done that thing about the books, you can cross it off
+    DONE: 1
+--- [2] Ricordami venerdì alle cinque di chiamare la mamma
+    REMIND: venerdì 17:00 | chiamare la mamma
+--- [3] Allora devo comprare il latte, ehm, le uova no quelle ce le ho, e il pane
+    TODO: comprare il latte
+    TODO: comprare il pane
+--- [4] Oggi ho pensato che il film di ieri sera era bellissimo, soprattutto la parte finale con la nave
+    NONE
+--- [5] Ho chiamato l'idraulico, quindi quella cosa è fatta
+    DONE: 2
+--- [6] Remind me in twenty minutes to take the pizza out of the oven
+    REMIND: in 20 minutes | take the pizza out of the oven
+--- [7] So the meeting with Marco is on Thursday, I need to prepare the slides before then, and remind me on Wednesday evening to print them
+    TODO: prepare the slides before Thursday
+    REMIND: wednesday evening | print them
+--- [8] I bought the milk and the eggs this morning
+    DONE: 3? 4?
+--- [9] Mia sorella deve andare dal medico martedì, poverina
+    TODO: Chiamare l'idraulico
+    REMIND: martedì | Mia sorella deve andare dal medico
+--- [10] Fatto quella cosa, quella lì che dovevo comprare
+    DONE: 1? 2? 3? 4? 5? 6?
+--- [11] Ricordami il 15 dicembre di pagare la bolletta della luce
+    REMIND: 15/12 | pagare la bolletta della luce
+--- [12] Avvisami dopodomani mattina che devo portare la macchina dal meccanico
+    REMIND: the day after tomorrow morning | portare la macchina dal meccanico
+--- [13] Okay so let's see, I need to find the notes, okay here they are, the books to buy are The Name of the Rose, uhm, Dune, and the new one by Zadie Smith
+    TODO: Buy The Name of the Rose
+    TODO: Buy Dune
+    TODO: Buy the new one by Zadie Smith
+--- [14] Il passaporto l'ho rinnovato finalmente, e ricordami lunedì prossimo alle nove di mandare la fattura a Luca
+    DONE: 5
+    REMIND: lunedì prossimo 09:00 | mandare la fattura a Luca
+--- [15] Remind me at 7 tonight to water the plants
+    REMIND: tonight 19:00 | water the plants
+--- [16] Domani alle 8 e mezza ricordami la riunione
+    REMIND: tomorrow 08:30 | la riunione
+--- [17] Idea per il libro: il protagonista potrebbe essere un faro che parla
+    NONE
+--- [0] remind me in 10 minutes to turn off the oven
+    REMIND: in 10 minutes | turn off the oven
+--- [1] ten minutes from now remind me to call Anna back
+    REMIND: in 10 minutes | call Anna back
+--- [2] ricordami fra un quarto d'ora di togliere la torta dal forno
+    REMIND: in 15 minutes | togliere la torta dal forno
+--- [3] remind me in a couple of hours to take the medicine
+    REMIND: in a couple of hours | take the medicine
+--- [4] avvisami tra tre quarti d'ora che devo uscire
+    REMIND: in 30 minutes | uscire
+--- [5] remind me an hour before midnight to lock the door
+    REMIND: midnight | lock the door
+--- [6] ricordami tra due giorni di innaffiare le piante
+    REMIND: in 2 days | innaffiare le piante
+--- [7] remind me this time next week to check the bill
+    REMIND: this time next week | check the bill
+--- [8] ricordami stasera verso le nove e un quarto di chiamare la nonna
+    REMIND: tonight 21:15 | chiamare la nonna
+--- [9] remind me at half past four to pick up the kids
+    REMIND: half past four | pick up the kids
+--- [0] Try to remember what was The session hand off I was thinking I do from Claude where there was something in an older session. That was compacted but is still there in the text that I want a new session to do after it learns about it. And it was something I held off. For a while as the session was doing other stuff.
+    TODO: do something from Claude where there was something in an older session that I want a new session to do after it learns about it
+--- [1] Remember to check again this thing same time tomorrow
+    REMIND: tomorrow | check again this thing
+--- [2] Ricordarsi di richiamare Paolo domani alla stessa ora
+    REMIND: tomorrow | richiamare Paolo alla stessa ora
+--- [3] devo ricordarmi di Comprare le Batterie per il telecomando
+    TODO: Comprare le Batterie per il telecomando

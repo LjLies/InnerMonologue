@@ -1,0 +1,65 @@
+--- [0] list=False bullets=0 OK (4.9s)
+    TITLE: Marco's New Ceramic Business Plan
+    CATEGORY: Idee
+    TAGS: lavoro, ceramica, Marco, futuro
+    NOTE:
+    Allora niente, oggi ho parlato con Marco al bar e mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari. Adesso vuole aprire un laboratorio di ceramica con sua sorella. Mi è sembrato contento, cioè molto più tranquillo dell'ultima volta. Mi ha detto di passare a trovarlo quando aprono, forse a marzo.
+--- [1] list=False bullets=0 OK (4.6s)
+    TITLE: Sourdough Failure Reasons
+    CATEGORY: Home
+    TAGS: baking, sourdough, kitchen, tips
+    NOTE:
+    I was thinking about why the sourdough didn't rise this time. I think it's because the kitchen was colder, like sixteen degrees instead of twenty. Also, the starter might have been a bit old because I fed it two days before instead of the night before. Next time, I should probably feed it the night before and leave the dough near the radiator.
+--- [2] list=False bullets=0 OK (4.4s)
+    TITLE: Idea per racconto
+    CATEGORY: Idee
+    TAGS: scrittura, racconto, faro, Sardegna
+    NOTE:
+    Mi è venuta un'idea per il racconto. Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste. Cioè, le lettere arrivano ma il mittente è morto da trent'anni, e alla fine si scopre che le scrive lui stesso nel sonno. Potrebbe essere ambientato in Sardegna, vicino a Capo Caccia.
+--- [3] list=False bullets=0 OK (3.9s)
+    TITLE: Landlord Meeting Update
+    CATEGORY: Home
+    TAGS: landlord, boiler, rent, repair
+    NOTE:
+    The meeting with the landlord went fine. He said the boiler will be replaced next week, probably Wednesday. The rent stays the same until June. He was nice about the leak, saying it wasn't our fault and he will pay for the ceiling repair too.
+--- [4] list=False bullets=0 OK (3.9s)
+    TITLE: Feeling down and need for walks
+    CATEGORY: Idee
+    TAGS: mood, health, walking, sunlight
+    NOTE:
+    Mi sento un po' giù in questi giorni, forse è il buio. Alle cinque è già notte e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina quando c'è il sole, anche solo mezz'ora.
+--- [5] list=False bullets=0 OK (3.5s)
+    TITLE: Grandma's Wi-Fi Password Info
+    CATEGORY: Home
+    TAGS: Wi-Fi, Password, Memory
+    NOTE:
+    Remember that the Wi-Fi password at Grandma's is the name of her first dog, Bobby, then the year she moved there, nineteen seventy-eight, all together, capital B.
+--- [6] list=True bullets=0 WRONG (2.9s)
+    TITLE: Shopping List for Groceries
+    CATEGORY: Spesa
+    TAGS: Grocery, Shopping, Food, Household
+    NOTE:
+    Devo comprare il latte, le uova, il pane normale, la carta igienica e il detersivo per i piatti.
+--- [7] list=True bullets=5 OK (3.9s)
+    TITLE: Books I Want to Read
+    CATEGORY: Ideas
+    TAGS: reading, books, recommendations, literature
+    NOTE:
+    I want to read the following books:
+    - The Remains of the Day by Ishiguro
+    - Piranesi
+    - The one by Susanna Clarke
+    - The new Le Guin collection
+    - Maybe Middlemarch, but that one is long.
+--- [8] list=True bullets=0 WRONG (4.1s)
+    TITLE: Montaggio mensola passo passo
+    CATEGORY: Casa
+    TAGS: montaggio, istruzioni, bricolage, mensola
+    NOTE:
+    Per montare la mensola, prima fai i buchi col trapano puntando da sei. Poi metti i tasselli, poi avviti le staffe e alla fine appoggia la mensola e la fissi con le viti piccole da sotto.
+--- [9] list=False bullets=0 OK (4.5s)
+    TITLE: Session Handoff Reminder
+    CATEGORY: Ideas
+    TAGS: session, memory, Claude, hold off
+    NOTE:
+    Try to remember what was the session handoff. I was thinking I do from Claude where there was something in an older session. That was compacted but is still there in the text. I want a new session to do after it learns about it. It was something I held off for a while as the session was doing other stuff.

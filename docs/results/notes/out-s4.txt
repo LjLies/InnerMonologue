@@ -1,0 +1,86 @@
+--- [0] list=False bullets=5 WRONG (5.2s)
+    TITLE: Marco's New Ceramic Business Plan
+    CATEGORY: Idee
+    TAGS: lavoro, ceramica, Marco, futuro
+    NOTE:
+    - Oggi ho parlato con Marco al bar.
+    - Mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari.
+    - Adesso vuole aprire un laboratorio di ceramica con sua sorella.
+    - Mi è sembrato contento, molto più tranquillo dell'ultima volta.
+    - Mi ha detto di passare a trovarlo quando aprono, forse a marzo.
+--- [1] list=False bullets=4 WRONG (5.1s)
+    TITLE: Sourdough Failure Reasons and Fixes
+    CATEGORY: Ideas
+    TAGS: Baking, Sourdough, Kitchen, Tips
+    NOTE:
+    - I was thinking about why the sourdough didn't rise this time.
+    - I think it's because the kitchen was colder, like sixteen degrees instead of twenty.
+    - The starter might have been a bit old too; I fed it two days before instead of the night before.
+    - Next time, I should probably feed it the night before and leave the dough near the radiator.
+--- [2] list=False bullets=5 WRONG (5.1s)
+    TITLE: Idea per racconto guardiano del faro
+    CATEGORY: Idee
+    TAGS: scrittura, racconto, Sardegna, faro
+    NOTE:
+    - Ho avuto un'idea per il racconto.
+    - Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste.
+    - Le lettere arrivano ma il mittente è morto da trent'anni.
+    - Alla fine si scopre che scrive lui stesso nel sonno.
+    - Potrebbe essere ambientato in Sardegna, vicino a Capo Caccia.
+--- [3] list=False bullets=4 WRONG (4.2s)
+    TITLE: Landlord Meeting Update
+    CATEGORY: Home
+    TAGS: landlord, boiler, rent, repair
+    NOTE: - Today's meeting with the landlord went fine.
+    - He said the boiler will be replaced next week, probably Wednesday.
+    - The rent stays the same until June.
+    - He was nice about the leak, saying it wasn't our fault and he will pay for the ceiling repair too.
+--- [4] list=False bullets=3 WRONG (4.3s)
+    TITLE: Sentimenti e passeggiate mattutine
+    CATEGORY: Idee
+    TAGS: umore, passeggiate, sole, routine
+    NOTE:
+    - Mi sento un po' giù in questi giorni.
+    - Forse è il buio, perché alle cinque è già notte e non esco quasi mai.
+    - Dovrei fare più passeggiate la mattina quando c'è il sole, anche solo mezz'ora.
+--- [5] list=False bullets=3 WRONG (3.8s)
+    TITLE: Grandma's Wi-Fi Password
+    CATEGORY: Ideas
+    TAGS: Wi-Fi, Password, Memory, Detail
+    NOTE: - The Wi-Fi password at Grandma's is the name of her first dog, Bobby.
+    - It is also the year she moved there, nineteen seventy-eight.
+    - The password is all together, capital B.
+--- [6] list=True bullets=5 OK (3.6s)
+    TITLE: Shopping List for Groceries
+    CATEGORY: Spesa
+    TAGS: Grocery, Shopping, Food, Household
+    NOTE: - I need to buy milk.
+    - I need to buy eggs.
+    - I need to buy whole wheat bread, not regular bread.
+    - I need to buy toilet paper.
+    - I need to buy dish soap.
+--- [7] list=True bullets=6 OK (3.8s)
+    TITLE: Books I Want to Read
+    CATEGORY: Ideas
+    TAGS: reading, books, recommendations, literature
+    NOTE: - Books I want to read:
+        - The Remains of the Day by Ishiguro
+        - Piranesi
+        - The one by Susanna Clarke
+        - The new Le Guin collection
+        - Maybe Middlemarch, but that one is long.
+--- [8] list=True bullets=4 OK (4.3s)
+    TITLE: Montaggio mensola
+    CATEGORY: Casa
+    TAGS: montaggio, istruzioni, bricolage, manuale
+    NOTE:
+    - Per montare la mensola, prima fai i buchi col trapano puntando da sei.
+    - Poi metti i tasselli.
+    - Poi avviti le staffe.
+    - Alla fine appoggia la mensola e fissala con le viti piccole da sotto.
+--- [9] list=False bullets=0 OK (4.5s)
+    TITLE: Session Handoff Reminder
+    CATEGORY: Ideas
+    TAGS: memory, session, Claude, text
+    NOTE:
+    Try to remember what was the session handoff. I was thinking I do from Claude where there was something in an older session. That was compacted but is still there in the text that I want a new session to do after it learns about it. It was something I held off for a while as the session was doing other stuff.
