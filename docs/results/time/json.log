@@ -209,3 +209,132 @@ ok    'el sábado a las diez'                     -> 2026-12-12 10:00
 WRONG 'esta noche a las once'                    -> 2026-12-14 23:00  {'weekday': 'monday', 'clock': '11', 'part_of_day': 'evening'} (2026-12-10 23:00)
 18 of 40 right, 2.7 s each
 === JSON Qwen3_1.7B.litertlm
+ok    "tomorrow at eleven o'clock"               -> 2026-12-11 11:00 
+ok    'venerdì alle cinque'                      -> 2026-12-11 17:00 
+ok    'in twenty minutes'                        -> 2026-12-10 15:40 
+ok    'on Wednesday evening'                     -> 2026-12-16 19:00 
+WRONG 'il 15 dicembre'                           -> 2026-12-11 09:00  {'date': '15/MM'} (2026-12-15 09:00)
+WRONG 'dopodomani mattina'                       -> 2026-12-14 00:00  {'days_later': 1, 'weekday': 'monday', 'clock': '0', 'part_of_day': 'morning'} (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> 2026-12-14 15:20  {'weekday': 'monday', 'date': '01/01', 'clock': '9', 'part_of_day': 'night', 'same_time': True} (2026-12-14 09:00)
+ok    'at 7 tonight'                             -> 2026-12-10 19:00 
+WRONG 'domani alle 8 e mezza'                    -> 2026-12-11 20:30  {'days_later': 1, 'clock': '8:30', 'part_of_day': 'evening'} (2026-12-11 08:30)
+ok    'in 10 minutes'                            -> 2026-12-10 15:30 
+ok    'ten minutes from now'                     -> 2026-12-10 15:30 
+WRONG "fra un quarto d'ora"                      -> 2026-12-11 15:20  {'weekday': '', 'date': '', 'clock': '0', 'part_of_day': '', 'same_time': True} (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> not JSON: {"minutes_later": 0, "hours_later": 1, "days_later": 0, "wee (2026-12-10 17:20)
+ok    "tra tre quarti d'ora"                     -> 2026-12-10 16:05 
+WRONG 'an hour before midnight'                  -> not JSON: {"minutes_later": 0, "hours_later": 0, "days_later": 0, "wee (2026-12-10 23:00)
+ok    'tra due giorni'                           -> 2026-12-12 09:00 
+WRONG 'this time next week'                      -> 2026-12-14 15:20  {'weekday': 'next monday', 'days_later': 1, 'same_time': True} (2026-12-17 15:20)
+ok    'stasera verso le nove e un quarto'        -> 2026-12-10 21:15 
+ok    'at half past four'                        -> 2026-12-10 16:30 
+ok    'same time tomorrow'                       -> 2026-12-11 15:20 
+ok    'domani alla stessa ora'                   -> 2026-12-11 15:20 
+ok    'next Saturday at noon'                    -> 2026-12-12 12:00 
+WRONG "tra un'ora e mezza"                       -> not JSON: {"minutes_later": 30, "weekday": "next hour", "date": "DD/MM (2026-12-10 16:50)
+ok    'the day after tomorrow in the afternoon'  -> 2026-12-12 15:00 
+ok    'sabato prossimo alle dieci di mattina'    -> 2026-12-12 10:00 
+WRONG 'morgen um halb neun'                      -> 2026-12-14 21:30  {'weekday': 'monday', 'clock': '9:30', 'part_of_day': 'evening'} (2026-12-11 08:30)
+ok    'in einer Viertelstunde'                   -> 2026-12-10 15:35 
+WRONG 'übermorgen früh'                          -> 2026-12-14 09:00  {'days_later': 1, 'weekday': 'next monday'} (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> 2026-12-14 22:00  {'weekday': 'monday', 'clock': '10', 'part_of_day': 'evening'} (2026-12-14 10:00)
+WRONG 'heute Abend um sieben'                    -> 2026-12-13 19:00  {'weekday': 'sunday', 'clock': '7', 'part_of_day': 'evening'} (2026-12-10 19:00)
+ok    'demain à midi'                            -> 2026-12-11 12:00 
+WRONG "dans trois quarts d'heure"                -> not JSON: {"minutes_later": 15, "weekday": "Wednesday", "date": "03/05 (2026-12-10 16:05)
+WRONG 'après-demain matin'                       -> not JSON: {"days_later": 2, "weekday": "samedi", "date": "28/08", "clo (2026-12-12 09:00)
+ok    'vendredi à 17h'                           -> 2026-12-11 17:00 
+ok    'dans deux heures'                         -> 2026-12-10 17:20 
+WRONG 'mañana a las nueve y cuarto'              -> 2026-12-14 15:20  {'days_later': 1, 'weekday': 'next monday', 'clock': '9:15', 'part_of_day': 'evening', 'same_time': True} (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> 2026-12-10 15:35  {'minutes_later': 15} (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> 2026-12-14 15:20  {'weekday': 'next monday', 'date': '30/12', 'clock': '15', 'part_of_day': 'afternoon', 'same_time': True} (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> 2026-12-12 22:00  {'weekday': 'saturday', 'clock': '10', 'part_of_day': 'evening'} (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> 2026-12-31 21:00  {'weekday': 'night', 'date': '31/12', 'clock': '21', 'part_of_day': 'night'} (2026-12-10 23:00)
+20 of 40 right, 3.9 s each
+=== JSON SmolLM3-3B_q4_block32_ekv4096.litertlm
+WRONG "tomorrow at eleven o'clock"               -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-11 11:00)
+ok    'venerdì alle cinque'                      -> 2026-12-11 17:00 
+ok    'in twenty minutes'                        -> 2026-12-10 15:40 
+ok    'on Wednesday evening'                     -> 2026-12-16 19:00 
+ok    'il 15 dicembre'                           -> 2026-12-15 09:00 
+WRONG 'dopodomani mattina'                       -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-12 09:00)
+WRONG 'lunedì prossimo alle nove'                -> not JSON:  (2026-12-14 09:00)
+WRONG 'at 7 tonight'                             -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-10 19:00)
+WRONG 'domani alle 8 e mezza'                    -> not JSON:  (2026-12-11 08:30)
+ok    'in 10 minutes'                            -> 2026-12-10 15:30 
+ok    'ten minutes from now'                     -> 2026-12-10 15:30 
+WRONG "fra un quarto d'ora"                      -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-10 15:35)
+WRONG 'in a couple of hours'                     -> not JSON: {"bfd": 0, "bfd": 0, "bfd": 0, "bfd": 0, "bfd": 0, "bfd": 0, (2026-12-10 17:20)
+WRONG "tra tre quarti d'ora"                     -> not JSON: {"bfd": "bfd", "bfd": {"bfd": {"bfd": {"bfd": {"bfd": {"bfd" (2026-12-10 16:05)
+WRONG 'an hour before midnight'                  -> not JSON: {"bfd": "bfd", "bfd": {"bfd": "bfd", "bfd": {"bfd": "bfd", " (2026-12-10 23:00)
+WRONG 'tra due giorni'                           -> not JSON: {"bfd": 2} 
+
+Wait, no, the correct JSON should be:
+
+{"bfd":  (2026-12-12 09:00)
+WRONG 'this time next week'                      -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-17 15:20)
+WRONG 'stasera verso le nove e un quarto'        -> not JSON: {"bfd": "bfd", "bfd": {"bfd": "bfd", "bfd": {"bfd": "bfd", " (2026-12-10 21:15)
+WRONG 'at half past four'                        -> not JSON: {"bfd": "bfd", "bfd": {"bfd": "bfd", "bfd": {"bfd": "bfd", " (2026-12-10 16:30)
+WRONG 'same time tomorrow'                       -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-11 15:20)
+WRONG 'domani alla stessa ora'                   -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-11 15:20)
+WRONG 'next Saturday at noon'                    -> not JSON:  (2026-12-12 12:00)
+WRONG "tra un'ora e mezza"                       -> not JSON: {"bfd": "bfd", "bfd": {"bfd": "bfd", "bfd": {"bfd": "bfd", " (2026-12-10 16:50)
+WRONG 'the day after tomorrow in the afternoon'  -> 2026-12-11 09:00  {'bfd': 2, 'bfd_part_of_day': 'afternoon'} (2026-12-12 15:00)
+WRONG 'sabato prossimo alle dieci di mattina'    -> not JSON: {"weekday": "saturday", "bfd": "bfd", "bfd": "bfd", "bfd": " (2026-12-12 10:00)
+WRONG 'morgen um halb neun'                      -> not JSON: {"bfd": "bfd", "bfd": {"bfd": "bfd", "bfd": {"bfd": "bfd", " (2026-12-11 08:30)
+ok    'in einer Viertelstunde'                   -> 2026-12-10 15:35 
+WRONG 'übermorgen früh'                          -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-12 09:00)
+WRONG 'nächsten Montag um zehn'                  -> not JSON: {"bfd": "bfd", "bfd": {"bfd": "bfd", "bfd": {"bfd": "bfd", " (2026-12-14 10:00)
+WRONG 'heute Abend um sieben'                    -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-10 19:00)
+WRONG 'demain à midi'                            -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-11 12:00)
+ok    "dans trois quarts d'heure"                -> 2026-12-10 16:05 
+WRONG 'après-demain matin'                       -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-12 09:00)
+WRONG 'vendredi à 17h'                           -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-11 17:00)
+ok    'dans deux heures'                         -> 2026-12-10 17:20 
+WRONG 'mañana a las nueve y cuarto'              -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-11 09:15)
+WRONG 'dentro de media hora'                     -> not JSON: {"bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bfd": "bfd", "bf (2026-12-10 15:50)
+WRONG 'pasado mañana por la tarde'               -> not JSON:  (2026-12-12 15:00)
+WRONG 'el sábado a las diez'                     -> not JSON: {"bfd": "bfd", "bfd": {"bfd": "bfd", "bfd": {"bfd": "bfd", " (2026-12-12 10:00)
+WRONG 'esta noche a las once'                    -> not JSON: {"bfd": "bfd", "bfd": {"bfd": "bfd", "bfd": {"bfd": "bfd", " (2026-12-10 23:00)
+9 of 40 right, 9.3 s each
+=== JSON qwen3_4b_instruct_2507_mixed_int4.litertlm
+ok    "tomorrow at eleven o'clock"               -> 2026-12-11 11:00 
+ok    'venerdì alle cinque'                      -> 2026-12-11 17:00 
+ok    'in twenty minutes'                        -> 2026-12-10 15:40 
+ok    'on Wednesday evening'                     -> 2026-12-16 19:00 
+ok    'il 15 dicembre'                           -> 2026-12-15 09:00 
+ok    'dopodomani mattina'                       -> 2026-12-12 09:00 
+ok    'lunedì prossimo alle nove'                -> 2026-12-14 09:00 
+ok    'at 7 tonight'                             -> 2026-12-10 19:00 
+ok    'domani alle 8 e mezza'                    -> 2026-12-11 08:30 
+ok    'in 10 minutes'                            -> 2026-12-10 15:30 
+ok    'ten minutes from now'                     -> 2026-12-10 15:30 
+ok    "fra un quarto d'ora"                      -> 2026-12-10 15:35 
+ok    'in a couple of hours'                     -> 2026-12-10 17:20 
+ok    "tra tre quarti d'ora"                     -> 2026-12-10 16:05 
+WRONG 'an hour before midnight'                  -> ? clock 'midnight'  {'part_of_day': 'night', 'clock': 'midnight', 'hours_later': 1} (2026-12-10 23:00)
+ok    'tra due giorni'                           -> 2026-12-12 09:00 
+ok    'this time next week'                      -> 2026-12-17 15:20 
+ok    'stasera verso le nove e un quarto'        -> 2026-12-10 21:15 
+ok    'at half past four'                        -> 2026-12-10 16:30 
+ok    'same time tomorrow'                       -> 2026-12-11 15:20 
+ok    'domani alla stessa ora'                   -> 2026-12-11 15:20 
+ok    'next Saturday at noon'                    -> 2026-12-12 12:00 
+ok    "tra un'ora e mezza"                       -> 2026-12-10 16:50 
+ok    'the day after tomorrow in the afternoon'  -> 2026-12-12 15:00 
+ok    'sabato prossimo alle dieci di mattina'    -> 2026-12-12 10:00 
+WRONG 'morgen um halb neun'                      -> 2026-12-14 09:30  {'weekday': 'monday', 'clock': '9:30'} (2026-12-11 08:30)
+ok    'in einer Viertelstunde'                   -> 2026-12-10 15:35 
+WRONG 'übermorgen früh'                          -> 2026-12-13 09:00  {'days_later': 3, 'part_of_day': 'morning'} (2026-12-12 09:00)
+ok    'nächsten Montag um zehn'                  -> 2026-12-14 10:00 
+ok    'heute Abend um sieben'                    -> 2026-12-10 19:00 
+ok    'demain à midi'                            -> 2026-12-11 12:00 
+ok    "dans trois quarts d'heure"                -> 2026-12-10 16:05 
+ok    'après-demain matin'                       -> 2026-12-12 09:00 
+ok    'vendredi à 17h'                           -> 2026-12-11 17:00 
+ok    'dans deux heures'                         -> 2026-12-10 17:20 
+ok    'mañana a las nueve y cuarto'              -> 2026-12-11 09:15 
+ok    'dentro de media hora'                     -> 2026-12-10 15:50 
+ok    'pasado mañana por la tarde'               -> 2026-12-12 15:00 
+ok    'el sábado a las diez'                     -> 2026-12-12 10:00 
+ok    'esta noche a las once'                    -> 2026-12-10 23:00 
+37 of 40 right, 8.2 s each
