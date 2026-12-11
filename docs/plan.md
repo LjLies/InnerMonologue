@@ -145,8 +145,9 @@ Build: medium for the approximate version.
   steps.
 - **Prompts in the note's language.** Naming the language ("Voice note, in Italian") left 1 of 5
   Italian test notes with an English title; the tidy prompt translated into Italian, none
-  (research.md §2). Translating the prompts (tidy, to-dos, questions) for each speech language,
-  tested like the English ones, is the next step if English titles still show up.
+  (research.md §2). Decided with LjL: one set of English prompts, the language named, rather than
+  translations to keep in step and test for every language. If English titles still show up,
+  next try naming the language in the instructions too; translation only as a last resort.
 - The reminder check ("only if the note asks for one") stays as it is: in the tests Gemma adds
   reminders nobody asked for ("Mia sorella deve andare dal medico martedì") more often than it
   misses ones that were asked for.
