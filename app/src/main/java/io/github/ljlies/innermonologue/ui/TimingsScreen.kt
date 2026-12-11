@@ -3,6 +3,7 @@
 
 package io.github.ljlies.innermonologue.ui
 
+import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,6 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -20,6 +25,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.innermonologue.R
@@ -40,7 +46,14 @@ fun TimingsContent(entries: List<Timings.Entry>, onBack: () -> Unit, onClear: ()
     val locale = LocalConfiguration.current.locales[0]
     Scaffold(topBar = {
         BackTopBar(stringResource(R.string.timings_title), onBack) {
-            if (entries.isNotEmpty()) TextButton(onClick = onClear) { Text(stringResource(R.string.timings_clear)) }
+            if (entries.isNotEmpty()) {
+                val context = LocalContext.current
+                IconButton(onClick = {
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Timings.asText(entries))
+                    context.startActivity(Intent.createChooser(send, null))
+                }) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share)) }
+                TextButton(onClick = onClear) { Text(stringResource(R.string.timings_clear)) }
+            }
         }
     }) { padding ->
         Column(
@@ -55,7 +68,7 @@ fun TimingsContent(entries: List<Timings.Entry>, onBack: () -> Unit, onClear: ()
             SoftCard {
                 Text(stringResource(R.string.timings_average), style = MaterialTheme.typography.titleSmall)
                 for (s in Timings.summary(entries)) TimingLine(
-                    kindName(s.kind, s.reused) + " ×" + s.count,
+                    kindName(s.kind, s.reused) + (s.model?.let { " · $it" } ?: "") + " ×" + s.count,
                     seconds(s.meanMs, locale) + (s.meanFirstMs?.let { " · " + stringResource(R.string.timings_first, seconds(it, locale)) } ?: ""),
                 )
             }
@@ -63,7 +76,7 @@ fun TimingsContent(entries: List<Timings.Entry>, onBack: () -> Unit, onClear: ()
                 Text(stringResource(R.string.timings_recent), style = MaterialTheme.typography.titleSmall)
                 val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale)
                 for (e in entries.asReversed()) TimingLine(
-                    time.format(Date(e.at)) + "  " + kindName(e.kind, e.reused) + (if (e.gpu == true) " · GPU" else ""),
+                    time.format(Date(e.at)) + "  " + kindName(e.kind, e.reused) + (e.model?.let { " · $it" } ?: "") + (if (e.gpu == true) " · GPU" else ""),
                     seconds(e.ms, locale) + (e.firstMs?.let { " · " + stringResource(R.string.timings_first, seconds(it, locale)) } ?: ""),
                 )
             }

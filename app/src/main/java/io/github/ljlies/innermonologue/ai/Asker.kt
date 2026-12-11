@@ -81,6 +81,7 @@ object Asker {
     private suspend fun answer(context: Context, question: String, results: Search.Results?) = lock.withLock {
         // Not two copies of the model: the notes' processing or the speed test go first
         while (ProcessingService.work.value != null || Bench.running(context)) delay(1000)
+        ProcessingService.release()
         busy = true
         idle?.cancel()
         try {

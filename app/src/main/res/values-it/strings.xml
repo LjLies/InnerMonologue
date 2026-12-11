@@ -29,6 +29,7 @@
     <string name="notify_recording">In ascolto</string>
     <string name="notify_recording_text">Tocca per vedere la nota mentre parli</string>
     <string name="notify_working">Sto scrivendo le tue note</string>
+    <string name="notify_ready">Pronto per la prossima nota</string>
 
     <!-- Notes list -->
     <string name="speak">Parla</string>
@@ -269,7 +270,7 @@
     <string name="timings_title">Tempi</string>
     <string name="settings_timings_desc">Quanto ha richiesto ogni passaggio su questo telefono</string>
     <string name="timings_clear">Cancella</string>
-    <string name="timings_desc">Gli ultimi 100 passaggi: caricamento dei modelli, ogni richiesta all’assistente di scrittura, trascrizione di una registrazione, indicizzazione di una nota per la ricerca. “Istruzioni già lette” vuol dire che l’assistente ha riusato istruzioni lette per una nota precedente.</string>
+    <string name="timings_desc">Gli ultimi 100 passaggi: caricamento dei modelli, ogni richiesta all’assistente di scrittura, trascrizione di una registrazione, indicizzazione di una nota per la ricerca. “Istruzioni già lette” vuol dire che l’assistente ha riusato istruzioni lette per una nota precedente. Condividendo si invia l’elenco con ciò che ogni richiesta ha mandato all’assistente e ciò che ha risposto, comprese le parole delle tue note.</string>
     <string name="timings_none">Ancora nulla di misurato.</string>
     <string name="timings_average">Medie</string>
     <string name="timings_recent">Dal più recente</string>

@@ -41,10 +41,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** What the processing is doing, for the screens. */
 data class Work(val noteId: Long, val step: Step, val text: String = "") {
@@ -54,15 +57,20 @@ data class Work(val noteId: Long, val step: Step, val text: String = "") {
 /**
  * Takes notes the rest of the way: transcribes recordings whose live transcription fell short,
  * then has the language model write the title, category and tidy text. Runs while there's
- * something to do, newest note first, then stops (and unloads the model).
+ * something to do, newest note first, then waits 10 minutes with the model loaded
+ * for the next one, and stops (unloading it).
  */
 class ProcessingService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var job: Job? = null
+    @Volatile
     private var model: NoteModel? = null
 
     @Volatile
     private var again = false
+
+    /** Told when there's a new note while the model waits, loaded. */
+    private val wake = Channel<Unit>(Channel.CONFLATED)
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -70,15 +78,22 @@ class ProcessingService : Service() {
         val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
         ServiceCompat.startForeground(this, App.NOTIFY_WORK, notification(), type)
         again = true
+        wake.trySend(Unit)
+        running = this
         if (job?.isActive != true) job = scope.launch {
             try {
-                while (again) {
+                while (true) {
                     again = false
                     runQueue()
-                    // The model is done with: free its memory before the (small) search model
-                    model?.close()
-                    model = null
                     index()
+                    if (again) continue
+                    // Kept loaded for a while, with the instructions it has read, so the next note
+                    // doesn't load it and read them again (docs/research.md §6)
+                    _work.value = null
+                    notify(R.string.notify_ready)
+                    val woken = withTimeoutOrNull(KEEP_LOADED_MS) { wake.receive() }
+                    if (woken == null || !again) break
+                    notify(R.string.notify_working)
                 }
             } finally {
                 model?.close()
@@ -231,13 +246,17 @@ class ProcessingService : Service() {
         }
     }
 
-    private fun notification(): Notification {
+    private fun notify(text: Int) {
+        getSystemService(android.app.NotificationManager::class.java)?.notify(App.NOTIFY_WORK, notification(text))
+    }
+
+    private fun notification(text: Int = R.string.notify_working): Notification {
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         return NotificationCompat.Builder(this, App.CHANNEL_WORK)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(getString(R.string.notify_working))
+            .setContentTitle(getString(text))
             .setContentIntent(open)
             .setOngoing(true)
             .setSilent(true)
@@ -245,6 +264,7 @@ class ProcessingService : Service() {
     }
 
     override fun onDestroy() {
+        running = null
         scope.cancel()
         model?.close()
         model = null
@@ -253,6 +273,16 @@ class ProcessingService : Service() {
     }
 
     companion object {
+        private const val KEEP_LOADED_MS = 10 * 60_000L
+
+        private var running: ProcessingService? = null
+
+        /** Unloads the model kept waiting for a note (so a question doesn't load a second copy). */
+        suspend fun release() {
+            running?.wake?.trySend(Unit)
+            while (running?.model != null && _work.value == null) delay(100)
+        }
+
         private const val TAG = "Processing"
         private val _work = MutableStateFlow<Work?>(null)
         val work: StateFlow<Work?> = _work.asStateFlow()
