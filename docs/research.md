@@ -356,7 +356,7 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   many mistakes as one prompt plus `When`, different ones; not adopted.
 - **Reading the instructions once** (prefix caching): a fresh conversation with the to-do
   prompt (626 tokens) took 1.9-2.6 s per note; a clone of one that had already read it, 0.8-1.0
-  s, same answer (x86 VM, CPU). `Conversation.clone()` only works after a first exchange, which
+  s (x86 VM, CPU); answers not compared. `Conversation.clone()` only works after a first exchange, which
   stays in the context; `Session.runPrefill` + `clone()` is the clean way (plan.md E).
 - Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
   the jumps between wordings are the model's sensitivity, not chance.
