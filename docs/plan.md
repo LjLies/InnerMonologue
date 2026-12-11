@@ -191,3 +191,20 @@ build in the order A, B, C, D, committing after each.
    about, picked with the embeddings model (EmbeddingGemma, already used for search), and only
    when the note sounds like it reports something done. Also: reminders' text keeps "ricordami
    che" / "remind me that" (cosmetic).
+
+Follow-ups with LjL (same day):
+- 1: the GPU load stays 2.6–2.9 s on the Pixel 7a even with LiteRT-LM's GPU cache in use (the
+  app passes a cache folder for both). Presumably the weights still have to be copied to the GPU
+  each time; not verified.
+- 4: E4B is too slow for this; fast translation models such as those of Firefox's offline
+  translation (Bergamot/Marian, also used by Offline Translator on F-Droid) may be good enough for
+  short time phrases. The shared Pixel 7a Timings contain no E4B entries (all "Gemma 4 E2B"):
+  those runs were older than the 100 kept, or not recorded.
+- 5: "now" is no default. "Immediately" is a clear time the model should give as
+  `minutes_later: 0`. But `When.at` today treats 0 as nothing said (it only counts minutes/hours
+  later when they're above 0), so an explicit 0 must be read as "now".
+- 6: LjL's reading of `DONE: 10?`: with many earlier "check again" notes in the list, "check
+  again" may well suggest the previous check is done. Not an unreasonable guess.
+- 7: which 30 are sent: the first 30 of `store.openItems()` (order to check). A further model
+  call to tell whether a note reports something done would cost time: to measure.
+- Later (not now): **sorting the notes list**, with a sort button next to the settings cogwheel.
