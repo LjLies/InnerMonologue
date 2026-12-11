@@ -6,15 +6,18 @@ Can a model work out when a reminder rings by itself, in any language? Gives it 
 expression as said, and when it was said, and asks for the date and time (YYYY-MM-DD HH:MM);
 scored against answers worked out by hand (docs/research.md section 6).
 
-    python tools/time_test.py MODEL.litertlm [--calendar | --tool] [--template CHAT_TEMPLATE.jinja]
+    python tools/time_test.py MODEL.litertlm [--calendar | --tool | --json] [--template CHAT_TEMPLATE.jinja]
 
 --calendar adds the dates of the coming days, with their weekdays, so the model needn't count.
 --tool instead makes the model call remind_at (amounts, weekday, date, clock as said...), which this script
 turns into a date as the app would: the model only says what was meant, the counting is code.
+--json asks for the same fields as a JSON object in the answer, described in the instructions:
+for models whose .litertlm chat template has no tools (Ministral 3 shows none).
 --template replaces the model's own chat template: the one in Qwen3-4B-Instruct-2507's
 .litertlm leaves the message out with LiteRT-LM 0.20.1 (docs/research.md section 6).
 """
 import datetime as dt
+import json
 import re
 import sys
 import time
@@ -132,10 +135,21 @@ def resolve(call, now=dt.datetime(2026, 12, 10, 15, 20)):
     return at.strftime("%Y-%m-%d %H:%M")
 
 
+def json_system():
+    """The instructions for --json: remind_at's fields, as its docstring describes them."""
+    doc = remind_at.__doc__.split("Args:")[1]
+    fields = "\n".join("- " + line.strip() for line in doc.strip().splitlines())
+    return ("A voice note, in any language, asks for a reminder. Answer with one JSON object, and nothing "
+            "else, with the parts of when it should ring, copied as the speaker said them; leave out the "
+            "fields that weren't said. The app does the counting. The fields:\n" + fields +
+            '\nExample: "venerdì alle cinque di pomeriggio" -> {"weekday": "friday", "clock": "5", "part_of_day": "afternoon"}')
+
+
 def main():
     model = sys.argv[1]
     calendar = "--calendar" in sys.argv
     tool = "--tool" in sys.argv
+    as_json = "--json" in sys.argv
     template = open(sys.argv[sys.argv.index("--template") + 1]).read() if "--template" in sys.argv else None
     engine = litert_lm.Engine(model, backend=litert_lm.Backend.CPU(), max_num_tokens=2048)
     right = 0
@@ -143,7 +157,7 @@ def main():
     for expr, want in CASES:
         calls.clear()
         conv = engine.create_conversation(
-            system_message=TOOL_SYSTEM if tool else SYSTEM,
+            system_message=TOOL_SYSTEM if tool else json_system() if as_json else SYSTEM,
             tools=[remind_at] if tool else None,
             sampler_config=litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0),
             max_output_tokens=40,
@@ -165,6 +179,22 @@ def main():
                 calls.append(dict(re.findall(r"(\w+):(?:<\|\"\|>)?([^,<]*)", m.group(1))))
             got = resolve(calls[0]) if calls else "no call"
             got += f"  {calls[0] if calls else ''}" if got != want else ""
+            ok = got == want
+            right += ok
+            print(f"{'ok   ' if ok else 'WRONG'} {expr!r:42} -> {got} {'' if ok else '(' + want + ')'}", flush=True)
+            conv.close()
+            continue
+        if as_json:
+            answer = conv.send_message(f"Expression: {expr}")
+            text = "".join(c.get("text", "") for c in answer["content"])
+            text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+            m = re.search(r"\{.*\}", text, flags=re.S)
+            try:
+                call = json.loads(m.group(0)) if m else None
+            except ValueError:
+                call = None
+            got = resolve(call) if isinstance(call, dict) else "not JSON: " + text[:60]
+            got += f"  {call}" if got != want and isinstance(call, dict) else ""
             ok = got == want
             right += ok
             print(f"{'ok   ' if ok else 'WRONG'} {expr!r:42} -> {got} {'' if ok else '(' + want + ')'}", flush=True)
