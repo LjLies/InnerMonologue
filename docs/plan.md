@@ -167,3 +167,27 @@ Build: medium for the approximate version.
 A + C + D (approximate) + B together: about 170-200k tokens of work with tests, screenshots and
 docs, B being half of it. That fits a 200k budget only without surprises, so: compact first, then
 build in the order A, B, C, D, committing after each.
+
+## F. Next, from the shared Timings (2026-12-11; research.md §6, not started)
+
+1. **Find why the model isn't kept loaded** (ProcessingService's 10-minute wait). Reloading on the
+   CPU takes ~0.5 s because the file stays in the phone's memory cache (and XNNPACK's cache); the
+   real cost is reading the instructions again (2–3 s for each kind of request).
+2. **The speed test** (Settings) doesn't match real use: test once with loading and once with the
+   model already loaded, including reading the instructions, as the Timings show.
+3. **A slow debug mode** that runs the same requests on both CPU and GPU and flags (log + dialog)
+   any answer that differs. Small differences in the arithmetic can tip greedy decoding where two
+   words are nearly tied.
+4. **Translate the time phrase into English with a separate model** before the time request (LjL's
+   idea: English came out better). Open: which model (a small Marian/Opus-MT pair per language,
+   or another), its size and load time, and whether it renders "tre quarti d'ora" right. To be
+   tested offline first, against simply using Gemma 4 E4B.
+5. **"Immediately" and other empty answers** get the fallback, tomorrow 09:00, in "Check the
+   time". A better starting time for the dialog: now, or the next quarter hour.
+6. `DONE: 10?` is the model being unsure (the "?" marks it), hence "Which one did you do?". The
+   unwanted part is that it answered at all for a note that asked for nothing.
+7. **The open to-dos sent with every note** (up to `MAX_OPEN` = 30) are there so the model can say
+   which are done. It won't scale and slows every note: send only the ones the note could be
+   about, picked with the embeddings model (EmbeddingGemma, already used for search), and only
+   when the note sounds like it reports something done. Also: reminders' text keeps "ricordami
+   che" / "remind me that" (cosmetic).
