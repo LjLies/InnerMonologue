@@ -1,0 +1,57 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue
+
+import io.github.ljlies.innermonologue.ai.AskPrompt
+import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.Search
+import io.github.ljlies.innermonologue.data.Stage
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.time.LocalDate
+import java.time.ZoneOffset
+
+class AskTest {
+    @Test
+    fun readsGemmasAnswers() {
+        // As Gemma 4 E2B answered in the test (research.md §7)
+        val a = AskPrompt.parse("La riunione condominiale è giovedì alle 21:00 [1].", 5)
+        assertEquals(AskPrompt.Answer("La riunione condominiale è giovedì alle 21:00.", listOf(0), true), a)
+        assertEquals(listOf(0, 2), AskPrompt.parse("The flights cost €120 [1, 3].", 5).cited)
+        // The first prompt's other way of citing
+        assertEquals(AskPrompt.Answer("The vet's number is on the fridge magnet.", listOf(0), true), AskPrompt.parse("The vet's number is on the fridge magnet (note of 1).", 5))
+        assertFalse(AskPrompt.parse("NOT FOUND [1, 2, 3, 4, 5]", 5).found)
+        // A number beyond the notes given isn't a note
+        assertEquals(emptyList<Int>(), AskPrompt.parse("Tuesday [7].", 5).cited)
+    }
+
+    @Test
+    fun questionsAreToldFromWords() {
+        assertTrue(AskPrompt.isQuestion("when is the dentist?"))
+        assertTrue(AskPrompt.isQuestion("quando devo andare dal dentista"))
+        assertTrue(AskPrompt.isQuestion("dentista?"))
+        assertFalse(AskPrompt.isQuestion("dentista"))
+        assertFalse(AskPrompt.isQuestion("lista della spesa"))
+    }
+
+    @Test
+    fun notesGoInWithTheirDays() {
+        val day = LocalDate.of(2026, 12, 9).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
+        val n = Note(1, day, title = "Dentista", body = "Martedì prossimo alle 10", stage = Stage.DONE)
+        val u = AskPrompt.user("quando è il dentista?", listOf(n), LocalDate.of(2026, 12, 11), ZoneOffset.UTC)
+        assertEquals(
+            "Today: Friday 11 December 2026\n\nNotes:\n[1] Wednesday 9 December 2026: Dentista\nMartedì prossimo alle 10\n\nQuestion: quando è il dentista?",
+            u,
+        )
+    }
+
+    @Test
+    fun someWordsComeAfterMeaning() {
+        val r = Search.combine(exact = listOf(1L), scores = listOf(2L to 0.8f, 3L to 0.5f), partial = listOf(3L, 1L, 4L))
+        assertEquals(listOf(1L, 2L, 3L, 4L), r.all)
+        assertEquals(listOf(3L, 4L), r.partial)
+    }
+}

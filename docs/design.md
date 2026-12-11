@@ -57,6 +57,13 @@ start (`App.recoverInterrupted`).
   chosen either. GPU only if ≥ 1.3× faster in total time. The result is kept per model revision
   and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
   GPU. The processing waits while a test runs, so two copies of the model are never loaded.
+- **Questions get an answer** (`AskPrompt`, `Asker`): a search that looks like a question (ends
+  with "?" or starts with a question word) offers an answer from the notes; one asked by voice,
+  with the keyboard's search key or from the "Ask your notes" shortcut is answered at once. The 5
+  best notes found go to Gemma with the question; the answer cites them by number and they show
+  under it, with their days. Without the search model, Gemma's keywords pick the notes. The
+  model is the writer's, loaded on demand and let go after a minute, or at once if a note needs
+  processing; the asker waits for the processing rather than loading a second copy.
 - **Following the recording without speech recognition of our own** (`Timing`): every note gets
   timed pieces: the engine's own (Open Transcribe's sentence timings; Android 14's word timings,
   asked for with `EXTRA_REQUEST_WORD_TIMING`, used when a service sends them); for a live Android
@@ -73,7 +80,9 @@ start (`App.recoverInterrupted`).
   model so it reuses them; matching ignores case and accents.
 - **Plain SQLite**, no Room: tables for notes and vectors and an FTS4 index, no annotation
   processing.
-- **Hybrid search**: words first (what you remember saying), then meaning (what it was about).
+- **Hybrid search**: words first (what you remember saying), then meaning (what it was about),
+  then, for queries of 3+ words, notes with some of the words (research.md §7: before the meaning
+  results they did harm).
   A vector is keyed by its model and the text it was made from, so edits and a future model
   change re-index by themselves. Brute-force cosine over all notes: thousands take milliseconds.
 - **To-dos and reminders: the model says what was said, the app works out when** (research.md

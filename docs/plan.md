@@ -4,7 +4,7 @@ What's next, in the order proposed (2026-12-10). Each part says what's known, th
 risks, and roughly what it costs to build. Findings go to research.md as they're made; decisions
 to design.md.
 
-Progress (2026-12-11): **B, C and D are built**, and from A the word search for whole sentences. At LjL's
+Progress (2026-12-11): **A, B, C and D are built**, and from A the word search for whole sentences. At LjL's
 request, A's model answers and keyword retrieval come last, after C and D, since search by meaning
 already copes with sentences. Also done meanwhile, asked by LjL: the app opens to the notes
 (recording on open is off by default), speech apps suggested with F-Droid links, export/import.
@@ -26,6 +26,10 @@ Design:
   Tuesday (note of 9 Dec)".
 - **Better retrieval for sentences**: Gemma could also turn the question into keywords for the
   word search ("dentist", "dentista"); try it, keep it only if it helps on a test set.
+  *Tried (research.md §7): it doubles what word search finds, but adds nothing to search by
+  meaning; kept only for choosing the notes to answer from when there's no search model.*
+- *Built 2026-12-11: answers as designed, plus an "Ask your notes" launcher shortcut that asks by
+  voice and answers at once.*
 - *Done:* word search stops requiring every word when the query has 3+ words: notes with some of
   them follow, each word weighted by how rare it is, filler words and words most notes have left
   out (`NoteStore.searchSome`).

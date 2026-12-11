@@ -19,6 +19,7 @@ import io.github.ljlies.innermonologue.App
 import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.Asker
 import io.github.ljlies.innermonologue.ai.Bench
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.ai.SearchModel
@@ -168,6 +169,7 @@ class ProcessingService : Service() {
                 _work.value = Work(note.id, Work.Step.LOADING_MODEL)
                 // Not two copies of the model at once: the speed test's ends within minutes
                 while (Bench.running(this)) kotlinx.coroutines.delay(2000)
+                Asker.yieldModel()
                 NoteModel.load(this, Bench.useGpu(this)).also { model = it }
             }
             if (understand) {

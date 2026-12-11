@@ -226,6 +226,22 @@ class ScreenshotTest {
         }
     }
 
+    @Test fun answer() = shoot("2_answer") {
+        NotesScaffold(
+            answer = {
+                io.github.ljlies.innermonologue.ui.AnswerCard(
+                    io.github.ljlies.innermonologue.ai.Asker.State.Answered(
+                        "quando devo potare la rosa?", "Devi potare la rosa prima della fine di febbraio.", listOf(2L),
+                    ),
+                    notes, onAsk = {}, onOpen = {},
+                )
+            },
+            notes = notes.filter { it.id == 2L }, allNotes = notes, work = null, query = "quando devo potare la rosa?", onQuery = {},
+            category = null, onCategory = {}, showEngineSetup = false, showModelSetup = false, modelDownloading = false,
+            onVoiceSearch = {}, onRecord = {}, onOpen = {}, onSettings = {},
+        )
+    }
+
     @Test fun settings() = shoot("6_settings") { SettingsScreen(onBack = {}, onAbout = {}) }
 
     @Test fun about() = shoot("7_about") { AboutScreen(onBack = {}) }

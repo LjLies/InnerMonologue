@@ -174,7 +174,7 @@
     <!-- Search and instructions -->
     <string name="setup_search_title">Trova le note per argomento</string>
     <string name="setup_search">Scarica il modello di ricerca (165 MB) per trovare le note in base al significato, non solo alle parole.</string>
-    <string name="search_related">Di significato vicino</string>
+    <string name="search_related">Forse una di queste</string>
     <string name="settings_instructions">Come vengono scritte le note</string>
     <string name="settings_instructions_default">Le istruzioni dell\'app</string>
     <string name="settings_instructions_custom">Le tue istruzioni</string>
@@ -256,4 +256,14 @@
     <string name="backup_not_ours">Questo non è un file esportato da InnerMonologue.</string>
     <string name="backup_failed">Non ha funzionato: %1$s</string>
     <string name="tap_to_play">Tocca una parola per ascoltare da lì.</string>
+    <!-- Asking the notes -->
+    <string name="shortcut_ask">Chiedi</string>
+    <string name="shortcut_ask_long">Chiedi alle tue note</string>
+    <string name="ask_voice_prompt">Cosa vuoi sapere?</string>
+    <string name="ask_offer">L\'assistente di scrittura può rispondere con le note trovate.</string>
+    <string name="ask_button">Rispondi dalle mie note</string>
+    <string name="ask_thinking">Leggo le tue note…</string>
+    <string name="ask_caution">Da queste note; l\'assistente può fraintenderle.</string>
+    <string name="ask_not_found">Le note trovate non sembrano dirlo.</string>
+    <string name="ask_failed">Non sono riuscito a rispondere: %1$s</string>
 </resources>

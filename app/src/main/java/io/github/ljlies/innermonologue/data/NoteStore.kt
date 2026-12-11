@@ -122,11 +122,12 @@ class NoteStore(context: Context, name: String? = "notes.db") {
      * For a query of several words, like a spoken sentence ("find the note where I talked about
      * the dentist"), the notes containing only some of them, best first: each word counts more
      * the fewer notes have it, and filler words ([STOPWORDS]) and words most notes have don't
-     * count. Notes with every word ([search]) are left out. Empty for a query of one or two words.
+     * count. Notes with every word ([search]) are left out. Empty for a query of fewer than
+     * [minWords] words.
      */
-    fun searchSome(query: String): List<Long> {
+    fun searchSome(query: String, minWords: Int = MIN_WORDS_FOR_SOME): List<Long> {
         val all = words(query)
-        if (all.size < MIN_WORDS_FOR_SOME) return emptyList()
+        if (all.size < minWords) return emptyList()
         val content = all.filter { it !in STOPWORDS && (it.length >= 3 || it.any(Char::isDigit)) }.distinct()
         val total = notes.value.size
         val every = search(query).toSet()

@@ -175,7 +175,7 @@
     <!-- Search and instructions -->
     <string name="setup_search_title">Find notes by what they\'re about</string>
     <string name="setup_search">Download the search model (165 MB) to find notes by their meaning, not only by their words.</string>
-    <string name="search_related">Close in meaning</string>
+    <string name="search_related">Maybe one of these</string>
     <string name="settings_instructions">How notes are written</string>
     <string name="settings_instructions_default">The app\'s instructions</string>
     <string name="settings_instructions_custom">Your own instructions</string>
@@ -253,4 +253,14 @@
     <string name="backup_not_ours">This isn\'t a file exported by InnerMonologue.</string>
     <string name="backup_failed">That didn\'t work: %1$s</string>
     <string name="tap_to_play">Tap a word to play from there.</string>
+    <!-- Asking the notes -->
+    <string name="shortcut_ask">Ask</string>
+    <string name="shortcut_ask_long">Ask your notes</string>
+    <string name="ask_voice_prompt">What do you want to know?</string>
+    <string name="ask_offer">The writing assistant can answer this from the notes found.</string>
+    <string name="ask_button">Answer from my notes</string>
+    <string name="ask_thinking">Reading your notes…</string>
+    <string name="ask_caution">From these notes; the assistant can misread them.</string>
+    <string name="ask_not_found">The notes found don\'t seem to say.</string>
+    <string name="ask_failed">Couldn\'t answer: %1$s</string>
 </resources>

@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Checklist
@@ -60,7 +61,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.ai.AskPrompt
+import io.github.ljlies.innermonologue.ai.Asker
+import androidx.compose.runtime.LaunchedEffect
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.data.Kind
@@ -112,11 +117,26 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         // Voice commands ("cross off the books") aren't notes: they show on what they crossed off
         val byId = notes.filter { it.kind == Kind.NOTE }.associateBy { it.id }
         fun pick(ids: List<Long>) = ids.mapNotNull { byId[it] }.filter { category == null || it.category == category }
-        found?.let { pick(it.exact) to pick(it.related) } ?: (byId.values.filter { category == null || it.category == category } to emptyList())
+        found?.let { pick(it.exact) to pick(it.related + it.partial) } ?: (byId.values.filter { category == null || it.category == category } to emptyList())
+    }
+    // A question asked by voice, or sent with the keyboard's search key, is answered at once
+    var autoAsk by remember { mutableStateOf(false) }
+    val canAsk = writer is Model.State.Installed
+    val askState by Asker.state.collectAsState()
+    LaunchedEffect(found) {
+        val results = found
+        if (autoAsk && results != null && canAsk && AskPrompt.isQuestion(query)) {
+            autoAsk = false
+            Asker.ask(context, query, results)
+        }
     }
     val voiceSearch = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
-            result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { query = it }
+            result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let {
+                query = it
+                todoView = false
+                autoAsk = true
+            }
         }
     }
     val searchIntent = remember {
@@ -126,6 +146,15 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     }
     val canVoiceSearch = remember { searchIntent.resolveActivity(context.packageManager) != null }
     val searchPrompt = stringResource(R.string.search_voice_prompt)
+    val askPrompt = stringResource(R.string.ask_voice_prompt)
+    // The "Ask your notes" shortcut
+    val askRequested by MainActivity.ask.collectAsState()
+    LaunchedEffect(askRequested) {
+        if (askRequested) {
+            MainActivity.ask.value = false
+            if (canVoiceSearch) voiceSearch.launch(Intent(searchIntent).putExtra(RecognizerIntent.EXTRA_PROMPT, askPrompt))
+        }
+    }
 
     NotesScaffold(
         todoView = if (todoView) {
@@ -134,6 +163,12 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         todoCount = remember(todos, reminders) { todos.count { it.done == null } + reminders.count { it.open } },
         onTodoView = { todoView = it },
         todosOf = { id -> todos.filter { it.noteId == id } to reminders.filter { it.noteId == id } },
+        answer = if (canAsk && query.isNotBlank() && AskPrompt.isQuestion(query)) {
+            {
+                AnswerCard(askState?.takeIf { it.question == query }, notes, onAsk = { Asker.ask(context, query, found) }, onOpen = onOpen)
+            }
+        } else null,
+        onSearchKey = { if (canAsk && AskPrompt.isQuestion(query)) { if (found != null) Asker.ask(context, query, found) else autoAsk = true } },
         notes = shown,
         related = related,
         allNotes = notes,
@@ -160,6 +195,9 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotesScaffold(
+    /** The answer to a question, above the notes found. */
+    answer: (@Composable () -> Unit)? = null,
+    onSearchKey: () -> Unit = {},
     /** The to-do list, when it's shown instead of the notes. */
     todoView: (@Composable () -> Unit)? = null,
     todoCount: Int = 0,
@@ -215,7 +253,7 @@ fun NotesScaffold(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (allNotes.isNotEmpty()) item {
-                SearchField(query, onQuery, onVoiceSearch)
+                SearchField(query, onQuery, onVoiceSearch, onSearchKey)
             }
             if (categories.isNotEmpty() || todoCount > 0 || todoView != null) item {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -282,7 +320,9 @@ fun NotesScaffold(
                         color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                     )
                 }
-            } else if (notes.isEmpty() && related.isEmpty()) item {
+            }
+            if (answer != null) item { answer() }
+            if (allNotes.isNotEmpty() && notes.isEmpty() && related.isEmpty()) item {
                 Text(
                     stringResource(R.string.search_nothing), style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp),
@@ -302,7 +342,7 @@ fun NotesScaffold(
 }
 
 @Composable
-private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch: (() -> Unit)?) {
+private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch: (() -> Unit)?, onSearchKey: () -> Unit) {
     TextField(
         value = query,
         onValueChange = onQuery,
@@ -321,6 +361,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch:
         },
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { onSearchKey() }),
         shape = MaterialTheme.shapes.extraLarge,
         colors = TextFieldDefaults.colors(
             focusedIndicatorColor = Color.Transparent,
@@ -398,3 +439,37 @@ private const val SEARCH_DELAY_MS = 300L
 
 /** A download in progress or being checked. */
 val Model.State.busy: Boolean get() = this is Model.State.Downloading || this is Model.State.Verifying
+
+/** The answer to a question asked of the notes, with the notes it came from. */
+@Composable
+fun AnswerCard(state: Asker.State?, notes: List<Note>, onAsk: () -> Unit, onOpen: (Long) -> Unit) {
+    SoftCard(container = MaterialTheme.colorScheme.primaryContainer) {
+        val on = MaterialTheme.colorScheme.onPrimaryContainer
+        when (state) {
+            null -> {
+                Text(stringResource(R.string.ask_offer), style = MaterialTheme.typography.bodyMedium, color = on)
+                FilledTonalButton(onClick = onAsk) { Text(stringResource(R.string.ask_button)) }
+            }
+            is Asker.State.Preparing, is Asker.State.Answering -> {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.ask_thinking), style = MaterialTheme.typography.labelLarge, color = on)
+                }
+                (state as? Asker.State.Answering)?.text?.takeIf { it.isNotBlank() }?.let {
+                    Text(it, style = MaterialTheme.typography.bodyLarge, color = on)
+                }
+            }
+            is Asker.State.Answered -> {
+                Text(state.text, style = MaterialTheme.typography.bodyLarge, color = on)
+                val byId = notes.associateBy { it.id }
+                for (id in state.notes) byId[id]?.let { n ->
+                    Label(n.displayTitle + "  ·  " + formatWhen(n.created)) { onOpen(n.id) }
+                }
+                Text(stringResource(R.string.ask_caution), style = MaterialTheme.typography.labelSmall, color = on)
+            }
+            is Asker.State.NotFound -> Text(stringResource(R.string.ask_not_found), style = MaterialTheme.typography.bodyMedium, color = on)
+            is Asker.State.Failed -> Text(stringResource(R.string.ask_failed, state.message), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+        }
+    }
+}

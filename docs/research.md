@@ -290,3 +290,24 @@ lists, "I've done that, cross it off", ambiguous crossings, and notes that ask f
 - "the next day" in "remind me tomorrow… that I have to go to the dentist the next day" is kept
   in the reminder's words rather than turned into a date: the plan's "event day" field would
   have asked the model for date reasoning again.
+
+## 7. Asking the notes, and search for sentences
+
+*2026-12-11, `tools/ask_test.py`, the notes and queries of `tools/embedding_test.py`, Gemma 4
+E2B and EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU.*
+
+- **Answers**: the 5 notes found and the question; 10 questions in English and Italian, the right
+  note among the 5 or not. All answered right from the notes (1.2-2.4 s each), in the
+  question's language, except one English question answered half in Italian (the note was
+  Italian). "What's my sister's address?" → NOT FOUND. Asking to cite notes "in square brackets:
+  [2] or [1, 3]" made every answer cite that way; an example in the prompt mentioning "note of 9
+  December" had made it write "(note of 1)" half the time. Asking it to resolve relative days
+  ("next Tuesday") against the note's day didn't work and was dropped: the answer shows the
+  note's day instead.
+- **Search for sentences**: with word search alone, the query's own words (some of them, rarer
+  ones weighted more) find the right note first for 8 of 36 queries; adding Gemma's keywords
+  (6-10 words, Italian and English, synonyms) finds 17 (in the first 3: 9 → 21). With the search
+  model, meaning alone gets 34 of 36 and the keywords add nothing (34). Notes with only some of
+  the words put **before** the meaning results pushed the right note down (31 of 36); after them,
+  no harm (34). So the app shows: every word, then meaning, then some of the words; and uses
+  Gemma's keywords only to pick the notes to answer from when there's no search model.

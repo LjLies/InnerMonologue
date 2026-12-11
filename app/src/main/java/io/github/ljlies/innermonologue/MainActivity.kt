@@ -63,6 +63,7 @@ class MainActivity : AppCompatActivity() {
     private fun handle(intent: Intent?) {
         val fromLauncher = intent?.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
         if (intent?.action == ACTION_RECORD || (fromLauncher && Settings(this).recordOnOpen)) record()
+        if (intent?.action == ACTION_ASK) ask.value = true
         if (intent?.action == ACTION_OPEN_NOTE) intent.getLongExtra(EXTRA_NOTE, -1).takeIf { it >= 0 }?.let { openNote.value = it }
         setIntent(Intent(this, MainActivity::class.java))
     }
@@ -99,6 +100,10 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val ACTION_RECORD = "io.github.ljlies.innermonologue.RECORD"
         const val ACTION_OPEN_NOTE = "io.github.ljlies.innermonologue.OPEN_NOTE"
+        const val ACTION_ASK = "io.github.ljlies.innermonologue.ASK"
+
+        /** The "Ask your notes" shortcut was used: the notes screen asks by voice. */
+        val ask = MutableStateFlow(false)
         const val EXTRA_NOTE = "note"
 
         /** A note to show (from a notification), for the screens to pick up. */

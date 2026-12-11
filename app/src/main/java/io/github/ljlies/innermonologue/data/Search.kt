@@ -13,8 +13,11 @@ import kotlinx.coroutines.withContext
 
 /**
  * Search: the notes containing the words first (full-text index), then the ones closest in
- * meaning (the search model's vectors). A word search finds what you remember saying; a meaning
- * search finds it when you remember what it was about but not the words.
+ * meaning (the search model's vectors), then, for a longer query, those with some of its words.
+ * A word search finds what you remember saying; a meaning search finds it when you remember what
+ * it was about but not the words. Notes with only some of the words come last: put before the
+ * meaning ones, they pushed the right note down (34 of 36 test queries found it first, 31 then;
+ * research.md §7).
  */
 object Search {
     /**
@@ -27,39 +30,38 @@ object Search {
     const val MAX_RELATED = 5
 
     data class Results(
-        /**
-         * Notes containing every word, newest first; for a longer query, then those containing
-         * some of its words, best first.
-         */
+        /** Notes containing every word, newest first. */
         val exact: List<Long>,
         /** Notes close in meaning that don't contain every word, closest first. */
         val related: List<Long>,
+        /** For a longer query, notes with some of its words that aren't above, best first. */
+        val partial: List<Long> = emptyList(),
     ) {
-        val all: List<Long> get() = exact + related
+        val all: List<Long> get() = exact + related + partial
     }
 
     /** What the search model's vector of [note] is made from, to know when it's outdated. */
     fun key(note: Note): String = SearchModel.ID + ":" + note.searchText.hashCode()
 
     /** Combines the word matches with the meaning scores (note id to similarity). */
-    fun combine(exact: List<Long>, scores: List<Pair<Long, Float>>): Results {
+    fun combine(exact: List<Long>, scores: List<Pair<Long, Float>>, partial: List<Long> = emptyList()): Results {
         val sorted = scores.sortedByDescending { it.second }
-        val best = sorted.firstOrNull()?.second ?: return Results(exact, emptyList())
-        val related = sorted.asSequence()
+        val best = sorted.firstOrNull()?.second
+        val related = if (best == null) emptyList() else sorted.asSequence()
             .filter { it.second >= FLOOR && it.second >= best - MARGIN && it.first !in exact }
             .take(MAX_RELATED).map { it.first }.toList()
-        return Results(exact, related)
+        return Results(exact, related, partial.filter { it !in exact && it !in related })
     }
 
     /** Searches the notes for [query]; null if it's blank. */
     suspend fun run(context: Context, query: String): Results? = withContext(Dispatchers.IO) {
         if (query.isBlank()) return@withContext null
         val store = context.store
-        val exact = store.search(query) + store.searchSome(query)
+        val exact = store.search(query)
+        val partial = store.searchSome(query)
         val useMeaning = Settings(context).smartSearch && Model.SEARCH.installed(context)
         val vector = if (useMeaning) SearchModel.embed(context, query) else null
-        if (vector == null) return@withContext Results(exact, emptyList())
-        val scores = store.vectors(::key).map { (id, v) -> id to SearchModel.similarity(vector, v) }
-        combine(exact, scores)
+        val scores = if (vector == null) emptyList() else store.vectors(::key).map { (id, v) -> id to SearchModel.similarity(vector, v) }
+        combine(exact, scores, partial)
     }
 }

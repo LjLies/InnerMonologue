@@ -11,4 +11,15 @@
             android:targetClass="io.github.ljlies.innermonologue.MainActivity"
             android:targetPackage="io.github.ljlies.innermonologue" />
     </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_shortcut_ask"
+        android:shortcutId="ask"
+        android:shortcutLongLabel="@string/shortcut_ask_long"
+        android:shortcutShortLabel="@string/shortcut_ask">
+        <intent
+            android:action="io.github.ljlies.innermonologue.ASK"
+            android:targetClass="io.github.ljlies.innermonologue.MainActivity"
+            android:targetPackage="io.github.ljlies.innermonologue" />
+    </shortcut>
 </shortcuts>
