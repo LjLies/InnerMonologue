@@ -150,9 +150,11 @@ Build: medium for the approximate version.
   next try naming the language in the instructions too; translation only as a last resort.
 - **Reminder times as JSON fields, counted by code** (`tools/time_test.py --json`): Gemma 4 E2B
   35 of 40 in five languages (1.4 s), E4B 40 of 40, against 21 for E2B with today's way and
-  28/38 with a real tool. Next to build: a second, narrow request for each reminder (the
-  phrase and the note in, the JSON fields out), the sums in Kotlin as in `resolve()`; it
-  replaces `When`'s language patterns. No tool calling needed.
+  28/38 with a real tool. **Done (2026-12-11):** a second, narrow request for each reminder
+  (`WhenPrompt`: the note, the "when" and the "what" in, the JSON fields out), the sums in
+  `When` as in `resolve()`, in place of its English/Italian patterns. A time it can't read
+  waits in "Check the time". To try on the phones: how long the extra request takes (Timings,
+  "Reading a reminder's time").
 - The reminder check ("only if the note asks for one") stays as it is: in the tests Gemma adds
   reminders nobody asked for ("Mia sorella deve andare dal medico martedì") more often than it
   misses ones that were asked for.

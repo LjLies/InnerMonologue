@@ -400,6 +400,12 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   with models whose chat template has no tools. Qwen3 4B Instruct 2507 with `chatml.jinja`: 14
   alone, 19 with the calendar, 0 with the tool. **This is the way to build reminder times**
   (plan.md E), with E2B already good enough to replace `When`'s patterns.
+- **What to give the second request** (ours, 2026-12-11, Gemma 4 E2B, the 40 phrases each put
+  in a one-sentence note, `docs/results/time/json-context.log`): the note plus the phrase as
+  written: 35 of 40, as the phrase alone; the note alone, without the phrase: 30. With real
+  notes, where the actions request had dropped "same time" ("tomorrow"), the note alone read
+  "same time tomorrow" once in two; the app keeps adding "same time" back to the phrase
+  (`When.withSameTime`) and gives both. Built that way.
 - Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
   the jumps between wordings are the model's sensitivity, not chance.
 - Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke

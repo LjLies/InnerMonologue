@@ -90,6 +90,7 @@ private fun kindName(kind: Timings.Kind, reused: Boolean?): String {
             Timings.Kind.TIDY -> R.string.timings_tidy
             Timings.Kind.TIDY_PART -> R.string.timings_tidy_part
             Timings.Kind.ACTIONS -> R.string.timings_actions
+            Timings.Kind.WHEN -> R.string.timings_when
             Timings.Kind.ASK -> R.string.timings_ask
             Timings.Kind.KEYWORDS -> R.string.timings_keywords
             Timings.Kind.TRANSCRIBE -> R.string.timings_transcribe

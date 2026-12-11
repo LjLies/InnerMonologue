@@ -10,83 +10,59 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 import java.time.LocalDateTime
 
+@RunWith(RobolectricTestRunner::class) // for org.json
 class ActionsTest {
     // Thursday 10 December 2026, 15:20
     private val now = LocalDateTime.of(2026, 12, 10, 15, 20)
 
-    private fun at(text: String) = When.parse(text, now)
+    private fun at(json: String) = When.fields(json)?.let { When.at(it, now) }
     private fun t(d: Int, h: Int, m: Int = 0, month: Int = 12, y: Int = 2026) = LocalDateTime.of(y, month, d, h, m)
 
     @Test
-    fun whatGemmaWrote() {
-        // The "when" parts of Gemma 4 E2B's answers in the prompt test (docs/research.md §6)
-        assertEquals(t(11, 11), at("tomorrow 11:00"))
-        assertEquals(t(11, 17), at("venerdì 17:00"))
-        assertEquals(t(10, 15, 40), at("in 20 minutes"))
-        assertEquals(t(16, 19), at("wednesday evening"))
-        assertEquals(t(15, 9), at("15/12"))
-        assertEquals(t(15, 9), at("15 dicembre"))
-        assertEquals(t(12, 9), at("dopodomani mattina"))
-        assertEquals(t(14, 9), at("lunedì prossimo 09:00"))
-        assertEquals(t(14, 9), at("next Monday 09:00"))
-        assertEquals(t(10, 19), at("tonight 19:00"))
-        assertEquals(t(11, 8, 30), at("tomorrow 08:30"))
-        assertEquals(t(15, 9), at("martedì"))
-    }
-
-    @Test
-    fun weekdays() {
-        assertEquals(java.time.DayOfWeek.THURSDAY, now.dayOfWeek)
-        assertEquals(t(10, 18), at("thursday 18:00")) // today, still to come
-        assertEquals(t(17, 9), at("thursday 9:00")) // today, gone: next week
-        assertEquals(t(17, 18), at("next thursday 18:00")) // "next" is never today
-        assertEquals(t(12, 10), at("sabato alle 10"))
+    fun countsWhatTheModelRead() {
+        // Fields as Gemma wrote them in the JSON test (docs/results/time/json.log), as
+        // tools/time_test.py resolve() counts them
+        assertEquals(t(11, 11), at("""{"days_later": 1, "clock": "11"}"""))
+        assertEquals(t(11, 17), at("""{"weekday": "friday", "clock": "5"}"""))
+        assertEquals(t(10, 15, 40), at("""{"minutes_later": 20}"""))
+        assertEquals(t(16, 19), at("""{"weekday": "wednesday", "part_of_day": "evening"}"""))
+        assertEquals(t(15, 9), at("""{"date": "15/12"}"""))
+        assertEquals(t(12, 9), at("""{"days_later": 2, "part_of_day": "morning"}"""))
+        assertEquals(t(10, 19), at("""{"clock": 7, "part_of_day": "evening"}"""))
+        assertEquals(t(11, 8, 30), at("""{"days_later": 1, "clock": "8:30"}"""))
+        assertEquals(t(10, 16, 5), at("""{"minutes_later": 45}"""))
+        assertEquals(t(10, 16, 50), at("""{"hours_later": 1, "minutes_later": 30}"""))
+        assertEquals(t(10, 16, 50), at("""{"hours_later": 1.5}"""))
+        assertEquals(t(10, 23), at("""{"clock": "23", "part_of_day": "midnight"}"""))
+        assertEquals(t(17, 15, 20), at("""{"weeks_later": 1, "same_time": true}"""))
+        assertEquals(t(11, 15, 20), at("""{"days_later": 1, "same_time": "true"}"""))
+        assertEquals(t(12, 12), at("""{"weekday": "saturday", "clock": "12", "part_of_day": "noon"}"""))
+        assertEquals(t(10, 21, 15), at("""{"clock": "9:15", "part_of_day": "evening"}"""))
+        assertEquals(t(11, 17), at("""{"weekday": "friday", "clock": "17h"}"""))
     }
 
     @Test
     fun gapsFilledAsMeant() {
-        assertEquals(t(11, 17), at("tomorrow at 5")) // 5 without "morning" is 17:00
-        assertEquals(t(11, 5), at("tomorrow 5 am"))
-        assertEquals(t(11, 9), at("tomorrow")) // no time: 9:00
-        assertEquals(t(11, 11), at("11:00")) // already past today: tomorrow
-        assertEquals(t(10, 18), at("18:00")) // still to come today
-        assertEquals(t(10, 15, 50), at("tra mezz'ora"))
-        assertEquals(t(10, 17, 20), at("in 2 hours"))
-        assertEquals(t(10, 16, 20), at("in an hour"))
-        assertEquals(t(10, 16, 50), at("tra un'ora e mezza"))
-        assertEquals(t(5, 9, month = 1, y = 2027), at("5/1")) // already past this year
-        assertEquals(t(17, 15), at("in 7 days afternoon"))
-        assertEquals(t(11, 20, 30), at("domani alle 8 e mezza di sera"))
-        assertNull(at("whenever"))
-    }
-
-    @Test
-    fun otherWaysOfSayingIt() {
-        // Forms Gemma wrote, or might copy as said, in the 2026-12-11 test
-        assertEquals(t(10, 15, 30), at("ten minutes from now"))
-        assertEquals(t(10, 15, 35), at("fra un quarto d'ora"))
-        assertEquals(t(10, 16, 5), at("tra tre quarti d'ora"))
-        assertEquals(t(10, 15, 35), at("in a quarter of an hour"))
-        assertEquals(t(10, 17, 20), at("in a couple of hours"))
-        assertEquals(t(10, 17, 20), at("tra un paio di ore"))
-        assertEquals(t(12, 9), at("two days later"))
-        assertEquals(t(17, 9), at("next week"))
-        assertEquals(t(17, 9), at("la settimana prossima"))
-        assertEquals(t(10, 16, 30), at("half past four"))
-        assertEquals(t(11, 8, 15), at("tomorrow quarter past eight morning"))
-        assertEquals(t(10, 17, 45), at("quarter to six"))
+        assertEquals(t(10, 18), at("""{"clock": "18"}""")) // still to come today
+        assertEquals(t(17, 18), at("""{"weekday": "thursday", "clock": "18"}""")) // a weekday is never today
+        assertEquals(t(11, 17), at("""{"days_later": 1, "clock": "5"}""")) // 5 without "morning" is 17:00
+        assertEquals(t(11, 5), at("""{"days_later": 1, "clock": "5", "part_of_day": "morning"}"""))
+        assertEquals(t(11, 9), at("""{"days_later": 1}""")) // no time: 9:00
+        assertEquals(t(11, 11), at("""{"clock": "11"}""")) // already past today: tomorrow
+        assertEquals(t(5, 9, month = 1, y = 2027), at("""{"date": "5/1"}""")) // already past this year
+        assertEquals(t(11, 8, 30), at("""{"days_later": 1, "clock": 8:30, "part_of_day": "morning"}""")) // unquoted, as Gemma writes it
+        assertEquals(t(11, 9), at("""Sure! ```json\n{"days_later": 1}\n```"""))
+        assertNull(at("{}"))
+        assertNull(at("""{"clock": "soon"}"""))
+        assertNull(at("tomorrow"))
     }
 
     @Test
     fun sameTime() {
-        // "Same time tomorrow": the time the note was said
-        assertEquals(t(11, 15, 20), at("tomorrow same time"))
-        assertEquals(t(11, 15, 20), at("domani alla stessa ora"))
-        assertEquals(t(15, 15, 20), at("tuesday same time"))
-        assertEquals(t(17, 15, 20), at("this time next week"))
-        assertEquals(t(17, 15, 20), at("next week same time"))
         // Gemma writes only "tomorrow"; the app puts back what was said
         assertEquals("tomorrow same time", When.withSameTime("tomorrow", "Remember to check again this thing same time tomorrow"))
         assertEquals("domani same time", When.withSameTime("domani", "ricordami domani a quest'ora di richiamare Paolo"))

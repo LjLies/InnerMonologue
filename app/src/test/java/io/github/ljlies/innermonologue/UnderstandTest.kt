@@ -8,6 +8,7 @@ import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Reminder
+import io.github.ljlies.innermonologue.data.When
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.work.Understand
 import org.junit.Assert.assertEquals
@@ -37,6 +38,7 @@ class UnderstandTest {
         val command = Understand.apply(
             context, store, n,
             listOf(Action.Remind("tomorrow 11:00", "go to the dentist"), Action.Todo("buy stamps")), emptyList(),
+            mapOf(Action.Remind("tomorrow 11:00", "go to the dentist") to When.fields("{\"days_later\": 1, \"clock\": \"11\"}")),
         )
         assertEquals(false, command)
         val r = store.reminders.value.single()
@@ -54,12 +56,16 @@ class UnderstandTest {
         Understand.apply(
             context, store, n,
             listOf(Action.Remind("tomorrow evening", "call Bea", sure = false), Action.Remind("whenever", "the bins")), emptyList(),
+            mapOf(
+                Action.Remind("tomorrow evening", "call Bea", sure = false) to When.fields("{\"days_later\": 1, \"part_of_day\": \"evening\"}"),
+                Action.Remind("whenever", "the bins") to When.fields("{}"),
+            ),
         )
         val (bea, bins) = store.reminders.value.sortedBy { it.text }
         // The model's guess is kept, to start the dialog from; it doesn't ring until checked
         assertEquals(Reminder.State.CHECK, bea.state)
         assertEquals(LocalDateTime.of(2026, 12, 11, 19, 0), LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(bea.at), zone))
-        // Words the app can't read: unsure too
+        // A time the model couldn't read: unsure too
         assertEquals(Reminder.State.CHECK, bins.state)
         // Confirmed (or changed): it waits for its time
         store.setReminderTime(bea.id, bea.at)
@@ -106,7 +112,8 @@ class UnderstandTest {
     @Test
     fun remindersCanBeCrossedOffAndComeBack() {
         val n = note("remind me in 20 minutes to take the pizza out")
-        Understand.apply(context, store, n, listOf(Action.Remind("in 20 minutes", "take the pizza out")), emptyList())
+        Understand.apply(context, store, n, listOf(Action.Remind("in 20 minutes", "take the pizza out")), emptyList(),
+            mapOf(Action.Remind("in 20 minutes", "take the pizza out") to When.Fields(minutesLater = 20.0)))
         val r = store.reminders.value.single()
         val cmd = note("pizza's out")
         Understand.apply(context, store, cmd, listOf(Action.Done(listOf(1), true)), store.openItems())
