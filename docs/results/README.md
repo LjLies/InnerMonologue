@@ -20,6 +20,7 @@ Cases and the calculator's code: `tools/time_test.py`.
 - `qwen3-4b-chatml.log`: Qwen3 4B Instruct with `tools/chatml.jinja`.
 - `json.log`: the same fields asked for as a JSON answer (`--json`), for models without tools.
 - `json-context.log`, `json_context.py`: what to give the app's second request (the note with or without the phrase; the script as last run, note only).
+- `chain.log`, `chain-ljl.log` (`chain.py`, `chain_ljl.py`, `actions-said.txt`): both requests in a row, with the "when" in English (today) or copied as said.
 - `run.py`, `forced.py`, `sanity.py`: earlier tool experiments (`when_is`, `remind_at` with
   minutes only); `sess.py`, `sess2.py`, `two.py`: prefix caching (Session prefill + clone: same
   answers 18/18, 0.86 s instead of 2.10 s).

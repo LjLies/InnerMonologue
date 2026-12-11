@@ -418,6 +418,19 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   Here, with the same three notes: given that "When" line, 30 each time; without it (note and
   reminder only), 45 each time. My earlier test had passed the phrase as said, not the first
   request's rewording, so it didn't show this. Not changed yet: to decide with LjL.
+- **Where "tre quarti d'ora" goes wrong** (ours, 2026-12-11, Gemma 4 E2B, the app's two
+  requests in a row; `docs/results/time/chain*.log`): it's the **first** request, and not because
+  of translating. Asked to write the time "in English, such as: in 20 minutes", it turns LjL's
+  three notes into "in 30 minutes", and the English "Remind me to check the model in three
+  quarters of an hour" too; "fra 45 minuti" comes out right. Asked instead to copy the time as
+  said, in the note's language (`actions-said.txt`), the English is copied right ("in three
+  quarters of an hour") but the Italian becomes "tra un quarto d'ora", wrong again. The second
+  request, given the note alone, reads all three as 45. Over the 41 phrases, each in a short
+  note, through both requests: today's prompts 36 (when the second request is also given the
+  first one's "when") or 32 (note alone; counting the unquoted `8:30` the app reads); copying as
+  said 33 and 32. Each way fails on different phrases, and how it fails depends on the rest of
+  the sentence: in the 41-phrase notes, "tra tre quarti d'ora" came out right. Nothing changed
+  in the app.
 - **Instruction caching didn't help on the phone:** every request said "instructions read now".
   The app unloaded the model after each note, so the instructions read (3–5 s for each kind of
   request) were thrown away before the next note could reuse them. LiteRT-LM 0.20.1 has no way to
