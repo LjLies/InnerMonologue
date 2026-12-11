@@ -1,0 +1,241 @@
+2026-12-11 21:55:14  LOAD  8345 ms  Gemma 4 E4B  GPU
+
+2026-12-11 21:55:16  PRIME  1870 ms  Gemma 4 E4B  GPU
+
+2026-12-11 21:55:23  ACTIONS  7779 ms, first words 5856 ms  Gemma 4 E4B  GPU  instructions read now
+--- sent:
+Open to-dos:
+1. Che la vita è breve
+2. Remind me that life is short
+3. Remind me that life is short
+4. Life is short
+5. Remind me that life is short
+6. Ricordami che la vita è breve
+7. Ricordami che la vita è breve
+8. La vita è breve
+9. Ricordami che la vita è breve
+10. Ricordami che la vita è breve
+11. Ricordami che la vita è breve
+12. Ricordami che la vita è breve
+13. La vita è breve
+14. Ricordami che la dite breve
+15. La vita è breve
+16. La vita è breve
+17. La vita è breve
+18. Sto testando il processore grafico
+19. Controllare di nuovo
+
+Voice note, in Italian:
+Fra mezz'ora ricordami che la vita è breve anche in 4B.
+--- answer:
+REMIND: in 30 minutes | che la vita è breve anche in 4B
+
+2026-12-11 21:55:30  PRIME  6879 ms  Gemma 4 E4B  GPU
+
+2026-12-11 21:55:33  WHEN  2578 ms, first words 1733 ms  Gemma 4 E4B  GPU  instructions read now
+--- sent:
+Voice note: Fra mezz'ora ricordami che la vita è breve anche in 4B.
+When: in 30 minutes
+Reminder: che la vita è breve anche in 4B
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:55:40  PRIME  7016 ms  Gemma 4 E4B  GPU
+
+2026-12-11 21:55:46  TIDY  6448 ms, first words 1757 ms  Gemma 4 E4B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra mezz'ora ricordami che la vita è breve anche in 4B.
+--- answer:
+TITLE: Ricordamelo tra mezz'ora
+CATEGORY: Riflessione
+TAGS: vita, breve
+NOTE:
+Fra mezz'ora ricordami che la vita è breve anche in 4B.
+
+2026-12-11 21:55:48  INDEX  1133 ms
+
+2026-12-11 21:56:07  LOAD  7603 ms  Gemma 4 E4B  GPU
+
+2026-12-11 21:56:09  PRIME  1989 ms  Gemma 4 E4B  GPU
+
+2026-12-11 21:56:17  ACTIONS  8449 ms, first words 5977 ms  Gemma 4 E4B  GPU  instructions read now
+--- sent:
+Open to-dos:
+1. Che la vita è breve anche in 4B
+2. Che la vita è breve
+3. Remind me that life is short
+4. Remind me that life is short
+5. Life is short
+6. Remind me that life is short
+7. Ricordami che la vita è breve
+8. Ricordami che la vita è breve
+9. La vita è breve
+10. Ricordami che la vita è breve
+11. Ricordami che la vita è breve
+12. Ricordami che la vita è breve
+13. Ricordami che la vita è breve
+14. La vita è breve
+15. Ricordami che la dite breve
+16. La vita è breve
+17. La vita è breve
+18. La vita è breve
+19. Sto testando il processore grafico
+20. Controllare di nuovo
+
+Voice note, in Italian:
+Fra tre quarti d'ora, ricordami che la vita è breve anche in 4B e anche al secondo tentativo.
+--- answer:
+REMIND: in 15 minutes | che la vita è breve anche in 4B e anche al secondo tentativo
+
+2026-12-11 21:56:24  PRIME  6370 ms  Gemma 4 E4B  GPU
+
+2026-12-11 21:56:26  WHEN  2588 ms, first words 1763 ms  Gemma 4 E4B  GPU  instructions read now
+--- sent:
+Voice note: Fra tre quarti d'ora, ricordami che la vita è breve anche in 4B e anche al secondo tentativo.
+When: in 15 minutes
+Reminder: che la vita è breve anche in 4B e anche al secondo tentativo
+--- answer:
+{"minutes_later": 15}
+
+2026-12-11 21:56:34  PRIME  7547 ms  Gemma 4 E4B  GPU
+
+2026-12-11 21:56:42  TIDY  7977 ms, first words 1791 ms  Gemma 4 E4B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra tre quarti d'ora, ricordami che la vita è breve anche in 4B e anche al secondo tentativo.
+--- answer:
+TITLE: Ricordami la vita breve
+CATEGORY: Riflessione
+TAGS: vita, breve, 4B
+NOTE:
+Fra tre quarti d'ora, ricordami che la vita è breve anche in 4B e anche al secondo tentativo.
+
+2026-12-11 21:56:44  INDEX  1991 ms
+
+2026-12-11 21:57:44  LOAD  1200 ms  Gemma 4 E4B
+
+2026-12-11 21:57:53  PRIME  9334 ms  Gemma 4 E4B
+
+2026-12-11 21:58:02  ACTIONS  8861 ms, first words 5918 ms  Gemma 4 E4B  instructions read now
+--- sent:
+Open to-dos:
+1. Che la vita è breve anche in 4B e anche al secondo tentativo
+2. Che la vita è breve anche in 4B
+3. Che la vita è breve
+4. Remind me that life is short
+5. Remind me that life is short
+6. Life is short
+7. Remind me that life is short
+8. Ricordami che la vita è breve
+9. Ricordami che la vita è breve
+10. La vita è breve
+11. Ricordami che la vita è breve
+12. Ricordami che la vita è breve
+13. Ricordami che la vita è breve
+14. Ricordami che la vita è breve
+15. La vita è breve
+16. Ricordami che la dite breve
+17. La vita è breve
+18. La vita è breve
+19. La vita è breve
+20. Sto testando il processore grafico
+21. Controllare di nuovo
+
+Voice note, in Italian:
+Fra mezz'ora, ricordami che la vita è breve, sempre in 4B, ma anche sulla CPU.
+--- answer:
+REMIND: in 30 minutes | la vita è breve, sempre in 4B, ma anche sulla CPU
+
+2026-12-11 21:58:09  PRIME  6838 ms  Gemma 4 E4B
+
+2026-12-11 21:58:12  WHEN  2958 ms, first words 1922 ms  Gemma 4 E4B  instructions read now
+--- sent:
+Voice note: Fra mezz'ora, ricordami che la vita è breve, sempre in 4B, ma anche sulla CPU.
+When: in 30 minutes
+Reminder: la vita è breve, sempre in 4B, ma anche sulla CPU
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:58:19  PRIME  7084 ms  Gemma 4 E4B
+
+2026-12-11 21:58:28  TIDY  8540 ms, first words 2026 ms  Gemma 4 E4B  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra mezz'ora, ricordami che la vita è breve, sempre in 4B, ma anche sulla CPU.
+--- answer:
+TITLE: Ricordami fra mezz'ora
+CATEGORY: Riflessione
+TAGS: vita, CPU
+NOTE:
+Fra mezz'ora, ricordami che la vita è breve, sempre in 4B, ma anche sulla CPU.
+
+2026-12-11 21:58:29  INDEX  949 ms
+
+2026-12-11 21:59:26  LOAD  750 ms  Gemma 4 E4B
+
+2026-12-11 21:59:34  PRIME  8349 ms  Gemma 4 E4B
+
+2026-12-11 21:59:43  ACTIONS  9147 ms, first words 5288 ms  Gemma 4 E4B  instructions read now
+--- sent:
+Open to-dos:
+1. La vita è breve, sempre in 4B, ma anche sulla CPU
+2. Che la vita è breve anche in 4B e anche al secondo tentativo
+3. Che la vita è breve anche in 4B
+4. Che la vita è breve
+5. Remind me that life is short
+6. Remind me that life is short
+7. Life is short
+8. Remind me that life is short
+9. Ricordami che la vita è breve
+10. Ricordami che la vita è breve
+11. La vita è breve
+12. Ricordami che la vita è breve
+13. Ricordami che la vita è breve
+14. Ricordami che la vita è breve
+15. Ricordami che la vita è breve
+16. La vita è breve
+17. Ricordami che la dite breve
+18. La vita è breve
+19. La vita è breve
+20. La vita è breve
+21. Sto testando il processore grafico
+22. Controllare di nuovo
+
+Voice note, in Italian:
+Fra tre quarti d'ora ricordami che la vita è breve anche la seconda volta che il modello viene caricato a un 4B sulla CPU.
+--- answer:
+REMIND: in 15 minutes | che la vita è breve anche la seconda volta che il modello viene caricato a un 4B sulla CPU
+
+2026-12-11 21:59:50  PRIME  6812 ms  Gemma 4 E4B
+
+2026-12-11 21:59:53  WHEN  2962 ms, first words 1935 ms  Gemma 4 E4B  instructions read now
+--- sent:
+Voice note: Fra tre quarti d'ora ricordami che la vita è breve anche la seconda volta che il modello viene caricato a un 4B sulla CPU.
+When: in 15 minutes
+Reminder: che la vita è breve anche la seconda volta che il modello viene caricato a un 4B sulla CPU
+--- answer:
+{"minutes_later": 15}
+
+2026-12-11 22:00:00  PRIME  6954 ms  Gemma 4 E4B
+
+2026-12-11 22:00:12  TIDY  11449 ms, first words 2199 ms  Gemma 4 E4B  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra tre quarti d'ora ricordami che la vita è breve anche la seconda volta che il modello viene caricato a un 4B sulla CPU.
+--- answer:
+TITLE: Ricordami tra 15 minuti
+CATEGORY: Riflessione
+TAGS: CPU, modello, vita
+NOTE:
+Ricordami tra tre quarti d'ora che la vita è breve, anche la seconda volta che il modello viene caricato a un 4B sulla CPU.
+
+2026-12-11 22:00:13  INDEX  953 ms

@@ -454,6 +454,19 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
     copy check didn't catch it.
   - The reminders' "what" often keeps "ricordami che" / "remind me that", and repeated test notes
     fill the open list with near-duplicates that are all sent to the actions request.
+- **Gemma 4 E4B on the Pixel 7a** (`docs/results/phone/timings-pixel7a-e4b.txt`): per note with
+  one reminder ~42 s on GPU (LOAD 7.6–8.3 s) and ~46 s on CPU (LOAD 0.75–1.2 s, reading
+  instructions 7–9 s): again about even, though the speed test rated the GPU much faster. Still
+  reloaded for every note. "Fra tre quarti d'ora" → "in 15 minutes" from the first request, on GPU
+  and on CPU, and the second request followed it; the tidy request even titled one note "Ricordami
+  tra 15 minuti". So E4B's 40/40 on bare phrases doesn't carry over to the first request.
+- **"Looking for to-dos and reminders" vs "Tidying"** (both phones): the first is the actions
+  request plus one time request per reminder, each with its own instructions to read; with one
+  reminder it takes ~1.5–2× as long as tidying (E2B GPU ~6 s vs ~5 s, CPU ~9 vs ~6; E4B GPU ~19 vs
+  ~14, CPU ~28 vs ~17). Most of it is reading instructions (gone once the model stays loaded) and
+  the actions request's long input (the open to-dos: first words after ~6 s on E4B).
+- "Immediately" (OnePlus log): the time request did answer, with every field 0, null or false;
+  the app reads all-zero as nothing said, hence "Check the time".
 - **Instruction caching didn't help on the phone:** every request said "instructions read now".
   The app unloaded the model after each note, so the instructions read (3–5 s for each kind of
   request) were thrown away before the next note could reuse them. LiteRT-LM 0.20.1 has no way to
