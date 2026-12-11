@@ -6,11 +6,13 @@ Can a model work out when a reminder rings by itself, in any language? Gives it 
 expression as said, and when it was said, and asks for the date and time (YYYY-MM-DD HH:MM);
 scored against answers worked out by hand (docs/research.md section 6).
 
-    python tools/time_test.py MODEL.litertlm [--calendar | --tool]
+    python tools/time_test.py MODEL.litertlm [--calendar | --tool] [--template CHAT_TEMPLATE.jinja]
 
 --calendar adds the dates of the coming days, with their weekdays, so the model needn't count.
 --tool instead makes the model call remind_at (amounts, weekday, date, clock as said...), which this script
 turns into a date as the app would: the model only says what was meant, the counting is code.
+--template replaces the model's own chat template: the one in Qwen3-4B-Instruct-2507's
+.litertlm leaves the message out with LiteRT-LM 0.20.1 (docs/research.md section 6).
 """
 import datetime as dt
 import re
@@ -134,6 +136,7 @@ def main():
     model = sys.argv[1]
     calendar = "--calendar" in sys.argv
     tool = "--tool" in sys.argv
+    template = open(sys.argv[sys.argv.index("--template") + 1]).read() if "--template" in sys.argv else None
     engine = litert_lm.Engine(model, backend=litert_lm.Backend.CPU(), max_num_tokens=2048)
     right = 0
     start_all = time.time()
@@ -145,6 +148,7 @@ def main():
             sampler_config=litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0),
             max_output_tokens=40,
             extra_context={"enable_thinking": False},
+            **({"chat_template": template} if template else {}),
         )
         user = f"Now: {NOW}\n" + (CALENDAR + "\n" if calendar else "") + f"Expression: {expr}"
         if tool:

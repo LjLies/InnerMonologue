@@ -1,0 +1,7 @@
+{#- SPDX-FileCopyrightText: 2026 LjL -#}
+{#- SPDX-License-Identifier: GPL-3.0-or-later -#}
+{#- A plain ChatML template, for models whose own one fails in LiteRT-LM (tools/time_test.py --template) -#}
+{%- for m in messages -%}<|im_start|>{{ m.role }}
+{% if m.content is string %}{{ m.content }}{% else %}{% for c in m.content %}{{ c.text }}{% endfor %}{% endif %}<|im_end|>
+{% endfor -%}{%- if add_generation_prompt %}<|im_start|>assistant
+{% endif -%}
