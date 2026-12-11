@@ -467,6 +467,20 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   the actions request's long input (the open to-dos: first words after ~6 s on E4B).
 - "Immediately" (OnePlus log): the time request did answer, with every field 0, null or false;
   the app reads all-zero as nothing said, hence "Check the time".
+- **The speed test vs real use (E4B, Pixel 7a):** the test said CPU 32.6 s (first words after
+  21.8 s) and GPU 14.6 s (7.6 s), yet real notes took about as long on both. The test leaves out
+  loading (8 s on GPU, ~1 s on CPU) and, for the CPU, its first run likely pays for things real
+  use doesn't (unverified: reading the file cold, building XNNPACK's cache). To redo with and
+  without loading (plan.md F).
+- **Why the bare-phrase test didn't predict the app:** the first request doesn't cut the time
+  out of the note, it rewrites it in its own words ("in 30 minutes"); the bare-phrase test gave
+  the second request the words as said ("fra tre quarti d'ora"). The rewriting is where the
+  errors come in, so giving the second request the note (which holds the words as said) fixed
+  "tre quarti" but, over the 41-phrase battery, lost others (32 vs 36): no clear winner yet.
+- The open to-dos (up to 30) go only to the actions request, not to the time request; they are
+  most of its input, and so of its time before the first words.
+- **The model wasn't kept loaded because of a bug:** the wake-up that started the service stayed
+  queued, so the 10-minute wait ended at once. Fixed in 0.1.0-alpha4.
 - **Instruction caching didn't help on the phone:** every request said "instructions read now".
   The app unloaded the model after each note, so the instructions read (3–5 s for each kind of
   request) were thrown away before the next note could reuse them. LiteRT-LM 0.20.1 has no way to
