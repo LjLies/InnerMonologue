@@ -40,7 +40,7 @@ import kotlinx.coroutines.withTimeout
  * to-do request instead of 2.1 s (docs/research.md §6). If that way fails, a plain conversation.
  */
 @OptIn(ExperimentalApi::class) // renderMessageIntoString, Session.clone: checked at run time, with a fallback
-class NoteModel private constructor(private val engine: Engine, val onGpu: Boolean) : AutoCloseable {
+class NoteModel private constructor(private val engine: Engine, val onGpu: Boolean, val name: String) : AutoCloseable {
 
     private class Primed(val session: Session, val preface: String, val renderer: Conversation)
 
@@ -67,6 +67,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Reusing the instructions failed; reading them each time from now on", e)
+                Timings.record(Timings.Kind.OTHER, System.currentTimeMillis(), model = name, sent = prompt, answer = "Reusing the instructions failed: $e")
                 sessionsWork = false
                 dropPrimed()
             }
@@ -95,7 +96,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             val p = Primed(session, preface, renderer)
             primed[system] = p
             while (primed.size > PRIMED) primed.remove(primed.keys.first())?.let { close(it) }
-            Timings.record(Timings.Kind.PRIME, startedAt, gpu = onGpu)
+            Timings.record(Timings.Kind.PRIME, startedAt, gpu = onGpu, model = name)
             return p to false
         } catch (e: Exception) {
             runCatching { renderer.close() }
@@ -146,7 +147,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             runCatching { session.close() }
         }
         val text = (looped ?: out.toString()).trim()
-        Timings.record(kind, startedAt, firstAt, text.length, reused = reused, gpu = onGpu)
+        Timings.record(kind, startedAt, firstAt, text.length, reused = reused, gpu = onGpu, model = name, sent = prompt, answer = text)
         return text
     }
 
@@ -182,7 +183,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             runCatching { conversation.close() }
         }
         val text = (looped ?: out.toString()).trim()
-        Timings.record(kind, startedAt, firstAt, text.length, reused = false, gpu = onGpu)
+        Timings.record(kind, startedAt, firstAt, text.length, reused = false, gpu = onGpu, model = name, sent = prompt, answer = text)
         return text
     }
 
@@ -220,7 +221,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
         fun load(context: Context, gpu: Boolean): NoteModel {
             val startedAt = System.currentTimeMillis()
             val model = loadEngine(context, gpu)
-            Timings.record(Timings.Kind.LOAD, startedAt, gpu = model.onGpu)
+            Timings.record(Timings.Kind.LOAD, startedAt, gpu = model.onGpu, model = model.name)
             return model
         }
 
@@ -239,12 +240,12 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             }
             if (gpu) {
                 try {
-                    return NoteModel(engine(Backend.GPU()), onGpu = true)
+                    return NoteModel(engine(Backend.GPU()), onGpu = true, name = model.title)
                 } catch (e: Exception) {
                     Log.w(TAG, "The GPU backend didn't start; using the CPU", e)
                 }
             }
-            return NoteModel(engine(Backend.CPU()), onGpu = false)
+            return NoteModel(engine(Backend.CPU()), onGpu = false, name = model.title)
         }
     }
 }

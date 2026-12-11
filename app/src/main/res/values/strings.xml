@@ -31,6 +31,7 @@
     <string name="notify_recording">Listening</string>
     <string name="notify_recording_text">Tap to see the note as you speak</string>
     <string name="notify_working">Writing down your notes</string>
+    <string name="notify_ready">Ready for your next note</string>
 
     <!-- Notes list -->
     <string name="speak">Speak</string>
@@ -266,7 +267,7 @@
     <string name="timings_title">Timings</string>
     <string name="settings_timings_desc">How long each step took on this phone</string>
     <string name="timings_clear">Clear</string>
-    <string name="timings_desc">The last 100 steps: loading the models, each request to the writing assistant, transcribing a recording, indexing a note for search. “Instructions already read” means the assistant reused instructions it had read for an earlier note.</string>
+    <string name="timings_desc">The last 100 steps: loading the models, each request to the writing assistant, transcribing a recording, indexing a note for search. “Instructions already read” means the assistant reused instructions it had read for an earlier note. Sharing sends the list with what each request sent the assistant and what it answered, your notes’ words included.</string>
     <string name="timings_none">Nothing measured yet.</string>
     <string name="timings_average">Averages</string>
     <string name="timings_recent">Most recent first</string>

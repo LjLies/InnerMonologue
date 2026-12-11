@@ -154,7 +154,10 @@ Build: medium for the approximate version.
   (`WhenPrompt`: the note, the "when" and the "what" in, the JSON fields out), the sums in
   `When` as in `resolve()`, in place of its English/Italian patterns. A time it can't read
   waits in "Check the time". To try on the phones: how long the extra request takes (Timings,
-  "Reading a reminder's time").
+  "Reading a reminder's time"). Open, from the phone: the second request follows the first
+  one's wrong rewording ("tre quarti d'ora" → "in 30 minutes"; research.md §6); "tomorrow" is
+  written when no day was said; an empty tidy answer; a "Which one did you do?" that nothing
+  asked for. The Timings screen now keeps what each request sent and got back, and shares it.
 - The reminder check ("only if the note asks for one") stays as it is: in the tests Gemma adds
   reminders nobody asked for ("Mia sorella deve andare dal medico martedì") more often than it
   misses ones that were asked for.
