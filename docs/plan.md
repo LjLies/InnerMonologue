@@ -143,6 +143,10 @@ Build: medium for the approximate version.
 - **How long does a note take in all?** A note can now cost up to three model calls (to-dos,
   tidying, keywords when asking). Measure on the Pixel 7a and OnePlus 8T before adding more
   steps.
+- **Prompts in the note's language.** Naming the language ("Voice note, in Italian") left 1 of 5
+  Italian test notes with an English title; the tidy prompt translated into Italian, none
+  (research.md §2). Translating the prompts (tidy, to-dos, questions) for each speech language,
+  tested like the English ones, is the next step if English titles still show up.
 - The reminder check ("only if the note asks for one") stays as it is: in the tests Gemma adds
   reminders nobody asked for ("Mia sorella deve andare dal medico martedì") more often than it
   misses ones that were asked for.

@@ -60,10 +60,10 @@ object ActionPrompt {
     /** At most this many open to-dos are shown to the model, the newest. */
     const val MAX_OPEN = 30
 
-    fun user(open: List<String>, transcript: String): String = buildString {
+    fun user(open: List<String>, transcript: String, language: String? = null): String = buildString {
         append("Open to-dos:\n")
         if (open.isEmpty()) append("(none)\n") else open.forEachIndexed { i, t -> append(i + 1).append(". ").append(t).append('\n') }
-        append("\nVoice note:\n").append(transcript.trim())
+        append(if (language != null) "\nVoice note, in $language:\n" else "\nVoice note:\n").append(transcript.trim())
     }
 
     sealed interface Action {

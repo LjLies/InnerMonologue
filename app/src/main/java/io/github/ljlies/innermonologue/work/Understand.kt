@@ -5,12 +5,14 @@ package io.github.ljlies.innermonologue.work
 
 import android.content.Context
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.ActionPrompt
 import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
 import io.github.ljlies.innermonologue.ai.NoteModel
 import io.github.ljlies.innermonologue.ai.Timings
 import io.github.ljlies.innermonologue.data.Doable
 import io.github.ljlies.innermonologue.data.Kind
+import io.github.ljlies.innermonologue.data.Language
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Reminder
@@ -26,7 +28,7 @@ object Understand {
     /** Asks the model; returns whether the note was only a command (nothing to tidy). */
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, onText: (String) -> Unit): Boolean {
         val items = store.openItems().filter { it.noteId != note.id }.take(ActionPrompt.MAX_OPEN)
-        val output = model.generate(ActionPrompt.SYSTEM, ActionPrompt.user(items.map { it.text }, note.transcript), Timings.Kind.ACTIONS, onText)
+        val output = model.generate(ActionPrompt.SYSTEM, ActionPrompt.user(items.map { it.text }, note.transcript, Language.of(note.transcript, Settings(context).noteLanguage)), Timings.Kind.ACTIONS, onText)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
         return apply(context, store, note, actions, items)
     }

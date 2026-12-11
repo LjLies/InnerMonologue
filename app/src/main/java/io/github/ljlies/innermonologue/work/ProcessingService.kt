@@ -30,6 +30,7 @@ import io.github.ljlies.innermonologue.ai.NotePrompt
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Kind
+import io.github.ljlies.innermonologue.data.Language
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.remind.Reminders
 import io.github.ljlies.innermonologue.record.RecordingService
@@ -197,15 +198,16 @@ class ProcessingService : Service() {
             val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
             val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
             val parts = NotePrompt.chunks(note.transcript)
+            val language = Language.of(note.transcript, settings.noteLanguage)
             val first = NotePrompt.parse(
-                model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories), Timings.Kind.TIDY) { text ->
+                model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
                     _work.value = Work(note.id, Work.Step.TIDYING, text)
                 },
                 categories,
             )
             val body = StringBuilder(first.body)
             for (part in parts.drop(1)) {
-                val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part), Timings.Kind.TIDY_PART) { text ->
+                val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
                     _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
                 }
                 body.append("\n\n").append(NotePrompt.cleanBody(text))

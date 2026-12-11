@@ -240,6 +240,16 @@ mean the speaker paused") joined LjL's broken sentences back up. With English ca
 offered, Italian notes sometimes got English titles or were even written in English; with
 categories in the note's language they didn't (in the app the categories are the user's own).
 
+
+*2026-12-11, the language* (LjL: an Italian note "improved" into English). Five Italian notes
+with English category names offered (the worst case): told "the same language as the voice
+note", Gemma wrote 3 of the 5 titles in English (the notes themselves stayed Italian); with the
+language named ("Voice note, in Italian:", and "even when the existing categories are in
+another language"), 1 of 5 (and it applied a self-correction the other way missed); with the
+whole prompt translated into Italian, 0 of 5, but one self-correction was left in ("il pane
+integrale. No, aspetta, il pane normale"). The app now names the language (`Language`: common
+words of the transcript, else the speech language set); translated prompts are in plan.md E.
+
 ## 3. Related apps
 
 - **Anti-Vocale** (Apache-2.0): transcription app with Gemma 4 E2B/E4B on LiteRT-LM for
