@@ -17,7 +17,7 @@ import java.io.File
  * The last [KEEP] are kept in a small file, for the Timings screen.
  */
 object Timings {
-    enum class Kind { LOAD, PRIME, TIDY, TIDY_PART, ACTIONS, ASK, KEYWORDS, TRANSCRIBE, INDEX, OTHER }
+    enum class Kind { LOAD, PRIME, TIDY, TIDY_PART, ACTIONS, WHEN, ASK, KEYWORDS, TRANSCRIBE, INDEX, OTHER }
 
     /**
      * One measurement. [firstMs]: until the first words of the answer (reading the instructions and

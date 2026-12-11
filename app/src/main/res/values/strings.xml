@@ -276,6 +276,7 @@
     <string name="timings_tidy">Writing a note</string>
     <string name="timings_tidy_part">Writing a long note’s next part</string>
     <string name="timings_actions">Looking for to-dos and reminders</string>
+    <string name="timings_when">Reading a reminder\'s time</string>
     <string name="timings_ask">Answering a question</string>
     <string name="timings_keywords">Words to search for</string>
     <string name="timings_transcribe">Transcribing a recording</string>

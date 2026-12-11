@@ -36,7 +36,7 @@ start (`App.recoverInterrupted`).
 | `transcribe` | `Transcriber` (live + file), `QueuedSession` (queue + writer thread, so the mic never waits), `RecognizerTranscriber` (SpeechRecognizer + `EXTRA_AUDIO_SOURCE`, pipe live / file afterwards, segmented session), `OpenTranscribeTranscriber` (AIDL, `openStream` or `transcribe`), `Engines` (discovery), `EngineTest` (TTS sentence → engine, watching for a microphone opened meanwhile) |
 | `ai` | `Bench` + `BenchService` (the CPU/GPU speed test in its own process), `Model` (the pinned `.litertlm` files: Gemma 4 E2B, EmbeddingGemma 2; SHA-256), `ModelDownloadService` (queued, resumable), `NoteModel` (LiteRT-LM engine; fresh conversation per request, greedy, loop guard, timeout), `NotePrompt` (fixed format + editable writing rules, answer parser, chunking, loop detection), `SearchModel` (LiteRT-LM `EmbeddingEngine`, shared, closed when idle) |
 | `work` | `ProcessingService`: transcription from files, then the model's part (`Understand`: to-dos, reminders, crossings; then tidying), newest note first; then the search vectors of new or edited notes; unloads the models when done |
-| `data` | `Note` (with timed `Segment`s and `Word`s), `Timing` (pieces of the transcript in the recording), `NoteStore` (SQLite + FTS4 unicode61 index + `vectors`, `todos`, `reminders` tables; StateFlows), `Search` (hybrid ranking), `When` (the reminder's time from the words said), `Backup` (export/import zip) |
+| `data` | `Note` (with timed `Segment`s and `Word`s), `Timing` (pieces of the transcript in the recording), `NoteStore` (SQLite + FTS4 unicode61 index + `vectors`, `todos`, `reminders` tables; StateFlows), `Search` (hybrid ranking), `When` (the reminder's time from the parts the model read), `Backup` (export/import zip) |
 | `remind` | `Reminders`: exact alarms kept in step with the `reminders` table, the ringing notification (Done, In 15 minutes), the "understood" notification with Undo |
 | `ui` | Compose, Material 3, the family's look (soft cards, rounded shapes, own palette: teal) |
 
@@ -87,7 +87,9 @@ start (`App.recoverInterrupted`).
   change re-index by themselves. Brute-force cosine over all notes: thousands take milliseconds.
 - **To-dos and reminders: the model says what was said, the app works out when** (research.md
   §6). `ActionPrompt` asks for `TODO` / `REMIND: when | what` / `DONE: n` lines, with three
-  examples; `When` turns "tomorrow 11:00", "venerdì 17:00", "in 20 minutes" into a time, counted
+  examples; then, for each reminder, a second narrow request (`WhenPrompt`: the note, its "when"
+  and "what" in; one JSON object of time parts out: `days_later`, `weekday`, `clock`,
+  `part_of_day`, `same_time`…), and `When` does the sums, counted
   from when the note was recorded (so a note tidied later still means its own "tomorrow"). Gaps:
   no time → 9:00; hours 1-6 without "morning" → afternoon; a time gone → the next one.
   Gemma is not told the date: given it, it starts working dates out and gets them wrong, and

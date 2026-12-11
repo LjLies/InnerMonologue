@@ -1,0 +1,20 @@
+# Gemma 4 E2B, JSON fields, each phrase in a one-sentence note (2026-12-11)
+## Note + When + Reminder (as built)
+WRONG this time next week 2026-12-17 09:00 2026-12-17 15:20 {'weeks_later': 1}
+WRONG domani alla stessa ora 2026-12-11 09:00 2026-12-11 15:20 {'days_later': 1}
+WRONG next Saturday at noon 2026-12-15 12:00 2026-12-12 12:00 {'days_later': 5, 'clock': '12', 'part_of_day': 'noon'}
+WRONG morgen um halb neun 2026-12-11 08:00 2026-12-11 08:30 {'days_later': 1, 'clock': 8, 'part_of_day': 'morning'}
+WRONG après-demain matin 2026-12-11 09:00 2026-12-12 09:00 {'days_later': 1, 'part_of_day': 'morning'}
+35 of 40 2.3 s
+## Note + Reminder only
+WRONG il 15 dicembre 2026-12-15 19:00 2026-12-15 09:00 {'date': '15/12', 'part_of_day': 'evening'}
+WRONG an hour before midnight 2026-12-11 12:00 2026-12-10 23:00 {'clock': '0', 'part_of_day': 'midnight'}
+WRONG this time next week 2026-12-17 09:00 2026-12-17 15:20 {'weeks_later': 1}
+WRONG domani alla stessa ora 2026-12-11 09:00 2026-12-11 15:20 {'days_later': 1}
+WRONG next Saturday at noon 2026-12-15 12:00 2026-12-12 12:00 {'days_later': 5, 'clock': '12', 'part_of_day': 'noon'}
+WRONG morgen um halb neun not JSON {"days_later": 1, "clock": 8:30, "part_of_day": "m 2026-12-11 08:30 None
+WRONG dans trois quarts d'heure 2026-12-10 15:35 2026-12-10 16:05 {'minutes_later': 15}
+WRONG après-demain matin 2026-12-11 09:00 2026-12-12 09:00 {'days_later': 1, 'part_of_day': 'morning'}
+WRONG mañana a las nueve y cuarto 2026-12-11 09:00 2026-12-11 09:15 {'days_later': 1, 'clock': 9, 'part_of_day': 'morning'}
+WRONG el sábado a las diez 2026-12-12 22:00 2026-12-12 10:00 {'weekday': 'saturday', 'clock': '10', 'part_of_day': 'evening'}
+30 of 40 1.4 s

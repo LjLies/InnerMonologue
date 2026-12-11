@@ -279,6 +279,7 @@
     <string name="timings_tidy">Scrittura di una nota</string>
     <string name="timings_tidy_part">Parte successiva di una nota lunga</string>
     <string name="timings_actions">Ricerca di cose da fare e promemoria</string>
+    <string name="timings_when">Lettura dell\'ora di un promemoria</string>
     <string name="timings_ask">Risposta a una domanda</string>
     <string name="timings_keywords">Parole da cercare</string>
     <string name="timings_transcribe">Trascrizione di una registrazione</string>

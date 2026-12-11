@@ -10,6 +10,7 @@ import io.github.ljlies.innermonologue.ai.ActionPrompt
 import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
 import io.github.ljlies.innermonologue.ai.NoteModel
 import io.github.ljlies.innermonologue.ai.Timings
+import io.github.ljlies.innermonologue.ai.WhenPrompt
 import io.github.ljlies.innermonologue.data.Doable
 import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Language
@@ -30,15 +31,24 @@ object Understand {
         val items = store.openItems().filter { it.noteId != note.id }.take(ActionPrompt.MAX_OPEN)
         val output = model.generate(ActionPrompt.SYSTEM, ActionPrompt.user(items.map { it.text }, note.transcript, Language.of(note.transcript, Settings(context).noteLanguage)), Timings.Kind.ACTIONS, onText)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
-        return apply(context, store, note, actions, items)
+        // A second, narrow request per reminder for the parts of its time; the app counts
+        val times = actions.filterIsInstance<Action.Remind>().associateWith { a ->
+            val answer = model.generate(WhenPrompt.SYSTEM, WhenPrompt.user(note.transcript, When.withSameTime(a.whenText, note.transcript), a.what), Timings.Kind.WHEN) {}
+            When.fields(answer)
+        }
+        return apply(context, store, note, actions, items, times)
     }
 
     /**
      * Does what [actions] say for [note]; [items] are the open to-dos and reminders as numbered
-     * for the model. Times are worked out from when the note was recorded. Returns whether the
-     * note was only a command.
+     * for the model; [times] are the parts of each reminder's time, as the model read them.
+     * Times are worked out from when the note was recorded. Returns whether the note was only a
+     * command.
      */
-    fun apply(context: Context, store: NoteStore, note: Note, actions: List<Action>, items: List<Doable>): Boolean {
+    fun apply(
+        context: Context, store: NoteStore, note: Note, actions: List<Action>, items: List<Doable>,
+        times: Map<Action.Remind, When.Fields?> = emptyMap(),
+    ): Boolean {
         val zone = ZoneId.systemDefault()
         val said = LocalDateTime.ofInstant(Instant.ofEpochMilli(note.created), zone)
         val told = mutableListOf<String>()
@@ -50,9 +60,9 @@ object Understand {
             is Action.Todo -> store.addTodo(note.id, a.text.capitalized(), note.created)
             is Action.Remind -> {
                 // Not understood: the day after at 9, shown with the words it came from. Not sure
-                // (the model's "?" or words the app can't read): it waits for the person to check
+                // (the model's "?" or a time it couldn't read): it waits for the person to check
                 val whenText = When.withSameTime(a.whenText, transcript)
-                val parsed = When.parse(whenText, said)
+                val parsed = times[a]?.let { When.at(it, said) }
                 val at = parsed ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
                 val millis = at.atZone(zone).toInstant().toEpochMilli()
                 val check = !a.sure || parsed == null
