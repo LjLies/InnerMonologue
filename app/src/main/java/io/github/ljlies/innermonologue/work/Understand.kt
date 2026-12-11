@@ -29,12 +29,15 @@ object Understand {
     /** Asks the model; returns whether the note was only a command (nothing to tidy). */
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, onText: (String) -> Unit): Boolean {
         val items = store.openItems().filter { it.noteId != note.id }.take(ActionPrompt.MAX_OPEN)
-        val output = model.generate(ActionPrompt.SYSTEM, ActionPrompt.user(items.map { it.text }, note.transcript, Language.of(note.transcript, Settings(context).noteLanguage)), Timings.Kind.ACTIONS, onText)
+        val method = runCatching { ActionPrompt.TimeMethod.valueOf(Settings(context).timeMethod) }.getOrDefault(ActionPrompt.TimeMethod.B)
+        val output = model.generate(ActionPrompt.system(method), ActionPrompt.user(items.map { it.text }, note.transcript, Language.of(note.transcript, Settings(context).noteLanguage)), Timings.Kind.ACTIONS, onText)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
-        // A second, narrow request per reminder for the parts of its time; the app counts
+        // The parts of each reminder's time: in the answer itself (E), or from a second, narrow
+        // request that sees the first one's time (B, D) or only the note (C)
         val times = actions.filterIsInstance<Action.Remind>().associateWith { a ->
-            val answer = model.generate(WhenPrompt.SYSTEM, WhenPrompt.user(note.transcript, When.withSameTime(a.whenText, note.transcript), a.what), Timings.Kind.WHEN) {}
-            When.fields(answer)
+            if (method == ActionPrompt.TimeMethod.E) return@associateWith When.fields(a.whenText)
+            val whenText = if (method == ActionPrompt.TimeMethod.C) null else When.withSameTime(a.whenText, note.transcript)
+            When.fields(model.generate(WhenPrompt.SYSTEM, WhenPrompt.user(note.transcript, whenText, a.what), Timings.Kind.WHEN) {})
         }
         return apply(context, store, note, actions, items, times)
     }

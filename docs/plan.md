@@ -213,3 +213,7 @@ Follow-ups with LjL (same day):
   the note only, both, and the first request giving the JSON fields itself (one pass, untested).
   The evidence so far is thin and mixed (bare phrases 35/40; template notes 36 vs 32; LjL's three
   "tre quarti" notes 0/3 vs 3/3), so no switch on it alone.
+- **Done (0.1.0-alpha5):** Settings → "Reminder times (test)" picks B, C, D or E (research.md
+  §6, `ActionPrompt.TimeMethod`), for LjL to compare on real notes; untranslated, test only.
+  A (an algorithmic parser) stays in mind if a suitable multi-language library turns up: it
+  would replace the second request, or double-check the model's answer and mark it unsure.

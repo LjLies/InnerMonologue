@@ -74,6 +74,18 @@ class ActionsTest {
     }
 
     @Test
+    fun timeMethodsChangeTheInstructions() {
+        val m = ActionPrompt.TimeMethod.entries
+        assertEquals(ActionPrompt.SYSTEM, ActionPrompt.system(m[0]))
+        assertTrue("as the speaker said them" in ActionPrompt.system(ActionPrompt.TimeMethod.D))
+        assertTrue("minutes_later" in ActionPrompt.system(ActionPrompt.TimeMethod.E))
+        assertTrue("REMIND: {when as JSON} | what" in ActionPrompt.system(ActionPrompt.TimeMethod.E))
+        // E's answer: the JSON is the "when"
+        val a = ActionPrompt.parse("""REMIND: {"minutes_later": 45} | controllare il modello""", 0).single() as Action.Remind
+        assertEquals(t(10, 16, 5), at(a.whenText))
+    }
+
+    @Test
     fun readsTheAnswer() {
         val answer = """
             DONE: 5

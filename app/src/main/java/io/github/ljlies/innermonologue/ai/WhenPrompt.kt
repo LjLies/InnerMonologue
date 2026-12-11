@@ -24,6 +24,6 @@ object WhenPrompt {
     """.trimMargin()
 
     /** The [voice note][transcript], the [time as the first request wrote it][whenText] and [what] to remind. */
-    fun user(transcript: String, whenText: String, what: String) =
-        "Voice note: ${transcript.trim()}\nWhen: ${whenText.trim()}\nReminder: ${what.trim()}"
+    fun user(transcript: String, whenText: String?, what: String) =
+        "Voice note: ${transcript.trim()}\n" + (whenText?.let { "When: ${it.trim()}\n" } ?: "") + "Reminder: ${what.trim()}"
 }

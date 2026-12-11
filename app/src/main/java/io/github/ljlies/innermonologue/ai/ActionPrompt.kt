@@ -58,6 +58,40 @@ object ActionPrompt {
     """.trimMargin()
 
     /** At most this many open to-dos are shown to the model, the newest. */
+    /**
+     * Ways of getting a reminder's time, to compare on the phone (docs/research.md §6), all ending
+     * in the JSON fields that [io.github.ljlies.innermonologue.data.When] counts.
+     */
+    enum class TimeMethod(val label: String) {
+        B("B: two steps, the second sees the first's time"),
+        C("C: two steps, the second sees only the note"),
+        D("D: two steps, the first copies the time as said"),
+        E("E: one step, the time as JSON"),
+    }
+
+    private val WHEN_ENGLISH = """For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening, tomorrow same time. Use 24-hour times. Never work out a date."""
+    private val WHEN_AS_SAID = """For "when", copy the words for the day and time exactly as the speaker said them, in the language of the voice note, such as: tomorrow at eleven, venerdì alle cinque, in twenty minutes, tra un quarto d'ora, the day after tomorrow in the morning, lunedì prossimo, il 15 dicembre, same time tomorrow. Don't translate them and never work anything out."""
+    private val WHEN_JSON = """For "when", write one JSON object with the parts of the time, copied as the speaker said them, leaving out the fields that weren't said; the app does the counting. The fields:
+- minutes_later: only for a time counted from now: "in 20 minutes" is 20, "in a quarter of an hour" 15, "in three quarters of an hour" 45, "in an hour and a half" 30 (with hours_later 1).
+- hours_later: only for a time counted from now: "in 2 hours" is 2. Never for a time of day: "at seven" is clock 7.
+- days_later: 1 for tomorrow, 2 for the day after tomorrow, 3 for "in 3 days". 0 when a weekday is said.
+- weeks_later: 1 for "next week" or "in a week". 0 when a weekday is said.
+- weekday: the day of the week said, in English, such as friday; "next monday" is monday.
+- date: a date said, as DD/MM.
+- clock: the time of day said, as H or H:MM: "at seven" is 7, "half past four" is 4:30, "a quarter past nine" 9:15, "alle otto e mezza" 8:30, "um halb neun" 8:30, "17h" 17.
+- part_of_day: morning, afternoon, evening, night, noon or midnight, if said; "tonight" is evening.
+- same_time: true for "same time" or "this time".
+Example: "venerdì alle cinque di pomeriggio" -> {"weekday": "friday", "clock": "5", "part_of_day": "afternoon"}
+"""
+
+    /** The instructions for [method]. */
+    fun system(method: TimeMethod): String = when (method) {
+        TimeMethod.B, TimeMethod.C -> SYSTEM
+        TimeMethod.D -> SYSTEM.replace(WHEN_ENGLISH, WHEN_AS_SAID)
+        TimeMethod.E -> SYSTEM.replace(WHEN_ENGLISH, WHEN_JSON).replace("REMIND: when | what", "REMIND: {when as JSON} | what")
+            .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"weekday": "saturday", "clock": "10"} | Take the bike in""")
+    }
+
     const val MAX_OPEN = 30
 
     fun user(open: List<String>, transcript: String, language: String? = null): String = buildString {
