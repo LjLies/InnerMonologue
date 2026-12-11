@@ -26,7 +26,7 @@ object ActionPrompt {
         |
         |Rules:
         |- TODO: only when the speaker says that they themselves must, need or want to do, buy or get something ("I need", "I have to", "devo", "mi serve"), one line each, short, in the language of the voice note. An idea, a fact, an opinion, or what someone else has to do is not a TODO. Not what goes in a REMIND. Never copy the open to-dos.
-        |- REMIND: only when the speaker asks to be reminded or alerted, or to remember something at a given time ("remind me", "remember to … tomorrow", "ricordami", "avvisami"). For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening, tomorrow same time. Use 24-hour times. Never work out a date. For "what to remind", write it short, in the language of the voice note, so that it makes sense on its own when it rings.
+        |- REMIND: only when the speaker asks to be reminded or alerted, or to remember something at a given time ("remind me", "remember to … tomorrow", "ricordami", "avvisami"). For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening, tomorrow same time. Use 24-hour times. Never work out a date. If you aren't sure what day or time the speaker means, end the "when" with a question mark: tomorrow evening? | … For "what to remind", write it short, in the language of the voice note, so that it makes sense on its own when it rings.
         |- DONE: only when the speaker says something is done, bought or can be crossed off. One line for each open to-do it is about. If the speaker doesn't make clear which one and several could fit, write their numbers on one line with question marks: DONE: 2? 5?
         |
         |Example 1
@@ -68,7 +68,8 @@ object ActionPrompt {
 
     sealed interface Action {
         data class Todo(val text: String) : Action
-        data class Remind(val whenText: String, val what: String) : Action
+        /** [sure] is false when the model marked the time with "?" (or the app can't read it). */
+        data class Remind(val whenText: String, val what: String, val sure: Boolean = true) : Action
 
         /** Open to-dos (1-based, as numbered in the prompt) said to be done; unsure: ask which. */
         data class Done(val items: List<Int>, val sure: Boolean) : Action
@@ -87,9 +88,12 @@ object ActionPrompt {
                 "REMIND", "REMINDER" -> {
                     if (value.isEmpty() || fold(value) in NOTHING) continue
                     val parts = value.split('|').map { it.trim() }.filter { it.isNotEmpty() }
+                    val whenText = (if (parts.size >= 2) parts[0] else value)
+                    val sure = '?' !in whenText
+                    val clean = whenText.replace("?", "").trim()
                     actions += when {
-                        parts.size >= 2 -> Action.Remind(parts[0], parts.drop(1).joinToString(" | ").removeSuffix("."))
-                        else -> Action.Remind(value, value)
+                        parts.size >= 2 -> Action.Remind(clean, parts.drop(1).joinToString(" | ").removeSuffix("."), sure)
+                        else -> Action.Remind(clean, clean, sure)
                     }
                 }
                 "DONE" -> {

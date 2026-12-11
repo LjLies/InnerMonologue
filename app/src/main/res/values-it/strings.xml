@@ -286,4 +286,7 @@
     <string name="timings_other">Altro</string>
     <string name="timings_reused">istruzioni già lette</string>
     <string name="timings_fresh">istruzioni lette ora</string>
+    <string name="reminder_check">Controlla l’ora: %1$s</string>
+    <string name="reminder_confirm">È giusta</string>
+    <string name="understood_reminder_check_line">%1$s (controlla l’ora): %2$s</string>
 </resources>

@@ -104,6 +104,12 @@ start (`App.recoverInterrupted`).
 - **Timings** (`Timings`, Settings → Timings): the last 100 model loads, requests (with time to
   the first words, and whether the instructions were already read), transcriptions and
   indexings, kept in a small file; to see on the phones what's slow.
+- **An unsure time is checked, not guessed** (LjL's plan, 2026-12-11): the model may end a
+  reminder's "when" with "?", and a "when" the app can't read is unsure too. Such a reminder is
+  kept with the best guess (or the next day at 9:00) in state `CHECK`: it doesn't ring; the note
+  and the to-do list show "Check the time", with "It's right" and Change (the date and time
+  dialog starts from the guess). Times will move to the calculator tool (research.md §6) once
+  the model comparison is done; the check stays.
 - **Notes are prose unless they're a list**: the tidy prompt asks for paragraphs and gives one
   example each way; without it Gemma put every sentence on its own bullet (research.md §2,
   "Bullets"). It's also told that the recogniser's full stops can just be pauses.

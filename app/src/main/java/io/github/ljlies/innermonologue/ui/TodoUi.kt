@@ -146,13 +146,15 @@ fun ReminderRow(r: Reminder, actions: TodoActions, showNote: String?) {
     val context = LocalContext.current
     var changing by rememberSaveable(r.id) { mutableStateOf(false) }
     val done = r.state == Reminder.State.DONE
+    val check = r.state == Reminder.State.CHECK
+    val urgent = r.state == Reminder.State.RINGING || check
     Row(
         Modifier.fillMaxWidth().clickable(enabled = showNote != null) { actions.open(r.noteId) },
         verticalAlignment = Alignment.Top,
     ) {
         Icon(
             Icons.Filled.Alarm, contentDescription = null,
-            tint = if (r.state == Reminder.State.RINGING) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+            tint = if (urgent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(top = 12.dp, start = 12.dp, end = 12.dp).size(22.dp),
         )
         Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
@@ -161,8 +163,9 @@ fun ReminderRow(r: Reminder, actions: TodoActions, showNote: String?) {
                 textDecoration = if (done) TextDecoration.LineThrough else null,
             )
             Text(
-                Reminders.format(context, r.at), style = MaterialTheme.typography.labelLarge,
-                color = if (r.state == Reminder.State.RINGING) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                if (check) stringResource(R.string.reminder_check, Reminders.format(context, r.at)) else Reminders.format(context, r.at),
+                style = MaterialTheme.typography.labelLarge,
+                color = if (urgent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
             )
             if (showNote != null) {
                 if (showNote.isNotBlank()) Text(
@@ -175,6 +178,7 @@ fun ReminderRow(r: Reminder, actions: TodoActions, showNote: String?) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Row {
+                    if (check) TextButton(onClick = { actions.changeTime(r, r.at) }) { Text(stringResource(R.string.reminder_confirm)) }
                     TextButton(onClick = { changing = true }) { Text(stringResource(R.string.reminder_change)) }
                     if (!done) TextButton(onClick = { actions.setDone(r, true) }) { Text(stringResource(R.string.reminder_done)) }
                     TextButton(onClick = { actions.remove(r) }) { Text(stringResource(R.string.reminder_remove)) }

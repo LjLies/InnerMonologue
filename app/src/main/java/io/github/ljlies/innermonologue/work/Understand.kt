@@ -47,12 +47,18 @@ object Understand {
         for (a in actions) when (a) {
             is Action.Todo -> store.addTodo(note.id, a.text.capitalized(), note.created)
             is Action.Remind -> {
-                // Not understood: the day after at 9, shown with the words it came from
+                // Not understood: the day after at 9, shown with the words it came from. Not sure
+                // (the model's "?" or words the app can't read): it waits for the person to check
                 val whenText = When.withSameTime(a.whenText, transcript)
-                val at = When.parse(whenText, said) ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
+                val parsed = When.parse(whenText, said)
+                val at = parsed ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
                 val millis = at.atZone(zone).toInstant().toEpochMilli()
-                store.addReminder(note.id, a.what.capitalized(), millis, whenText)
-                told += context.getString(R.string.understood_reminder_line, Reminders.format(context, millis), a.what.capitalized())
+                val check = !a.sure || parsed == null
+                store.addReminder(note.id, a.what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
+                told += context.getString(
+                    if (check) R.string.understood_reminder_check_line else R.string.understood_reminder_line,
+                    Reminders.format(context, millis), a.what.capitalized(),
+                )
                 reminded = true
             }
             is Action.Done -> {

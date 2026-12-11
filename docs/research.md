@@ -362,6 +362,21 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   instructions (`run_prefill`), then a `clone()` per note given the rest of the rendered request:
   the same answer as a fresh conversation in 18 of 18 to-do cases, 0.86 s a note instead of 2.10
   s; reading the instructions once took 1.6 s.
+- **Letting the model say it's unsure** ("end the 'when' with a question mark", 2026-12-11):
+  no change on the 18 to-do cases, and no "?" on any of 32 reminders, including the ones it got
+  wrong ("tra tre quarti d'ora" → "in 30 minutes", "an hour before midnight" → "midnight"). It
+  doesn't know when it's wrong; the check (design.md) is triggered mostly by words `When` can't
+  read.
+- **Other models working out the date themselves** (`tools/time_test.py`, 40 phrases in five
+  languages, now Thursday 2026-12-10 15:20; right / with a calendar of the coming days / time
+  per phrase, x86 CPU): Gemma 4 E2B 21 / 24 / 0.9-1.2 s; Ministral 3 3B 12 / 21 / 4.5-5.5 s;
+  SmolLM3 3B 11 / 12 / 8 s; Phi-4-mini 12 / 10 / 4 s; Qwen3 1.7B 8 / 13 / 2-2.5 s; Qwen2.5 1.5B
+  6 / 9 / 1.6-3.5 s. Qwen3-4B-Instruct-2507's own chat template drops the message in LiteRT-LM
+  0.20.1 (it answers "your message seems incomplete"); a plain ChatML template
+  (`tools/chatml.jinja`) fixes it. Gemma 4 E2B with the calculator tool (`--tool`: one field for
+  each thing said, code does the sums): 22 of 40 with bare field descriptions, **28** with an
+  example in each; what's left: "evening" added unasked, the hour put in `hours_later`,
+  "tre quarti" → 15 minutes. Other models with the tool, and Gemma 4 E4B: running.
 - Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
   the jumps between wordings are the model's sensitivity, not chance.
 - Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke

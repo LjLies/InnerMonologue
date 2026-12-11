@@ -126,6 +126,14 @@ class ActionsTest {
     }
 
     @Test
+    fun aQuestionMarkMeansUnsure() {
+        assertEquals(
+            listOf(Action.Remind("tomorrow evening", "Call Bea", sure = false), Action.Remind("friday 17:00", "Pay the rent")),
+            ActionPrompt.parse("REMIND: tomorrow evening? | Call Bea\nREMIND: friday 17:00 | Pay the rent", 0),
+        )
+    }
+
+    @Test
     fun checksWhatTheModelGotWrong() {
         val open = listOf("Buy the books for Marta", "Rinnovare il passaporto")
         // Gemma's mistakes in the test: a copied open to-do, the whole note as a to-do, a reminder

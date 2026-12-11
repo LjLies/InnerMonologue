@@ -283,4 +283,7 @@
     <string name="timings_other">Other</string>
     <string name="timings_reused">instructions already read</string>
     <string name="timings_fresh">instructions read now</string>
+    <string name="reminder_check">Check the time: %1$s</string>
+    <string name="reminder_confirm">It’s right</string>
+    <string name="understood_reminder_check_line">%1$s (check the time): %2$s</string>
 </resources>

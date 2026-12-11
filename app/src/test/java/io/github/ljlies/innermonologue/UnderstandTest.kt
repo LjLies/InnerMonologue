@@ -49,6 +49,24 @@ class UnderstandTest {
     }
 
     @Test
+    fun anUnsureTimeWaitsToBeChecked() {
+        val n = note("remind me sometime tomorrow evening-ish to call Bea, and around noon about the bins")
+        Understand.apply(
+            context, store, n,
+            listOf(Action.Remind("tomorrow evening", "call Bea", sure = false), Action.Remind("whenever", "the bins")), emptyList(),
+        )
+        val (bea, bins) = store.reminders.value.sortedBy { it.text }
+        // The model's guess is kept, to start the dialog from; it doesn't ring until checked
+        assertEquals(Reminder.State.CHECK, bea.state)
+        assertEquals(LocalDateTime.of(2026, 12, 11, 19, 0), LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(bea.at), zone))
+        // Words the app can't read: unsure too
+        assertEquals(Reminder.State.CHECK, bins.state)
+        // Confirmed (or changed): it waits for its time
+        store.setReminderTime(bea.id, bea.at)
+        assertEquals(Reminder.State.PENDING, store.reminder(bea.id)!!.state)
+    }
+
+    @Test
     fun crossingOffByVoiceAndUndo() {
         val list = note("I need to buy the books and call the plumber")
         Understand.apply(context, store, list, listOf(Action.Todo("Buy the books"), Action.Todo("Call the plumber")), emptyList())
