@@ -1,0 +1,264 @@
+2026-12-11 18:29:45  LOAD  17460 ms
+
+2026-12-11 18:29:51  PRIME  6037 ms
+
+2026-12-11 18:29:52  ACTIONS  1524 ms, first words 916 ms  instructions read now
+
+2026-12-11 18:29:56  PRIME  3309 ms
+
+2026-12-11 18:29:59  TIDY  2938 ms, first words 846 ms  instructions read now
+
+2026-12-11 18:30:00  INDEX  749 ms
+
+2026-12-11 18:30:31  LOAD  14127 ms
+
+2026-12-11 18:30:37  PRIME  5877 ms
+
+2026-12-11 18:30:39  ACTIONS  1652 ms, first words 1050 ms  instructions read now
+
+2026-12-11 18:30:42  PRIME  3295 ms
+
+2026-12-11 18:30:45  TIDY  3340 ms, first words 857 ms  instructions read now
+
+2026-12-11 18:30:46  INDEX  234 ms
+
+2026-12-11 18:31:33  LOAD  14340 ms
+
+2026-12-11 18:31:39  PRIME  5919 ms
+
+2026-12-11 18:31:41  ACTIONS  1758 ms, first words 968 ms  instructions read now
+
+2026-12-11 18:31:44  PRIME  3307 ms
+
+2026-12-11 18:31:48  TIDY  3729 ms, first words 851 ms  instructions read now
+
+2026-12-11 18:31:49  INDEX  776 ms
+
+2026-12-11 18:35:42  LOAD  14923 ms
+
+2026-12-11 18:35:48  PRIME  5913 ms
+
+2026-12-11 18:35:50  ACTIONS  1662 ms, first words 951 ms  instructions read now
+
+2026-12-11 18:35:53  PRIME  3222 ms
+
+2026-12-11 18:35:55  TIDY  2049 ms, first words 842 ms  instructions read now
+
+2026-12-11 18:35:56  INDEX  782 ms
+
+2026-12-11 18:37:10  TRANSCRIBE  5954 ms
+
+2026-12-11 18:37:25  LOAD  14736 ms
+
+2026-12-11 18:37:30  PRIME  5539 ms
+
+2026-12-11 18:37:32  ACTIONS  1556 ms, first words 892 ms  instructions read now
+
+2026-12-11 18:37:35  PRIME  2972 ms
+
+2026-12-11 18:37:39  TIDY  4544 ms, first words 843 ms  instructions read now
+
+2026-12-11 18:37:41  INDEX  777 ms
+
+2026-12-11 18:39:05  LOAD  13712 ms
+
+2026-12-11 18:39:10  PRIME  4747 ms
+
+2026-12-11 18:39:11  ACTIONS  1598 ms, first words 910 ms  instructions read now
+
+2026-12-11 18:39:15  PRIME  3331 ms
+
+2026-12-11 18:39:16  WHEN  1320 ms, first words 891 ms  instructions read now
+
+2026-12-11 18:39:59  LOAD  14337 ms
+
+2026-12-11 18:40:05  PRIME  5703 ms
+
+2026-12-11 18:40:07  ACTIONS  1759 ms, first words 945 ms  instructions read now
+
+2026-12-11 18:40:08  INDEX  1231 ms
+
+2026-12-11 18:41:27  LOAD  14334 ms
+
+2026-12-11 18:41:29  PRIME  2041 ms
+
+2026-12-11 18:41:33  ASK  3906 ms, first words 1999 ms  instructions read now
+
+2026-12-11 18:48:28  LOAD  5744 ms
+
+2026-12-11 18:48:33  PRIME  5382 ms
+
+2026-12-11 18:48:34  ACTIONS  1430 ms, first words 1430 ms  instructions read now
+
+2026-12-11 18:48:38  PRIME  3351 ms
+
+2026-12-11 18:48:42  TIDY  4381 ms, first words 863 ms  instructions read now
+
+2026-12-11 18:48:43  INDEX  770 ms
+
+2026-12-11 18:49:26  LOAD  794 ms
+
+2026-12-11 18:49:30  PRIME  4410 ms
+
+2026-12-11 18:49:35  ACTIONS  4241 ms, first words 2126 ms  instructions read now
+
+2026-12-11 18:49:35  INDEX  125 ms
+
+2026-12-11 18:50:16  LOAD  549 ms
+
+2026-12-11 18:50:19  PRIME  3696 ms
+
+2026-12-11 18:50:21  ACTIONS  1684 ms, first words 1022 ms  instructions read now
+
+2026-12-11 18:50:25  PRIME  3433 ms
+
+2026-12-11 18:50:26  WHEN  1379 ms, first words 897 ms  instructions read now
+
+2026-12-11 18:50:30  PRIME  3541 ms
+
+2026-12-11 18:50:33  TIDY  3159 ms, first words 844 ms  instructions read now
+
+2026-12-11 18:50:33  INDEX  121 ms
+
+2026-12-11 18:55:57  LOAD  1010 ms
+
+2026-12-11 18:56:01  PRIME  4684 ms
+
+2026-12-11 18:56:04  ACTIONS  2417 ms, first words 1446 ms  instructions read now
+
+2026-12-11 18:56:07  PRIME  3410 ms
+
+2026-12-11 18:56:09  WHEN  1970 ms, first words 914 ms  instructions read now
+
+2026-12-11 18:56:12  PRIME  3318 ms
+
+2026-12-11 18:56:16  TIDY  3610 ms, first words 850 ms  instructions read now
+
+2026-12-11 18:56:17  INDEX  760 ms
+
+2026-12-11 19:30:02  LOAD  1198 ms  Gemma 4 E2B
+
+2026-12-11 19:30:07  PRIME  5437 ms  Gemma 4 E2B
+
+2026-12-11 19:30:10  ACTIONS  2345 ms, first words 1540 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Ricontrollare un'altra volta
+2. Controllare il modello
+3. Remember what was The session hand off
+4. Riprovare
+5. Try this again
+6. Provare anche in italiano
+7. Check again this thing
+8. Check again this thing tomorrow
+9. Remember what was The session hand off
+
+Voice note, in English:
+Remind Peter to immediately call the emergency number for the gas and the time is going to be immediately, so you need to determine what I mean by immediately.
+--- answer:
+REMIND: immediately | call the emergency number for the gas
+
+2026-12-11 19:30:13  PRIME  3919 ms  Gemma 4 E2B
+
+2026-12-11 19:30:19  WHEN  5511 ms, first words 1118 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Voice note: Remind Peter to immediately call the emergency number for the gas and the time is going to be immediately, so you need to determine what I mean by immediately.
+When: immediately
+Reminder: call the emergency number for the gas
+--- answer:
+{"minutes_later": 0, "hours_later": 0, "days_later": 0, "weeks_later": 0, "weekday": null, "date": null, "clock": null, "part_of_day": null, "same_time": false}
+
+2026-12-11 19:30:23  PRIME  3798 ms  Gemma 4 E2B
+
+2026-12-11 19:30:28  TIDY  4753 ms, first words 876 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning, Technical Issue, Language Practice, Reading List
+
+Voice note, in English:
+Remind Peter to immediately call the emergency number for the gas and the time is going to be immediately, so you need to determine what I mean by immediately.
+--- answer:
+TITLE: Urgent Gas Emergency Reminder
+CATEGORY: Personal Planning
+TAGS: emergency, gas, reminder, urgent
+NOTE:
+Remind Peter to immediately call the emergency number for the gas. The time is going to be immediately, so you need to determine what I mean by immediately.
+
+2026-12-11 19:30:29  INDEX  1041 ms
+
+2026-12-11 19:33:33  LOAD  1104 ms  Gemma 4 E2B
+
+2026-12-11 19:33:38  PRIME  4663 ms  Gemma 4 E2B
+
+2026-12-11 19:33:41  ACTIONS  2794 ms, first words 2074 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Call the emergency number for the gas
+2. Ricontrollare un'altra volta
+3. Controllare il modello
+4. Remember what was The session hand off
+5. Riprovare
+6. Try this again
+7. Provare anche in italiano
+8. Check again this thing
+9. Check again this thing tomorrow
+10. Remember what was The session hand off
+
+Voice note, in English:
+And now let's see whether the model is still in memory and whether that makes any difference at all. And let's do it right now.
+--- answer:
+TODO: Check again this thing
+DONE: 10?
+
+2026-12-11 19:33:42  INDEX  881 ms
+
+2026-12-11 19:34:20  LOAD  867 ms  Gemma 4 E2B
+
+2026-12-11 19:34:24  PRIME  3840 ms  Gemma 4 E2B
+
+2026-12-11 19:34:26  ACTIONS  2027 ms, first words 1460 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Call the emergency number for the gas
+2. Ricontrollare un'altra volta
+3. Controllare il modello
+4. Remember what was The session hand off
+5. Riprovare
+6. Try this again
+7. Provare anche in italiano
+8. Check again this thing
+9. Check again this thing tomorrow
+10. Remember what was The session hand off
+
+Voice note, in Italian:
+Ricordami di provare per l'ennesima volta fra tre quarti d'ora.
+--- answer:
+REMIND: in 30 minutes | provare
+
+2026-12-11 19:34:29  PRIME  3427 ms  Gemma 4 E2B
+
+2026-12-11 19:34:31  WHEN  1690 ms, first words 886 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Voice note: Ricordami di provare per l'ennesima volta fra tre quarti d'ora.
+When: in 30 minutes
+Reminder: provare
+--- answer:
+```json
+{"minutes_later": 30}
+```
+
+2026-12-11 19:34:35  PRIME  3632 ms  Gemma 4 E2B
+
+2026-12-11 19:34:38  TIDY  3671 ms, first words 935 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning, Technical Issue, Language Practice, Reading List
+
+Voice note, in Italian:
+Ricordami di provare per l'ennesima volta fra tre quarti d'ora.
+--- answer:
+TITLE: Reminder to Try Again
+CATEGORY: Personal Planning
+TAGS: Reminder, Try again, Time limit
+NOTE:
+Ricordami di provare per l'ennesima volta fra tre quarti d'ora.
+
+2026-12-11 19:34:39  INDEX  229 ms

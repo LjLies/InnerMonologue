@@ -1,0 +1,655 @@
+2026-12-11 21:10:40  WHEN  1010 ms, first words 556 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Voice note: Fra mezz'ora, ricordami che la vita è breve.
+When: in 30 minutes
+Reminder: la vita è breve
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:10:42  PRIME  2033 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:10:45  TIDY  3013 ms, first words 545 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra mezz'ora, ricordami che la vita è breve.
+--- answer:
+TITLE: Ricordarsi la brevità della vita
+CATEGORY: Riflessione
+TAGS: vita, breve, promemoria
+NOTE:
+Ricordami che la vita è breve fra mezz'ora.
+
+2026-12-11 21:10:45  INDEX  169 ms
+
+2026-12-11 21:12:06  LOAD  2649 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:12:06  PRIME  269 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:12:09  ACTIONS  2942 ms, first words 2094 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Open to-dos:
+1. La vita è breve
+2. Ricordami che la dite breve
+3. La vita è breve
+4. La vita è breve
+5. La vita è breve
+6. Sto testando il processore grafico
+7. Controllare di nuovo
+
+Voice note, in Italian:
+A mezz'ora, ricordami che la vita è breve. Ho detto fra mezz'ora.
+--- answer:
+REMIND: in 30 minutes | ricordami che la vita è breve
+
+2026-12-11 21:12:11  PRIME  2017 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:12:12  WHEN  1029 ms, first words 566 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Voice note: A mezz'ora, ricordami che la vita è breve. Ho detto fra mezz'ora.
+When: in 30 minutes
+Reminder: ricordami che la vita è breve
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:12:14  PRIME  1842 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:12:17  TIDY  3160 ms, first words 566 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+A mezz'ora, ricordami che la vita è breve. Ho detto fra mezz'ora.
+--- answer:
+TITLE: Ricordo sulla brevità della vita
+CATEGORY: Riflessione
+TAGS: vita, breve, promemoria
+NOTE:
+Ricordami che la vita è breve. Ho detto fra mezz'ora.
+
+2026-12-11 21:12:18  INDEX  940 ms
+
+2026-12-11 21:13:02  LOAD  2863 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:13:02  PRIME  305 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:13:05  ACTIONS  2946 ms, first words 2079 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Open to-dos:
+1. Ricordami che la vita è breve
+2. La vita è breve
+3. Ricordami che la dite breve
+4. La vita è breve
+5. La vita è breve
+6. La vita è breve
+7. Sto testando il processore grafico
+8. Controllare di nuovo
+
+Voice note, in Italian:
+Fra mezz'ora, ricordami che la vita è breve.
+--- answer:
+REMIND: in 30 minutes | ricordami che la vita è breve
+
+2026-12-11 21:13:07  PRIME  1903 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:13:08  WHEN  1034 ms, first words 580 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Voice note: Fra mezz'ora, ricordami che la vita è breve.
+When: in 30 minutes
+Reminder: ricordami che la vita è breve
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:13:10  PRIME  1914 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:13:13  TIDY  3014 ms, first words 565 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra mezz'ora, ricordami che la vita è breve.
+--- answer:
+TITLE: Ricordarsi la brevità della vita
+CATEGORY: Riflessione
+TAGS: vita, breve, promemoria
+NOTE:
+Ricordami che la vita è breve fra mezz'ora.
+
+2026-12-11 21:13:13  INDEX  167 ms
+
+2026-12-11 21:14:18  LOAD  439 ms  Gemma 4 E2B
+
+2026-12-11 21:14:22  PRIME  3408 ms  Gemma 4 E2B
+
+2026-12-11 21:14:23  ACTIONS  1920 ms, first words 1068 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Ricordami che la vita è breve
+2. Ricordami che la vita è breve
+3. La vita è breve
+4. Ricordami che la dite breve
+5. La vita è breve
+6. La vita è breve
+7. La vita è breve
+8. Sto testando il processore grafico
+9. Controllare di nuovo
+
+Voice note, in Italian:
+Fra mezz'ora ricordami che la vita è breve.
+--- answer:
+REMIND: in 30 minutes | ricordami che la vita è breve
+
+2026-12-11 21:14:26  PRIME  2433 ms  Gemma 4 E2B
+
+2026-12-11 21:14:27  WHEN  1173 ms, first words 720 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Voice note: Fra mezz'ora ricordami che la vita è breve.
+When: in 30 minutes
+Reminder: ricordami che la vita è breve
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:14:30  PRIME  2642 ms  Gemma 4 E2B
+
+2026-12-11 21:14:33  TIDY  3108 ms, first words 733 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra mezz'ora ricordami che la vita è breve.
+--- answer:
+TITLE: Ricordo sulla brevità della vita
+CATEGORY: Riflessione
+TAGS: vita, breve, pensiero
+NOTE:
+Ricordami che la vita è breve tra mezz'ora.
+
+2026-12-11 21:14:34  INDEX  707 ms
+
+2026-12-11 21:16:02  LOAD  441 ms  Gemma 4 E2B
+
+2026-12-11 21:16:06  PRIME  3203 ms  Gemma 4 E2B
+
+2026-12-11 21:16:07  ACTIONS  1572 ms, first words 719 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Ricordami che la vita è breve
+2. Ricordami che la vita è breve
+3. Ricordami che la vita è breve
+4. La vita è breve
+5. Ricordami che la dite breve
+6. La vita è breve
+7. La vita è breve
+8. La vita è breve
+9. Sto testando il processore grafico
+10. Controllare di nuovo
+
+Voice note, in Italian:
+Fra mezz'ora ricordami che la vita è breve.
+--- answer:
+REMIND: in 30 minutes | ricordami che la vita è breve
+
+2026-12-11 21:16:10  PRIME  2435 ms  Gemma 4 E2B
+
+2026-12-11 21:16:11  WHEN  1176 ms, first words 721 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Voice note: Fra mezz'ora ricordami che la vita è breve.
+When: in 30 minutes
+Reminder: ricordami che la vita è breve
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:16:13  PRIME  2533 ms  Gemma 4 E2B
+
+2026-12-11 21:16:16  TIDY  3161 ms, first words 762 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra mezz'ora ricordami che la vita è breve.
+--- answer:
+TITLE: Ricordo sulla brevità della vita
+CATEGORY: Riflessione
+TAGS: vita, breve, pensiero
+NOTE:
+Ricordami che la vita è breve tra mezz'ora.
+
+2026-12-11 21:16:17  INDEX  690 ms
+
+2026-12-11 21:16:57  LOAD  2960 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:16:58  PRIME  362 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:17:01  ACTIONS  3024 ms, first words 2338 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Open to-dos:
+1. Ricordami che la vita è breve
+2. Ricordami che la vita è breve
+3. Ricordami che la vita è breve
+4. Ricordami che la vita è breve
+5. La vita è breve
+6. Ricordami che la dite breve
+7. La vita è breve
+8. La vita è breve
+9. La vita è breve
+10. Sto testando il processore grafico
+11. Controllare di nuovo
+
+Voice note, in Italian:
+Fra mezz'ora, ricordami che la vita è breve.
+--- answer:
+REMIND: in 30 minutes | la vita è breve
+
+2026-12-11 21:17:03  PRIME  1901 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:17:04  WHEN  1043 ms, first words 564 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Voice note: Fra mezz'ora, ricordami che la vita è breve.
+When: in 30 minutes
+Reminder: la vita è breve
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:17:06  PRIME  2037 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:17:09  TIDY  3007 ms, first words 538 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra mezz'ora, ricordami che la vita è breve.
+--- answer:
+TITLE: Ricordarsi la brevità della vita
+CATEGORY: Riflessione
+TAGS: vita, breve, promemoria
+NOTE:
+Ricordami che la vita è breve fra mezz'ora.
+
+2026-12-11 21:17:09  INDEX  165 ms
+
+2026-12-11 21:17:39  LOAD  2783 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:17:39  PRIME  108 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:17:42  ACTIONS  3188 ms, first words 2333 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Open to-dos:
+1. La vita è breve
+2. Ricordami che la vita è breve
+3. Ricordami che la vita è breve
+4. Ricordami che la vita è breve
+5. Ricordami che la vita è breve
+6. La vita è breve
+7. Ricordami che la dite breve
+8. La vita è breve
+9. La vita è breve
+10. La vita è breve
+11. Sto testando il processore grafico
+12. Controllare di nuovo
+
+Voice note, in Italian:
+Tra mezz'ora ricordami che la vita è breve.
+--- answer:
+REMIND: in 30 minutes | ricordami che la vita è breve
+
+2026-12-11 21:17:44  PRIME  2013 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:17:45  WHEN  1014 ms, first words 566 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Voice note: Tra mezz'ora ricordami che la vita è breve.
+When: in 30 minutes
+Reminder: ricordami che la vita è breve
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:17:47  PRIME  1854 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:17:50  TIDY  3082 ms, first words 564 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Tra mezz'ora ricordami che la vita è breve.
+--- answer:
+TITLE: Ricordo sulla brevità della vita
+CATEGORY: Riflessione
+TAGS: vita, breve, promemoria
+NOTE:
+Ricordami tra mezz'ora che la vita è breve.
+
+2026-12-11 21:17:50  INDEX  137 ms
+
+2026-12-11 21:18:21  LOAD  494 ms  Gemma 4 E2B
+
+2026-12-11 21:18:25  PRIME  3420 ms  Gemma 4 E2B
+
+2026-12-11 21:18:27  ACTIONS  2547 ms, first words 1684 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Ricordami che la vita è breve
+2. La vita è breve
+3. Ricordami che la vita è breve
+4. Ricordami che la vita è breve
+5. Ricordami che la vita è breve
+6. Ricordami che la vita è breve
+7. La vita è breve
+8. Ricordami che la dite breve
+9. La vita è breve
+10. La vita è breve
+11. La vita è breve
+12. Sto testando il processore grafico
+13. Controllare di nuovo
+
+Voice note, in Italian:
+Fra mezz'ora ricordami che la vita è breve.
+--- answer:
+REMIND: in 30 minutes | ricordami che la vita è breve
+
+2026-12-11 21:18:30  PRIME  2460 ms  Gemma 4 E2B
+
+2026-12-11 21:18:31  WHEN  1201 ms, first words 733 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Voice note: Fra mezz'ora ricordami che la vita è breve.
+When: in 30 minutes
+Reminder: ricordami che la vita è breve
+--- answer:
+{"minutes_later": 30}
+
+2026-12-11 21:18:33  PRIME  2607 ms  Gemma 4 E2B
+
+2026-12-11 21:18:37  TIDY  3136 ms, first words 740 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Fra mezz'ora ricordami che la vita è breve.
+--- answer:
+TITLE: Ricordo sulla brevità della vita
+CATEGORY: Riflessione
+TAGS: vita, breve, pensiero
+NOTE:
+Ricordami che la vita è breve tra mezz'ora.
+
+2026-12-11 21:18:37  INDEX  111 ms
+
+2026-12-11 21:19:19  LOAD  446 ms  Gemma 4 E2B
+
+2026-12-11 21:19:22  PRIME  3220 ms  Gemma 4 E2B
+
+2026-12-11 21:19:24  ACTIONS  2199 ms, first words 1332 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Ricordami che la vita è breve
+2. Ricordami che la vita è breve
+3. La vita è breve
+4. Ricordami che la vita è breve
+5. Ricordami che la vita è breve
+6. Ricordami che la vita è breve
+7. Ricordami che la vita è breve
+8. La vita è breve
+9. Ricordami che la dite breve
+10. La vita è breve
+11. La vita è breve
+12. La vita è breve
+13. Sto testando il processore grafico
+14. Controllare di nuovo
+
+Voice note, in English:
+In three quarters of an hour remind me that life is short.
+--- answer:
+REMIND: in three quarters of an hour | remind me that life is short
+
+2026-12-11 21:19:26  PRIME  2476 ms  Gemma 4 E2B
+
+2026-12-11 21:19:28  WHEN  1711 ms, first words 727 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Voice note: In three quarters of an hour remind me that life is short.
+When: in three quarters of an hour
+Reminder: remind me that life is short
+--- answer:
+```json
+{
+  "minutes_later": 45
+}
+```
+
+2026-12-11 21:19:31  PRIME  2590 ms  Gemma 4 E2B
+
+2026-12-11 21:19:34  TIDY  3089 ms, first words 738 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in English:
+In three quarters of an hour remind me that life is short.
+--- answer:
+TITLE: Life is Short Reminder
+CATEGORY: Riflessione
+TAGS: life, reminder, short, philosophy
+NOTE: In three quarters of an hour, remind me that life is short.
+
+2026-12-11 21:19:34  INDEX  108 ms
+
+2026-12-11 21:20:05  LOAD  482 ms  Gemma 4 E2B
+
+2026-12-11 21:20:09  PRIME  3264 ms  Gemma 4 E2B
+
+2026-12-11 21:20:11  ACTIONS  2033 ms, first words 1349 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Remind me that life is short
+2. Ricordami che la vita è breve
+3. Ricordami che la vita è breve
+4. La vita è breve
+5. Ricordami che la vita è breve
+6. Ricordami che la vita è breve
+7. Ricordami che la vita è breve
+8. Ricordami che la vita è breve
+9. La vita è breve
+10. Ricordami che la dite breve
+11. La vita è breve
+12. La vita è breve
+13. La vita è breve
+14. Sto testando il processore grafico
+15. Controllare di nuovo
+
+Voice note, in English:
+Remind me that life is short in three quarters of an hour.
+--- answer:
+REMIND: in three quarters of an hour | life is short
+
+2026-12-11 21:20:13  PRIME  2605 ms  Gemma 4 E2B
+
+2026-12-11 21:20:15  WHEN  1294 ms, first words 819 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Voice note: Remind me that life is short in three quarters of an hour.
+When: in three quarters of an hour
+Reminder: life is short
+--- answer:
+{"minutes_later": 45}
+
+2026-12-11 21:20:17  PRIME  2802 ms  Gemma 4 E2B
+
+2026-12-11 21:20:20  TIDY  2942 ms, first words 756 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in English:
+Remind me that life is short in three quarters of an hour.
+--- answer:
+TITLE: Life is Short Reminder
+CATEGORY: Riflessione
+TAGS: life, short, reminder
+NOTE: Remind me that life is short in three quarters of an hour.
+
+2026-12-11 21:20:20  INDEX  112 ms
+
+2026-12-11 21:20:32  LOAD  455 ms  Gemma 4 E2B
+
+2026-12-11 21:20:36  PRIME  3399 ms  Gemma 4 E2B
+
+2026-12-11 21:20:38  ACTIONS  2378 ms, first words 1391 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Life is short
+2. Remind me that life is short
+3. Ricordami che la vita è breve
+4. Ricordami che la vita è breve
+5. La vita è breve
+6. Ricordami che la vita è breve
+7. Ricordami che la vita è breve
+8. Ricordami che la vita è breve
+9. Ricordami che la vita è breve
+10. La vita è breve
+11. Ricordami che la dite breve
+12. La vita è breve
+13. La vita è breve
+14. La vita è breve
+15. Sto testando il processore grafico
+16. Controllare di nuovo
+
+Voice note, in English:
+Tomorrow, same time as it is now today, remind me that life is short.
+--- answer:
+REMIND: tomorrow same time as it is now today | remind me that life is short
+
+2026-12-11 21:20:41  PRIME  2570 ms  Gemma 4 E2B
+
+2026-12-11 21:20:42  WHEN  1175 ms, first words 766 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Voice note: Tomorrow, same time as it is now today, remind me that life is short.
+When: tomorrow same time as it is now today
+Reminder: remind me that life is short
+--- answer:
+{"days_later": 1}
+
+2026-12-11 21:20:44  PRIME  2674 ms  Gemma 4 E2B
+
+2026-12-11 21:20:48  TIDY  3675 ms, first words 775 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in English:
+Tomorrow, same time as it is now today, remind me that life is short.
+--- answer:
+TITLE: Life is Short Reminder
+CATEGORY: Riflessione
+TAGS: life, reminder, short, thought
+NOTE: Tomorrow, at the same time as it is now today, remind me that life is short.
+
+2026-12-11 21:20:48  INDEX  133 ms
+
+2026-12-11 21:21:47  LOAD  2733 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:21:47  PRIME  140 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:21:50  ACTIONS  3316 ms, first words 2360 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Open to-dos:
+1. Remind me that life is short
+2. Life is short
+3. Remind me that life is short
+4. Ricordami che la vita è breve
+5. Ricordami che la vita è breve
+6. La vita è breve
+7. Ricordami che la vita è breve
+8. Ricordami che la vita è breve
+9. Ricordami che la vita è breve
+10. Ricordami che la vita è breve
+11. La vita è breve
+12. Ricordami che la dite breve
+13. La vita è breve
+14. La vita è breve
+15. La vita è breve
+16. Sto testando il processore grafico
+17. Controllare di nuovo
+
+Voice note, in English:
+Tomorrow, same time as it is now today, remind me that life is short.
+--- answer:
+REMIND: tomorrow same time as it is now today | remind me that life is short
+
+2026-12-11 21:21:52  PRIME  1875 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:21:54  WHEN  1362 ms, first words 557 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Voice note: Tomorrow, same time as it is now today, remind me that life is short.
+When: tomorrow same time as it is now today
+Reminder: remind me that life is short
+--- answer:
+{"days_later": 1, "same_time": true}
+
+2026-12-11 21:21:55  PRIME  1854 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:21:58  TIDY  2999 ms, first words 555 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in English:
+Tomorrow, same time as it is now today, remind me that life is short.
+--- answer:
+TITLE: Life is Short Reminder
+CATEGORY: Riflessione
+TAGS: reminder, life, short, thought
+NOTE:
+Tomorrow, at the same time as it is today, remind me that life is short.
+
+2026-12-11 21:21:59  INDEX  746 ms
+
+2026-12-11 21:22:42  LOAD  2864 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:22:42  PRIME  439 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:22:45  ACTIONS  3013 ms, first words 2374 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Open to-dos:
+1. Remind me that life is short
+2. Remind me that life is short
+3. Life is short
+4. Remind me that life is short
+5. Ricordami che la vita è breve
+6. Ricordami che la vita è breve
+7. La vita è breve
+8. Ricordami che la vita è breve
+9. Ricordami che la vita è breve
+10. Ricordami che la vita è breve
+11. Ricordami che la vita è breve
+12. La vita è breve
+13. Ricordami che la dite breve
+14. La vita è breve
+15. La vita è breve
+16. La vita è breve
+17. Sto testando il processore grafico
+18. Controllare di nuovo
+
+Voice note, in Italian:
+Domani, alla stessa ora di adesso, ricordami che la vita è breve.
+--- answer:
+REMIND: tomorrow same time | che la vita è breve
+
+2026-12-11 21:22:47  PRIME  1866 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:22:48  WHEN  965 ms, first words 554 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Voice note: Domani, alla stessa ora di adesso, ricordami che la vita è breve.
+When: tomorrow same time
+Reminder: che la vita è breve
+--- answer:
+{"days_later": 1}
+
+2026-12-11 21:22:50  PRIME  1941 ms  Gemma 4 E2B  GPU
+
+2026-12-11 21:22:53  TIDY  3169 ms, first words 569 ms  Gemma 4 E2B  GPU  instructions read now
+--- sent:
+Existing categories: Riflessione, Lavoro
+
+Voice note, in Italian:
+Domani, alla stessa ora di adesso, ricordami che la vita è breve.
+--- answer:
+TITLE: Ricorda che la vita è breve
+CATEGORY: Riflessione
+TAGS: vita, breve, promemoria
+NOTE:
+Ricordami che la vita è breve, domani alla stessa ora di adesso.
+
+2026-12-11 21:22:53  INDEX  159 ms

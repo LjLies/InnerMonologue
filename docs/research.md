@@ -431,6 +431,29 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   said 33 and 32. Each way fails on different phrases, and how it fails depends on the rest of
   the sentence: in the 41-phrase notes, "tra tre quarti d'ora" came out right. Nothing changed
   in the app.
+- **Shared Timings from the phones** (2026-12-11, `docs/results/phone/`; Pixel 7a on CalyxOS
+  with 0.1.0-alpha3, CPU and GPU; OnePlus 8T with the builds of PR #5 and #6):
+  - **The model is not kept loaded:** on both phones every note still starts with LOAD and every
+    request says "instructions read now", even with notes a minute apart in the build that should
+    keep it loaded 10 minutes (PR #6). To find out why (a bug in ProcessingService's wait).
+  - **GPU vs CPU on the Pixel 7a, per note with one reminder:** LOAD 2.6–2.9 s on GPU vs 0.45 s
+    on CPU (with the cache); reading instructions ~1.9 s vs 2.4–3.4 s; the actions request 3.0 s
+    (first words 2.1–2.4 s) vs 1.6–2.5 s (0.7–1.7 s); the time request ~1.0 vs 1.2 s; tidying
+    ~3.0 vs 3.1 s. About 14 s against 15 s in all: the GPU's setup eats most of what it gains, as
+    LjL noticed, whatever the speed test says. Worth more only once the model stays loaded.
+  - **CPU and GPU can answer differently:** "Tomorrow, same time as it is now today" gave
+    `{"days_later": 1}` on CPU (rings at 9:00) and `{"days_later": 1, "same_time": true}` on GPU.
+    "Domani, alla stessa ora di adesso" → first request "tomorrow same time" → `{"days_later": 1}`:
+    same_time dropped even with "same time" in the When line.
+  - "Fra/tra mezz'ora" → 30 minutes, right every time. English "in three quarters of an hour" was
+    copied as said by the first request and read as 45 by the second: right.
+  - "Immediately" → the time request returned every field, zero or null → read as empty → "Check
+    the time", tomorrow 09:00 (an odd default for "immediately").
+  - The "Which one did you do?" with nothing asked: the actions request answered "TODO: Check again
+    this thing" (a copy of open to-do 8) and "DONE: 10?" for a note that asked for nothing; the
+    copy check didn't catch it.
+  - The reminders' "what" often keeps "ricordami che" / "remind me that", and repeated test notes
+    fill the open list with near-duplicates that are all sent to the actions request.
 - **Instruction caching didn't help on the phone:** every request said "instructions read now".
   The app unloaded the model after each note, so the instructions read (3–5 s for each kind of
   request) were thrown away before the next note could reuse them. LiteRT-LM 0.20.1 has no way to
