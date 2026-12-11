@@ -334,6 +334,22 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   → "in 30 minutes", and "an hour before midnight" → "midnight". `When` didn't read "two days
   later", "this time next week", "half past four" (now does, with "a quarter of an hour", "un
   paio di", "N minutes from now"; and "next week same time" no longer means tomorrow).
+- **Two steps** (LjL's idea: the to-do prompt picks out the time, a second narrow prompt
+  normalises it; about 0.7-1 s more per reminder). Normalising an exact phrase alone is good:
+  25 phrases, wrong only "an hour before midnight" → "tomorrow midnight", "this time next week"
+  → "next week", "sabato prossimo alle dieci di mattina" → "next saturday morning"; it got "tra
+  tre quarti d'ora" → 45 minutes, which the one-prompt way gets wrong. But the first step won't
+  copy the phrase as said without breaking other cases: without the list of English forms in
+  the rule, the rambling book list became copies of the open to-dos and an English note got an
+  Italian to-do, in three wordings. A second step reading the whole note instead ("which words
+  say when? rewrite them") fixed "same time" in both languages, but gave "tre quarti" → 30
+  minutes and "half past four" → "tomorrow afternoon". Neither beat one prompt plus `When`;
+  not adopted.
+- Asked for the date itself (now given as "Thursday 2026-12-10 15:20"), the narrow prompt got 17
+  of 25: wrong weekdays ("on Wednesday evening" → the day before, "next Saturday" → a Monday),
+  "fra un quarto d'ora" → 15:50. Date arithmetic is what this model can't do.
+- Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
+  the jumps between wordings are the model's sensitivity, not chance.
 - Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke
   other cases (the book list became copies of the open to-dos; "milk and eggs" became unsure) and
   didn't fix "Comprare le Batterie"; left out.
