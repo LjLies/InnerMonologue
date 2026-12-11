@@ -1,0 +1,105 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.ai.Timings
+import java.text.DateFormat
+import java.util.Date
+import java.util.Locale
+
+/** How long things took on this phone (ai/Timings.kt), for finding what's slow. */
+@Composable
+fun TimingsScreen(onBack: () -> Unit) {
+    val entries by Timings.entries.collectAsState()
+    TimingsContent(entries, onBack, onClear = { Timings.clear() })
+}
+
+@Composable
+fun TimingsContent(entries: List<Timings.Entry>, onBack: () -> Unit, onClear: () -> Unit) {
+    val locale = LocalConfiguration.current.locales[0]
+    Scaffold(topBar = {
+        BackTopBar(stringResource(R.string.timings_title), onBack) {
+            if (entries.isNotEmpty()) TextButton(onClick = onClear) { Text(stringResource(R.string.timings_clear)) }
+        }
+    }) { padding ->
+        Column(
+            Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(stringResource(R.string.timings_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (entries.isEmpty()) {
+                Text(stringResource(R.string.timings_none), style = MaterialTheme.typography.bodyLarge)
+                return@Column
+            }
+            SoftCard {
+                Text(stringResource(R.string.timings_average), style = MaterialTheme.typography.titleSmall)
+                for (s in Timings.summary(entries)) TimingLine(
+                    kindName(s.kind, s.reused) + " ×" + s.count,
+                    seconds(s.meanMs, locale) + (s.meanFirstMs?.let { " · " + stringResource(R.string.timings_first, seconds(it, locale)) } ?: ""),
+                )
+            }
+            SoftCard {
+                Text(stringResource(R.string.timings_recent), style = MaterialTheme.typography.titleSmall)
+                val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale)
+                for (e in entries.asReversed()) TimingLine(
+                    time.format(Date(e.at)) + "  " + kindName(e.kind, e.reused) + (if (e.gpu == true) " · GPU" else ""),
+                    seconds(e.ms, locale) + (e.firstMs?.let { " · " + stringResource(R.string.timings_first, seconds(it, locale)) } ?: ""),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TimingLine(what: String, howLong: String) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(what, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Text(howLong, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+private fun seconds(ms: Long, locale: Locale) = String.format(locale, "%.1f s", ms / 1000.0)
+
+@Composable
+private fun kindName(kind: Timings.Kind, reused: Boolean?): String {
+    val name = stringResource(
+        when (kind) {
+            Timings.Kind.LOAD -> R.string.timings_load
+            Timings.Kind.PRIME -> R.string.timings_prime
+            Timings.Kind.TIDY -> R.string.timings_tidy
+            Timings.Kind.TIDY_PART -> R.string.timings_tidy_part
+            Timings.Kind.ACTIONS -> R.string.timings_actions
+            Timings.Kind.ASK -> R.string.timings_ask
+            Timings.Kind.KEYWORDS -> R.string.timings_keywords
+            Timings.Kind.TRANSCRIBE -> R.string.timings_transcribe
+            Timings.Kind.INDEX -> R.string.timings_index
+            Timings.Kind.OTHER -> R.string.timings_other
+        },
+    )
+    return when (reused) {
+        true -> name + " · " + stringResource(R.string.timings_reused)
+        false -> name + " · " + stringResource(R.string.timings_fresh)
+        null -> name
+    }
+}

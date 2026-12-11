@@ -89,7 +89,7 @@ object Asker {
             var ids = results?.all.orEmpty()
             if (results == null || results.related.isEmpty() && ids.size < AskPrompt.MAX_NOTES) {
                 // No search by meaning: the model's words for what's asked find more by word
-                val keywords = AskPrompt.keywords(m.generate(AskPrompt.KEYWORDS, question))
+                val keywords = AskPrompt.keywords(m.generate(AskPrompt.KEYWORDS, question, Timings.Kind.KEYWORDS))
                 ids = (ids + store.searchSome(keywords.joinToString(" "), minWords = 1)).distinct()
             }
             val byId = store.notes.value.associateBy { it.id }
@@ -99,7 +99,7 @@ object Asker {
                 return@withLock
             }
             _state.value = State.Answering(question, "")
-            val out = m.generate(AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now())) { text ->
+            val out = m.generate(AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK) { text ->
                 if (!text.trimStart().uppercase().startsWith("NOT")) {
                     _state.value = State.Answering(question, AskPrompt.parse(text, notes.size).text)
                 }

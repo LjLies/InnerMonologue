@@ -95,6 +95,15 @@ start (`App.recoverInterrupted`).
   at the other half, turning "ten minutes from now" or "fra un quarto d'ora" into "in 10/15
   minutes"; `When` reads those and the common spoken forms, and "same time" is the time the note
   was said (put back from the transcript when Gemma leaves it out of the "when").
+- **The instructions are read once per model load** (`NoteModel`): for each system text a
+  LiteRT-LM `Session` that has read it (the preface `Conversation.renderMessageIntoString` puts
+  before a request) is kept, two at most, and each request continues a `clone()` of it. The key
+  is the text itself, so edited instructions simply get a session of their own. Same answers as
+  a fresh conversation (18 of 18); if the session way ever fails, a fresh conversation every
+  time from then on. Sessions have no output limit, so answers are cut at ~4096 characters.
+- **Timings** (`Timings`, Settings → Timings): the last 100 model loads, requests (with time to
+  the first words, and whether the instructions were already read), transcriptions and
+  indexings, kept in a small file; to see on the phones what's slow.
 - **Notes are prose unless they're a list**: the tidy prompt asks for paragraphs and gives one
   example each way; without it Gemma put every sentence on its own bullet (research.md §2,
   "Bullets"). It's also told that the recogniser's full stops can just be pauses.

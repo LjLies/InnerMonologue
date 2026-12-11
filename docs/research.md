@@ -358,6 +358,10 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   prompt (626 tokens) took 1.9-2.6 s per note; a clone of one that had already read it, 0.8-1.0
   s (x86 VM, CPU); answers not compared. `Conversation.clone()` only works after a first exchange, which
   stays in the context; `Session.runPrefill` + `clone()` is the clean way (plan.md E).
+- **Reading the instructions once, done properly**: a `Session` given only the rendered
+  instructions (`run_prefill`), then a `clone()` per note given the rest of the rendered request:
+  the same answer as a fresh conversation in 18 of 18 to-do cases, 0.86 s a note instead of 2.10
+  s; reading the instructions once took 1.6 s.
 - Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
   the jumps between wordings are the model's sensitivity, not chance.
 - Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke

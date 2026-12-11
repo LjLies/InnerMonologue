@@ -216,6 +216,20 @@ class ScreenshotTest {
         shoot("6_processor") { io.github.ljlies.innermonologue.ui.ProcessorDialog(Settings.PROCESSOR_AUTO, {}, {}) }
     }
 
+    @Test fun timings() {
+        val now = System.currentTimeMillis()
+        val e = listOf(
+            io.github.ljlies.innermonologue.ai.Timings.Entry(now - 60_000, io.github.ljlies.innermonologue.ai.Timings.Kind.TRANSCRIBE, 8_400, chars = 310),
+            io.github.ljlies.innermonologue.ai.Timings.Entry(now - 50_000, io.github.ljlies.innermonologue.ai.Timings.Kind.LOAD, 5_200, gpu = true),
+            io.github.ljlies.innermonologue.ai.Timings.Entry(now - 44_000, io.github.ljlies.innermonologue.ai.Timings.Kind.PRIME, 2_600, gpu = true),
+            io.github.ljlies.innermonologue.ai.Timings.Entry(now - 40_000, io.github.ljlies.innermonologue.ai.Timings.Kind.ACTIONS, 1_900, 1_100, 40, reused = false, gpu = true),
+            io.github.ljlies.innermonologue.ai.Timings.Entry(now - 36_000, io.github.ljlies.innermonologue.ai.Timings.Kind.TIDY, 9_800, 2_100, 420, reused = false, gpu = true),
+            io.github.ljlies.innermonologue.ai.Timings.Entry(now - 20_000, io.github.ljlies.innermonologue.ai.Timings.Kind.ACTIONS, 800, 300, 30, reused = true, gpu = true),
+            io.github.ljlies.innermonologue.ai.Timings.Entry(now - 10_000, io.github.ljlies.innermonologue.ai.Timings.Kind.TIDY, 7_300, 600, 380, reused = true, gpu = true),
+        )
+        shoot("7_timings") { io.github.ljlies.innermonologue.ui.TimingsContent(e, {}, {}) }
+    }
+
     @Test fun followingTheRecording() {
         val text = notes[1].transcript
         val pieces = io.github.ljlies.innermonologue.data.Timing.estimate(text, 52_000)

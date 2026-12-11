@@ -130,7 +130,8 @@ Build: medium for the approximate version.
   a phone), which would replace both `When` and the second-guessing of Gemma's reminders. A
   rule-based fallback with many languages to compare against: Duckling (BSD-3, Haskell; would
   need porting or a server, so only a reference).
-- **Read the fixed instructions once** (prefix caching). Each note now starts a new conversation,
+- **Done 2026-12-11: read the fixed instructions once** (prefix caching; `NoteModel`, keyed by the
+  instructions' text, so instructions edited in the settings get their own). Was: Each note now starts a new conversation,
   so the model reads the whole instructions every time (the to-do prompt is ~620 tokens). In
   LiteRT-LM 0.20.1 the lower-level `Session` has `runPrefill` and `clone()` (Kotlin and Python),
   and `Conversation.renderPrefaceIntoString()` gives the instructions in the model's chat
@@ -138,6 +139,7 @@ Build: medium for the approximate version.
   ~1.9 s fresh and ~0.8 s from a clone (research.md §6); on a phone's CPU prefill is slower, so
   the saving should be larger. `Conversation.clone()` also exists but only after a first
   exchange, which then stays in the context, so it's the `Session` way.
+- **Done 2026-12-11: a Timings screen** (Settings → Timings) for the next point.
 - **How long does a note take in all?** A note can now cost up to three model calls (to-dos,
   tidying, keywords when asking). Measure on the Pixel 7a and OnePlus 8T before adding more
   steps.

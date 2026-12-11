@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -> Unit = {}) {
+fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -> Unit = {}, onTimings: () -> Unit = {}) {
     val context = LocalContext.current
     val s = remember { Settings(context) }
     val scope = rememberCoroutineScope()
@@ -197,6 +197,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 s.recordOnOpen = it
             }
             Row2(stringResource(R.string.settings_language), languageLabel()) { dialog = "app_language" }
+            Row2(stringResource(R.string.timings_title), stringResource(R.string.settings_timings_desc), onClick = onTimings)
             Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onClick = onAbout)
             Spacer(Modifier.size(24.dp))
         }
