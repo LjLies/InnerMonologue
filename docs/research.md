@@ -479,6 +479,15 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   "tre quarti" but, over the 41-phrase battery, lost others (32 vs 36): no clear winner yet.
 - The open to-dos (up to 30) go only to the actions request, not to the time request; they are
   most of its input, and so of its time before the first words.
+- **One pass, the time fields in the actions request itself** (ours, 2026-12-11, Gemma 4 E2B,
+  `actions-json.txt`, `docs/results/time/one-pass-json.log`): `REMIND: {JSON fields} | what`.
+  44 cases (the 41-phrase battery plus LjL's three "tre quarti" notes): **36 of 44**, the same as
+  today's two passes on the same cases (36 + 0 of 3), with one model call fewer. It got all three
+  "tre quarti" notes and the English "three quarters" right; it missed "a couple of hours" (2
+  minutes), "an hour before midnight", same time (twice), "next Saturday" (days_later 1),
+  "après-demain" and "vendredi" (French weekday name; the app could accept that). Not yet checked:
+  whether the to-dos and crossings-off get worse with the longer instructions (no open to-dos
+  were given here).
 - **The model wasn't kept loaded because of a bug:** the wake-up that started the service stayed
   queued, so the 10-minute wait ended at once. Fixed in 0.1.0-alpha4.
 - **Instruction caching didn't help on the phone:** every request said "instructions read now".

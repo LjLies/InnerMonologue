@@ -1,0 +1,9 @@
+XX Remind me in a couple of hours to call Anna. | REMIND: {"minutes_later": 2} | call Anna
+XX Remind me an hour before midnight to call Anna. | REMIND: {"minutes_later": 60} | call Anna
+XX Remind me this time next week to call Anna. | REMIND: {"weeks_later": 1} | call Anna
+XX Remind me same time tomorrow to call Anna. | REMIND: {"same_time": true, "hours_later": 1} | call Anna
+XX Ricordami domani alla stessa ora di chiamare Anna. | REMIND: {"days_later": 1} | chiamare Anna
+XX Remind me next Saturday at noon to call Anna. | REMIND: {"days_later": 1, "clock": "12"} | call Anna
+XX Rappelle-moi après-demain matin d'appeler Anna. | REMIND: {"days_later": 1, "part_of_day": "morning"} | appeler Anna
+XX Rappelle-moi vendredi à 17h d'appeler Anna. | REMIND: {"weekday": "vendredi", "clock": "17", "part_of_day": "evening"} | appeler Anna
+ONE PASS JSON: 36 of 44
