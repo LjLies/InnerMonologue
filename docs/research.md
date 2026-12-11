@@ -167,6 +167,12 @@ The source repo also carries prebuilt `libwebgpu_dawn.so` and `libGemmaModelCons
 (not in the AAR). Decision: **LiteRT-LM**, CPU backend by default, GPU as an option with CPU
 fallback.
 
+**To reconsider (2026-12-11):** llama.cpp can save a context's state (the instructions already
+read) to a file and load it back (`llama_state_save_file` / `llama_state_load_file`); LiteRT-LM
+0.20.1 can't, so the app reads its instructions again every time it loads the model (3–5 s for
+each kind of request on LjL's OnePlus 8T). If that cost stays large, compare the two on phones,
+or offer a choice of engines.
+
 ### Fine-tuned `.litertlm` models (Hugging Face search, 2026-12-10)
 
 - `alexc09/Qwen3.5-0.8B-Tags-Gist-Summary-LiteRT` (Apache-2.0, 0.89 GB int8, 4k context): picks
