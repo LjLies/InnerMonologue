@@ -386,7 +386,12 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   (`tools/chatml.jinja`) fixes it. Gemma 4 E2B with the calculator tool (`--tool`: one field for
   each thing said, code does the sums): 22 of 40 with bare field descriptions, **28** with an
   example in each; what's left: "evening" added unasked, the hour put in `hours_later`,
-  "tre quarti" → 15 minutes. Other models with the tool, and Gemma 4 E4B: running.
+  "tre quarti" → 15 minutes. With the tool: Qwen2.5 1.5B 18 (4.4 s), Qwen3 1.7B 11 (33 s: it
+  thinks); Ministral 3, Phi-4-mini and SmolLM3: 0, their `.litertlm` chat templates carry no
+  tools, so the model never learns of it (`--json` asks for the same fields in the answer
+  instead). **Gemma 4 E4B: 33 alone, 36 with the calendar, 38 with the tool** (2.1 / 3.0 / 6.0 s
+  each): the best by far, added to the app as a second writing model to try (`Model.WRITER_LARGE`,
+  3.7 GB, cache 2.1 GB). The tool isn't in the app yet: reminders still go through `When`.
 - Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
   the jumps between wordings are the model's sensitivity, not chance.
 - Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke
