@@ -43,6 +43,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.Bench
 import io.github.ljlies.innermonologue.ai.ModelDownloadService
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.data.Backup
@@ -71,7 +72,8 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
     var recordOnOpen by remember { mutableStateOf(s.recordOnOpen) }
     var tidy by remember { mutableStateOf(s.tidy) }
     var actions by remember { mutableStateOf(s.actions) }
-    var gpu by remember { mutableStateOf(s.gpu) }
+    var processor by remember { mutableStateOf(s.processor) }
+    val benchState by Bench.runner(context).state.collectAsState()
     var smartSearch by remember { mutableStateOf(s.smartSearch) }
     var asked by remember { mutableStateOf<Model?>(null) }
     var dialog by remember { mutableStateOf<String?>(null) }
@@ -153,10 +155,10 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 actions = it
                 s.actions = it
             }
-            SwitchRow(stringResource(R.string.settings_gpu), stringResource(R.string.settings_gpu_desc), gpu) {
-                gpu = it
-                s.gpu = it
-            }
+            if (writer is Model.State.Installed) Row2(
+                stringResource(R.string.settings_processor),
+                processorSummary(processor, (benchState as? Bench.State.Done)?.result ?: remember(benchState) { Bench.saved(context) }),
+            ) { dialog = "processor" }
             Row2(
                 stringResource(R.string.settings_instructions),
                 stringResource(if (s.writingStyle == null) R.string.settings_instructions_default else R.string.settings_instructions_custom),
@@ -210,6 +212,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 ProcessingService.start(context)
             }
         }
+        "processor" -> ProcessorDialog(processor, onChoice = { processor = it; s.processor = it }, onDismiss = { dialog = null })
         "language" -> ChoiceDialog(stringResource(R.string.settings_note_language), Settings.NOTE_LANGUAGES, language, { noteLanguageName(it) }) {
             language = it
             s.noteLanguage = it

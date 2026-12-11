@@ -97,6 +97,12 @@
                 android:value="On-device speech transcription and language model processing of the user's voice notes" />
         </service>
 
+        <!-- The CPU/GPU speed test, in its own process: a GPU driver that crashes takes down only it -->
+        <service
+            android:name=".ai.BenchService"
+            android:exported="false"
+            android:process=":bench" />
+
         <service
             android:name=".ai.ModelDownloadService"
             android:exported="false"

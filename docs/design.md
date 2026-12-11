@@ -34,7 +34,7 @@ start (`App.recoverInterrupted`).
 | `audio` | `Recorder` (AudioRecord thread, 100 ms buffers, level), `Wav`/`WavWriter` (header synced every 2 s, repair after a crash) |
 | `record` | `RecordingService`: microphone foreground service; tees audio to the file and the live session; finishes the note |
 | `transcribe` | `Transcriber` (live + file), `QueuedSession` (queue + writer thread, so the mic never waits), `RecognizerTranscriber` (SpeechRecognizer + `EXTRA_AUDIO_SOURCE`, pipe live / file afterwards, segmented session), `OpenTranscribeTranscriber` (AIDL, `openStream` or `transcribe`), `Engines` (discovery), `EngineTest` (TTS sentence → engine, watching for a microphone opened meanwhile) |
-| `ai` | `Model` (the pinned `.litertlm` files: Gemma 4 E2B, EmbeddingGemma 2; SHA-256), `ModelDownloadService` (queued, resumable), `NoteModel` (LiteRT-LM engine; fresh conversation per request, greedy, loop guard, timeout), `NotePrompt` (fixed format + editable writing rules, answer parser, chunking, loop detection), `SearchModel` (LiteRT-LM `EmbeddingEngine`, shared, closed when idle) |
+| `ai` | `Bench` + `BenchService` (the CPU/GPU speed test in its own process), `Model` (the pinned `.litertlm` files: Gemma 4 E2B, EmbeddingGemma 2; SHA-256), `ModelDownloadService` (queued, resumable), `NoteModel` (LiteRT-LM engine; fresh conversation per request, greedy, loop guard, timeout), `NotePrompt` (fixed format + editable writing rules, answer parser, chunking, loop detection), `SearchModel` (LiteRT-LM `EmbeddingEngine`, shared, closed when idle) |
 | `work` | `ProcessingService`: transcription from files, then the model's part (`Understand`: to-dos, reminders, crossings; then tidying), newest note first; then the search vectors of new or edited notes; unloads the models when done |
 | `data` | `Note`, `NoteStore` (SQLite + FTS4 unicode61 index + `vectors`, `todos`, `reminders` tables; StateFlows), `Search` (hybrid ranking), `When` (the reminder's time from the words said), `Backup` (export/import zip) |
 | `remind` | `Reminders`: exact alarms kept in step with the `reminders` table, the ringing notification (Done, In 15 minutes), the "understood" notification with Undo |
@@ -48,7 +48,16 @@ start (`App.recoverInterrupted`).
   minute. Compressing old recordings (Opus) is a possible later step.
 - **Two transcription routes** (Android's API with an allowlist by test; Open Transcribe), because
   neither alone covers the engines people have (research.md §1).
-- **Gemma 4 E2B on LiteRT-LM**, CPU by default, GPU optional with fallback (research.md §2).
+- **Gemma 4 E2B on LiteRT-LM**, CPU or GPU, with fallback to the CPU (research.md §2).
+- **CPU or GPU, decided by a test** (`Bench`, `BenchService`): the same piece of a note (308
+  tokens, 64 of answer) on each, in a `:bench` process, so a GPU driver crash or hang kills only
+  that (the screen notices the process dying, or a 4-minute timeout). While the GPU runs, the
+  dialog showing the test times its frames: a gap over 0.5 s is a freeze, and a GPU that froze
+  the screen isn't chosen; if the dialog was left, a freeze can't be ruled out and the GPU isn't
+  chosen either. GPU only if ≥ 1.3× faster in total time. The result is kept per model revision
+  and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
+  GPU. The processing waits while a test runs, so two copies of the model are never loaded.
+- **One cache marker per backend**: the GPU's compiled programs are a cache of their own.
   Downloaded, not bundled: 2.6 GB, and F-Droid has no partial updates.
 - **The model answers in a fixed labelled format** (TITLE / CATEGORY / TAGS / NOTE), parsed
   leniently (Italian labels, markdown, missing labels). Existing categories are given to the

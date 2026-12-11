@@ -80,12 +80,13 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
         fun load(context: Context, gpu: Boolean): NoteModel {
             val path = Model.WRITER.file(context).absolutePath
             fun engine(backend: Backend): Engine {
-                val cache = Model.WRITER.cacheSetting(context)
+                val onGpu = backend is Backend.GPU
+                val cache = Model.WRITER.cacheSetting(context, onGpu)
                 return Engine(
                     EngineConfig(modelPath = path, backend = backend, maxNumTokens = MAX_TOKENS, cacheDir = cache),
                 ).apply {
                     initialize()
-                    Model.WRITER.cacheOk(context, cache)
+                    Model.WRITER.cacheOk(context, cache, onGpu)
                 }
             }
             if (gpu) {

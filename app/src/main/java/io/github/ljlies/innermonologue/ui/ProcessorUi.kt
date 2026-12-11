@@ -1,0 +1,151 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.withFrameMillis
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.Bench
+import java.util.Locale
+
+/** The processor setting's line: what's chosen, and what the test found. */
+@Composable
+fun processorSummary(choice: String, result: Bench.Result?): String = when (choice) {
+    Settings.PROCESSOR_CPU -> stringResource(R.string.processor_cpu)
+    Settings.PROCESSOR_GPU -> stringResource(R.string.processor_gpu)
+    else -> when {
+        result == null || result.key != Bench.KEY -> stringResource(R.string.processor_auto_untested)
+        result.gpuBetter -> stringResource(R.string.processor_auto_gpu, ratio(result, LocalConfiguration.current.locales[0]))
+        else -> stringResource(R.string.processor_auto_cpu, problemText(result))
+    }
+}
+
+private fun ratio(r: Bench.Result, locale: Locale): String {
+    val cpu = r.cpu?.totalMs ?: return "—"
+    val gpu = r.gpu?.totalMs?.coerceAtLeast(1) ?: return "—"
+    return String.format(locale, "%.1f", cpu.toDouble() / gpu)
+}
+
+@Composable
+private fun problemText(r: Bench.Result): String = when (r.gpuProblem) {
+    Bench.Problem.FAILED -> stringResource(R.string.bench_gpu_failed)
+    Bench.Problem.CRASHED -> stringResource(R.string.bench_gpu_crashed)
+    Bench.Problem.HUNG -> stringResource(R.string.bench_gpu_hung)
+    Bench.Problem.FROZE -> stringResource(R.string.bench_gpu_froze)
+    Bench.Problem.NOT_WATCHED -> stringResource(R.string.bench_gpu_not_watched)
+    null -> stringResource(R.string.bench_gpu_not_faster)
+}
+
+@Composable
+private fun runText(run: Bench.Run?, error: String?): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return when {
+        run != null -> stringResource(
+            R.string.bench_run, String.format(locale, "%.1f", run.totalMs / 1000.0),
+            String.format(locale, "%.1f", run.firstMs / 1000.0), String.format(locale, "%.0f", run.perSecond),
+        )
+        else -> error ?: "—"
+    }
+}
+
+/** Automatic, CPU or GPU; the last test's figures; and the test itself. */
+@Composable
+fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val runner = Bench.runner(context)
+    val state by runner.state.collectAsState()
+    val running = state is Bench.State.Running
+    val result = (state as? Bench.State.Done)?.result ?: Bench.saved(context)?.takeIf { it.key == Bench.KEY }
+
+    // While the GPU works, time this screen's frames: long gaps mean the GPU starves the display
+    LaunchedEffect(state) {
+        if (state != Bench.State.Running(gpu = true)) return@LaunchedEffect
+        var last = withFrameMillis { it }
+        while (true) {
+            val now = withFrameMillis { it }
+            runner.frame(now - last)
+            last = now
+        }
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { runner.notWatched() }
+
+    AlertDialog(
+        onDismissRequest = { if (!running) onDismiss() },
+        title = { Text(stringResource(R.string.settings_processor)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                for ((value, label) in listOf(
+                    Settings.PROCESSOR_AUTO to R.string.processor_auto,
+                    Settings.PROCESSOR_CPU to R.string.processor_cpu,
+                    Settings.PROCESSOR_GPU to R.string.processor_gpu,
+                )) {
+                    Row(
+                        Modifier.fillMaxWidth().selectable(selected = choice == value, enabled = !running) { onChoice(value) },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = choice == value, onClick = { onChoice(value) }, enabled = !running)
+                        Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+                Spacer(Modifier.size(8.dp))
+                if (running) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        CircularProgressIndicator(Modifier.size(24.dp))
+                        Spacer(Modifier.width(16.dp))
+                        Text(stringResource(if (state == Bench.State.Running(gpu = true)) R.string.bench_running_gpu else R.string.bench_running_cpu))
+                    }
+                    Text(stringResource(R.string.bench_keep_open), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else if (result != null) {
+                    Text(stringResource(R.string.bench_cpu_line, runText(result.cpu, result.cpuError)), style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        stringResource(R.string.bench_gpu_line, if (result.gpuProblem != null && result.gpu == null) problemText(result) else runText(result.gpu, null)),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (result.gpu != null && result.gpuProblem != null) Text(problemText(result), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                    Text(
+                        stringResource(if (result.gpuBetter) R.string.bench_verdict_gpu else R.string.bench_verdict_cpu),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
+                    )
+                } else {
+                    Text(stringResource(R.string.bench_explain), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Spacer(Modifier.size(4.dp))
+                if (!running) FilledTonalButton(onClick = { runner.start() }, modifier = Modifier.padding(top = 4.dp)) {
+                    Text(stringResource(if (result == null) R.string.bench_start else R.string.bench_again))
+                }
+            }
+        },
+        confirmButton = {
+            if (running) TextButton(onClick = { runner.cancel() }) { Text(stringResource(R.string.cancel)) }
+            else TextButton(onClick = onDismiss) { Text(stringResource(R.string.ok)) }
+        },
+    )
+}

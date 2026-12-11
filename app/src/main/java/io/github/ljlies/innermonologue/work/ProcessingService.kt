@@ -19,6 +19,7 @@ import io.github.ljlies.innermonologue.App
 import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.Bench
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.ai.SearchModel
 import io.github.ljlies.innermonologue.data.Search
@@ -165,7 +166,9 @@ class ProcessingService : Service() {
         return try {
             val model = model ?: run {
                 _work.value = Work(note.id, Work.Step.LOADING_MODEL)
-                NoteModel.load(this, settings.gpu).also { model = it }
+                // Not two copies of the model at once: the speed test's ends within minutes
+                while (Bench.running(this)) kotlinx.coroutines.delay(2000)
+                NoteModel.load(this, Bench.useGpu(this)).also { model = it }
             }
             if (understand) {
                 _work.value = Work(note.id, Work.Step.UNDERSTANDING)

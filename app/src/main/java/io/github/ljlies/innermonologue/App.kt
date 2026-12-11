@@ -7,6 +7,7 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.os.Build
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.audio.Recorder
 import io.github.ljlies.innermonologue.audio.Wav
@@ -26,12 +27,20 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // The speed test's process (BenchService) needs none of this
+        if (!isMainProcess()) return
         store = NoteStore(this)
         // Caches half-written when the app was killed: they only take room
         Model.entries.forEach { it.deleteIncompleteCache(this) }
         createChannels()
         recoverInterrupted()
         Reminders.follow(this, scope)
+    }
+
+    private fun isMainProcess(): Boolean {
+        val name = if (Build.VERSION.SDK_INT >= 28) getProcessName()
+        else runCatching { java.io.File("/proc/self/cmdline").readText().trimEnd('\u0000') }.getOrDefault(packageName)
+        return name == packageName
     }
 
     /**

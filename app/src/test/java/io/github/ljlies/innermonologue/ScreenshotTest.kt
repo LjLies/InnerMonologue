@@ -196,6 +196,19 @@ class ScreenshotTest {
         )
     }
 
+    @Test fun processor() {
+        val context = RuntimeEnvironment.getApplication()
+        io.github.ljlies.innermonologue.ai.Bench.save(
+            context,
+            io.github.ljlies.innermonologue.ai.Bench.Result(
+                io.github.ljlies.innermonologue.ai.Bench.KEY,
+                io.github.ljlies.innermonologue.ai.Bench.Run(500, 3100, 9200, 64),
+                io.github.ljlies.innermonologue.ai.Bench.Run(2400, 700, 3900, 64), null,
+            ),
+        )
+        shoot("6_processor") { io.github.ljlies.innermonologue.ui.ProcessorDialog(Settings.PROCESSOR_AUTO, {}, {}) }
+    }
+
     @Test fun settings() = shoot("6_settings") { SettingsScreen(onBack = {}, onAbout = {}) }
 
     @Test fun about() = shoot("7_about") { AboutScreen(onBack = {}) }

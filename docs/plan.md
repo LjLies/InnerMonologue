@@ -4,7 +4,7 @@ What's next, in the order proposed (2026-12-10). Each part says what's known, th
 risks, and roughly what it costs to build. Findings go to research.md as they're made; decisions
 to design.md.
 
-Progress (2026-12-11): **B is built**, and from A the word search for whole sentences. At LjL's
+Progress (2026-12-11): **B and C are built**, and from A the word search for whole sentences. At LjL's
 request, A's model answers and keyword retrieval come last, after C and D, since search by meaning
 already copes with sentences. Also done meanwhile, asked by LjL: the app opens to the notes
 (recording on open is off by default), speech apps suggested with F-Droid links, export/import.
@@ -67,6 +67,10 @@ Risks: classification mistakes (a note taken as a command): the confirmation car
 them; test on real Italian and English phrasing. Build: the largest part.
 
 ## C. CPU or GPU, decided by the app
+
+*Built 2026-12-11, as designed (design.md, Decisions). Not run on a phone yet: how big the GPU's
+own cache is, and whether the frame check catches Knotwork's freeze, are to see on the Pixel 7a
+and the OnePlus 8T.*
 
 Design:
 - After the model is installed, and from Settings ("Test speed"), a benchmark runs **in a separate

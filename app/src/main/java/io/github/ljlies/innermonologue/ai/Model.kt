@@ -20,7 +20,7 @@ enum class Model(
     val title: String,
     val fileName: String,
     private val repo: String,
-    private val revision: String,
+    val revision: String,
     val size: Long,
     val sha256: String,
     /**
@@ -62,50 +62,56 @@ enum class Model(
      * weights are read from it instead of being repacked in RAM). But it's big, and filling the
      * disk crashes the app and leaves the phone with no space at all (LjL, 2026-12-10). So:
      * - it's only made when it leaves [RESERVE_BYTES] free; otherwise the model runs without one;
-     * - it counts as complete once a load has succeeded with it ([cacheOk] marker); anything
-     *   else found at start (a load cut short) is deleted.
+     * - it counts as complete once a load has succeeded with it ([cacheOk] marker, one for each
+     *   backend: the GPU keeps its own compiled programs); with no marker at all at start, what's
+     *   there is a load cut short and is deleted.
      */
 
     private fun cacheFiles(context: Context): List<File> =
-        cacheDir(context).listFiles()?.filter { it.name.startsWith(fileName) && it.name != okMarkerName } ?: emptyList()
+        cacheDir(context).listFiles()?.filter { it.name.startsWith(fileName) && !it.name.endsWith(".ok") } ?: emptyList()
 
-    private val okMarkerName get() = "$fileName.ok"
+    private fun okMarker(context: Context, gpu: Boolean) = File(cacheDir(context), "$fileName.${if (gpu) "gpu" else "cpu"}.ok")
 
-    private fun okMarker(context: Context) = File(cacheDir(context), okMarkerName)
+    private fun anyMarker(context: Context) = okMarker(context, false).exists() || okMarker(context, true).exists()
 
     fun cacheSize(context: Context): Long = cacheFiles(context).sumOf { it.length() }
 
     fun deleteCache(context: Context) {
         cacheFiles(context).forEach { it.delete() }
-        okMarker(context).delete()
+        okMarker(context, false).delete()
+        okMarker(context, true).delete()
+        // Version 0.1.0-alpha2's single marker
+        File(cacheDir(context), "$fileName.ok").delete()
     }
 
     /**
      * The cache setting for loading the model: its cache folder if the cache is complete, or if
      * there's room to make it; LiteRT-LM's ":nocache" if not.
      */
-    fun cacheSetting(context: Context): String {
+    fun cacheSetting(context: Context, gpu: Boolean = false): String {
         val dir = cacheDir(context)
-        if (okMarker(context).exists() && cacheFiles(context).isNotEmpty()) return dir.path
-        deleteCache(context) // leftovers of a load cut short
+        if (okMarker(context, gpu).exists() && cacheFiles(context).isNotEmpty()) return dir.path
+        if (!anyMarker(context)) deleteCache(context) // leftovers of a load cut short
         return if (freeBytes(dir) >= cacheBytes + RESERVE_BYTES) dir.path else NO_CACHE
     }
 
     /** After a successful load with [setting]: the cache is complete. */
-    fun cacheOk(context: Context, setting: String) {
-        if (setting != NO_CACHE && cacheFiles(context).isNotEmpty()) okMarker(context).createNewFile()
+    fun cacheOk(context: Context, setting: String, gpu: Boolean = false) {
+        if (setting != NO_CACHE && cacheFiles(context).isNotEmpty()) okMarker(context, gpu).createNewFile()
     }
 
     /** At start: deletes caches that never completed (the app was killed while writing them). */
     fun deleteIncompleteCache(context: Context) {
-        if (!okMarker(context).exists()) cacheFiles(context).forEach { it.delete() }
+        val old = File(cacheDir(context), "$fileName.ok")
+        if (old.exists()) old.renameTo(okMarker(context, false))
+        if (!anyMarker(context)) cacheFiles(context).forEach { it.delete() }
         // Version 0.1.0-alpha1 put the cache straight in the cache folder, with no marker
         context.cacheDir.listFiles()?.filter { it.isFile && it.name.startsWith(fileName) }?.forEach { it.delete() }
     }
 
     /** Whether the model has a complete cache, or there's room to make one when it's next loaded. */
     fun cacheFits(context: Context): Boolean =
-        okMarker(context).exists() || freeBytes(cacheDir(context)) >= cacheBytes + RESERVE_BYTES
+        anyMarker(context) || freeBytes(cacheDir(context)) >= cacheBytes + RESERVE_BYTES
 
     /** Download progress and the installed state, for the screens. */
     sealed interface State {

@@ -37,10 +37,19 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("actions", true)
         set(v) = prefs.edit { putBoolean("actions", v) }
 
-    /** Run the language model on the GPU (falls back to the CPU if that fails). */
-    var gpu: Boolean
-        get() = prefs.getBoolean("gpu", false)
-        set(v) = prefs.edit { putBoolean("gpu", v) }
+    /**
+     * Where the language model runs: [PROCESSOR_AUTO] (as the speed test found; the CPU until
+     * it's run), [PROCESSOR_CPU] or [PROCESSOR_GPU] (falling back to the CPU if it won't start).
+     */
+    var processor: String
+        get() = prefs.getString("processor", null)
+            ?: if (prefs.getBoolean("gpu", false)) PROCESSOR_GPU else PROCESSOR_AUTO // the old switch
+        set(v) = prefs.edit { putString("processor", v) }
+
+    /** The last speed test's result ([io.github.ljlies.innermonologue.ai.Bench.Result], as JSON). */
+    var benchResult: String?
+        get() = prefs.getString("bench_result", null)
+        set(v) = prefs.edit { putString("bench_result", v) }
 
     /** Search by meaning too (with the search model), not only by words. */
     var smartSearch: Boolean
@@ -53,6 +62,10 @@ class Settings(context: Context) {
         set(v) = prefs.edit { putString("writing_style", v?.takeIf { it.isNotBlank() }) }
 
     companion object {
+        const val PROCESSOR_AUTO = "auto"
+        const val PROCESSOR_CPU = "cpu"
+        const val PROCESSOR_GPU = "gpu"
+
         /** Note languages offered; "" is "let the engine decide". */
         val NOTE_LANGUAGES = listOf("", "en-US", "it-IT", "es-ES", "fr-FR", "de-DE", "pt-PT")
     }

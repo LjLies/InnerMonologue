@@ -18,6 +18,9 @@ fun signingSetting(property: String, variable: String): String? =
 val releaseStoreFile = signingSetting("releaseStoreFile", "RELEASE_STORE_FILE")
     ?.let { if (it.startsWith("~/")) System.getProperty("user.home") + it.substring(1) else it }
 
+/** LiteRT-LM, the language model runtime: a new version calls for a new CPU/GPU speed test. */
+val litertlm = "0.20.1"
+
 android {
     namespace = "io.github.ljlies.innermonologue"
     compileSdk {
@@ -31,6 +34,7 @@ android {
         versionCode = 1
         versionName = "0.1.0-alpha1"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/InnerMonologue\"")
+        buildConfigField("String", "LITERTLM_VERSION", "\"$litertlm\"")
         // LiteRT-LM, the language model runtime, ships only these two
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
@@ -117,7 +121,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     // On-device language model runtime (Google AI Edge LiteRT-LM, Apache-2.0); see docs/research.md
-    implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.1")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:$litertlm")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")
