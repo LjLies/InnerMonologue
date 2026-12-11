@@ -217,3 +217,20 @@ Follow-ups with LjL (same day):
   §6, `ActionPrompt.TimeMethod`), for LjL to compare on real notes; untranslated, test only.
   A (an algorithmic parser) stays in mind if a suitable multi-language library turns up: it
   would replace the second request, or double-check the model's answer and mark it unsure.
+- **Seen on the OnePlus (2026-12-11, 23:51):** "tomorrow at half past 6 in the afternoon" →
+  request 1 "tomorrow 18:30" (right) → request 2 `{"days_later": 1, "clock": "6", "part_of_day":
+  "afternoon"}` → 18:00: the half hour dropped, although its instructions give "half past four"
+  as 4:30. The opposite of "tre quarti" (there request 1 was wrong and request 2 followed it).
+  A cheap check for B/C/D: when request 1 wrote a clock time (HH:MM) and the fields disagree,
+  mark the reminder "Check the time". The same tidy request turned "heidel time" into "the meeting
+  time": the tidy prompt changed what was said.
+- **The Done button** (from other testers: not obvious that a note needs "Done", since asking a
+  question with an end-of-utterance engine doesn't): keep Done, but make it glow when the
+  recognizer has given no new words for a few seconds (the simplest of the signals; silence
+  detection or the engine's end-of-utterance would come later).
+- **HeidelTime** (A, LjL via ChatGPT; GPL-3.0, Java, rules in editable resource files, English and
+  Italian): extracts and normalises time expressions (TIMEX3) but doesn't combine them ("three
+  hours" + "from now" come out separately), so a small layer of our own would combine them.
+  "Half past six", "tre quarti d'ora" may need added rules. To check before relying on it:
+  whether it runs without a part-of-speech tagger (its usual pipeline uses TreeTagger, whose
+  licence isn't free), and whether its UIMA framework works on Android and how big it is.
