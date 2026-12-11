@@ -348,6 +348,16 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
 - Asked for the date itself (now given as "Thursday 2026-12-10 15:20"), the narrow prompt got 17
   of 25: wrong weekdays ("on Wednesday evening" → the day before, "next Saturday" → a Monday),
   "fra un quarto d'ora" → 15:50. Date arithmetic is what this model can't do.
+- **A forced, simpler tool** (`tool_choice="required"`, `remind_at(day, time, minutes_from_now)`,
+  a one-line instruction; 1.3-3.5 s per call): always called, and right on "same time" in both
+  languages, "half past four", "stasera verso le nove e un quarto" → 21:15; but "tra tre quarti
+  d'ora" → 90 and, in another note, 150 minutes, "venerdì alle cinque" → 05:00, "il 15 dicembre"
+  → 00:00, "this time next week" → time "any time", "an hour before midnight" → 00:00. About as
+  many mistakes as one prompt plus `When`, different ones; not adopted.
+- **Reading the instructions once** (prefix caching): a fresh conversation with the to-do
+  prompt (626 tokens) took 1.9-2.6 s per note; a clone of one that had already read it, 0.8-1.0
+  s, same answer (x86 VM, CPU). `Conversation.clone()` only works after a first exchange, which
+  stays in the context; `Session.runPrefill` + `clone()` is the clean way (plan.md E).
 - Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
   the jumps between wordings are the model's sensitivity, not chance.
 - Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke

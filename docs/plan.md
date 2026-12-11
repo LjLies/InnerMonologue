@@ -120,6 +120,31 @@ a word-timing callback in the Open Transcribe contract, since Scrib already has 
 
 Build: medium for the approximate version.
 
+## E. Next, from testing on the phone (2026-12-11)
+
+- **A small model made for times.** `When` reads times with English and Italian patterns, and
+  the reminder check looks for "remind", "ricord"… in six languages: neither scales to more
+  languages, and Gemma 4 E2B is unreliable both at rewriting times and at date arithmetic
+  (research.md §6). Look for a small model fine-tuned to find and normalise time expressions
+  (TIMEX3/TimeML-style temporal tagging and normalisation, multilingual, Apache/MIT, runnable on
+  a phone), which would replace both `When` and the second-guessing of Gemma's reminders. A
+  rule-based fallback with many languages to compare against: Duckling (BSD-3, Haskell; would
+  need porting or a server, so only a reference).
+- **Read the fixed instructions once** (prefix caching). Each note now starts a new conversation,
+  so the model reads the whole instructions every time (the to-do prompt is ~620 tokens). In
+  LiteRT-LM 0.20.1 the lower-level `Session` has `runPrefill` and `clone()` (Kotlin and Python),
+  and `Conversation.renderPrefaceIntoString()` gives the instructions in the model's chat
+  format: prefill them once per prompt, clone for each note. On the x86 test VM a note took
+  ~1.9 s fresh and ~0.8 s from a clone (research.md §6); on a phone's CPU prefill is slower, so
+  the saving should be larger. `Conversation.clone()` also exists but only after a first
+  exchange, which then stays in the context, so it's the `Session` way.
+- **How long does a note take in all?** A note can now cost up to three model calls (to-dos,
+  tidying, keywords when asking). Measure on the Pixel 7a and OnePlus 8T before adding more
+  steps.
+- The reminder check ("only if the note asks for one") stays as it is: in the tests Gemma adds
+  reminders nobody asked for ("Mia sorella deve andare dal medico martedì") more often than it
+  misses ones that were asked for.
+
 ## Estimate
 
 A + C + D (approximate) + B together: about 170-200k tokens of work with tests, screenshots and
