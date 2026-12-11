@@ -259,3 +259,34 @@ Still to measure:
 - Which recognition services honour `EXTRA_AUDIO_SOURCE` (Google's, Marmalade, others), via the
   in-app engine test.
 - Quality of tidying in Italian on real voice notes; prompt adjustments.
+
+## 6. To-dos, reminders and crossing off: what Gemma 4 E2B can do
+
+*2026-12-10, `tools/action_test.py`, LiteRT-LM 0.20.1 Python package, x86 CPU, greedy decoding.*
+18 invented voice notes (English and Italian): reminders with relative days and times, to-do
+lists, "I've done that, cross it off", ambiguous crossings, and notes that ask for nothing
+(ideas, facts, someone else's errands); a list of 6 open to-dos, or none. 1.2-2.8 s per note.
+
+- **Format**: one line per action, `TODO: …`, `REMIND: when | what`, `DONE: n`, or `NONE`.
+  Labelled lines worked for the tidy prompt and work here; constrained JSON
+  (`ResponseFormat.json`) needs the LL_GUIDANCE decoding config and wasn't needed.
+- **Without examples** (forms and rules only), the model filled every form ("DONE: 0"), and when
+  the note asked for nothing it copied the open to-dos as new to-dos. Putting the to-do list
+  after the note made it worse (a TODO for nearly every note). **Three short examples** in the
+  system prompt (a mixed note, a fact → NONE, an idea and someone else's errand → NONE) fixed
+  most of it.
+- With the final prompt: every reminder right (day and time copied as said, 24-hour times:
+  "alle cinque" → 17:00, "at 7 tonight" → 19:00, "8 e mezza" → 08:30); crossings right,
+  including two at once ("milk and the eggs" → DONE 3, DONE 4, once told "one line for each");
+  to-do lists right (the rambling book list → three items; "le uova no, quelle ce le ho" left
+  out). The "when" is sometimes kept in Italian ("venerdì 17:00", "dopodomani mattina", "15
+  dicembre"), so the app reads both languages.
+- What it still gets wrong: "Mia sorella deve andare dal medico martedì" (someone else's errand)
+  becomes a to-do repeating the whole sentence, or a copy of an open to-do; with no open to-dos,
+  "Idea per il libro: …" became a to-do repeating the note; "fatto quella cosa che dovevo
+  comprare" gave all six to-dos as candidates. The app drops a to-do that is an open one, repeats
+  a reminder, or repeats the whole note (85% of its words, notes of 5+ words); and a reminder is
+  kept only if the note asks for one ("remind", "ricord", "avvis"… in six languages).
+- "the next day" in "remind me tomorrow… that I have to go to the dentist the next day" is kept
+  in the reminder's words rather than turned into a date: the plan's "event day" field would
+  have asked the model for date reasoning again.

@@ -64,6 +64,25 @@ class NoteStoreTest {
     }
 
     @Test
+    fun aSentenceFindsNotesWithSomeOfItsWords() {
+        val dentist = add(1000, "Dentista", "Appuntamento dal dentista martedì")
+        val books = add(2000, "Libri da comprare", "- Il nome della rosa")
+        add(3000, "Spesa", "- Latte\n- Pane")
+        add(4000, "Idee", "Una nota su qualcosa")
+        // Not every word is in the note, so the plain search finds nothing
+        val query = "trovami quella nota dove ho parlato del dentista"
+        assertEquals(emptyList<Long>(), store.search(query))
+        assertEquals(listOf(dentist), store.searchSome(query))
+        // One word each, as rare: the newer first
+        assertEquals(listOf(books, dentist), store.searchSome("the books and the dentist rosa"))
+        // Rarer words count more: now two notes have "rosa", one "dentista"
+        add(5000, "Giardino", "Potare la rosa")
+        assertEquals(dentist, store.searchSome("the books and the dentist rosa").first())
+        // Short queries need every word
+        assertEquals(emptyList<Long>(), store.searchSome("dentista libri"))
+    }
+
+    @Test
     fun searchIgnoresAccents() {
         val id = add(1000, "Perché sì", "Città e caffè")
         assertEquals(listOf(id), store.search("perche citta caffe"))

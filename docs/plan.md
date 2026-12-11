@@ -4,6 +4,11 @@ What's next, in the order proposed (2026-12-10). Each part says what's known, th
 risks, and roughly what it costs to build. Findings go to research.md as they're made; decisions
 to design.md.
 
+Progress (2026-12-11): **B is built**, and from A the word search for whole sentences. At LjL's
+request, A's model answers and keyword retrieval come last, after C and D, since search by meaning
+already copes with sentences. Also done meanwhile, asked by LjL: the app opens to the notes
+(recording on open is off by default), speech apps suggested with F-Droid links, export/import.
+
 ## A. Asking your notes
 
 **Can you type or say "find me that note where I talked about the dentist"?** Mostly yes,
@@ -21,12 +26,18 @@ Design:
   Tuesday (note of 9 Dec)".
 - **Better retrieval for sentences**: Gemma could also turn the question into keywords for the
   word search ("dentist", "dentista"); try it, keep it only if it helps on a test set.
-- Word search stops requiring every word when the query is long (any word, ranked by matches).
+- *Done:* word search stops requiring every word when the query has 3+ words: notes with some of
+  them follow, each word weighted by how rare it is, filler words and words most notes have left
+  out (`NoteStore.searchSome`).
 
 Cost: Gemma loads in 0.3 s with its cache; reading 5 notes (~1500 tokens) and answering takes
 seconds on a phone CPU: the results show at once, the answer streams in. Build: small/medium.
 
 ## B. To-dos, reminders, crossing off
+
+*Built 2026-12-11; what changed from this design is in design.md (Decisions) and research.md §6:
+labelled lines rather than JSON, no "event day", open items numbered for the model rather than
+matched by vectors first.*
 
 Design:
 - **Understanding what a voice note is.** After transcription, Gemma classifies it and extracts

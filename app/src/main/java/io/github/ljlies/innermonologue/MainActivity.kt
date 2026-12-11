@@ -21,6 +21,7 @@ import io.github.ljlies.innermonologue.record.RecordingState
 import io.github.ljlies.innermonologue.ui.AppRoot
 import io.github.ljlies.innermonologue.ui.InnerMonologueTheme
 import io.github.ljlies.innermonologue.work.ProcessingService
+import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : AppCompatActivity() {
     /** Shown when the microphone permission was refused. */
@@ -62,6 +63,7 @@ class MainActivity : AppCompatActivity() {
     private fun handle(intent: Intent?) {
         val fromLauncher = intent?.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
         if (intent?.action == ACTION_RECORD || (fromLauncher && Settings(this).recordOnOpen)) record()
+        if (intent?.action == ACTION_OPEN_NOTE) intent.getLongExtra(EXTRA_NOTE, -1).takeIf { it >= 0 }?.let { openNote.value = it }
         setIntent(Intent(this, MainActivity::class.java))
     }
 
@@ -96,5 +98,10 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         const val ACTION_RECORD = "io.github.ljlies.innermonologue.RECORD"
+        const val ACTION_OPEN_NOTE = "io.github.ljlies.innermonologue.OPEN_NOTE"
+        const val EXTRA_NOTE = "note"
+
+        /** A note to show (from a notification), for the screens to pick up. */
+        val openNote = MutableStateFlow<Long?>(null)
     }
 }

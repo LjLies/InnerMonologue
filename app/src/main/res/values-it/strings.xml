@@ -91,7 +91,12 @@
     <string name="settings_engine">Motore vocale</string>
     <string name="settings_engine_none">Nessuno scelto</string>
     <string name="settings_engine_none_installed">Nessuno installato</string>
-    <string name="settings_engine_help">InnerMonologue trascrive le note con un\'app vocale già presente sul telefono, che funziona senza connessione: un\'app che offre Open Transcribe (come Scrib, o Anti-Vocale con l\'opzione Open Transcribe attivata) oppure, da Android 13, un servizio di riconoscimento vocale che accetta registrazioni (come Marmalade STT).</string>
+    <string name="engine_suggest">App vocali che funzionano con InnerMonologue, senza connessione, a partire dalla più adatta:</string>
+    <string name="engine_about_scrib">Trascrive mentre parli e trascrive le registrazioni salvate; segna dove si trova ogni frase nella registrazione.</string>
+    <string name="engine_about_marmalade">Trascrive mentre parli e trascrive le registrazioni salvate.</string>
+    <string name="engine_about_antivocale">Trascrive quando hai finito di parlare. Attiva il suo servizio Open Transcribe nelle sue impostazioni.</string>
+    <string name="engine_installed">Installata</string>
+    <string name="engine_get">Scarica</string>
     <string name="settings_engine_test">Prova il motore vocale</string>
     <string name="settings_engine_test_desc">Controlla che trascriva una registrazione, non quello che sente il microfono</string>
     <string name="engine_default">Il servizio vocale predefinito del telefono</string>
@@ -170,4 +175,62 @@
     <string name="about_how">Mentre parli, la registrazione viene salvata e l\'app vocale la trascrive. Quando hai finito, il modello linguistico (Gemma 4 E2B) dà alla nota un titolo e una categoria e riordina il testo. Se l\'app vocale o il modello non sono pronti, la registrazione aspetta e viene elaborata dopo.</string>
     <string name="about_license">InnerMonologue è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e i modelli Gemma 4 E2B ed EmbeddingGemma 2, tutti con la Apache License 2.0.</string>
     <string name="about_source">Codice sorgente</string>
+    <!-- To-dos and reminders -->
+    <string name="tomorrow_at">Domani, %1$s</string>
+    <string name="undo">Annulla</string>
+    <string name="channel_reminders">Promemoria</string>
+    <string name="channel_understood">Cosa ha chiesto una nota vocale</string>
+    <string name="status_understanding">Cerco cose da fare e promemoria…</string>
+    <string name="redo_understand">Cerca di nuovo cose da fare e promemoria</string>
+    <string name="todo_chip">Da fare</string>
+    <string name="todo_chip_count">Da fare · %1$d</string>
+    <string name="todo_title">Da fare</string>
+    <string name="reminders_title">Promemoria</string>
+    <string name="todo_done_title">Fatto di recente</string>
+    <string name="todo_empty">Niente da fare. Di\' cose come «devo comprare il pane» o «ricordami domani alle nove di chiamare Anna», e poi «ho comprato il pane».</string>
+    <string name="todo_remove">Non è da fare</string>
+    <plurals name="todo_count">
+        <item quantity="one">%1$d da fare</item>
+        <item quantity="many">%1$d da fare</item>
+        <item quantity="other">%1$d da fare</item>
+    </plurals>
+    <string name="reminder_said">Hai detto: «%1$s»</string>
+    <string name="reminder_change">Cambia</string>
+    <string name="reminder_done">Fatto</string>
+    <string name="reminder_remove">Togli</string>
+    <string name="reminder_snooze">Tra 15 minuti</string>
+    <string name="understood_reminder">Promemoria impostato</string>
+    <string name="understood_reminder_line">%1$s: %2$s</string>
+    <string name="understood_crossed">Spuntato</string>
+    <string name="understood_crossed_line">✓ %1$s</string>
+    <string name="understood_which_title">Quale hai fatto?</string>
+    <string name="understood_which">Quale hai fatto?</string>
+    <string name="cross_off">Spunta</string>
+    <string name="none_of_these">Nessuna di queste</string>
+    <string name="settings_actions">Cose da fare e promemoria</string>
+    <string name="settings_actions_desc">L\'assistente di scrittura trova le cose da fare, i promemoria e quello che dici di aver fatto</string>
+    <!-- Backup -->
+    <string name="settings_backup">Le tue note</string>
+    <string name="settings_export">Esporta le note</string>
+    <string name="settings_export_desc">Salva tutte le note, con registrazioni, cose da fare e promemoria, in un file</string>
+    <string name="settings_import">Importa note</string>
+    <string name="settings_import_desc">Aggiunge le note di un file esportato; quelle già presenti non vengono doppiate</string>
+    <string name="backup_working">Un momento…</string>
+    <plurals name="backup_exported">
+        <item quantity="one">%1$d nota esportata.</item>
+        <item quantity="many">%1$d note esportate.</item>
+        <item quantity="other">%1$d note esportate.</item>
+    </plurals>
+    <plurals name="backup_imported">
+        <item quantity="one">%1$d nota importata.</item>
+        <item quantity="many">%1$d note importate.</item>
+        <item quantity="other">%1$d note importate.</item>
+    </plurals>
+    <plurals name="backup_skipped">
+        <item quantity="one">%1$d c\'era già.</item>
+        <item quantity="many">%1$d c\'erano già.</item>
+        <item quantity="other">%1$d c\'erano già.</item>
+    </plurals>
+    <string name="backup_not_ours">Questo non è un file esportato da InnerMonologue.</string>
+    <string name="backup_failed">Non ha funzionato: %1$s</string>
 </resources>

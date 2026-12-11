@@ -27,6 +27,14 @@ class NoteStore(context: Context, name: String? = "notes.db") {
     private val lock = Any()
     private val _notes = MutableStateFlow<List<Note>>(emptyList())
     val notes: StateFlow<List<Note>> = _notes.asStateFlow()
+    private val _todos = MutableStateFlow<List<Todo>>(emptyList())
+
+    /** Every to-do, newest first. */
+    val todos: StateFlow<List<Todo>> = _todos.asStateFlow()
+    private val _reminders = MutableStateFlow<List<Reminder>>(emptyList())
+
+    /** Every reminder, soonest first. */
+    val reminders: StateFlow<List<Reminder>> = _reminders.asStateFlow()
 
     /** Where the recordings are kept. */
     val audioDir: File = File(context.applicationContext.filesDir, "audio").apply { mkdirs() }
@@ -71,14 +79,22 @@ class NoteStore(context: Context, name: String? = "notes.db") {
         return updated
     }
 
-    /** Deletes the note and its recording. */
+    /**
+     * Deletes the note, its recording, its to-dos and reminders. What it crossed off stays
+     * crossed off.
+     */
     fun delete(id: Long) {
         synchronized(lock) {
             get(id)?.let { audioFile(it)?.delete() }
             helper.writableDatabase.transaction {
-                delete("notes", "id = ?", arrayOf(id.toString()))
-                delete("notes_fts", "docid = ?", arrayOf(id.toString()))
-                delete("vectors", "note_id = ?", arrayOf(id.toString()))
+                val arg = arrayOf(id.toString())
+                delete("notes", "id = ?", arg)
+                delete("notes_fts", "docid = ?", arg)
+                delete("vectors", "note_id = ?", arg)
+                delete("todos", "note_id = ?", arg)
+                delete("reminders", "note_id = ?", arg)
+                execSQL("UPDATE todos SET done_by = NULL WHERE done_by = ?", arg)
+                execSQL("UPDATE reminders SET done_by = NULL WHERE done_by = ?", arg)
             }
             vectorCache?.remove(id)
         }
@@ -100,6 +116,31 @@ class NoteStore(context: Context, name: String? = "notes.db") {
                 emptyList()
             }
         }
+    }
+
+    /**
+     * For a query of several words, like a spoken sentence ("find the note where I talked about
+     * the dentist"), the notes containing only some of them, best first: each word counts more
+     * the fewer notes have it, and filler words ([STOPWORDS]) and words most notes have don't
+     * count. Notes with every word ([search]) are left out. Empty for a query of one or two words.
+     */
+    fun searchSome(query: String): List<Long> {
+        val all = words(query)
+        if (all.size < MIN_WORDS_FOR_SOME) return emptyList()
+        val content = all.filter { it !in STOPWORDS && (it.length >= 3 || it.any(Char::isDigit)) }.distinct()
+        val total = notes.value.size
+        val every = search(query).toSet()
+        val score = HashMap<Long, Double>()
+        for (word in content) {
+            val ids = search(word)
+            if (ids.isEmpty() || (total >= 4 && ids.size * 2 > total)) continue
+            val weight = Math.log(1.0 + total.toDouble() / ids.size)
+            for (id in ids) if (id !in every) score[id] = (score[id] ?: 0.0) + weight
+        }
+        val best = score.values.maxOrNull() ?: return emptyList()
+        return score.entries.filter { it.value >= best / 2 }
+            .sortedWith(compareByDescending<Map.Entry<Long, Double>> { it.value }.thenByDescending { it.key })
+            .take(MAX_SOME).map { it.key }
     }
 
     /**
@@ -144,6 +185,108 @@ class NoteStore(context: Context, name: String? = "notes.db") {
         }
     }
 
+    fun addTodo(noteId: Long, text: String, created: Long = System.currentTimeMillis()): Long =
+        insertTodo(Todo(0, noteId, text, created))
+
+    /** Adds [todo] as it is (its id is ignored), as when importing. */
+    fun insertTodo(todo: Todo): Long = write {
+        insertOrThrow("todos", null, ContentValues().apply {
+            put("note_id", todo.noteId)
+            put("text", todo.text)
+            put("created", todo.created)
+            todo.done?.let { put("done", it) }
+            todo.doneBy?.let { put("done_by", it) }
+        })
+    }
+
+    /** Adds [r] as it is (its id is ignored), as when importing. */
+    fun insertReminder(r: Reminder): Long = write {
+        insertOrThrow("reminders", null, ContentValues().apply {
+            put("note_id", r.noteId)
+            put("text", r.text)
+            put("at", r.at)
+            put("said", r.said)
+            put("state", r.state.name)
+            r.doneBy?.let { put("done_by", it) }
+        })
+    }
+
+    /** Crosses the to-do off (by voice note [by], if one did it) or opens it again. */
+    fun setTodoDone(id: Long, done: Boolean, by: Long? = null) = write {
+        update("todos", ContentValues().apply {
+            if (done) put("done", System.currentTimeMillis()) else putNull("done")
+            if (done && by != null) put("done_by", by) else putNull("done_by")
+        }, "id = ?", arrayOf(id.toString()))
+    }
+
+    fun setTodoText(id: Long, text: String) = write {
+        update("todos", ContentValues().apply { put("text", text) }, "id = ?", arrayOf(id.toString()))
+    }
+
+    fun deleteTodo(id: Long) = write { delete("todos", "id = ?", arrayOf(id.toString())) }
+
+    fun addReminder(noteId: Long, text: String, at: Long, said: String): Long =
+        insertReminder(Reminder(0, noteId, text, at, said))
+
+    fun reminder(id: Long): Reminder? = reminders.value.firstOrNull { it.id == id }
+
+    /** Sets the reminder's time (and makes it wait for it again). */
+    fun setReminderTime(id: Long, at: Long) = write {
+        update("reminders", ContentValues().apply {
+            put("at", at)
+            put("state", Reminder.State.PENDING.name)
+            putNull("done_by")
+        }, "id = ?", arrayOf(id.toString()))
+    }
+
+    fun setReminderState(id: Long, state: Reminder.State, by: Long? = null) = write {
+        update("reminders", ContentValues().apply {
+            put("state", state.name)
+            if (state == Reminder.State.DONE && by != null) put("done_by", by) else putNull("done_by")
+        }, "id = ?", arrayOf(id.toString()))
+    }
+
+    fun deleteReminder(id: Long) = write { delete("reminders", "id = ?", arrayOf(id.toString())) }
+
+    /** Opens again what voice note [noteId] crossed off. */
+    fun undoCrossings(noteId: Long) = write {
+        val arg = arrayOf(noteId.toString())
+        execSQL("UPDATE todos SET done = NULL, done_by = NULL WHERE done_by = ?", arg)
+        // A reminder whose time is still to come waits again; one that rang is ringing again
+        execSQL(
+            "UPDATE reminders SET done_by = NULL, state = CASE WHEN at > ? THEN 'PENDING' ELSE 'RINGING' END WHERE done_by = ?",
+            arrayOf(System.currentTimeMillis().toString(), noteId.toString()),
+        )
+    }
+
+    /**
+     * Forgets everything the language model understood from note [noteId]: its to-dos and
+     * reminders go, what it crossed off is open again, and it's a plain note again.
+     */
+    fun clearActions(noteId: Long) {
+        undoCrossings(noteId)
+        write {
+            val arg = arrayOf(noteId.toString())
+            delete("todos", "note_id = ?", arg)
+            delete("reminders", "note_id = ?", arg)
+        }
+        update(noteId) { it.copy(kind = Kind.NOTE, choices = emptyList()) }
+    }
+
+    /** Open to-dos and reminders not done, newest first: what a voice note can cross off. */
+    fun openItems(): List<Doable> {
+        val notes = notes.value.associateBy { it.id }
+        val items = todos.value.filter { it.done == null }.map { it to (notes[it.noteId]?.created ?: it.created) } +
+            reminders.value.filter { it.open }.map { it to (notes[it.noteId]?.created ?: 0L) }
+        return items.sortedByDescending { it.second }.map { it.first }
+    }
+
+    private fun <T> write(block: SQLiteDatabase.() -> T): T {
+        val result = synchronized(lock) { helper.writableDatabase.transaction { block() } }
+        reload()
+        return result
+    }
+
     /** The categories in use, the most used first. */
     fun categories(): List<String> = categoriesOf(notes.value)
 
@@ -153,7 +296,35 @@ class NoteStore(context: Context, name: String? = "notes.db") {
                 buildList { while (c.moveToNext()) add(c.toNote()) }
             }
         }
+        val todos = synchronized(lock) {
+            helper.readableDatabase.query("todos", null, null, null, null, null, "created DESC, id DESC").use { c ->
+                buildList {
+                    while (c.moveToNext()) add(
+                        Todo(
+                            id = c.getLong(0), noteId = c.getLong(1), text = c.getString(2), created = c.getLong(3),
+                            done = if (c.isNull(4)) null else c.getLong(4), doneBy = if (c.isNull(5)) null else c.getLong(5),
+                        ),
+                    )
+                }
+            }
+        }
+        val reminders = synchronized(lock) {
+            helper.readableDatabase.query("reminders", null, null, null, null, null, "at, id").use { c ->
+                buildList {
+                    while (c.moveToNext()) add(
+                        Reminder(
+                            id = c.getLong(0), noteId = c.getLong(1), text = c.getString(2), at = c.getLong(3),
+                            said = c.getString(4) ?: "",
+                            state = runCatching { Reminder.State.valueOf(c.getString(5)) }.getOrDefault(Reminder.State.PENDING),
+                            doneBy = if (c.isNull(6)) null else c.getLong(6),
+                        ),
+                    )
+                }
+            }
+        }
         _notes.value = list
+        _todos.value = todos
+        _reminders.value = reminders
     }
 
     private fun index(db: SQLiteDatabase, note: Note) {
@@ -181,6 +352,9 @@ class NoteStore(context: Context, name: String? = "notes.db") {
         put("stage", stage.name)
         put("tidied", if (tidied) 1 else 0)
         put("problem", problem)
+        put("kind", kind.name)
+        put("understood", if (understood) 1 else 0)
+        put("choices", Note.tagsToJson(choices))
     }
 
     private fun Cursor.toNote(): Note {
@@ -200,10 +374,13 @@ class NoteStore(context: Context, name: String? = "notes.db") {
             stage = runCatching { Stage.valueOf(s("stage")) }.getOrDefault(Stage.DONE),
             tidied = l("tidied") != 0L,
             problem = s("problem"),
+            kind = runCatching { Kind.valueOf(s("kind")) }.getOrDefault(Kind.NOTE),
+            understood = l("understood") != 0L,
+            choices = Note.tagsFromJson(s("choices")),
         )
     }
 
-    private class Helper(context: Context, name: String?) : SQLiteOpenHelper(context, name, null, 2) {
+    private class Helper(context: Context, name: String?) : SQLiteOpenHelper(context, name, null, 3) {
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL(
                 """CREATE TABLE notes (
@@ -219,7 +396,10 @@ class NoteStore(context: Context, name: String? = "notes.db") {
                     tags TEXT,
                     stage TEXT NOT NULL,
                     tidied INTEGER NOT NULL DEFAULT 0,
-                    problem TEXT
+                    problem TEXT,
+                    kind TEXT NOT NULL DEFAULT 'NOTE',
+                    understood INTEGER NOT NULL DEFAULT 0,
+                    choices TEXT
                 )""",
             )
             // unicode61 folds case and accents ("perché" finds "perche"); older SQLite builds
@@ -231,10 +411,43 @@ class NoteStore(context: Context, name: String? = "notes.db") {
                 db.execSQL("CREATE VIRTUAL TABLE notes_fts USING fts4($columns)")
             }
             createVectors(db)
+            createActions(db)
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
             if (oldVersion < 2) createVectors(db)
+            if (oldVersion < 3) {
+                db.execSQL("ALTER TABLE notes ADD COLUMN kind TEXT NOT NULL DEFAULT 'NOTE'")
+                db.execSQL("ALTER TABLE notes ADD COLUMN understood INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE notes ADD COLUMN choices TEXT")
+                // Notes from before: not looked at again ("tomorrow" was days ago)
+                db.execSQL("UPDATE notes SET understood = 1")
+                createActions(db)
+            }
+        }
+
+        private fun createActions(db: SQLiteDatabase) {
+            db.execSQL(
+                """CREATE TABLE todos (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    note_id INTEGER NOT NULL,
+                    text TEXT NOT NULL,
+                    created INTEGER NOT NULL,
+                    done INTEGER,
+                    done_by INTEGER
+                )""",
+            )
+            db.execSQL(
+                """CREATE TABLE reminders (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    note_id INTEGER NOT NULL,
+                    text TEXT NOT NULL,
+                    at INTEGER NOT NULL,
+                    said TEXT,
+                    state TEXT NOT NULL,
+                    done_by INTEGER
+                )""",
+            )
         }
 
         private fun createVectors(db: SQLiteDatabase) {
@@ -251,11 +464,32 @@ class NoteStore(context: Context, name: String? = "notes.db") {
             return FloatArray(fb.remaining()).also { fb.get(it) }
         }
 
+        /** The words of [input], lowercase. */
+        fun words(input: String): List<String> =
+            Regex("[\\p{L}\\p{N}]+").findAll(input.lowercase()).map { it.value }.toList()
+
         /** An FTS4 MATCH expression requiring every word of [input] as a prefix, or null if it has none. */
         fun ftsQuery(input: String): String? {
-            val words = Regex("[\\p{L}\\p{N}]+").findAll(input.lowercase()).map { it.value }.toList()
+            val words = words(input)
             return if (words.isEmpty()) null else words.joinToString(" ") { "$it*" }
         }
+
+        private const val MIN_WORDS_FOR_SOME = 3
+        private const val MAX_SOME = 20
+
+        /** Words that say nothing about which note is meant, in English and Italian. */
+        val STOPWORDS = setOf(
+            "the", "and", "for", "with", "about", "that", "this", "these", "those", "what", "when", "where",
+            "which", "who", "how", "did", "does", "was", "were", "been", "have", "has", "had", "from", "there",
+            "find", "show", "note", "notes", "talked", "talk", "said", "say", "told", "tell", "something",
+            "thing", "things", "some", "any", "can", "you", "your", "mine", "was", "one", "remember",
+            "che", "chi", "cosa", "come", "quando", "dove", "quale", "quali", "quella", "quello", "quelle",
+            "quelli", "questa", "questo", "del", "della", "dello", "dei", "degli", "delle", "dal", "dalla",
+            "nel", "nella", "nei", "nelle", "sul", "sulla", "alla", "allo", "agli", "alle", "con", "per",
+            "tra", "fra", "una", "uno", "non", "sono", "era", "ero", "ho", "hai", "abbiamo", "avevo",
+            "aveva", "detto", "dicevo", "parlato", "parlavo", "nota", "note", "appunto", "trova",
+            "trovami", "mostra", "mostrami", "cerca", "cercami", "qualcosa", "ricordi", "ricordo",
+        )
 
         fun categoriesOf(notes: List<Note>): List<String> =
             notes.map { it.category.trim() }.filter { it.isNotEmpty() }

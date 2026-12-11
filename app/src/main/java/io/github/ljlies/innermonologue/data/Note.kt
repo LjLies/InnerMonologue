@@ -24,6 +24,9 @@ enum class Stage {
     DONE,
 }
 
+/** What a voice note was: a note, or only a command ("I've done the books, cross it off"). */
+enum class Kind { NOTE, COMMAND }
+
 data class Note(
     val id: Long,
     val created: Long,
@@ -42,6 +45,14 @@ data class Note(
     val tidied: Boolean = false,
     /** Why the last step couldn't be done (shown on the note), if it couldn't. */
     val problem: String? = null,
+    val kind: Kind = Kind.NOTE,
+    /** Whether the language model has looked for to-dos, reminders and things done. */
+    val understood: Boolean = false,
+    /**
+     * Open to-dos or reminders ([Todo.key], [Reminder.key]) the speaker said were done without
+     * making clear which: the note asks which.
+     */
+    val choices: List<String> = emptyList(),
 ) {
     /** The title to show: the model's, or the first words of what was said. */
     val displayTitle: String

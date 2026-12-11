@@ -27,7 +27,10 @@ object Search {
     const val MAX_RELATED = 5
 
     data class Results(
-        /** Notes containing every word, newest first. */
+        /**
+         * Notes containing every word, newest first; for a longer query, then those containing
+         * some of its words, best first.
+         */
         val exact: List<Long>,
         /** Notes close in meaning that don't contain every word, closest first. */
         val related: List<Long>,
@@ -52,7 +55,7 @@ object Search {
     suspend fun run(context: Context, query: String): Results? = withContext(Dispatchers.IO) {
         if (query.isBlank()) return@withContext null
         val store = context.store
-        val exact = store.search(query)
+        val exact = store.search(query) + store.searchSome(query)
         val useMeaning = Settings(context).smartSearch && Model.SEARCH.installed(context)
         val vector = if (useMeaning) SearchModel.embed(context, query) else null
         if (vector == null) return@withContext Results(exact, emptyList())

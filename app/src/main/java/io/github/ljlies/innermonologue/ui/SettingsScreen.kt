@@ -45,11 +45,17 @@ import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.ModelDownloadService
 import io.github.ljlies.innermonologue.ai.Model
+import io.github.ljlies.innermonologue.data.Backup
 import io.github.ljlies.innermonologue.data.Stage
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.EngineInfo
 import io.github.ljlies.innermonologue.transcribe.EngineTest
 import io.github.ljlies.innermonologue.transcribe.Engines
+import io.github.ljlies.innermonologue.transcribe.Suggestions
 import io.github.ljlies.innermonologue.work.ProcessingService
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -64,12 +70,39 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
     var language by remember { mutableStateOf(s.noteLanguage) }
     var recordOnOpen by remember { mutableStateOf(s.recordOnOpen) }
     var tidy by remember { mutableStateOf(s.tidy) }
+    var actions by remember { mutableStateOf(s.actions) }
     var gpu by remember { mutableStateOf(s.gpu) }
     var smartSearch by remember { mutableStateOf(s.smartSearch) }
     var asked by remember { mutableStateOf<Model?>(null) }
     var dialog by remember { mutableStateOf<String?>(null) }
     var testResult by remember { mutableStateOf<EngineTest.Outcome?>(null) }
     var testing by remember { mutableStateOf(false) }
+    var backupBusy by remember { mutableStateOf(false) }
+    var backupResult by remember { mutableStateOf<BackupOutcome?>(null) }
+    val exportTo = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        uri ?: return@rememberLauncherForActivityResult
+        backupBusy = true
+        scope.launch {
+            backupResult = withContext(Dispatchers.IO) {
+                runCatching { context.contentResolver.openOutputStream(uri)!!.use { Backup.export(context.store, it) } }
+                    .fold({ BackupOutcome.Exported(it) }, { BackupOutcome.Failed(it) })
+            }
+            backupBusy = false
+        }
+    }
+    val importFrom = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri ?: return@rememberLauncherForActivityResult
+        backupBusy = true
+        scope.launch {
+            backupResult = withContext(Dispatchers.IO) {
+                runCatching { context.contentResolver.openInputStream(uri)!!.use { Backup.import(context.store, it) } }
+                    .fold({ BackupOutcome.Imported(it) }, { BackupOutcome.Failed(it) })
+            }
+            // Recordings to transcribe, notes to index
+            ProcessingService.start(context)
+            backupBusy = false
+        }
+    }
     val writer by Model.WRITER.state.collectAsState()
     val searcher by Model.SEARCH.state.collectAsState()
     val notes by context.store.notes.collectAsState()
@@ -88,10 +121,6 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 stringResource(R.string.settings_engine),
                 engine?.let { engineLabel(it) } ?: stringResource(if (engines.isEmpty()) R.string.settings_engine_none_installed else R.string.settings_engine_none),
             ) { dialog = "engine" }
-            if (engines.isEmpty() || engine == null) Text(
-                stringResource(R.string.settings_engine_help), style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp),
-            )
             if (engine != null) Row2(stringResource(R.string.settings_engine_test), stringResource(R.string.settings_engine_test_desc)) {
                 testing = true
                 scope.launch {
@@ -100,6 +129,12 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 }
             }
             Row2(stringResource(R.string.settings_note_language), noteLanguageName(language)) { dialog = "language" }
+            Text(
+                stringResource(R.string.engine_suggest), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+            )
+            val installedApps = remember(engines) { Suggestions.APPS.filter { Suggestions.installed(context, it.pkg) }.map { it.pkg }.toSet() }
+            EngineSuggestions({ it in installedApps }, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
 
             SectionTitle(stringResource(R.string.settings_assistant))
             Text(
@@ -113,6 +148,10 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
             SwitchRow(stringResource(R.string.settings_tidy), stringResource(R.string.settings_tidy_desc), tidy) {
                 tidy = it
                 s.tidy = it
+            }
+            SwitchRow(stringResource(R.string.settings_actions), stringResource(R.string.settings_actions_desc), actions) {
+                actions = it
+                s.actions = it
             }
             SwitchRow(stringResource(R.string.settings_gpu), stringResource(R.string.settings_gpu_desc), gpu) {
                 gpu = it
@@ -140,6 +179,14 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 smartSearch = it
                 s.smartSearch = it
                 if (it) ProcessingService.start(context) // index what isn't yet
+            }
+
+            SectionTitle(stringResource(R.string.settings_backup))
+            Row2(stringResource(R.string.settings_export), stringResource(R.string.settings_export_desc)) {
+                exportTo.launch("InnerMonologue-" + java.time.LocalDate.now() + ".zip")
+            }
+            Row2(stringResource(R.string.settings_import), stringResource(R.string.settings_import_desc)) {
+                importFrom.launch(arrayOf("application/zip", "application/octet-stream", "application/x-zip-compressed"))
             }
 
             SectionTitle(stringResource(R.string.settings_general))
@@ -195,6 +242,24 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
             )
         }
     }
+    if (backupBusy) AlertDialog(
+        onDismissRequest = {},
+        text = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(24.dp))
+                Spacer(Modifier.width(16.dp))
+                Text(stringResource(R.string.backup_working))
+            }
+        },
+        confirmButton = {},
+    )
+    backupResult?.let { result ->
+        AlertDialog(
+            onDismissRequest = { backupResult = null },
+            text = { Text(backupText(result)) },
+            confirmButton = { TextButton(onClick = { backupResult = null }) { Text(stringResource(R.string.ok)) } },
+        )
+    }
     if (testing) AlertDialog(
         onDismissRequest = {},
         text = {
@@ -213,6 +278,23 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
             text = { Text(testText(result)) },
             confirmButton = { TextButton(onClick = { testResult = null }) { Text(stringResource(R.string.ok)) } },
         )
+    }
+}
+
+private sealed interface BackupOutcome {
+    data class Exported(val notes: Int) : BackupOutcome
+    data class Imported(val result: Backup.Result) : BackupOutcome
+    data class Failed(val error: Throwable) : BackupOutcome
+}
+
+@Composable
+private fun backupText(o: BackupOutcome): String = when (o) {
+    is BackupOutcome.Exported -> pluralStringResource(R.plurals.backup_exported, o.notes, o.notes)
+    is BackupOutcome.Imported -> pluralStringResource(R.plurals.backup_imported, o.result.added, o.result.added) +
+        if (o.result.skipped > 0) "\n" + pluralStringResource(R.plurals.backup_skipped, o.result.skipped, o.result.skipped) else ""
+    is BackupOutcome.Failed -> when (o.error) {
+        is IllegalArgumentException, is org.json.JSONException, is java.util.zip.ZipException -> stringResource(R.string.backup_not_ours)
+        else -> stringResource(R.string.backup_failed, o.error.message ?: o.error.toString())
     }
 }
 
@@ -278,7 +360,8 @@ private fun EngineDialog(engines: List<EngineInfo>, selected: String?, onPick: (
         title = { Text(stringResource(R.string.settings_engine)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (engines.isEmpty()) Text(stringResource(R.string.settings_engine_help))
+                if (engines.isEmpty()) Text(stringResource(R.string.engine_suggest))
+                if (engines.isEmpty()) EngineSuggestions({ false })
                 for (e in engines) Row(
                     Modifier.fillMaxWidth().selectable(selected = e.id == selected, onClick = { onPick(e) }).padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,

@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Search
@@ -62,13 +63,18 @@ import androidx.compose.ui.unit.dp
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.Model
+import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.Reminder
+import io.github.ljlies.innermonologue.data.Todo
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.Engines
+import io.github.ljlies.innermonologue.transcribe.Suggestions
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.ljlies.innermonologue.work.ProcessingService
 import io.github.ljlies.innermonologue.work.Work
 import kotlinx.coroutines.delay
@@ -83,8 +89,17 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     val searcher by Model.SEARCH.state.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
+    var todoView by rememberSaveable { mutableStateOf(false) }
+    val todos by store.todos.collectAsState()
+    val reminders by store.reminders.collectAsState()
     val settings = remember { Settings(context) }
-    val noEngine = remember(notes) { Engines.find(context, settings.engine) == null }
+    var resumed by remember { mutableStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        resumed++ // a speech app may have been installed meanwhile
+        onPauseOrDispose { }
+    }
+    val noEngine = remember(notes, resumed) { Engines.find(context, settings.engine) == null }
+    val anyEngine = remember(resumed) { Suggestions.APPS.any { Suggestions.installed(context, it.pkg) } }
     val found by produceState<Search.Results?>(null, query, notes) {
         if (query.isBlank()) {
             value = null
@@ -94,9 +109,10 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         value = Search.run(context, query)
     }
     val (shown, related) = remember(notes, found, category) {
-        val byId = notes.associateBy { it.id }
+        // Voice commands ("cross off the books") aren't notes: they show on what they crossed off
+        val byId = notes.filter { it.kind == Kind.NOTE }.associateBy { it.id }
         fun pick(ids: List<Long>) = ids.mapNotNull { byId[it] }.filter { category == null || it.category == category }
-        found?.let { pick(it.exact) to pick(it.related) } ?: (notes.filter { category == null || it.category == category } to emptyList())
+        found?.let { pick(it.exact) to pick(it.related) } ?: (byId.values.filter { category == null || it.category == category } to emptyList())
     }
     val voiceSearch = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) {
@@ -112,15 +128,23 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     val searchPrompt = stringResource(R.string.search_voice_prompt)
 
     NotesScaffold(
+        todoView = if (todoView) {
+            { TodoList(notes, todos, reminders, remember { StoreTodoActions(context, onOpen) }) }
+        } else null,
+        todoCount = remember(todos, reminders) { todos.count { it.done == null } + reminders.count { it.open } },
+        onTodoView = { todoView = it },
+        todosOf = { id -> todos.filter { it.noteId == id } to reminders.filter { it.noteId == id } },
         notes = shown,
         related = related,
         allNotes = notes,
         work = work,
         query = query,
-        onQuery = { query = it },
+        onQuery = { query = it; if (it.isNotEmpty()) todoView = false },
         category = category,
         onCategory = { category = it },
         showEngineSetup = noEngine,
+        engineInstalled = { pkg -> anyEngine && Suggestions.installed(context, pkg) },
+        suggestEngines = !anyEngine,
         showModelSetup = settings.tidy && writer !is Model.State.Installed,
         modelDownloading = writer.busy,
         showSearchSetup = settings.smartSearch && writer is Model.State.Installed && searcher !is Model.State.Installed && !searcher.busy,
@@ -136,6 +160,11 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotesScaffold(
+    /** The to-do list, when it's shown instead of the notes. */
+    todoView: (@Composable () -> Unit)? = null,
+    todoCount: Int = 0,
+    onTodoView: (Boolean) -> Unit = {},
+    todosOf: (Long) -> Pair<List<Todo>, List<Reminder>> = { emptyList<Todo>() to emptyList() },
     notes: List<Note>,
     related: List<Note> = emptyList(),
     allNotes: List<Note>,
@@ -145,6 +174,9 @@ fun NotesScaffold(
     category: String?,
     onCategory: (String?) -> Unit,
     showEngineSetup: Boolean,
+    engineInstalled: (String) -> Boolean = { false },
+    /** No known speech app is installed: list them on the setup card. */
+    suggestEngines: Boolean = false,
     showModelSetup: Boolean,
     modelDownloading: Boolean,
     showSearchSetup: Boolean = false,
@@ -185,20 +217,42 @@ fun NotesScaffold(
             if (allNotes.isNotEmpty()) item {
                 SearchField(query, onQuery, onVoiceSearch)
             }
-            if (categories.isNotEmpty()) item {
+            if (categories.isNotEmpty() || todoCount > 0 || todoView != null) item {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item {
-                        FilterChip(selected = category == null, onClick = { onCategory(null) }, label = { Text(stringResource(R.string.all_notes)) })
+                        FilterChip(
+                            selected = todoView != null, onClick = { onTodoView(todoView == null) },
+                            label = { Text(if (todoCount > 0) stringResource(R.string.todo_chip_count, todoCount) else stringResource(R.string.todo_chip)) },
+                            leadingIcon = { Icon(Icons.Filled.Checklist, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                        )
+                    }
+                    item {
+                        FilterChip(
+                            selected = todoView == null && category == null,
+                            onClick = { onTodoView(false); onCategory(null) }, label = { Text(stringResource(R.string.all_notes)) },
+                        )
                     }
                     items(categories) { c ->
-                        FilterChip(selected = category == c, onClick = { onCategory(if (category == c) null else c) }, label = { Text(c) })
+                        FilterChip(
+                            selected = todoView == null && category == c,
+                            onClick = { onTodoView(false); onCategory(if (category == c && todoView == null) null else c) },
+                            label = { Text(c) },
+                        )
                     }
                 }
+            }
+            if (todoView != null) {
+                item { todoView() }
+                return@LazyColumn
             }
             if (showEngineSetup) item {
                 SoftCard(container = MaterialTheme.colorScheme.tertiaryContainer) {
                     Text(stringResource(R.string.setup_engine_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onTertiaryContainer)
                     Text(stringResource(R.string.setup_engine), color = MaterialTheme.colorScheme.onTertiaryContainer)
+                    if (suggestEngines) {
+                        Text(stringResource(R.string.engine_suggest), color = MaterialTheme.colorScheme.onTertiaryContainer)
+                        EngineSuggestions(engineInstalled, color = MaterialTheme.colorScheme.onTertiaryContainer)
+                    }
                     FilledTonalButton(onClick = onSettings) { Text(stringResource(R.string.setup_open_settings)) }
                 }
             }
@@ -235,12 +289,12 @@ fun NotesScaffold(
                 )
             }
             items(notes, key = { it.id }) { note ->
-                NoteCard(note, work?.takeIf { it.noteId == note.id }) { onOpen(note.id) }
+                NoteCard(note, work?.takeIf { it.noteId == note.id }, todosOf(note.id)) { onOpen(note.id) }
             }
             if (related.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.search_related)) }
                 items(related, key = { "related-${it.id}" }) { note ->
-                    NoteCard(note, work?.takeIf { it.noteId == note.id }) { onOpen(note.id) }
+                    NoteCard(note, work?.takeIf { it.noteId == note.id }, todosOf(note.id)) { onOpen(note.id) }
                 }
             }
         }
@@ -278,7 +332,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch:
 }
 
 @Composable
-fun NoteCard(note: Note, work: Work?, onClick: () -> Unit) {
+fun NoteCard(note: Note, work: Work?, todos: Pair<List<Todo>, List<Reminder>> = emptyList<Todo>() to emptyList(), onClick: () -> Unit) {
     SoftCard(onClick = onClick) {
         Text(
             note.displayTitle.ifBlank { stringResource(R.string.untitled) },
@@ -290,6 +344,7 @@ fun NoteCard(note: Note, work: Work?, onClick: () -> Unit) {
             maxLines = 3, overflow = TextOverflow.Ellipsis,
         )
         StatusLine(note, work)
+        TodoSummary(todos.first, todos.second)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 formatWhen(note.created) + "  ·  " + formatDuration(note.durationMs),
@@ -310,6 +365,7 @@ fun StatusLine(note: Note, work: Work?) {
     val text = when {
         work?.step == Work.Step.TRANSCRIBING -> stringResource(R.string.status_transcribing)
         work?.step == Work.Step.LOADING_MODEL -> stringResource(R.string.status_loading_model)
+        work?.step == Work.Step.UNDERSTANDING -> stringResource(R.string.status_understanding)
         work?.step == Work.Step.TIDYING -> stringResource(R.string.status_tidying)
         note.problem == RecordingService.NO_ENGINE -> stringResource(R.string.status_no_engine)
         note.problem != null -> note.problem

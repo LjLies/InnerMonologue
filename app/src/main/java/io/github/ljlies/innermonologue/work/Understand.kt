@@ -1,0 +1,96 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.work
+
+import android.content.Context
+import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.ai.ActionPrompt
+import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
+import io.github.ljlies.innermonologue.ai.NoteModel
+import io.github.ljlies.innermonologue.data.Doable
+import io.github.ljlies.innermonologue.data.Kind
+import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.NoteStore
+import io.github.ljlies.innermonologue.data.Reminder
+import io.github.ljlies.innermonologue.data.Todo
+import io.github.ljlies.innermonologue.data.When
+import io.github.ljlies.innermonologue.remind.Reminders
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+/** Finds what a voice note asks for (to-dos, reminders, things done) and does it. */
+object Understand {
+    /** Asks the model; returns whether the note was only a command (nothing to tidy). */
+    suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, onText: (String) -> Unit): Boolean {
+        val items = store.openItems().filter { it.noteId != note.id }.take(ActionPrompt.MAX_OPEN)
+        val output = model.generate(ActionPrompt.SYSTEM, ActionPrompt.user(items.map { it.text }, note.transcript), onText)
+        val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
+        return apply(context, store, note, actions, items)
+    }
+
+    /**
+     * Does what [actions] say for [note]; [items] are the open to-dos and reminders as numbered
+     * for the model. Times are worked out from when the note was recorded. Returns whether the
+     * note was only a command.
+     */
+    fun apply(context: Context, store: NoteStore, note: Note, actions: List<Action>, items: List<Doable>): Boolean {
+        val zone = ZoneId.systemDefault()
+        val said = LocalDateTime.ofInstant(Instant.ofEpochMilli(note.created), zone)
+        val told = mutableListOf<String>()
+        var choices = emptyList<String>()
+        var reminded = false
+        var crossed = false
+        for (a in actions) when (a) {
+            is Action.Todo -> store.addTodo(note.id, a.text.capitalized(), note.created)
+            is Action.Remind -> {
+                // Not understood: the day after at 9, shown with the words it came from
+                val at = When.parse(a.whenText, said) ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
+                val millis = at.atZone(zone).toInstant().toEpochMilli()
+                store.addReminder(note.id, a.what.capitalized(), millis, a.whenText)
+                told += context.getString(R.string.understood_reminder_line, Reminders.format(context, millis), a.what.capitalized())
+                reminded = true
+            }
+            is Action.Done -> {
+                val picked = a.items.map { items[it - 1] }
+                if (a.sure) {
+                    for (item in picked) {
+                        when (item) {
+                            is Todo -> store.setTodoDone(item.id, true, by = note.id)
+                            is Reminder -> store.setReminderState(item.id, Reminder.State.DONE, by = note.id)
+                        }
+                        told += context.getString(R.string.understood_crossed_line, item.text)
+                        crossed = true
+                    }
+                } else {
+                    choices = (choices + picked.map { it.key }).distinct()
+                }
+            }
+        }
+        val command = actions.isNotEmpty() && actions.all { it is Action.Done }
+        store.update(note.id) { it.copy(understood = true, kind = if (command) Kind.COMMAND else Kind.NOTE, choices = choices) }
+        if (choices.isNotEmpty()) told += context.getString(R.string.understood_which)
+        if (told.isNotEmpty()) {
+            val title = when {
+                reminded -> R.string.understood_reminder
+                crossed -> R.string.understood_crossed
+                else -> R.string.understood_which_title
+            }
+            Reminders.understood(context, note.id, context.getString(title), told.joinToString("\n"))
+        }
+        return command
+    }
+
+    /** Crosses off the open items the user picked for a note that didn't make clear which. */
+    fun choose(store: NoteStore, note: Note, keys: Set<String>) {
+        for (key in keys) {
+            val id = key.drop(1).toLongOrNull() ?: continue
+            if (key.startsWith("t")) store.setTodoDone(id, true, by = note.id)
+            else store.setReminderState(id, Reminder.State.DONE, by = note.id)
+        }
+        store.update(note.id) { it.copy(choices = emptyList()) }
+    }
+
+    private fun String.capitalized() = replaceFirstChar { it.titlecase() }
+}

@@ -1,0 +1,100 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue
+
+import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
+import io.github.ljlies.innermonologue.data.Kind
+import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.NoteStore
+import io.github.ljlies.innermonologue.data.Reminder
+import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.work.Understand
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.time.LocalDateTime
+import java.time.ZoneId
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class UnderstandTest {
+    private val context = RuntimeEnvironment.getApplication()
+    private val store = NoteStore(context, name = null)
+    private val zone = ZoneId.systemDefault()
+    private val said = LocalDateTime.of(2026, 12, 10, 15, 20).atZone(zone).toInstant().toEpochMilli()
+
+    private fun note(text: String) = store.get(store.add(Note(0, said, transcript = text, stage = Stage.TIDYING)))!!
+
+    @Test
+    fun remindersAndTodosFromANote() {
+        val n = note("remind me tomorrow at eleven to go to the dentist, and I need stamps")
+        val command = Understand.apply(
+            context, store, n,
+            listOf(Action.Remind("tomorrow 11:00", "go to the dentist"), Action.Todo("buy stamps")), emptyList(),
+        )
+        assertEquals(false, command)
+        val r = store.reminders.value.single()
+        // Worked out from when the note was recorded
+        assertEquals(LocalDateTime.of(2026, 12, 11, 11, 0), LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(r.at), zone))
+        assertEquals("Go to the dentist", r.text)
+        assertEquals("tomorrow 11:00", r.said)
+        assertEquals("Buy stamps", store.todos.value.single().text)
+        assertTrue(store.get(n.id)!!.understood)
+    }
+
+    @Test
+    fun crossingOffByVoiceAndUndo() {
+        val list = note("I need to buy the books and call the plumber")
+        Understand.apply(context, store, list, listOf(Action.Todo("Buy the books"), Action.Todo("Call the plumber")), emptyList())
+        val open = store.openItems()
+        assertEquals(2, open.size)
+        val books = open.first { it.text == "Buy the books" }
+        val cmd = note("I've done that thing about the books, cross it off")
+        val command = Understand.apply(context, store, cmd, listOf(Action.Done(listOf(open.indexOf(books) + 1), true)), open)
+        assertTrue(command)
+        assertEquals(Kind.COMMAND, store.get(cmd.id)!!.kind)
+        val crossed = store.todos.value.first { it.id == books.id }
+        assertEquals(cmd.id, crossed.doneBy)
+        assertEquals(1, store.openItems().size)
+        // Undo: the to-do is open again, the command a plain note
+        store.clearActions(cmd.id)
+        assertNull(store.todos.value.first { it.id == books.id }.done)
+        assertEquals(Kind.NOTE, store.get(cmd.id)!!.kind)
+        // Deleting the note that made the to-dos deletes them
+        store.delete(list.id)
+        assertTrue(store.todos.value.isEmpty())
+    }
+
+    @Test
+    fun unsureCrossingAsksWhich() {
+        val list = note("buy milk and eggs")
+        Understand.apply(context, store, list, listOf(Action.Todo("Buy milk"), Action.Todo("Buy eggs")), emptyList())
+        val open = store.openItems()
+        val cmd = note("done that thing I had to buy")
+        Understand.apply(context, store, cmd, listOf(Action.Done(listOf(1, 2), false)), open)
+        assertEquals(open.map { it.key }.toSet(), store.get(cmd.id)!!.choices.toSet())
+        assertEquals(2, store.openItems().size) // nothing crossed off yet
+        Understand.choose(store, store.get(cmd.id)!!, setOf(open[0].key))
+        assertEquals(1, store.openItems().size)
+        assertTrue(store.get(cmd.id)!!.choices.isEmpty())
+    }
+
+    @Test
+    fun remindersCanBeCrossedOffAndComeBack() {
+        val n = note("remind me in 20 minutes to take the pizza out")
+        Understand.apply(context, store, n, listOf(Action.Remind("in 20 minutes", "take the pizza out")), emptyList())
+        val r = store.reminders.value.single()
+        val cmd = note("pizza's out")
+        Understand.apply(context, store, cmd, listOf(Action.Done(listOf(1), true)), store.openItems())
+        assertEquals(Reminder.State.DONE, store.reminders.value.single().state)
+        store.undoCrossings(cmd.id)
+        // Its time (in 2026) has passed: it's ringing again rather than waiting
+        assertEquals(Reminder.State.RINGING, store.reminders.value.single { it.id == r.id }.state)
+    }
+}

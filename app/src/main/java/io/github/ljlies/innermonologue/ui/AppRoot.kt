@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.record.RecordingState
@@ -39,6 +40,14 @@ fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -
             noteId = it
             screen = Screen.NOTE
             RecordingService.clearFinished()
+        }
+    }
+    val open by MainActivity.openNote.collectAsState()
+    LaunchedEffect(open) {
+        open?.let {
+            noteId = it
+            screen = Screen.NOTE
+            MainActivity.openNote.value = null
         }
     }
     BackHandler(enabled = screen != Screen.NOTES && rec.phase == RecordingState.Phase.IDLE) {

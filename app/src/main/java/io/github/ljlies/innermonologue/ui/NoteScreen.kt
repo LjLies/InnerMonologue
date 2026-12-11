@@ -59,6 +59,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.Model
+import io.github.ljlies.innermonologue.data.Reminder
+import io.github.ljlies.innermonologue.data.Todo
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Stage
@@ -76,6 +80,8 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
     val notes by store.notes.collectAsState()
     val note = notes.firstOrNull { it.id == noteId }
     val work by ProcessingService.work.collectAsState()
+    val todos by store.todos.collectAsState()
+    val reminders by store.reminders.collectAsState()
     LaunchedEffect(note == null) { if (note == null) onBack() }
     note ?: return
     var dialog by rememberSaveable { mutableStateOf<String?>(null) }
@@ -103,6 +109,10 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                     if (note.transcript.isNotBlank()) DropdownMenuItem(
                         text = { Text(stringResource(R.string.redo_tidy)) }, enabled = idle,
                         onClick = { menu = false; ProcessingService.redo(context, note.id, transcribe = false) },
+                    )
+                    if (note.transcript.isNotBlank() && Settings(context).actions && Model.WRITER.installed(context)) DropdownMenuItem(
+                        text = { Text(stringResource(R.string.redo_understand)) }, enabled = idle,
+                        onClick = { menu = false; ProcessingService.understandAgain(context, note.id) },
                     )
                     DropdownMenuItem(text = { Text(stringResource(R.string.edit_text)) }, onClick = { menu = false; dialog = "text" })
                 }
@@ -132,6 +142,17 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                 style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary,
             )
             NoteStatus(note, work?.takeIf { it.noteId == note.id }, onSettings)
+            val items = remember(todos, reminders) { (todos + reminders).associateBy { it.key } }
+            UnderstoodCard(
+                note,
+                todos = todos.filter { it.noteId == note.id },
+                reminders = reminders.filter { it.noteId == note.id },
+                crossed = remember(todos, reminders, note.id) {
+                    todos.filter { it.doneBy == note.id } + reminders.filter { it.doneBy == note.id }
+                },
+                choices = note.choices.mapNotNull { items[it] }.filter { (it as? Todo)?.done == null && (it as? Reminder)?.open != false },
+                actions = remember { StoreTodoActions(context) {} },
+            )
             if (audio != null) Player(audio, note.durationMs)
             if (note.displayBody.isNotBlank()) NoteText(note.displayBody, Modifier.padding(vertical = 4.dp))
             if (note.tidied && note.transcript.isNotBlank()) Transcript(note.transcript)

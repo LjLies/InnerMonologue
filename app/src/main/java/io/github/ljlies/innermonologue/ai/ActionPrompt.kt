@@ -1,0 +1,160 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.ai
+
+import java.text.Normalizer
+
+/**
+ * Asks the language model what a voice note asks for: things to do, reminders, open to-dos that
+ * are now done. The model only says what was said ("tomorrow 11:00"); the app works out dates
+ * ([io.github.ljlies.innermonologue.data.When]), because small models get date arithmetic wrong.
+ *
+ * The wording and the examples were tried on Gemma 4 E2B with 18 English and Italian voice notes
+ * (docs/research.md §6); without the examples it copied the open to-dos as new ones. What it
+ * still gets wrong (an idea taken as a to-do, a reminder nobody asked for) is caught by [check].
+ */
+object ActionPrompt {
+    val SYSTEM = """
+        |You read a transcribed voice note and find what the speaker asks for. The app can keep a to-do list, set reminders that ring at a time, and cross off open to-dos that are done.
+        |
+        |Answer with one line per action and nothing else, in these forms:
+        |TODO: a thing to do
+        |REMIND: when | what to remind
+        |DONE: the number of an open to-do
+        |If the voice note asks for none of these, answer only: NONE
+        |
+        |Rules:
+        |- TODO: only when the speaker says that they themselves must, need or want to do, buy or get something ("I need", "I have to", "devo", "mi serve"), one line each, short, in the language of the voice note. An idea, a fact, an opinion, or what someone else has to do is not a TODO. Not what goes in a REMIND. Never copy the open to-dos.
+        |- REMIND: only when the speaker asks to be reminded or alerted ("remind me", "ricordami", "avvisami"). For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening. Use 24-hour times. Never work out a date. For "what to remind", write it short, in the language of the voice note, so that it makes sense on its own when it rings.
+        |- DONE: only when the speaker says something is done, bought or can be crossed off. One line for each open to-do it is about. If the speaker doesn't make clear which one and several could fit, write their numbers on one line with question marks: DONE: 2? 5?
+        |
+        |Example 1
+        |Open to-dos:
+        |1. Buy bread
+        |2. Call Anna
+        |Voice note:
+        |uhm so I called Anna, and remind me on Saturday at ten to take the bike in, oh and I need stamps
+        |Answer:
+        |DONE: 2
+        |REMIND: saturday 10:00 | Take the bike in
+        |TODO: Buy stamps
+        |
+        |Example 2
+        |Open to-dos:
+        |1. Comprare il pane
+        |Voice note:
+        |ieri sera ho visto un documentario sulle balene, incredibile quanto cantano
+        |Answer:
+        |NONE
+        |
+        |Example 3
+        |Open to-dos:
+        |(none)
+        |Voice note:
+        |idea for the party: a seventies theme. And Marco has to renew his passport before the trip
+        |Answer:
+        |NONE
+    """.trimMargin()
+
+    /** At most this many open to-dos are shown to the model, the newest. */
+    const val MAX_OPEN = 30
+
+    fun user(open: List<String>, transcript: String): String = buildString {
+        append("Open to-dos:\n")
+        if (open.isEmpty()) append("(none)\n") else open.forEachIndexed { i, t -> append(i + 1).append(". ").append(t).append('\n') }
+        append("\nVoice note:\n").append(transcript.trim())
+    }
+
+    sealed interface Action {
+        data class Todo(val text: String) : Action
+        data class Remind(val whenText: String, val what: String) : Action
+
+        /** Open to-dos (1-based, as numbered in the prompt) said to be done; unsure: ask which. */
+        data class Done(val items: List<Int>, val sure: Boolean) : Action
+    }
+
+    private val line = Regex("""^[\s*#>\-]*(TODO|TO-DO|REMIND|REMINDER|DONE|NONE)\b[\s*]*:?[\s*]*(.*)$""", RegexOption.IGNORE_CASE)
+
+    /** Reads the answer; [openCount] open to-dos were offered. */
+    fun parse(output: String, openCount: Int): List<Action> {
+        val actions = mutableListOf<Action>()
+        for (raw in output.lines()) {
+            val m = line.find(raw.trim()) ?: continue
+            val value = m.groupValues[2].trim().trim('"', '*', '`').trim()
+            when (m.groupValues[1].uppercase()) {
+                "TODO", "TO-DO" -> if (value.isNotEmpty() && fold(value) !in NOTHING) actions += Action.Todo(value.removeSuffix("."))
+                "REMIND", "REMINDER" -> {
+                    if (value.isEmpty() || fold(value) in NOTHING) continue
+                    val parts = value.split('|').map { it.trim() }.filter { it.isNotEmpty() }
+                    actions += when {
+                        parts.size >= 2 -> Action.Remind(parts[0], parts.drop(1).joinToString(" | ").removeSuffix("."))
+                        else -> Action.Remind(value, value)
+                    }
+                }
+                "DONE" -> {
+                    val numbers = Regex("\\d+").findAll(value).map { it.value.toInt() }.filter { it in 1..openCount }.distinct().toList()
+                    if (numbers.isEmpty()) continue
+                    val sure = '?' !in value && numbers.size == 1
+                    if (sure) {
+                        actions += Action.Done(numbers, true)
+                    } else if ('?' !in value) {
+                        numbers.forEach { actions += Action.Done(listOf(it), true) }
+                    } else {
+                        actions += Action.Done(numbers, false)
+                    }
+                }
+            }
+        }
+        return actions
+    }
+
+    /**
+     * Drops what the model got wrong in ways the app can tell: a reminder in a note that asks for
+     * none, a to-do that is one of the open ones, the same as a reminder or the whole note
+     * repeated (the model's way of filing an idea as a to-do), and the same to-do twice.
+     */
+    fun check(actions: List<Action>, transcript: String, open: List<String>): List<Action> {
+        val asks = asksToRemind(transcript)
+        val openKeys = open.map(::fold).toSet()
+        val remindKeys = actions.filterIsInstance<Action.Remind>().map { fold(it.what) }.toSet()
+        val seen = mutableSetOf<String>()
+        val noteWords = words(transcript)
+        return actions.filter { a ->
+            when (a) {
+                is Action.Remind -> asks
+                is Action.Done -> true
+                is Action.Todo -> {
+                    val key = fold(a.text)
+                    val words = words(a.text)
+                    val echo = noteWords.size >= ECHO_MIN_WORDS &&
+                        noteWords.count { it in words } >= noteWords.size * ECHO_SHARE
+                    key !in openKeys && key !in remindKeys && !echo && seen.add(key)
+                }
+            }
+        }
+    }
+
+    /** Whether the voice note asks to be reminded, in one of the languages offered. */
+    fun asksToRemind(transcript: String): Boolean {
+        val t = fold(transcript)
+        return REMIND_WORDS.any { it in t }
+    }
+
+    private val NOTHING = setOf("none", "nessuno", "nessuna", "niente", "-", "n/a", "nothing")
+
+    /** Stems of "remind me", "alert me", "wake me" and the like. */
+    private val REMIND_WORDS = listOf(
+        "remind", "reminder", "alert me", "alarm", "wake me", "tell me", "let me know", "notify",
+        "ricord", "promemoria", "avvis", "svegli", "dimmi", "allarme",
+        "recuerd", "avisa", "rappelle", "rappel", "previens", "erinner", "wecke", "lembr", "avise",
+    )
+
+    private const val ECHO_MIN_WORDS = 5
+    private const val ECHO_SHARE = 0.85
+
+    private fun words(s: String) = Regex("[\\p{L}\\p{N}]+").findAll(fold(s)).map { it.value }.toSet()
+
+    fun fold(s: String): String =
+        Normalizer.normalize(s.lowercase().trim(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").trimEnd('.', '!')
+}

@@ -24,13 +24,18 @@ class Settings(context: Context) {
 
     /** Opening the app (from the launcher) starts a note at once. */
     var recordOnOpen: Boolean
-        get() = prefs.getBoolean("record_on_open", true)
+        get() = prefs.getBoolean("record_on_open", false)
         set(v) = prefs.edit { putBoolean("record_on_open", v) }
 
     /** New notes are tidied by the language model, when it's installed. */
     var tidy: Boolean
         get() = prefs.getBoolean("tidy", true)
         set(v) = prefs.edit { putBoolean("tidy", v) }
+
+    /** The language model looks for to-dos, reminders and things done in new notes. */
+    var actions: Boolean
+        get() = prefs.getBoolean("actions", true)
+        set(v) = prefs.edit { putBoolean("actions", v) }
 
     /** Run the language model on the GPU (falls back to the CPU if that fails). */
     var gpu: Boolean

@@ -93,7 +93,12 @@
     <string name="settings_engine">Speech engine</string>
     <string name="settings_engine_none">None chosen</string>
     <string name="settings_engine_none_installed">None installed</string>
-    <string name="settings_engine_help">InnerMonologue writes notes down with a speech app already on the phone, which works offline: an app offering Open Transcribe (such as Scrib, or Anti-Vocale with its Open Transcribe option turned on), or, on Android 13 and later, a speech recognition service that accepts recordings (such as Marmalade STT).</string>
+    <string name="engine_suggest">Speech apps that work with InnerMonologue, offline, the best fit first:</string>
+    <string name="engine_about_scrib">Writes down while you speak and transcribes saved recordings; marks where each sentence is in the recording.</string>
+    <string name="engine_about_marmalade">Writes down while you speak and transcribes saved recordings.</string>
+    <string name="engine_about_antivocale">Writes down once you\'ve finished speaking. Turn on its Open Transcribe service in its settings.</string>
+    <string name="engine_installed">Installed</string>
+    <string name="engine_get">Get</string>
     <string name="settings_engine_test">Test the speech engine</string>
     <string name="settings_engine_test_desc">Checks that it writes down a recording, not what the microphone hears</string>
     <string name="engine_default">The phone\'s default speech service</string>
@@ -171,4 +176,58 @@
     <string name="about_how">While you speak, the recording is saved and the speech app writes it down. When you\'re done, the language model (Gemma 4 E2B) gives the note a title and a category, and tidies the text. If the speech app or the model isn\'t ready, the recording waits and is processed later.</string>
     <string name="about_license">InnerMonologue is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B and EmbeddingGemma 2 models, all under the Apache License 2.0.</string>
     <string name="about_source">Source code</string>
+    <!-- To-dos and reminders -->
+    <string name="tomorrow_at">Tomorrow, %1$s</string>
+    <string name="undo">Undo</string>
+    <string name="channel_reminders">Reminders</string>
+    <string name="channel_understood">What a voice note asked for</string>
+    <string name="status_understanding">Looking for to-dos and reminders…</string>
+    <string name="redo_understand">Look again for to-dos and reminders</string>
+    <string name="todo_chip">To do</string>
+    <string name="todo_chip_count">To do · %1$d</string>
+    <string name="todo_title">To do</string>
+    <string name="reminders_title">Reminders</string>
+    <string name="todo_done_title">Done lately</string>
+    <string name="todo_empty">Nothing to do. Say things like “I need to buy bread” or “remind me tomorrow at nine to call Anna”, and later “I\'ve bought the bread”.</string>
+    <string name="todo_remove">Not a to-do</string>
+    <plurals name="todo_count">
+        <item quantity="one">%1$d to do</item>
+        <item quantity="other">%1$d to do</item>
+    </plurals>
+    <string name="reminder_said">You said: “%1$s”</string>
+    <string name="reminder_change">Change</string>
+    <string name="reminder_done">Done</string>
+    <string name="reminder_remove">Remove</string>
+    <string name="reminder_snooze">In 15 minutes</string>
+    <string name="understood_reminder">Reminder set</string>
+    <string name="understood_reminder_line">%1$s: %2$s</string>
+    <string name="understood_crossed">Crossed off</string>
+    <string name="understood_crossed_line">✓ %1$s</string>
+    <string name="understood_which_title">Which one did you do?</string>
+    <string name="understood_which">Which one did you do?</string>
+    <string name="cross_off">Cross off</string>
+    <string name="none_of_these">None of these</string>
+    <string name="settings_actions">To-dos and reminders</string>
+    <string name="settings_actions_desc">The writing assistant picks out things to do, reminders, and what you say you\'ve done</string>
+    <!-- Backup -->
+    <string name="settings_backup">Your notes</string>
+    <string name="settings_export">Export notes</string>
+    <string name="settings_export_desc">Saves every note, its recording, to-dos and reminders to one file</string>
+    <string name="settings_import">Import notes</string>
+    <string name="settings_import_desc">Adds the notes from an exported file; notes already here aren\'t doubled</string>
+    <string name="backup_working">Working…</string>
+    <plurals name="backup_exported">
+        <item quantity="one">%1$d note exported.</item>
+        <item quantity="other">%1$d notes exported.</item>
+    </plurals>
+    <plurals name="backup_imported">
+        <item quantity="one">%1$d note imported.</item>
+        <item quantity="other">%1$d notes imported.</item>
+    </plurals>
+    <plurals name="backup_skipped">
+        <item quantity="one">%1$d was already here.</item>
+        <item quantity="other">%1$d were already here.</item>
+    </plurals>
+    <string name="backup_not_ours">This isn\'t a file exported by InnerMonologue.</string>
+    <string name="backup_failed">That didn\'t work: %1$s</string>
 </resources>

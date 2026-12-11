@@ -26,7 +26,9 @@ import io.github.ljlies.innermonologue.ai.NoteModel
 import io.github.ljlies.innermonologue.ai.NotePrompt
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
+import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.remind.Reminders
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.Engines
@@ -42,7 +44,7 @@ import kotlinx.coroutines.launch
 
 /** What the processing is doing, for the screens. */
 data class Work(val noteId: Long, val step: Step, val text: String = "") {
-    enum class Step { TRANSCRIBING, LOADING_MODEL, TIDYING }
+    enum class Step { TRANSCRIBING, LOADING_MODEL, UNDERSTANDING, TIDYING }
 }
 
 /**
@@ -148,9 +150,15 @@ class ProcessingService : Service() {
         }
     }
 
+    /**
+     * The language model's part: first what the note asks for (to-dos, reminders, things done),
+     * then the tidy title and text, unless the note was only a command.
+     */
     private suspend fun tidy(store: NoteStore, note: Note): Boolean {
         val settings = Settings(this)
-        if (note.transcript.isBlank() || !settings.tidy || !Model.WRITER.installed(this)) {
+        val understand = settings.actions && !note.understood
+        val write = settings.tidy && !note.tidied
+        if (note.transcript.isBlank() || !(understand || write) || !Model.WRITER.installed(this)) {
             store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
             return true
         }
@@ -158,6 +166,22 @@ class ProcessingService : Service() {
             val model = model ?: run {
                 _work.value = Work(note.id, Work.Step.LOADING_MODEL)
                 NoteModel.load(this, settings.gpu).also { model = it }
+            }
+            if (understand) {
+                _work.value = Work(note.id, Work.Step.UNDERSTANDING)
+                val command = try {
+                    Understand.run(this, store, model, note) {}
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.e(TAG, "Looking for to-dos failed", e)
+                    store.update(note.id) { it.copy(understood = true) }
+                    false
+                }
+                if (command || !write) {
+                    store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
+                    return true
+                }
             }
             _work.value = Work(note.id, Work.Step.TIDYING)
             val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
@@ -228,16 +252,33 @@ class ProcessingService : Service() {
         fun tidyAll(context: Context) {
             val store = context.store
             for (n in store.notes.value) {
-                if (n.stage == Stage.DONE && !n.tidied && n.transcript.isNotBlank()) {
+                if (n.stage == Stage.DONE && !n.tidied && n.transcript.isNotBlank() && n.kind == Kind.NOTE) {
                     store.update(n.id) { it.copy(stage = Stage.TIDYING, problem = null) }
                 }
             }
             start(context)
         }
 
-        /** Queues one note again: transcription from the recording if [transcribe], else tidying. */
+        /**
+         * Queues one note again: transcription from the recording if [transcribe] (and then
+         * everything after it), else the tidy text.
+         */
         fun redo(context: Context, noteId: Long, transcribe: Boolean) {
-            context.store.update(noteId) { it.copy(stage = if (transcribe) Stage.TRANSCRIBING else Stage.TIDYING, problem = null) }
+            if (transcribe) context.store.clearActions(noteId)
+            context.store.update(noteId) {
+                it.copy(
+                    stage = if (transcribe) Stage.TRANSCRIBING else Stage.TIDYING, problem = null, tidied = false,
+                    understood = it.understood && !transcribe,
+                )
+            }
+            start(context)
+        }
+
+        /** Looks again for to-dos, reminders and things done, forgetting what was found before. */
+        fun understandAgain(context: Context, noteId: Long) {
+            context.store.clearActions(noteId)
+            Reminders.clearUnderstood(context, noteId)
+            context.store.update(noteId) { it.copy(stage = Stage.TIDYING, problem = null, understood = false) }
             start(context)
         }
 

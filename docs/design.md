@@ -18,6 +18,7 @@ speak ──► RecordingService ──► WAV file (audio/note-<time>.wav)
 Done ──► engine finishes ──► note: TIDYING   (whole recording transcribed)
                           └─► note: TRANSCRIBING (engine stopped early / failed / none chosen)
 ProcessingService: TRANSCRIBING ──► file transcription ──► TIDYING ──► Gemma 4 E2B ──► DONE
+                                                   (to-dos, reminders, crossings; then the tidy note)
 ```
 
 Each note has a `Stage` (`data/Note.kt`): RECORDING, TRANSCRIBING, TIDYING, DONE. Whatever can't
@@ -34,8 +35,9 @@ start (`App.recoverInterrupted`).
 | `record` | `RecordingService`: microphone foreground service; tees audio to the file and the live session; finishes the note |
 | `transcribe` | `Transcriber` (live + file), `QueuedSession` (queue + writer thread, so the mic never waits), `RecognizerTranscriber` (SpeechRecognizer + `EXTRA_AUDIO_SOURCE`, pipe live / file afterwards, segmented session), `OpenTranscribeTranscriber` (AIDL, `openStream` or `transcribe`), `Engines` (discovery), `EngineTest` (TTS sentence → engine, watching for a microphone opened meanwhile) |
 | `ai` | `Model` (the pinned `.litertlm` files: Gemma 4 E2B, EmbeddingGemma 2; SHA-256), `ModelDownloadService` (queued, resumable), `NoteModel` (LiteRT-LM engine; fresh conversation per request, greedy, loop guard, timeout), `NotePrompt` (fixed format + editable writing rules, answer parser, chunking, loop detection), `SearchModel` (LiteRT-LM `EmbeddingEngine`, shared, closed when idle) |
-| `work` | `ProcessingService`: transcription from files and tidying, newest note first; then the search vectors of new or edited notes; unloads the models when done |
-| `data` | `Note`, `NoteStore` (SQLite + FTS4 unicode61 index + `vectors` table; `notes` StateFlow), `Search` (hybrid ranking) |
+| `work` | `ProcessingService`: transcription from files, then the model's part (`Understand`: to-dos, reminders, crossings; then tidying), newest note first; then the search vectors of new or edited notes; unloads the models when done |
+| `data` | `Note`, `NoteStore` (SQLite + FTS4 unicode61 index + `vectors`, `todos`, `reminders` tables; StateFlows), `Search` (hybrid ranking), `When` (the reminder's time from the words said), `Backup` (export/import zip) |
+| `remind` | `Reminders`: exact alarms kept in step with the `reminders` table, the ringing notification (Done, In 15 minutes), the "understood" notification with Undo |
 | `ui` | Compose, Material 3, the family's look (soft cards, rounded shapes, own palette: teal) |
 
 ## Decisions
@@ -56,6 +58,29 @@ start (`App.recoverInterrupted`).
 - **Hybrid search**: words first (what you remember saying), then meaning (what it was about).
   A vector is keyed by its model and the text it was made from, so edits and a future model
   change re-index by themselves. Brute-force cosine over all notes: thousands take milliseconds.
+- **To-dos and reminders: the model says what was said, the app works out when** (research.md
+  §6). `ActionPrompt` asks for `TODO` / `REMIND: when | what` / `DONE: n` lines, with three
+  examples; `When` turns "tomorrow 11:00", "venerdì 17:00", "in 20 minutes" into a time, counted
+  from when the note was recorded (so a note tidied later still means its own "tomorrow"). Gaps:
+  no time → 9:00; hours 1-6 without "morning" → afternoon; a time gone → the next one.
+- **Never silently wrong**: what was understood shows on the note right under its title
+  (reminders with the words their time came from, with Change, Done, Remove; to-dos removable;
+  crossings with Undo; "which one?" when the model wasn't sure), and as a notification with Undo.
+  A note that only crossed things off is a *command* (`Kind.COMMAND`): not tidied, out of the
+  list, reachable from what it crossed off.
+- **Open items numbered for the model**: the newest 30 open to-dos and reminders not done, so
+  "cross it off" works for both. No vector pre-filter yet; to add if lists grow long.
+- **Reminders ring with `USE_EXACT_ALARM`** (Android 13+; `SCHEDULE_EXACT_ALARM` on 12): reminders
+  are what the app is for. Alarms follow the table (`Reminders.follow`), so editing or deleting a
+  reminder anywhere is enough; a restart, a time change or an update only needs the process to
+  start, and reminders whose time passed meanwhile ring then.
+- **The app opens to the notes**: recording on open is a setting, off by default; the launcher
+  shortcut and the Quick Settings tile record at once.
+- **Speech apps suggested by fit** (Scrib, Marmalade, Anti-Vocale), each opening its page in an
+  F-Droid client if one is installed (`market://`, else f-droid.org).
+- **Export/import**: one zip, `notes.json` + `audio/`; import adds only notes not already there
+  (same time and transcript), keeps to-dos, crossings and reminders, and never looks at imported
+  notes for new reminders.
 - **Editable writing rules, fixed format**: the user can change how notes are written
   (Settings → How notes are written), not the labelled answer format the app parses.
 
@@ -68,9 +93,7 @@ choice, following the recording) is in [plan.md](plan.md). Other ideas:
 - Measure on the Pixel 7a and the OnePlus 8T (research.md §5), and adjust the prompt on real
   Italian notes.
 - Tune the search thresholds on real notes; split long notes into several vectors.
-- Answers to questions ("when is the dentist?") from the notes, with the writer model.
 - Pause and resume while recording (keep feeding silence to the engine, or split sessions).
 - A home screen widget that records with one tap; recording from the lock screen.
-- Timestamps from Open Transcribe segments: tap a sentence to play it.
-- Compress old recordings; export and backup of notes.
+- Compress old recordings; automatic periodic export.
 - A small fine-tuned multilingual tidying model that could be bundled (research.md §2).
