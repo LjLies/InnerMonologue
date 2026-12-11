@@ -24,7 +24,7 @@ object When {
 
     /** The moment meant by [text], said at [now]; null if there's neither a day nor a time in it. */
     fun parse(text: String, now: LocalDateTime): LocalDateTime? {
-        var s = " " + fold(text).replace(Regex("[,;]"), " ").replace(Regex("\\s+"), " ") + " "
+        var s = words(text)
         val today = now.toLocalDate()
 
         // "in 20 minutes", "tra mezz'ora", "in 2 hours": nothing else matters
@@ -37,10 +37,12 @@ object When {
 
         fun take(r: Regex): MatchResult? = r.find(s)?.also { s = s.removeRange(it.range).let { t -> " $t " } }
 
-        take(Regex(""" (?:in|tra|fra) (\S+) (days?|giorni|giorno|weeks?|settimane|settimana) """))?.let { m ->
+        val span = """(\S+) (days?|giorni|giorno|weeks?|settimane|settimana)"""
+        (take(Regex(""" (?:in|tra|fra) $span """)) ?: take(Regex(""" $span (?:later|from now|from today|dopo|da oggi) """)))?.let { m ->
             val n = number(m.groupValues[1]) ?: 1
             date = today.plusDays(if (m.groupValues[2].startsWith("d") || m.groupValues[2].startsWith("g")) n.toLong() else 7L * n)
         }
+        if (date == null) take(Regex(""" next week | (?:la )?(?:settimana prossima|prossima settimana) """))?.let { date = today.plusDays(7) }
         if (date == null) take(Regex(""" (?:the )?(?:day )?after tomorrow | dopodomani """))?.let { date = today.plusDays(2) }
         if (date == null) take(Regex(""" tomorrow | domani """))?.let { date = today.plusDays(1) }
         if (date == null) take(Regex(""" (\d{4})-(\d{1,2})-(\d{1,2}) """))?.let { m ->
@@ -69,7 +71,7 @@ object When {
         }
         if (date == null && weekday == null) take(Regex(""" today | oggi """))?.let { date = today }
 
-        val time = time(s)
+        val time = if (SAME_TIME.containsMatchIn(s) || Regex(""" this time """).containsMatchIn(s)) now.toLocalTime().truncatedTo(ChronoUnit.MINUTES) else time(s)
         if (date == null && weekday == null) {
             if (time == null) return null
             val at = LocalDateTime.of(today, time)
@@ -87,6 +89,40 @@ object When {
         return if (!at.isAfter(now) && d == today) at.plusDays(1) else at
     }
 
+    /**
+     * [whenText] with "same time" added when the speaker said "same time tomorrow" ("domani alla
+     * stessa ora") and the model left that out, as Gemma does, giving only "tomorrow".
+     */
+    fun withSameTime(whenText: String, transcript: String): String {
+        val said = words(transcript.replace(Regex("[.!?]"), " "))
+        val w = words(whenText)
+        val untimed = !SAME_TIME.containsMatchIn(w) && relative(w) == null && time(w) == null
+        return if (untimed && SAME_TIME.containsMatchIn(said)) "${whenText.trim()} same time" else whenText
+    }
+
+    /**
+     * [text] folded, between spaces, with the ways of saying an amount of time that the
+     * patterns below don't read put in words they do: "a quarter of an hour" is "15 minutes",
+     * "ten minutes from now" is "in ten minutes", "a couple of" is "2".
+     */
+    private fun words(text: String): String {
+        var s = " " + fold(text).replace(Regex("[,;]"), " ").replace(Regex("\\s+"), " ") + " "
+        for ((from, to) in SAYINGS) s = s.replace(from, to)
+        val unit = """(?:minutes?|mins?|hours?|hrs?|minuti|minuto|ore|ora)"""
+        s = s.replace(Regex(""" (\S+ $unit) (?:from now|da ora|da adesso) """), " in $1 ")
+        return s
+    }
+
+    private val SAYINGS = listOf(
+        " a couple of " to " 2 ", " couple of " to " 2 ", " un paio di " to " 2 ",
+        " three quarters of an hour " to " 45 minutes ", " tre quarti d ora " to " 45 minuti ",
+        " a quarter of an hour " to " 15 minutes ", " quarter of an hour " to " 15 minutes ",
+        " un quarto d ora " to " 15 minuti ", " quarto d ora " to " 15 minuti ",
+    )
+
+    /** "Same time", "stessa ora", "quest'ora": the time the note was said. */
+    private val SAME_TIME = Regex(""" (?:same|stessa|stess|quest) (?:time|ora) """)
+
     /** The time in [s]: "11:00", "8.30", "5 pm", "alle 5", "morning"… null if none. */
     private fun time(s: String): LocalTime? {
         val morning = Regex(""" (morning|mattin[ao]|am|a\.m\.) """).containsMatchIn(s)
@@ -96,6 +132,10 @@ object When {
         Regex(""" (?:at |alle |ore |h )?(\d{1,2})[:.](\d{2}) """).find(s)?.let { h = it.groupValues[1].toInt(); min = it.groupValues[2].toInt() }
         if (h == null) Regex(""" (\d{1,2}) ?(am|pm|a\.m\.|p\.m\.) """).find(s)?.let { h = it.groupValues[1].toInt() }
         if (h == null) Regex(""" (?:at|alle|ore|h|all) (\S+)(?: (?:o clock|in punto))? """).find(s)?.let { h = number(it.groupValues[1]) }
+        if (h == null) Regex(""" (half|quarter) past (\S+) """).find(s)?.let {
+            h = number(it.groupValues[2]); min = if (it.groupValues[1] == "half") 30 else 15
+        }
+        if (h == null) Regex(""" quarter to (\S+) """).find(s)?.let { m -> h = number(m.groupValues[1])?.let { (it + 23) % 24 }; min = 45 }
         if (h == null) Regex(""" (\S+) o clock """).find(s)?.let { h = number(it.groupValues[1]) }
         if (h == null) when {
             Regex(""" (noon|midday|mezzogiorno) """).containsMatchIn(s) -> return LocalTime.NOON

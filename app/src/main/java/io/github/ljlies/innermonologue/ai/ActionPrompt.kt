@@ -26,7 +26,7 @@ object ActionPrompt {
         |
         |Rules:
         |- TODO: only when the speaker says that they themselves must, need or want to do, buy or get something ("I need", "I have to", "devo", "mi serve"), one line each, short, in the language of the voice note. An idea, a fact, an opinion, or what someone else has to do is not a TODO. Not what goes in a REMIND. Never copy the open to-dos.
-        |- REMIND: only when the speaker asks to be reminded or alerted ("remind me", "ricordami", "avvisami"). For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening. Use 24-hour times. Never work out a date. For "what to remind", write it short, in the language of the voice note, so that it makes sense on its own when it rings.
+        |- REMIND: only when the speaker asks to be reminded or alerted, or to remember something at a given time ("remind me", "remember to … tomorrow", "ricordami", "avvisami"). For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening, tomorrow same time. Use 24-hour times. Never work out a date. For "what to remind", write it short, in the language of the voice note, so that it makes sense on its own when it rings.
         |- DONE: only when the speaker says something is done, bought or can be crossed off. One line for each open to-do it is about. If the speaker doesn't make clear which one and several could fit, write their numbers on one line with question marks: DONE: 2? 5?
         |
         |Example 1
@@ -145,8 +145,8 @@ object ActionPrompt {
 
     /** Stems of "remind me", "alert me", "wake me" and the like. */
     private val REMIND_WORDS = listOf(
-        "remind", "reminder", "alert me", "alarm", "wake me", "tell me", "let me know", "notify",
-        "ricord", "promemoria", "avvis", "svegli", "dimmi", "allarme",
+        "remind", "reminder", "remember", "don't forget", "don’t forget", "dont forget", "alert me", "alarm", "wake me", "tell me", "let me know", "notify",
+        "ricord", "promemoria", "non dimenticar", "non scordar", "avvis", "svegli", "dimmi", "allarme",
         "recuerd", "avisa", "rappelle", "rappel", "previens", "erinner", "wecke", "lembr", "avise",
     )
 

@@ -90,6 +90,14 @@ start (`App.recoverInterrupted`).
   examples; `When` turns "tomorrow 11:00", "venerdì 17:00", "in 20 minutes" into a time, counted
   from when the note was recorded (so a note tidied later still means its own "tomorrow"). Gaps:
   no time → 9:00; hours 1-6 without "morning" → afternoon; a time gone → the next one.
+  Gemma is not told the date: given it, it starts working dates out and gets them wrong, and
+  given a time calculator as a tool it didn't call it (research.md §6, 2026-12-11). It is good
+  at the other half, turning "ten minutes from now" or "fra un quarto d'ora" into "in 10/15
+  minutes"; `When` reads those and the common spoken forms, and "same time" is the time the note
+  was said (put back from the transcript when Gemma leaves it out of the "when").
+- **Notes are prose unless they're a list**: the tidy prompt asks for paragraphs and gives one
+  example each way; without it Gemma put every sentence on its own bullet (research.md §2,
+  "Bullets"). It's also told that the recogniser's full stops can just be pauses.
 - **Never silently wrong**: what was understood shows on the note right under its title
   (reminders with the words their time came from, with Change, Done, Remove; to-dos removable;
   crossings with Undo; "which one?" when the model wasn't sure), and as a notification with Undo.

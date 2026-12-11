@@ -42,13 +42,15 @@ object Understand {
         var choices = emptyList<String>()
         var reminded = false
         var crossed = false
+        val transcript = note.transcript
         for (a in actions) when (a) {
             is Action.Todo -> store.addTodo(note.id, a.text.capitalized(), note.created)
             is Action.Remind -> {
                 // Not understood: the day after at 9, shown with the words it came from
-                val at = When.parse(a.whenText, said) ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
+                val whenText = When.withSameTime(a.whenText, transcript)
+                val at = When.parse(whenText, said) ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
                 val millis = at.atZone(zone).toInstant().toEpochMilli()
-                store.addReminder(note.id, a.what.capitalized(), millis, a.whenText)
+                store.addReminder(note.id, a.what.capitalized(), millis, whenText)
                 told += context.getString(R.string.understood_reminder_line, Reminders.format(context, millis), a.what.capitalized())
                 reminded = true
             }

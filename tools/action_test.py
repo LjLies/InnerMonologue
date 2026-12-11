@@ -37,6 +37,8 @@ CASES = [
  ("Remind me at 7 tonight to water the plants", "REMIND today 19:00"),
  ("Domani alle 8 e mezza ricordami la riunione", "REMIND tomorrow 08:30"),
  ("Idea per il libro: il protagonista potrebbe essere un faro che parla", "NONE"),
+ ("Remember to check again this thing same time tomorrow", "REMIND tomorrow (same time)"),
+ ("Ricordarsi di richiamare Paolo domani alla stessa ora", "REMIND domani (stessa ora)"),
 ]
 
 

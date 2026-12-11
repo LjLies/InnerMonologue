@@ -219,6 +219,27 @@ up to 5 by meaning with a score ≥ 0.68 and within 0.08 of the best (`data/Sear
 within the noise of 36 queries at 4× the size and an order of magnitude slower on phones. The
 thresholds need tuning on real notes.
 
+### Bullets (ours, 2026-12-11)
+
+`tools/note_test.py`, LiteRT-LM Python package, greedy decoding: 10 voice notes, 7 that are
+prose (a chat with a friend, a baking mistake, a story idea, a landlord meeting, a mood, a
+password hint, and a real note of LjL's whose recogniser put full stops where LjL only paused)
+and 3 lists (shopping, books, steps). Right = bullets for the lists only.
+
+| Wording of the bullet line | Right |
+|---|---|
+| "Use bullet points for lists, steps, tasks or several separate items; otherwise short paragraphs" (before) | 3 of 9: every prose note bulleted, a sentence per bullet |
+| "Write ordinary sentences… bullet points only when the speaker lists several things of the same kind…; a story, a thought… is not a list" | 7 of 10 |
+| The same plus "don't put each sentence on its own bullet" | 4 of 10: all bulleted again |
+| "Most voice notes are a few connected sentences…" | 7 of 10: no bullets at all |
+| Prose first, lists second, plus one example each way (chosen) | 8 of 10: prose all right; the shopping list and the shelf steps came out as one sentence each, the book list as bullets |
+
+The model is very sensitive to word order here: naming lists early made it bullet everything.
+Telling it that the recogniser's full stops and capitals can be wrong ("a full stop may only
+mean the speaker paused") joined LjL's broken sentences back up. With English category names
+offered, Italian notes sometimes got English titles or were even written in English; with
+categories in the note's language they didn't (in the app the categories are the user's own).
+
 ## 3. Related apps
 
 - **Anti-Vocale** (Apache-2.0): transcription app with Gemma 4 E2B/E4B on LiteRT-LM for
@@ -290,6 +311,32 @@ lists, "I've done that, cross it off", ambiguous crossings, and notes that ask f
 - "the next day" in "remind me tomorrow… that I have to go to the dentist the next day" is kept
   in the reminder's words rather than turned into a date: the plan's "event day" field would
   have asked the model for date reasoning again.
+
+*2026-12-11, times said in other ways* (LjL: "Remember to check again this thing same time
+tomorrow" became a to-do with no time). Two causes: the app keeps a reminder only if the note
+asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorrow", leaving
+"same time" out (or in the reminder's text: "richiamare Paolo alla stessa ora").
+
+- **Telling Gemma the date and time** ("Voice note, said on Thursday 10 December 2026 at
+  15:20:"): "same time tomorrow" became "tomorrow 15:20" in both languages, but it began working
+  dates out, wrongly: "dopodomani mattina" said on a Thursday → "Friday 10:00", "domani alle 8 e
+  mezza" → 16:30, and twice it went back to copying the open to-dos. As a separate "Said at:"
+  line before the to-dos, the copying was worse. **The time only** ("said at 15:20"): no
+  mistakes, but it didn't use it either ("tomorrow same time").
+- **A time calculator as a tool** (LiteRT-LM tool calling, `when_is(minutes, hours, days, weeks,
+  weekday, clock)`): with the to-do prompt, Gemma never called it in 22 reminders and did the sums
+  itself: "fra un quarto d'ora" → 15:30, "a couple of hours" → 15:22, "dopodomani mattina" →
+  Saturday 15:20. In a bare chat it did call it, with wrong arguments ("morning" as `hours: 9`, or
+  as the weekday).
+- **Copying the words as said** (kept): 10 more ways of saying a time; Gemma rewrote most into
+  the forms listed ("ten minutes from now" → "in 10 minutes", "fra un quarto d'ora" → "in 15
+  minutes", "stasera verso le nove e un quarto" → "tonight 21:15"), but "tra tre quarti d'ora"
+  → "in 30 minutes", and "an hour before midnight" → "midnight". `When` didn't read "two days
+  later", "this time next week", "half past four" (now does, with "a quarter of an hour", "un
+  paio di", "N minutes from now"; and "next week same time" no longer means tomorrow).
+- Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke
+  other cases (the book list became copies of the open to-dos; "milk and eggs" became unsure) and
+  didn't fix "Comprare le Batterie"; left out.
 
 ## 7. Asking the notes, and search for sentences
 

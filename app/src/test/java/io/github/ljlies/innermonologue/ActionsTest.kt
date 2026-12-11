@@ -8,6 +8,7 @@ import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
 import io.github.ljlies.innermonologue.data.When
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDateTime
 
@@ -59,6 +60,41 @@ class ActionsTest {
         assertEquals(t(17, 15), at("in 7 days afternoon"))
         assertEquals(t(11, 20, 30), at("domani alle 8 e mezza di sera"))
         assertNull(at("whenever"))
+    }
+
+    @Test
+    fun otherWaysOfSayingIt() {
+        // Forms Gemma wrote, or might copy as said, in the 2026-12-11 test
+        assertEquals(t(10, 15, 30), at("ten minutes from now"))
+        assertEquals(t(10, 15, 35), at("fra un quarto d'ora"))
+        assertEquals(t(10, 16, 5), at("tra tre quarti d'ora"))
+        assertEquals(t(10, 15, 35), at("in a quarter of an hour"))
+        assertEquals(t(10, 17, 20), at("in a couple of hours"))
+        assertEquals(t(10, 17, 20), at("tra un paio di ore"))
+        assertEquals(t(12, 9), at("two days later"))
+        assertEquals(t(17, 9), at("next week"))
+        assertEquals(t(17, 9), at("la settimana prossima"))
+        assertEquals(t(10, 16, 30), at("half past four"))
+        assertEquals(t(11, 8, 15), at("tomorrow quarter past eight morning"))
+        assertEquals(t(10, 17, 45), at("quarter to six"))
+    }
+
+    @Test
+    fun sameTime() {
+        // "Same time tomorrow": the time the note was said
+        assertEquals(t(11, 15, 20), at("tomorrow same time"))
+        assertEquals(t(11, 15, 20), at("domani alla stessa ora"))
+        assertEquals(t(15, 15, 20), at("tuesday same time"))
+        assertEquals(t(17, 15, 20), at("this time next week"))
+        assertEquals(t(17, 15, 20), at("next week same time"))
+        // Gemma writes only "tomorrow"; the app puts back what was said
+        assertEquals("tomorrow same time", When.withSameTime("tomorrow", "Remember to check again this thing same time tomorrow"))
+        assertEquals("domani same time", When.withSameTime("domani", "ricordami domani a quest'ora di richiamare Paolo"))
+        assertEquals("tomorrow 11:00", When.withSameTime("tomorrow 11:00", "same time as Anna, tomorrow at eleven"))
+        assertEquals("tomorrow", When.withSameTime("tomorrow", "remind me tomorrow to call Anna"))
+        // "Remember to…" asks for a reminder too
+        assertTrue(ActionPrompt.asksToRemind("Remember to check again this thing same time tomorrow"))
+        assertTrue(ActionPrompt.asksToRemind("Don't forget the keys tomorrow morning"))
     }
 
     @Test
