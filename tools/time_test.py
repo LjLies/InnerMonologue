@@ -9,7 +9,7 @@ scored against answers worked out by hand (docs/research.md section 6).
     python tools/time_test.py MODEL.litertlm [--calendar | --tool]
 
 --calendar adds the dates of the coming days, with their weekdays, so the model needn't count.
---tool instead makes the model call remind_at(day, time, minutes_from_now), which this script
+--tool instead makes the model call remind_at (amounts, weekday, date, clock as said...), which this script
 turns into a date as the app would: the model only says what was meant, the counting is code.
 """
 import datetime as dt
@@ -54,60 +54,80 @@ SYSTEM = ("You work out the date and time an expression of time means, said in a
           "Answer with YYYY-MM-DD HH:MM only. When no time of day is said, use 09:00; morning is 09:00, "
           "afternoon 15:00, evening 19:00.")
 
-TOOL_SYSTEM = ("A voice note, in any language, asks for a reminder. Call remind_at with when the reminder "
-               "should ring, as the speaker said it.")
+TOOL_SYSTEM = ("A voice note, in any language, asks for a reminder. Call remind_at with the parts of "
+               "when it should ring, copied as the speaker said them: the app does the counting.")
 
 WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 PARTS = {"morning": "09:00", "afternoon": "15:00", "evening": "19:00", "night": "21:00", "noon": "12:00", "midnight": "00:00"}
 calls = []
 
 
-def remind_at(day: str = "today", time: str = "", minutes_from_now: int = 0) -> str:
-    """Sets when a reminder rings.
+def remind_at(
+    minutes_later: int = 0,
+    hours_later: int = 0,
+    days_later: int = 0,
+    weeks_later: int = 0,
+    weekday: str = "",
+    date: str = "",
+    clock: str = "",
+    part_of_day: str = "",
+    same_time: bool = False,
+) -> str:
+    """Sets when a reminder rings. Copy only what the speaker said; the app does the counting.
 
     Args:
-        day: today, tomorrow, after tomorrow, a weekday such as friday, next friday, in 3 days, next week, or a date as DD/MM.
-        time: the time of day as HH:MM in 24 hours, or "same" for the same time as now, or morning, afternoon, evening, or empty.
-        minutes_from_now: for "in 20 minutes" or "in 2 hours" (120): the minutes from now; otherwise 0.
+        minutes_later: only for a time counted from now: "in 20 minutes" is 20, "in a quarter of an hour" 15, "in three quarters of an hour" 45, "in an hour and a half" 30 (with hours_later 1).
+        hours_later: only for a time counted from now: "in 2 hours" is 2. Never for a time of day: "at seven" is clock 7.
+        days_later: 1 for tomorrow, 2 for the day after tomorrow, 3 for "in 3 days". 0 when a weekday is said.
+        weeks_later: 1 for "next week" or "in a week". 0 when a weekday is said.
+        weekday: the day of the week said, in English, such as friday; "next monday" is monday.
+        date: a date said, as DD/MM.
+        clock: the time of day said, as H or H:MM: "at seven" is 7, "half past four" is 4:30, "a quarter past nine" 9:15, "alle otto e mezza" 8:30, "um halb neun" 8:30, "17h" 17.
+        part_of_day: morning, afternoon, evening, night, noon or midnight, if said; "tonight" is evening.
+        same_time: true for "same time" or "this time".
     """
-    calls.append({"day": day, "time": time, "minutes_from_now": minutes_from_now})
+    calls.append({k: v for k, v in dict(minutes_later=minutes_later, hours_later=hours_later, days_later=days_later,
+                                        weeks_later=weeks_later, weekday=weekday, date=date, clock=clock,
+                                        part_of_day=part_of_day, same_time=same_time).items() if v})
     return "ok"
 
 
 def resolve(call, now=dt.datetime(2026, 12, 10, 15, 20)):
     """The moment a remind_at call means: what the app's code would work out."""
-    minutes = int(call.get("minutes_from_now") or 0)
-    if minutes:
-        return (now + dt.timedelta(minutes=minutes)).strftime("%Y-%m-%d %H:%M")
-    d = str(call.get("day") or "today").strip().lower()
-    t = str(call.get("time") or "").strip().lower()
-    date = now.date()
-    m = re.match(r"(\d{1,2})/(\d{1,2})", d)
-    n = re.search(r"in (\d+) days?", d)
-    if d in ("today", "tonight"):
-        pass
-    elif d == "tomorrow":
-        date += dt.timedelta(days=1)
-    elif d in ("after tomorrow", "the day after tomorrow", "day after tomorrow"):
-        date += dt.timedelta(days=2)
-    elif d == "next week":
-        date += dt.timedelta(days=7)
-    elif n:
-        date += dt.timedelta(days=int(n.group(1)))
-    elif m:
+    def num(k):
+        try:
+            return float(call.get(k) or 0)
+        except (TypeError, ValueError):
+            return 0
+    later = dt.timedelta(minutes=num("minutes_later"), hours=num("hours_later"))
+    if later and not (call.get("clock") or call.get("weekday") or call.get("date") or num("days_later")):
+        return (now + later).strftime("%Y-%m-%d %H:%M")
+    date = now.date() + dt.timedelta(days=int(num("days_later") + 7 * num("weeks_later")))
+    m = re.match(r"(\d{1,2})/(\d{1,2})", str(call.get("date") or ""))
+    if m:
         date = dt.date(2026, int(m.group(2)), int(m.group(1)))
+    wd = str(call.get("weekday") or "").lower()
+    i = next((i for i, w in enumerate(WEEKDAYS) if w[:3] in wd), None) if wd else None
+    if i is not None:
+        date = now.date() + dt.timedelta(days=(i - now.weekday()) % 7 or 7)
+    part = str(call.get("part_of_day") or "").lower()
+    clock = str(call.get("clock") or "").strip()
+    if str(call.get("same_time")).lower() == "true" or call.get("same_time") is True:
+        t = now.time()
+    elif clock:
+        mm = re.match(r"(\d{1,2})(?:[:.h](\d{2}))?", clock)
+        if not mm:
+            return f"? clock {clock!r}"
+        h, mi = int(mm.group(1)), int(mm.group(2) or 0)
+        if h < 12 and (part in ("afternoon", "evening", "night") or (h <= 6 and part != "morning")):
+            h += 12
+        t = dt.time(h % 24, mi)
     else:
-        wd = next((i for i, w in enumerate(WEEKDAYS) if w in d), None)
-        if wd is None:
-            return f"? day {d!r}"
-        date += dt.timedelta(days=(wd - date.weekday()) % 7 or 7)
-    if t in ("same", "now", "same time"):
-        t = now.strftime("%H:%M")
-    t = PARTS.get(t, t) or "09:00"
-    mm = re.match(r"(\d{1,2}):(\d{2})", t)
-    if not mm:
-        return f"? time {t!r}"
-    return f"{date} {int(mm.group(1)):02d}:{mm.group(2)}"
+        t = dt.time.fromisoformat(PARTS.get(part, "09:00"))
+    at = dt.datetime.combine(date, t)
+    if at <= now and date == now.date() and not later:
+        at += dt.timedelta(days=1)
+    return at.strftime("%Y-%m-%d %H:%M")
 
 
 def main():
@@ -130,9 +150,15 @@ def main():
         if tool:
             try:
                 conv.send_message(f"Expression: {expr}", tool_choice="required")
-            except Exception as e:  # a model whose chat format has no tools
-                print(f"ERROR {e}")
-                return
+            except Exception as e:
+                # The runtime couldn't read the call (Gemma writes clock:9:15 unquoted): read it here,
+                # as the app would
+                m = re.search(r"call:remind_at\{(.*?)\}", str(e))
+                if not m:
+                    print(f"ERROR {str(e)[:200]}")
+                    conv.close()
+                    continue
+                calls.append(dict(re.findall(r"(\w+):(?:<\|\"\|>)?([^,<]*)", m.group(1))))
             got = resolve(calls[0]) if calls else "no call"
             got += f"  {calls[0] if calls else ''}" if got != want else ""
             ok = got == want
