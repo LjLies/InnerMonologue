@@ -51,6 +51,11 @@ class Settings(context: Context) {
         get() = prefs.getString("bench_result", null)
         set(v) = prefs.edit { putString("bench_result", v) }
 
+    /** The writing model picked ([io.github.ljlies.innermonologue.ai.Model] name). */
+    var writer: String
+        get() = prefs.getString("writer", null) ?: "WRITER"
+        set(v) = prefs.edit { putString("writer", v) }
+
     /** Search by meaning too (with the search model), not only by words. */
     var smartSearch: Boolean
         get() = prefs.getBoolean("smart_search", true)

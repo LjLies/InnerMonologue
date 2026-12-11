@@ -32,7 +32,7 @@ object NotePrompt {
         |NOTE:
         |the note
         |
-        |Write the title, category, tags and note in the same language as the voice note. For CATEGORY, reuse one of the existing categories when one fits; otherwise give a short new one, one or two words.
+        |Write the title, category, tags and note in the language of the voice note, even when the existing categories are in another language. For CATEGORY, reuse one of the existing categories when one fits; otherwise give a short new one, one or two words.
         |
         |How to write the note:
         |${style.trim()}
@@ -46,14 +46,16 @@ object NotePrompt {
         |${style.trim()}
     """.trimMargin()
 
-    fun user(transcript: String, categories: List<String>): String = buildString {
+    /** [language]: the note's language in English ("Italian"), named to the model if known. */
+    fun user(transcript: String, categories: List<String>, language: String? = null): String = buildString {
         append("Existing categories: ")
         append(if (categories.isEmpty()) "(none yet)" else categories.take(MAX_CATEGORIES).joinToString(", "))
-        append("\n\nVoice note:\n")
+        append(if (language != null) "\n\nVoice note, in $language:\n" else "\n\nVoice note:\n")
         append(transcript.trim())
     }
 
-    fun userContinuation(part: String): String = "Part of the voice note:\n" + part.trim()
+    fun userContinuation(part: String, language: String? = null): String =
+        (if (language != null) "Part of the voice note, in $language:\n" else "Part of the voice note:\n") + part.trim()
 
     data class Parsed(val title: String, val category: String, val tags: List<String>, val body: String)
 

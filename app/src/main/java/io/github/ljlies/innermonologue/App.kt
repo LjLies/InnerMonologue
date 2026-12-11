@@ -30,6 +30,7 @@ class App : Application() {
         // The speed test's process (BenchService) needs none of this
         if (!isMainProcess()) return
         store = NoteStore(this)
+        io.github.ljlies.innermonologue.ai.Timings.init(this)
         // Caches half-written when the app was killed: they only take room
         Model.entries.forEach { it.deleteIncompleteCache(this) }
         createChannels()

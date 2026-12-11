@@ -43,6 +43,12 @@ data class Reminder(
         /** Waiting for its time. */
         PENDING,
 
+        /**
+         * The assistant wasn't sure of the time (or it couldn't be read): it doesn't ring until
+         * the person confirms or changes it.
+         */
+        CHECK,
+
         /** Rang; not done yet. */
         RINGING,
 

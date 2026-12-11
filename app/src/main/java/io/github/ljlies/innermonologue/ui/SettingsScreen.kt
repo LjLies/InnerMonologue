@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
 import java.util.Locale
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -> Unit = {}) {
+fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -> Unit = {}, onTimings: () -> Unit = {}) {
     val context = LocalContext.current
     val s = remember { Settings(context) }
     val scope = rememberCoroutineScope()
@@ -105,7 +105,11 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
             backupBusy = false
         }
     }
-    val writer by Model.WRITER.state.collectAsState()
+    var writerName by remember { mutableStateOf(s.writer) }
+    val smallState by Model.WRITER.state.collectAsState()
+    val largeState by Model.WRITER_LARGE.state.collectAsState()
+    val active = remember(writerName, smallState, largeState) { Model.writer(context) }
+    val writer = if (active == Model.WRITER) smallState else largeState
     val searcher by Model.SEARCH.state.collectAsState()
     val notes by context.store.notes.collectAsState()
     val untidied = notes.count { it.stage == Stage.DONE && !it.tidied && it.transcript.isNotBlank() }
@@ -144,9 +148,17 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
             )
             ModelRow(
-                Model.WRITER, writer, onDownload = { asked = Model.WRITER; dialog = "download" },
+                Model.WRITER, smallState, onDownload = { asked = Model.WRITER; dialog = "download" },
                 onCancel = { ModelDownloadService.cancel(context) }, onDelete = { asked = Model.WRITER; dialog = "delete_model" },
             )
+            ModelRow(
+                Model.WRITER_LARGE, largeState, onDownload = { asked = Model.WRITER_LARGE; dialog = "download" },
+                onCancel = { ModelDownloadService.cancel(context) }, onDelete = { asked = Model.WRITER_LARGE; dialog = "delete_model" },
+                note = stringResource(R.string.model_large_note),
+            )
+            if (smallState is Model.State.Installed && largeState is Model.State.Installed) Row2(
+                stringResource(R.string.settings_writer), active.title,
+            ) { dialog = "writer" }
             SwitchRow(stringResource(R.string.settings_tidy), stringResource(R.string.settings_tidy_desc), tidy) {
                 tidy = it
                 s.tidy = it
@@ -197,6 +209,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 s.recordOnOpen = it
             }
             Row2(stringResource(R.string.settings_language), languageLabel()) { dialog = "app_language" }
+            Row2(stringResource(R.string.timings_title), stringResource(R.string.settings_timings_desc), onClick = onTimings)
             Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onClick = onAbout)
             Spacer(Modifier.size(24.dp))
         }
@@ -227,10 +240,15 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 )
             }
         }
+        "writer" -> ChoiceDialog(stringResource(R.string.settings_writer), Model.WRITERS.map { it.name }, writerName, { n -> Model.WRITERS.first { it.name == n }.title }) {
+            writerName = it
+            s.writer = it
+            dialog = null
+        }
         "download" -> asked?.let { m ->
             ConfirmDialog(
                 stringResource(
-                    if (m == Model.WRITER) R.string.download_confirm else R.string.download_confirm_search,
+                    if (m in Model.WRITERS) R.string.download_confirm else R.string.download_confirm_search,
                     m.title, ModelDownloadService.size(m.size), ModelDownloadService.size(m.cacheBytes),
                 ),
                 yes = stringResource(R.string.download),
@@ -239,7 +257,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
         }
         "delete_model" -> asked?.let { m ->
             ConfirmDialog(
-                stringResource(if (m == Model.WRITER) R.string.delete_model_confirm else R.string.delete_search_model_confirm),
+                stringResource(if (m in Model.WRITERS) R.string.delete_model_confirm else R.string.delete_search_model_confirm),
                 yes = stringResource(R.string.delete),
                 onYes = { dialog = null; m.delete(context) }, onNo = { dialog = null },
             )
@@ -311,9 +329,10 @@ private fun testText(result: EngineTest.Outcome): String = when (result) {
 }
 
 @Composable
-private fun ModelRow(which: Model, model: Model.State, onDownload: () -> Unit, onCancel: () -> Unit, onDelete: () -> Unit) {
+private fun ModelRow(which: Model, model: Model.State, onDownload: () -> Unit, onCancel: () -> Unit, onDelete: () -> Unit, note: String? = null) {
     SoftCard(Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
         Text(which.title, style = MaterialTheme.typography.titleMedium)
+        if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         when (model) {
             Model.State.Missing -> {
                 Text(stringResource(R.string.model_missing, ModelDownloadService.size(which.size)), style = MaterialTheme.typography.bodyMedium)

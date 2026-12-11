@@ -240,6 +240,16 @@ mean the speaker paused") joined LjL's broken sentences back up. With English ca
 offered, Italian notes sometimes got English titles or were even written in English; with
 categories in the note's language they didn't (in the app the categories are the user's own).
 
+
+*2026-12-11, the language* (LjL: an Italian note "improved" into English). Five Italian notes
+with English category names offered (the worst case): told "the same language as the voice
+note", Gemma wrote 3 of the 5 titles in English (the notes themselves stayed Italian); with the
+language named ("Voice note, in Italian:", and "even when the existing categories are in
+another language"), 1 of 5 (and it applied a self-correction the other way missed); with the
+whole prompt translated into Italian, 0 of 5, but one self-correction was left in ("il pane
+integrale. No, aspetta, il pane normale"). The app now names the language (`Language`: common
+words of the transcript, else the speech language set); translated prompts are in plan.md E.
+
 ## 3. Related apps
 
 - **Anti-Vocale** (Apache-2.0): transcription app with Gemma 4 E2B/E4B on LiteRT-LM for
@@ -358,6 +368,30 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   prompt (626 tokens) took 1.9-2.6 s per note; a clone of one that had already read it, 0.8-1.0
   s (x86 VM, CPU); answers not compared. `Conversation.clone()` only works after a first exchange, which
   stays in the context; `Session.runPrefill` + `clone()` is the clean way (plan.md E).
+- **Reading the instructions once, done properly**: a `Session` given only the rendered
+  instructions (`run_prefill`), then a `clone()` per note given the rest of the rendered request:
+  the same answer as a fresh conversation in 18 of 18 to-do cases, 0.86 s a note instead of 2.10
+  s; reading the instructions once took 1.6 s.
+- **Letting the model say it's unsure** ("end the 'when' with a question mark", 2026-12-11):
+  no change on the 18 to-do cases, and no "?" on any of 32 reminders, including the ones it got
+  wrong ("tra tre quarti d'ora" → "in 30 minutes", "an hour before midnight" → "midnight"). It
+  doesn't know when it's wrong; the check (design.md) is triggered mostly by words `When` can't
+  read.
+- **Other models working out the date themselves** (`tools/time_test.py`, 40 phrases in five
+  languages, now Thursday 2026-12-10 15:20; right / with a calendar of the coming days / time
+  per phrase, x86 CPU): Gemma 4 E2B 21 / 24 / 0.9-1.2 s; Ministral 3 3B 12 / 21 / 4.5-5.5 s;
+  SmolLM3 3B 11 / 12 / 8 s; Phi-4-mini 12 / 10 / 4 s; Qwen3 1.7B 8 / 13 / 2-2.5 s; Qwen2.5 1.5B
+  6 / 9 / 1.6-3.5 s. Qwen3-4B-Instruct-2507's own chat template drops the message in LiteRT-LM
+  0.20.1 (it answers "your message seems incomplete"); a plain ChatML template
+  (`tools/chatml.jinja`) fixes it. Gemma 4 E2B with the calculator tool (`--tool`: one field for
+  each thing said, code does the sums): 22 of 40 with bare field descriptions, **28** with an
+  example in each; what's left: "evening" added unasked, the hour put in `hours_later`,
+  "tre quarti" → 15 minutes. With the tool: Qwen2.5 1.5B 18 (4.4 s), Qwen3 1.7B 11 (33 s: it
+  thinks); Ministral 3, Phi-4-mini and SmolLM3: 0, their `.litertlm` chat templates carry no
+  tools, so the model never learns of it (`--json` asks for the same fields in the answer
+  instead). **Gemma 4 E4B: 33 alone, 36 with the calendar, 38 with the tool** (2.1 / 3.0 / 6.0 s
+  each): the best by far, added to the app as a second writing model to try (`Model.WRITER_LARGE`,
+  3.7 GB, cache 2.1 GB). The tool isn't in the app yet: reminders still go through `When`.
 - Decoding is greedy (top-k 1, temperature 0) here and in the app, so answers are repeatable;
   the jumps between wordings are the model's sensitivity, not chance.
 - Asking it to write to-dos "tidily, with normal capitals and misheard words put right" broke

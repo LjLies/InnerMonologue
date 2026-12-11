@@ -10,6 +10,7 @@ section 2, "Bullets").
 
 PROMPT.txt is NotePrompt.system() with the default style.
 """
+import re
 import sys
 import time
 
@@ -41,11 +42,13 @@ def main():
         conv = engine.create_conversation(
             system_message=system,
             sampler_config=litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0),
+            extra_context={"enable_thinking": False},  # Qwen3; ignored by the others
             max_output_tokens=500,
         )
         start = time.time()
         answer = conv.send_message(f"Existing categories: {categories}\n\nVoice note:\n{note}")
-        text = "".join(getattr(c, "text", "") for c in answer.contents)
+        text = "".join(c.get("text", "") for c in answer["content"])
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
         body = text.split("NOTE:", 1)[-1]
         bullets = sum(1 for line in body.splitlines() if line.lstrip().startswith(("- ", "* ")))
         ok = (bullets >= 2) == listed

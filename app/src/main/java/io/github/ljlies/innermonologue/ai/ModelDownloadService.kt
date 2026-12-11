@@ -68,7 +68,7 @@ class ModelDownloadService : Service() {
                         next.set(Model.State.Installed)
                         when (next) {
                             // Notes waiting to be tidied, or indexed, can now be
-                            Model.WRITER -> ProcessingService.tidyAll(this@ModelDownloadService)
+                            Model.WRITER, Model.WRITER_LARGE -> ProcessingService.tidyAll(this@ModelDownloadService)
                             Model.SEARCH -> ProcessingService.start(this@ModelDownloadService)
                         }
                     } catch (e: CancellationException) {

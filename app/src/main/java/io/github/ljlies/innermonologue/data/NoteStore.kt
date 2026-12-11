@@ -226,8 +226,8 @@ class NoteStore(context: Context, name: String? = "notes.db") {
 
     fun deleteTodo(id: Long) = write { delete("todos", "id = ?", arrayOf(id.toString())) }
 
-    fun addReminder(noteId: Long, text: String, at: Long, said: String): Long =
-        insertReminder(Reminder(0, noteId, text, at, said))
+    fun addReminder(noteId: Long, text: String, at: Long, said: String, state: Reminder.State = Reminder.State.PENDING): Long =
+        insertReminder(Reminder(0, noteId, text, at, said, state))
 
     fun reminder(id: Long): Reminder? = reminders.value.firstOrNull { it.id == id }
 

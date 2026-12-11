@@ -26,7 +26,7 @@ import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.record.RecordingState
 
-enum class Screen { NOTES, NOTE, SETTINGS, ABOUT, INSTRUCTIONS }
+enum class Screen { NOTES, NOTE, SETTINGS, ABOUT, INSTRUCTIONS, TIMINGS }
 
 @Composable
 fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -> Unit) {
@@ -51,7 +51,7 @@ fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -
         }
     }
     BackHandler(enabled = screen != Screen.NOTES && rec.phase == RecordingState.Phase.IDLE) {
-        screen = if (screen == Screen.ABOUT || screen == Screen.INSTRUCTIONS) Screen.SETTINGS else Screen.NOTES
+        screen = if (screen == Screen.ABOUT || screen == Screen.INSTRUCTIONS || screen == Screen.TIMINGS) Screen.SETTINGS else Screen.NOTES
     }
 
     if (rec.phase != RecordingState.Phase.IDLE) {
@@ -71,9 +71,11 @@ fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -
                     onBack = { screen = Screen.NOTES },
                     onAbout = { screen = Screen.ABOUT },
                     onInstructions = { screen = Screen.INSTRUCTIONS },
+                    onTimings = { screen = Screen.TIMINGS },
                 )
                 Screen.INSTRUCTIONS -> InstructionsScreen(onBack = { screen = Screen.SETTINGS })
                 Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
+                Screen.TIMINGS -> TimingsScreen(onBack = { screen = Screen.SETTINGS })
             }
         }
     }

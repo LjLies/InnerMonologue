@@ -75,7 +75,9 @@ object Bench {
     }
 
     /** A result holds for this model and this LiteRT-LM: either changing calls for a new test. */
-    val KEY: String get() = Model.WRITER.revision.take(12) + "/" + BuildConfig.LITERTLM_VERSION
+    fun key(context: Context): String = Model.writer(context).let { m ->
+        (if (m == Model.WRITER) "" else m.name + ":") + m.revision.take(12) + "/" + BuildConfig.LITERTLM_VERSION
+    }
 
     /** Whether to run the model on the GPU, as set or as the test found. */
     fun useGpu(context: Context): Boolean {
@@ -83,7 +85,7 @@ object Bench {
         return when (s.processor) {
             Settings.PROCESSOR_GPU -> true
             Settings.PROCESSOR_CPU -> false
-            else -> saved(context)?.takeIf { it.key == KEY }?.gpuBetter ?: false
+            else -> saved(context)?.takeIf { it.key == key(context) }?.gpuBetter ?: false
         }
     }
 
@@ -218,7 +220,7 @@ object Bench {
             if (gpu != null && problem == null && worstGap > FREEZE_MS) problem = Problem.FROZE
             if (bound) runCatching { context.unbindService(connection) }
             bound = false
-            val result = Result(KEY, cpu, gpu, problem, cpuError)
+            val result = Result(key(context), cpu, gpu, problem, cpuError)
             if (cpu != null || gpu != null) save(context, result)
             _state.value = State.Done(result)
         }

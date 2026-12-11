@@ -25,10 +25,12 @@ import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.ai.SearchModel
 import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.ai.NoteModel
+import io.github.ljlies.innermonologue.ai.Timings
 import io.github.ljlies.innermonologue.ai.NotePrompt
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Kind
+import io.github.ljlies.innermonologue.data.Language
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.remind.Reminders
 import io.github.ljlies.innermonologue.record.RecordingService
@@ -116,7 +118,9 @@ class ProcessingService : Service() {
         val store = store
         for (note in store.needingVectors(Search::key)) {
             if (again) return // new notes to process first
+            val startedAt = System.currentTimeMillis()
             val vector = SearchModel.embed(this, note.searchText) ?: return
+            Timings.record(Timings.Kind.INDEX, startedAt, chars = note.searchText.length)
             store.setVector(note.id, Search.key(note), vector)
         }
     }
@@ -131,9 +135,11 @@ class ProcessingService : Service() {
         }
         _work.value = Work(note.id, Work.Step.TRANSCRIBING)
         return try {
+            val startedAt = System.currentTimeMillis()
             val result = Engines.open(this, engine).transcribeFile(file, settings.noteLanguage.ifBlank { null }) { text ->
                 _work.value = Work(note.id, Work.Step.TRANSCRIBING, text)
             }
+            Timings.record(Timings.Kind.TRANSCRIBE, startedAt, chars = result.text.length)
             store.update(note.id) {
                 it.copy(
                     transcript = result.text.ifBlank { it.transcript },
@@ -160,7 +166,7 @@ class ProcessingService : Service() {
         val settings = Settings(this)
         val understand = settings.actions && !note.understood
         val write = settings.tidy && !note.tidied
-        if (note.transcript.isBlank() || !(understand || write) || !Model.WRITER.installed(this)) {
+        if (note.transcript.isBlank() || !(understand || write) || !Model.writer(this).installed(this)) {
             store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
             return true
         }
@@ -192,15 +198,16 @@ class ProcessingService : Service() {
             val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
             val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
             val parts = NotePrompt.chunks(note.transcript)
+            val language = Language.of(note.transcript, settings.noteLanguage)
             val first = NotePrompt.parse(
-                model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories)) { text ->
+                model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
                     _work.value = Work(note.id, Work.Step.TIDYING, text)
                 },
                 categories,
             )
             val body = StringBuilder(first.body)
             for (part in parts.drop(1)) {
-                val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part)) { text ->
+                val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
                     _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
                 }
                 body.append("\n\n").append(NotePrompt.cleanBody(text))

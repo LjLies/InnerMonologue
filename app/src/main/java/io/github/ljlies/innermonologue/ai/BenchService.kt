@@ -83,7 +83,7 @@ class BenchService : Service() {
     }
 
     private fun runOne(gpu: Boolean): Bench.Run {
-        val model = Model.WRITER
+        val model = Model.writer(this)
         val cache = model.cacheSetting(this, gpu)
         val t0 = SystemClock.elapsedRealtime()
         val engine = Engine(

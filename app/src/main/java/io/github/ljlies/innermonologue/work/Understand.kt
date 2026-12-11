@@ -5,11 +5,14 @@ package io.github.ljlies.innermonologue.work
 
 import android.content.Context
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.ActionPrompt
 import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
 import io.github.ljlies.innermonologue.ai.NoteModel
+import io.github.ljlies.innermonologue.ai.Timings
 import io.github.ljlies.innermonologue.data.Doable
 import io.github.ljlies.innermonologue.data.Kind
+import io.github.ljlies.innermonologue.data.Language
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Reminder
@@ -25,7 +28,7 @@ object Understand {
     /** Asks the model; returns whether the note was only a command (nothing to tidy). */
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, onText: (String) -> Unit): Boolean {
         val items = store.openItems().filter { it.noteId != note.id }.take(ActionPrompt.MAX_OPEN)
-        val output = model.generate(ActionPrompt.SYSTEM, ActionPrompt.user(items.map { it.text }, note.transcript), onText)
+        val output = model.generate(ActionPrompt.SYSTEM, ActionPrompt.user(items.map { it.text }, note.transcript, Language.of(note.transcript, Settings(context).noteLanguage)), Timings.Kind.ACTIONS, onText)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
         return apply(context, store, note, actions, items)
     }
@@ -46,12 +49,18 @@ object Understand {
         for (a in actions) when (a) {
             is Action.Todo -> store.addTodo(note.id, a.text.capitalized(), note.created)
             is Action.Remind -> {
-                // Not understood: the day after at 9, shown with the words it came from
+                // Not understood: the day after at 9, shown with the words it came from. Not sure
+                // (the model's "?" or words the app can't read): it waits for the person to check
                 val whenText = When.withSameTime(a.whenText, transcript)
-                val at = When.parse(whenText, said) ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
+                val parsed = When.parse(whenText, said)
+                val at = parsed ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
                 val millis = at.atZone(zone).toInstant().toEpochMilli()
-                store.addReminder(note.id, a.what.capitalized(), millis, whenText)
-                told += context.getString(R.string.understood_reminder_line, Reminders.format(context, millis), a.what.capitalized())
+                val check = !a.sure || parsed == null
+                store.addReminder(note.id, a.what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
+                told += context.getString(
+                    if (check) R.string.understood_reminder_check_line else R.string.understood_reminder_line,
+                    Reminders.format(context, millis), a.what.capitalized(),
+                )
                 reminded = true
             }
             is Action.Done -> {

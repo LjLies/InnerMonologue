@@ -36,6 +36,17 @@ enum class Model(
         "181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c", 950_000_000L,
     ),
 
+    /**
+     * Gemma 4 E4B (Apache-2.0), the larger choice for writing: in the time test it worked out 33
+     * of 40 reminder times alone, against 21 for E2B (docs/research.md §6), at about twice the
+     * time and memory. Offered for trying; E2B stays the default.
+     */
+    WRITER_LARGE(
+        "Gemma 4 E4B", "gemma-4-E4B-it.litertlm", "litert-community/gemma-4-E4B-it-litert-lm",
+        "f254b5ba6e36f7d89cc7892e268e9877bc20f0a0", 3_659_530_240L,
+        "0b2a8980ce155fd97673d8e820b4d29d9c7d99b8fa6806f425d969b145bd52e0", 2_500_000_000L,
+    ),
+
     /** EmbeddingGemma 2, text 270M (Apache-2.0): search by meaning. */
     SEARCH(
         "EmbeddingGemma 2", "embeddinggemma-2-text-270m.litertlm", "litert-community/embeddinggemma-2-text-270m-litert-lm",
@@ -148,5 +159,18 @@ enum class Model(
         fun freeBytes(dir: File): Long = runCatching { StatFs(dir.path).availableBytes }.getOrDefault(0L)
 
         fun refreshAll(context: Context) = entries.forEach { it.refresh(context) }
+
+        /** The models that can write notes; the person picks one ([Settings.writer]). */
+        val WRITERS = listOf(WRITER, WRITER_LARGE)
+
+        /**
+         * The writing model in use: the one picked, or, if it isn't downloaded, the other one if
+         * that is (so deleting one doesn't leave the app without), else the one picked.
+         */
+        fun writer(context: Context): Model {
+            val picked = WRITERS.firstOrNull { it.name == io.github.ljlies.innermonologue.Settings(context).writer } ?: WRITER
+            if (picked.installed(context)) return picked
+            return WRITERS.firstOrNull { it.installed(context) } ?: picked
+        }
     }
 }
