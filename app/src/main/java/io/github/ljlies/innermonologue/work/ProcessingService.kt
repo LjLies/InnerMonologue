@@ -69,6 +69,10 @@ class ProcessingService : Service() {
     @Volatile
     private var again = false
 
+    /** Set by [release]: unload now instead of waiting. */
+    @Volatile
+    private var stopNow = false
+
     /** Told when there's a new note while the model waits, loaded. */
     private val wake = Channel<Unit>(Channel.CONFLATED)
 
@@ -78,6 +82,7 @@ class ProcessingService : Service() {
         val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
         ServiceCompat.startForeground(this, App.NOTIFY_WORK, notification(), type)
         again = true
+        stopNow = false
         wake.trySend(Unit)
         running = this
         if (job?.isActive != true) job = scope.launch {
@@ -91,8 +96,14 @@ class ProcessingService : Service() {
                     // doesn't load it and read them again (docs/research.md §6)
                     _work.value = null
                     notify(R.string.notify_ready)
+                    // The wake-up that started this run is still queued: without this the wait
+                    // ended at once and the model was unloaded after every note
+                    wake.tryReceive()
+                    if (stopNow || again) {
+                        if (stopNow) break else continue
+                    }
                     val woken = withTimeoutOrNull(KEEP_LOADED_MS) { wake.receive() }
-                    if (woken == null || !again) break
+                    if (woken == null || stopNow || !again) break
                     notify(R.string.notify_working)
                 }
             } finally {
@@ -279,6 +290,7 @@ class ProcessingService : Service() {
 
         /** Unloads the model kept waiting for a note (so a question doesn't load a second copy). */
         suspend fun release() {
+            running?.stopNow = true
             running?.wake?.trySend(Unit)
             while (running?.model != null && _work.value == null) delay(100)
         }
