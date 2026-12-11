@@ -7,14 +7,16 @@ Italian).
 
 <p>
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="The notes, with search and categories" width="200">
-  &nbsp;<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Recording, with the words appearing as you speak" width="200">
-  &nbsp;<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="A tidied note" width="200">
+  &nbsp;<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="A tidied note" width="200">
+  &nbsp;<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" alt="To-dos and reminders from the notes" width="200">
+  &nbsp;<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="A question answered from the notes" width="200">
 </p>
 
 ## How it works
 
-1. **Speak at once.** Opening the app from the launcher starts recording (a setting turns that
-   off), and so do the "New note" launcher shortcut and the Quick Settings tile. Audio is queued
+1. **Speak at once.** The "New note" launcher shortcut and the Quick Settings tile start
+   recording straight away (opening the app can too, with a setting); opening the app normally
+   shows the notes. Audio is queued
    from the first moment, so nothing is lost while the speech engine gets ready.
 2. **Recorded and written down together.** The recording is saved (WAV, crash-proof) while a
    speech app on the phone transcribes it live, through Android's speech recognition API
@@ -23,10 +25,17 @@ Italian).
 3. **Tidied.** A language model on the phone (Gemma 4 E2B, through Google's LiteRT-LM) gives the
    note a title, a category (reusing yours) and tags, and turns the transcript into tidy text:
    fillers and false starts gone, self-corrections applied, bullets for lists. The transcript and
-   the recording stay with the note.
-4. **Found again.** By words (full-text, accents ignored) and by meaning (EmbeddingGemma 2 on
+   the recording stay with the note: tap a word to play from it, and see the words being said
+   as it plays.
+4. **To-dos and reminders.** The same model picks out things to do, reminders ("remind me
+   tomorrow at eleven…", rung with exact alarms; the app works out the date from the words) and
+   things said to be done ("I've bought the books, cross it off"). What it understood shows on
+   the note, with Undo.
+5. **Found again.** By words (full-text, accents ignored) and by meaning (EmbeddingGemma 2 on
    the phone: "pet injections" finds the note about the cat's vaccination, across Italian and
-   English too), typed or spoken; filters by category.
+   English too), typed or spoken; filters by category. A question ("when is the dentist?") is
+   answered from the notes found, citing them; the "Ask your notes" shortcut asks by voice.
+   Notes can be exported to a zip and imported back.
 
 ## What it needs
 

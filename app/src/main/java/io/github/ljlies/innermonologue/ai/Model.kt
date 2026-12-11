@@ -80,7 +80,7 @@ enum class Model(
         cacheFiles(context).forEach { it.delete() }
         okMarker(context, false).delete()
         okMarker(context, true).delete()
-        // Version 0.1.0-alpha2's single marker
+        // Earlier builds' single marker
         File(cacheDir(context), "$fileName.ok").delete()
     }
 

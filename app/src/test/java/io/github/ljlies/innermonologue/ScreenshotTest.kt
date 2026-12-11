@@ -157,9 +157,14 @@ class ScreenshotTest {
         val garden = store.add(notes[2])
         val trip = store.add(notes[1])
         val dentist = store.add(
-            Note(0, now - hour, transcript = "ricordami domani alle undici che devo andare dal dentista", title = "Dentista", stage = Stage.DONE, tidied = true, understood = true),
+            Note(
+                0, now - hour, durationMs = 6_000, transcript = "ricordami domani alle undici che devo andare dal dentista",
+                title = "Dentista domani", body = "Domani alle 11 devo andare dal dentista.", category = "Health",
+                stage = Stage.DONE, tidied = true, understood = true,
+            ),
         )
-        store.addReminder(dentist, "Andare dal dentista", now + 20 * hour, "tomorrow 11:00")
+        val tomorrow11 = java.time.LocalDate.now().plusDays(1).atTime(11, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        store.addReminder(dentist, "Andare dal dentista", tomorrow11, "tomorrow 11:00")
         store.addTodo(garden, "Comprare un fungicida a base di rame")
         store.addTodo(garden, "Comprare una prolunga da 15 metri")
         store.addTodo(trip, "Ask Marco for the hotel's name")

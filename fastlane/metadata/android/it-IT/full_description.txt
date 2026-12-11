@@ -1,12 +1,14 @@
-Apri l'app e parla: comincia subito a registrare, dal launcher, da una scorciatoia nella schermata Home o da un riquadro delle impostazioni rapide. Mentre parli, le parole appaiono sullo schermo; quando tocchi Fatto, la nota viene salvata insieme alla registrazione.
+Detta una nota da una scorciatoia nella schermata Home o da un riquadro delle impostazioni rapide, e comincia subito a registrare; oppure apri l'app per leggere e cercare le tue note, e tocca Parla. Mentre parli, le parole appaiono sullo schermo; quando tocchi Fatto, la nota viene salvata insieme alla registrazione.
 
-Poi un modello linguistico che funziona sul telefono dà alla nota un titolo e una categoria e trasforma quello che hai detto in un testo in ordine: spariscono intercalari e false partenze, le correzioni vengono applicate, gli elenchi diventano punti elenco. Quello che hai detto davvero resta con la nota, e così la registrazione, che puoi riascoltare.
+Poi un modello linguistico che funziona sul telefono dà alla nota un titolo e una categoria e trasforma quello che hai detto in un testo in ordine: spariscono intercalari e false partenze, le correzioni vengono applicate, gli elenchi diventano punti elenco. Quello che hai detto davvero resta con la nota, e così la registrazione: tocca una parola per ascoltare da lì, e mentre la riascolti vedi le parole che vengono dette.
 
-Le note si possono cercare per le parole che contengono o per l'argomento («medicina di mia madre» trova la nota sulla pastiglia della mamma), scrivendo o parlando, e filtrare per categoria.
+Lo stesso modello trova cosa chiede una nota: cose da fare, che finiscono in un elenco; promemoria («ricordami domani alle undici di chiamare il dentista»), che suonano a quell'ora; e cose che dici di aver fatto («ho comprato i libri, spuntalo»), che vengono spuntate dall'elenco. Quello che ha capito appare sulla nota, con il modo di cambiarlo o annullarlo.
+
+Le note si possono cercare per le parole che contengono o per l'argomento («medicina di mia madre» trova la nota sulla pastiglia della mamma), scrivendo o parlando, e filtrare per categoria. A una domanda («quando è il dentista?») risponde con le note trovate, mostrando da quali note viene la risposta. Le note si possono esportare in un file e importare di nuovo.
 
 <b>Cosa serve</b>
-• Un'app vocale sul telefono che trascriva le note, senza connessione: un'app che offre l'interfaccia Open Transcribe (come Scrib, o Anti-Vocale con quell'opzione attivata) oppure, da Android 13, un servizio di riconoscimento vocale che accetta registrazioni (come Marmalade STT). Una prova nelle impostazioni controlla che quella scelta funzioni. Senza, le note vengono registrate e trascritte più tardi, quando ce n'è una.
-• Per titoli, categorie e testo in ordine: il modello linguistico Gemma 4 E2B (2,6 GB), scaricato su richiesta da Hugging Face. Mentre lavora usa circa 1,6 GB di memoria, quindi è consigliato un telefono con almeno 6 GB.
+• Un'app vocale sul telefono che trascriva le note, senza connessione: un'app che offre l'interfaccia Open Transcribe (come Scrib, o Anti-Vocale con quell'opzione attivata) oppure, da Android 13, un servizio di riconoscimento vocale che accetta registrazioni (come Marmalade STT). L'app le elenca con un collegamento alle loro pagine su F-Droid, e una prova nelle impostazioni controlla che quella scelta funzioni. Senza, le note vengono registrate e trascritte più tardi, quando ce n'è una.
+• Per titoli, categorie, testo in ordine, cose da fare, promemoria e risposte: il modello linguistico Gemma 4 E2B (2,6 GB), scaricato su richiesta da Hugging Face. Mentre lavora usa circa 1,6 GB di memoria, quindi è consigliato un telefono con almeno 6 GB. Un test di velocità nelle impostazioni decide se farlo lavorare sul processore o sul processore grafico.
 • Per la ricerca per significato: il modello EmbeddingGemma 2 (165 MB), scaricato allo stesso modo.
 • Un telefono a 64 bit con Android 8 o successivo.
 
@@ -14,4 +16,4 @@ Le note si possono cercare per le parole che contengono o per l'argomento («med
 Registrazioni e note restano sul telefono. L'unico uso della rete è il download dei modelli, quando lo chiedi.
 
 <b>Limiti</b>
-Questa è una prima versione. Il testo in ordine lo scrive un modello piccolo e può contenere errori: quello che hai detto e la registrazione restano accanto. Le registrazioni sono salvate non compresse, circa 2 MB al minuto.
+Questa è una prima versione. Il testo in ordine, le cose da fare, i promemoria e le risposte vengono da un modello piccolo e possono essere sbagliati: quello che hai detto e la registrazione restano accanto, e ogni promemoria mostra le parole da cui è stata ricavata l'ora. Le registrazioni sono salvate non compresse, circa 2 MB al minuto.
