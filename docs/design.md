@@ -36,7 +36,7 @@ start (`App.recoverInterrupted`).
 | `transcribe` | `Transcriber` (live + file), `QueuedSession` (queue + writer thread, so the mic never waits), `RecognizerTranscriber` (SpeechRecognizer + `EXTRA_AUDIO_SOURCE`, pipe live / file afterwards, segmented session), `OpenTranscribeTranscriber` (AIDL, `openStream` or `transcribe`), `Engines` (discovery), `EngineTest` (TTS sentence → engine, watching for a microphone opened meanwhile) |
 | `ai` | `Bench` + `BenchService` (the CPU/GPU speed test in its own process), `Model` (the pinned `.litertlm` files: Gemma 4 E2B, EmbeddingGemma 2; SHA-256), `ModelDownloadService` (queued, resumable), `NoteModel` (LiteRT-LM engine; fresh conversation per request, greedy, loop guard, timeout), `NotePrompt` (fixed format + editable writing rules, answer parser, chunking, loop detection), `SearchModel` (LiteRT-LM `EmbeddingEngine`, shared, closed when idle) |
 | `work` | `ProcessingService`: transcription from files, then the model's part (`Understand`: to-dos, reminders, crossings; then tidying), newest note first; then the search vectors of new or edited notes; unloads the models when done |
-| `data` | `Note`, `NoteStore` (SQLite + FTS4 unicode61 index + `vectors`, `todos`, `reminders` tables; StateFlows), `Search` (hybrid ranking), `When` (the reminder's time from the words said), `Backup` (export/import zip) |
+| `data` | `Note` (with timed `Segment`s and `Word`s), `Timing` (pieces of the transcript in the recording), `NoteStore` (SQLite + FTS4 unicode61 index + `vectors`, `todos`, `reminders` tables; StateFlows), `Search` (hybrid ranking), `When` (the reminder's time from the words said), `Backup` (export/import zip) |
 | `remind` | `Reminders`: exact alarms kept in step with the `reminders` table, the ringing notification (Done, In 15 minutes), the "understood" notification with Undo |
 | `ui` | Compose, Material 3, the family's look (soft cards, rounded shapes, own palette: teal) |
 
@@ -57,6 +57,15 @@ start (`App.recoverInterrupted`).
   chosen either. GPU only if ≥ 1.3× faster in total time. The result is kept per model revision
   and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
   GPU. The processing waits while a test runs, so two copies of the model are never loaded.
+- **Following the recording without speech recognition of our own** (`Timing`): every note gets
+  timed pieces: the engine's own (Open Transcribe's sentence timings; Android 14's word timings,
+  asked for with `EXTRA_REQUEST_WORD_TIMING`, used when a service sends them); for a live Android
+  session, the time each piece arrived (a piece runs from the previous one's end to its arrival:
+  marked estimated); otherwise sentences timed by their share of the text. Pieces that don't match
+  the transcript (edited, or from another run) fall back to the estimate. A tap on a word plays
+  from it (0.4 s earlier when estimated); while playing, the sentence is shaded and the word,
+  found by its position in the sentence, marked. A note not yet tidied shows its transcript that
+  way in place of the text.
 - **One cache marker per backend**: the GPU's compiled programs are a cache of their own.
   Downloaded, not bundled: 2.6 GB, and F-Droid has no partial updates.
 - **The model answers in a fixed labelled format** (TITLE / CATEGORY / TAGS / NOTE), parsed

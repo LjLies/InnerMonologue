@@ -13,6 +13,8 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.record.RecordingState
@@ -207,6 +209,21 @@ class ScreenshotTest {
             ),
         )
         shoot("6_processor") { io.github.ljlies.innermonologue.ui.ProcessorDialog(Settings.PROCESSOR_AUTO, {}, {}) }
+    }
+
+    @Test fun followingTheRecording() {
+        val text = notes[1].transcript
+        val pieces = io.github.ljlies.innermonologue.data.Timing.estimate(text, 52_000)
+        shoot("5_note_following") {
+            androidx.compose.material3.Surface {
+                androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(20.dp)) {
+                    io.github.ljlies.innermonologue.ui.TimedText(
+                        text, pieces, 21_000, androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                        androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+                    ) {}
+                }
+            }
+        }
     }
 
     @Test fun settings() = shoot("6_settings") { SettingsScreen(onBack = {}, onAbout = {}) }

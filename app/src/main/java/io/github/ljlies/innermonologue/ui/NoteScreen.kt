@@ -62,7 +62,15 @@ import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.data.Reminder
+import io.github.ljlies.innermonologue.data.Timing
 import io.github.ljlies.innermonologue.data.Todo
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Stage
@@ -153,9 +161,21 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                 choices = note.choices.mapNotNull { items[it] }.filter { (it as? Todo)?.done == null && (it as? Reminder)?.open != false },
                 actions = remember { StoreTodoActions(context) {} },
             )
-            if (audio != null) Player(audio, note.durationMs)
-            if (note.displayBody.isNotBlank()) NoteText(note.displayBody, Modifier.padding(vertical = 4.dp))
-            if (note.tidied && note.transcript.isNotBlank()) Transcript(note.transcript)
+            val playback = audio?.let { rememberPlayback(it) }
+            val pieces = remember(note.transcript, note.segments, note.durationMs, playback?.durationMs) {
+                Timing.layout(note.transcript, note.segments, playback?.durationMs ?: note.durationMs)
+            }
+            var transcriptOpen by rememberSaveable { mutableStateOf(false) }
+            // Playing shows what's being said
+            LaunchedEffect(playback?.playing) { if (playback?.playing == true) transcriptOpen = true }
+            if (playback != null) Player(playback)
+            if (!note.tidied && playback != null && note.transcript.isNotBlank()) {
+                // The note is still what was said: it follows the recording itself
+                TimedText(note.transcript, pieces, playback, MaterialTheme.typography.bodyLarge, MaterialTheme.colorScheme.onSurface)
+            } else if (note.displayBody.isNotBlank()) {
+                NoteText(note.displayBody, Modifier.padding(vertical = 4.dp))
+            }
+            if (note.tidied && note.transcript.isNotBlank()) Transcript(note.transcript, pieces, playback, transcriptOpen) { transcriptOpen = it }
             Spacer(Modifier.padding(bottom = 24.dp))
         }
     }
@@ -211,80 +231,152 @@ private fun NoteStatus(note: Note, work: Work?, onSettings: () -> Unit) {
     }
 }
 
+/** "What you said": the transcript, folded away; with a recording, tap a word to play from it. */
 @Composable
-private fun Transcript(text: String) {
-    var open by rememberSaveable { mutableStateOf(false) }
+private fun Transcript(text: String, pieces: List<Timing.Piece>, playback: Playback?, open: Boolean, onOpen: (Boolean) -> Unit) {
     Column {
         HorizontalDivider()
         Row(
-            Modifier.fillMaxWidth().clickable { open = !open }.padding(vertical = 12.dp),
+            Modifier.fillMaxWidth().clickable { onOpen(!open) }.padding(vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.what_you_said), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
             Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
         }
-        if (open) SelectionContainer {
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (open) {
+            if (playback == null) SelectionContainer {
+                Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                TimedText(text, pieces, playback, MaterialTheme.typography.bodyMedium, MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.tap_to_play), style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp),
+                )
+            }
         }
     }
 }
 
-/** Plays the recording, with a seek bar. */
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Text that follows the recording: tapping a word plays from there; while playing (or paused
+ * part-way), the sentence being said is shaded and its word marked.
+ */
 @Composable
-private fun Player(file: File, durationMs: Long) {
-    val player = remember(file) { MediaPlayer() }
-    var prepared by remember(file) { mutableStateOf(false) }
-    var playing by remember(file) { mutableStateOf(false) }
-    var position by remember(file) { mutableIntStateOf(0) }
-    var dragging by remember(file) { mutableFloatStateOf(-1f) }
-    DisposableEffect(file) {
+fun TimedText(text: String, pieces: List<Timing.Piece>, playback: Playback, style: TextStyle, color: Color) =
+    TimedText(text, pieces, playback.position.toLong().takeIf { playback.playing || it > 0 }, style, color) { playback.playFrom(it) }
+
+@Composable
+fun TimedText(text: String, pieces: List<Timing.Piece>, positionMs: Long?, style: TextStyle, color: Color, onSeek: (Long) -> Unit) {
+    val now = positionMs?.let { remember(it, pieces) { Timing.at(text, pieces, it) } }
+    val sentence = MaterialTheme.colorScheme.primaryContainer
+    val word = MaterialTheme.colorScheme.primary
+    val onWord = MaterialTheme.colorScheme.onPrimary
+    val annotated = remember(text, now, sentence, word) {
+        buildAnnotatedString {
+            append(text)
+            now?.let { (s, w) ->
+                if (!s.isEmpty()) addStyle(SpanStyle(background = sentence), s.first, s.last + 1)
+                if (!w.isEmpty()) addStyle(SpanStyle(background = word, color = onWord), w.first, w.last + 1)
+            }
+        }
+    }
+    var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    Text(
+        annotated, style = style, color = color, onTextLayout = { layout = it },
+        modifier = Modifier.fillMaxWidth().pointerInput(text, pieces) {
+            detectTapGestures { at ->
+                val offset = layout?.getOffsetForPosition(at) ?: return@detectTapGestures
+                Timing.timeAt(pieces, offset)?.let(onSeek)
+            }
+        },
+    )
+}
+
+/** A recording being played, shared by the player and the text that follows it. */
+class Playback(file: File) {
+    val player = MediaPlayer()
+    var prepared by mutableStateOf(false)
+        private set
+    var playing by mutableStateOf(false)
+        private set
+    var position by mutableIntStateOf(0)
+    var durationMs by mutableStateOf<Long?>(null)
+        private set
+
+    init {
         runCatching {
             player.setDataSource(file.path)
             player.setOnCompletionListener { playing = false; position = 0 }
             player.prepare()
             prepared = true
-        }
-        onDispose { player.release() }
-    }
-    LaunchedEffect(playing) {
-        while (playing) {
-            position = runCatching { player.currentPosition }.getOrDefault(position)
-            delay(200)
+            durationMs = player.duration.toLong()
         }
     }
-    val total = if (prepared) player.duration.toLong().coerceAtLeast(1) else durationMs.coerceAtLeast(1)
-    val slider = remember(file) { SliderState(0f) }
+
+    fun toggle() {
+        if (!prepared) return
+        if (playing) player.pause() else player.start()
+        playing = !playing
+    }
+
+    fun seek(ms: Int) {
+        if (prepared) player.seekTo(ms)
+        position = ms
+    }
+
+    fun playFrom(ms: Long) {
+        if (!prepared) return
+        seek(ms.toInt().coerceIn(0, player.duration.coerceAtLeast(0)))
+        if (!playing) toggle()
+    }
+
+    fun release() = player.release()
+}
+
+@Composable
+fun rememberPlayback(file: File): Playback {
+    val playback = remember(file) { Playback(file) }
+    DisposableEffect(playback) { onDispose { playback.release() } }
+    LaunchedEffect(playback, playback.playing) {
+        while (playback.playing) {
+            playback.position = runCatching { playback.player.currentPosition }.getOrDefault(playback.position)
+            delay(POSITION_MS)
+        }
+    }
+    return playback
+}
+
+private const val POSITION_MS = 100L
+
+/** Plays the recording, with a seek bar. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun Player(playback: Playback) {
+    var dragging by remember(playback) { mutableFloatStateOf(-1f) }
+    val total = (playback.durationMs ?: 1L).coerceAtLeast(1)
+    val slider = remember(playback) { SliderState(0f) }
     SoftCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            FilledTonalIconButton(
-                enabled = prepared,
-                onClick = {
-                    if (playing) player.pause() else player.start()
-                    playing = !playing
-                },
-            ) {
+            FilledTonalIconButton(enabled = playback.prepared, onClick = { playback.toggle() }) {
                 Icon(
-                    if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                    contentDescription = stringResource(if (playing) R.string.pause else R.string.play),
+                    if (playback.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(if (playback.playing) R.string.pause else R.string.play),
                 )
             }
             Spacer(Modifier.width(8.dp))
-            LaunchedEffect(position, dragging, total) { if (dragging < 0) slider.value = position / total.toFloat() }
+            LaunchedEffect(playback.position, dragging, total) { if (dragging < 0) slider.value = playback.position / total.toFloat() }
             Slider(
                 state = slider,
                 onValueChange = { dragging = it; slider.value = it },
                 onValueChangeFinished = {
-                    val to = (dragging * total).toInt()
-                    if (prepared) player.seekTo(to)
-                    position = to
+                    playback.seek((dragging * total).toInt())
                     dragging = -1f
                 },
-                enabled = prepared,
+                enabled = playback.prepared,
                 modifier = Modifier.weight(1f),
             )
             Spacer(Modifier.width(8.dp))
-            Text(formatDuration(position.toLong()), style = MaterialTheme.typography.labelMedium)
+            Text(formatDuration(playback.position.toLong()), style = MaterialTheme.typography.labelMedium)
         }
     }
 }

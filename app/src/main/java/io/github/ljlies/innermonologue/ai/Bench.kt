@@ -3,6 +3,7 @@
 
 package io.github.ljlies.innermonologue.ai
 
+import android.annotation.SuppressLint
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -118,6 +119,7 @@ object Bench {
         return f.exists() && System.currentTimeMillis() - f.lastModified() < 30_000
     }
 
+    @SuppressLint("StaticFieldLeak") // it holds the application context only
     private var shared: Runner? = null
 
     /** The one test runner, so the test goes on if its screen is left and opened again. */

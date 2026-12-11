@@ -4,7 +4,7 @@ What's next, in the order proposed (2026-12-10). Each part says what's known, th
 risks, and roughly what it costs to build. Findings go to research.md as they're made; decisions
 to design.md.
 
-Progress (2026-12-11): **B and C are built**, and from A the word search for whole sentences. At LjL's
+Progress (2026-12-11): **B, C and D are built**, and from A the word search for whole sentences. At LjL's
 request, A's model answers and keyword retrieval come last, after C and D, since search by meaning
 already copes with sentences. Also done meanwhile, asked by LjL: the app opens to the notes
 (recording on open is off by default), speech apps suggested with F-Droid links, export/import.
@@ -87,6 +87,11 @@ Design:
 Build: medium.
 
 ## D. Following the recording: tap a word, see what's being said
+
+*Built 2026-12-11, the approximate version as designed (design.md, Decisions). To see on the
+phone: how far estimated timings drift on long notes, and whether Google's recognizer sends word
+timings. Still for later: forced alignment or our own recognition for exact words, and proposing
+a word-timing callback for Open Transcribe.*
 
 What engines give (research.md §1):
 - **Open Transcribe** (Scrib): a timing per sentence (`onTranscriptionSegment`). Scrib has word

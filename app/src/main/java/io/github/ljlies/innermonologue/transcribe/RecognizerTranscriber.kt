@@ -6,6 +6,11 @@ package io.github.ljlies.innermonologue.transcribe
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import io.github.ljlies.innermonologue.data.Word
+import io.github.ljlies.innermonologue.data.Segment
+import android.speech.RecognitionPart
+import android.os.SystemClock
 import android.media.AudioFormat
 import android.os.Bundle
 import android.os.Handler
@@ -51,6 +56,8 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
             // Keep listening to the end of the audio, sending each utterance as it's done
             putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE)
             if (!language.isNullOrBlank()) putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
+            // When each word starts, for services that can tell (optional; Marmalade can't)
+            if (Build.VERSION.SDK_INT >= 34) putExtra(RecognizerIntent.EXTRA_REQUEST_WORD_TIMING, true)
         }
 
     private fun recognizer(): SpeechRecognizer =
@@ -63,6 +70,9 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
     private inner class Live(private val language: String?, private val rate: Int, listener: LiveListener) :
         QueuedSession("RecognizerSession", listener) {
         private val pipe = ParcelFileDescriptor.createPipe()
+
+        /** The audio is written as it's recorded: the time since this started is where it is. */
+        private val startedAt = SystemClock.elapsedRealtime()
         private val out: OutputStream = ParcelFileDescriptor.AutoCloseOutputStream(pipe[1])
         private var run: Run? = null
 
@@ -72,6 +82,7 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
                 run = Run(
                     intent(pipe[0], language, rate, 1, AudioFormat.ENCODING_PCM_16BIT),
                     onText = ::emitText,
+                    clock = { SystemClock.elapsedRealtime() - startedAt },
                     onEnd = { result, sessionEnded ->
                         // The service ending before we closed the stream means it stopped early
                         emitEnd(result, sessionEnded && allSent)
@@ -138,9 +149,12 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
         private val onText: (String) -> Unit,
         private val onEnd: (TranscriptResult, Boolean) -> Unit,
         private val onError: (String) -> Unit,
+        /** Where the audio is now, for a live session: when a piece arrives, it was just said. */
+        private val clock: (() -> Long)? = null,
     ) : RecognitionListener {
         private val recognizer = recognizer()
         private val segments = mutableListOf<String>()
+        private val timed = mutableListOf<Segment>()
         private var partial = ""
         private var done = false
 
@@ -164,7 +178,31 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
             partial = ""
             val text = text()
             destroy()
-            onEnd(TranscriptResult(text), sessionEnded)
+            onEnd(TranscriptResult(text, timed.toList()), sessionEnded)
+        }
+
+        /**
+         * Times a piece just heard: by its words' timings if the service gives them, else (live)
+         * as running from the end of the previous piece to now.
+         */
+        private fun time(text: String, results: Bundle?) {
+            val words = if (Build.VERSION.SDK_INT >= 34) parts(results) else emptyList()
+            val previousEnd = timed.lastOrNull()?.endMs ?: 0L
+            when {
+                words.isNotEmpty() -> timed += Segment(words.first().startMs, words.last().startMs + LAST_WORD_MS, text, words = words)
+                clock != null -> timed += Segment(previousEnd, maxOf(clock.invoke(), previousEnd), text, estimated = true)
+            }
+        }
+
+        @androidx.annotation.RequiresApi(34)
+        private fun parts(results: Bundle?): List<Word> =
+            results?.getParcelableArrayList(SpeechRecognizer.RECOGNITION_PARTS, RecognitionPart::class.java)
+                ?.mapNotNull { p -> (p.formattedText ?: p.rawText).takeIf { it.isNotBlank() }?.let { Word(p.timestampMillis, it) } }
+                ?: emptyList()
+
+        private fun addSegment(text: String, results: Bundle?) {
+            segments += text
+            time(text, results)
         }
 
         override fun onPartialResults(partialResults: Bundle?) {
@@ -174,7 +212,7 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
 
         override fun onSegmentResults(segmentResults: Bundle) {
             if (done) return
-            first(segmentResults)?.takeIf { it.isNotBlank() }?.let { segments += it }
+            first(segmentResults)?.takeIf { it.isNotBlank() }?.let { addSegment(it, segmentResults) }
             partial = ""
             onText(text())
         }
@@ -183,7 +221,7 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
 
         override fun onResults(results: Bundle?) {
             if (done) return
-            first(results)?.takeIf { it.isNotBlank() }?.let { segments += it }
+            first(results)?.takeIf { it.isNotBlank() }?.let { addSegment(it, results) }
             end(sessionEnded = false)
         }
 
@@ -193,7 +231,7 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
             // last words: what was heard stands
             val quietEnd = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
             if (quietEnd && (segments.isNotEmpty() || partial.isNotBlank())) {
-                if (partial.isNotBlank()) segments += partial
+                if (partial.isNotBlank()) addSegment(partial, null)
                 end(sessionEnded = false)
             } else if (quietEnd) {
                 destroy()
@@ -213,6 +251,9 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
     }
 
     companion object {
+        /** How long the last word of a piece is taken to last, when only word starts are known. */
+        private const val LAST_WORD_MS = 600L
+
         fun errorText(error: Int): String = when (error) {
             SpeechRecognizer.ERROR_AUDIO -> "The speech service couldn't read the audio"
             SpeechRecognizer.ERROR_CLIENT -> "Speech service client error"

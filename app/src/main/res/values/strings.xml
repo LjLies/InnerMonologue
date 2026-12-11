@@ -252,4 +252,5 @@
     </plurals>
     <string name="backup_not_ours">This isn\'t a file exported by InnerMonologue.</string>
     <string name="backup_failed">That didn\'t work: %1$s</string>
+    <string name="tap_to_play">Tap a word to play from there.</string>
 </resources>

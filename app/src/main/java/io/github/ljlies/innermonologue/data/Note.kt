@@ -6,8 +6,22 @@ package io.github.ljlies.innermonologue.data
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** A timed piece of the transcript, when the speech engine gives timings (Open Transcribe). */
-data class Segment(val startMs: Long, val endMs: Long, val text: String)
+/**
+ * A timed piece of the transcript (a sentence or an utterance), in milliseconds from the start
+ * of the recording: exact when the speech engine gives timings (Open Transcribe), [estimated]
+ * when the app worked them out from when the text arrived. [words], when the engine gives them
+ * (Android 14's word timings), are when each word starts.
+ */
+data class Segment(
+    val startMs: Long,
+    val endMs: Long,
+    val text: String,
+    val estimated: Boolean = false,
+    val words: List<Word> = emptyList(),
+)
+
+/** A word and when it starts. */
+data class Word(val startMs: Long, val text: String)
 
 /** Where a note is on its way from recording to a tidy written note. */
 enum class Stage {
@@ -68,12 +82,25 @@ data class Note(
 
     companion object {
         fun segmentsToJson(list: List<Segment>): String = JSONArray().apply {
-            for (s in list) put(JSONObject().put("s", s.startMs).put("e", s.endMs).put("t", s.text))
+            for (s in list) put(
+                JSONObject().put("s", s.startMs).put("e", s.endMs).put("t", s.text).apply {
+                    if (s.estimated) put("x", true)
+                    if (s.words.isNotEmpty()) put("w", JSONArray().apply { s.words.forEach { w -> put(JSONArray().put(w.startMs).put(w.text)) } })
+                },
+            )
         }.toString()
 
         fun segmentsFromJson(json: String?): List<Segment> = runCatching {
             val a = JSONArray(json ?: return emptyList())
-            List(a.length()) { a.getJSONObject(it).let { o -> Segment(o.getLong("s"), o.getLong("e"), o.getString("t")) } }
+            List(a.length()) {
+                a.getJSONObject(it).let { o ->
+                    val w = o.optJSONArray("w")
+                    Segment(
+                        o.getLong("s"), o.getLong("e"), o.getString("t"), o.optBoolean("x"),
+                        if (w == null) emptyList() else List(w.length()) { i -> w.getJSONArray(i).let { p -> Word(p.getLong(0), p.getString(1)) } },
+                    )
+                }
+            }
         }.getOrDefault(emptyList())
 
         fun tagsToJson(list: List<String>): String = JSONArray(list).toString()
