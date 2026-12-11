@@ -1,0 +1,12 @@
+actions.txt | Ricordami di controllare il modello fra tre q -> REMIND: in 30 minutes | controllare il modello
+actions.txt | Ricordami di ricontrollare un'altra volta tra -> REMIND: in 30 minutes | ricontrollare un'altra volta
+actions.txt | Ricordami di provare per l'ennesima volta fra -> REMIND: in 30 minutes | provare per l'ennesima volta
+actions.txt | Remind me to check the model in three quarter -> REMIND: in 30 minutes | check the model
+actions.txt | Remind me to try again for the umpteenth time -> REMIND: in 30 minutes | try again for the umpteenth time
+actions.txt | Ricordami di controllare il modello fra 45 mi -> REMIND: in 45 minutes | controllare il modello
+actions-said.txt | Ricordami di controllare il modello fra tre q -> REMIND: tra un quarto d'ora | controllare il modello
+actions-said.txt | Ricordami di ricontrollare un'altra volta tra -> REMIND: tra un quarto d'ora | ricontrollare un'altra volta
+actions-said.txt | Ricordami di provare per l'ennesima volta fra -> REMIND: tra un quarto d'ora | provare
+actions-said.txt | Remind me to check the model in three quarter -> REMIND: in three quarters of an hour | check the model
+actions-said.txt | Remind me to try again for the umpteenth time -> REMIND: in three quarters of an hour | try again
+actions-said.txt | Ricordami di controllare il modello fra 45 mi -> REMIND: fra 45 minuti | controllare il modello
