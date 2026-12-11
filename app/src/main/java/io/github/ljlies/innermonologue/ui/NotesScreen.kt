@@ -91,7 +91,7 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     val store = context.store
     val notes by store.notes.collectAsState()
     val work by ProcessingService.work.collectAsState()
-    val writer by Model.WRITER.state.collectAsState()
+    val writer by Model.writer(context).state.collectAsState()
     val searcher by Model.SEARCH.state.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }

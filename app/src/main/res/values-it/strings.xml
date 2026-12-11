@@ -289,4 +289,6 @@
     <string name="reminder_check">Controlla l’ora: %1$s</string>
     <string name="reminder_confirm">È giusta</string>
     <string name="understood_reminder_check_line">%1$s (controlla l’ora): %2$s</string>
+    <string name="model_large_note">Più grande e lento di E2B, e richiede più memoria; nelle prove capiva molto meglio gli orari dei promemoria. Scaricalo per provarlo.</string>
+    <string name="settings_writer">Modello di scrittura</string>
 </resources>

@@ -20,6 +20,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -42,7 +43,7 @@ fun processorSummary(choice: String, result: Bench.Result?): String = when (choi
     Settings.PROCESSOR_CPU -> stringResource(R.string.processor_cpu)
     Settings.PROCESSOR_GPU -> stringResource(R.string.processor_gpu)
     else -> when {
-        result == null || result.key != Bench.KEY -> stringResource(R.string.processor_auto_untested)
+        result == null || result.key != Bench.key(LocalContext.current) -> stringResource(R.string.processor_auto_untested)
         result.gpuBetter -> stringResource(R.string.processor_auto_gpu, ratio(result, LocalConfiguration.current.locales[0]))
         else -> stringResource(R.string.processor_auto_cpu, problemText(result))
     }
@@ -83,7 +84,7 @@ fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () ->
     val runner = Bench.runner(context)
     val state by runner.state.collectAsState()
     val running = state is Bench.State.Running
-    val result = (state as? Bench.State.Done)?.result ?: Bench.saved(context)?.takeIf { it.key == Bench.KEY }
+    val result = (state as? Bench.State.Done)?.result ?: Bench.saved(context)?.takeIf { it.key == Bench.key(context) }
 
     // While the GPU works, time this screen's frames: long gaps mean the GPU starves the display
     LaunchedEffect(state) {

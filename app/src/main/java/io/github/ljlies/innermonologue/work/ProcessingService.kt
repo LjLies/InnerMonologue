@@ -166,7 +166,7 @@ class ProcessingService : Service() {
         val settings = Settings(this)
         val understand = settings.actions && !note.understood
         val write = settings.tidy && !note.tidied
-        if (note.transcript.isBlank() || !(understand || write) || !Model.WRITER.installed(this)) {
+        if (note.transcript.isBlank() || !(understand || write) || !Model.writer(this).installed(this)) {
             store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
             return true
         }

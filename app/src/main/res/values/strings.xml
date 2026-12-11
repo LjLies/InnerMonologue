@@ -286,4 +286,6 @@
     <string name="reminder_check">Check the time: %1$s</string>
     <string name="reminder_confirm">It’s right</string>
     <string name="understood_reminder_check_line">%1$s (check the time): %2$s</string>
+    <string name="model_large_note">Larger and slower than E2B, and needs more memory; in tests it was much better at working out reminder times. Download it to try it.</string>
+    <string name="settings_writer">Writing model</string>
 </resources>

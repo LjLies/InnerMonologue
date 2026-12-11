@@ -118,7 +118,7 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                         text = { Text(stringResource(R.string.redo_tidy)) }, enabled = idle,
                         onClick = { menu = false; ProcessingService.redo(context, note.id, transcribe = false) },
                     )
-                    if (note.transcript.isNotBlank() && Settings(context).actions && Model.WRITER.installed(context)) DropdownMenuItem(
+                    if (note.transcript.isNotBlank() && Settings(context).actions && Model.writer(context).installed(context)) DropdownMenuItem(
                         text = { Text(stringResource(R.string.redo_understand)) }, enabled = idle,
                         onClick = { menu = false; ProcessingService.understandAgain(context, note.id) },
                     )

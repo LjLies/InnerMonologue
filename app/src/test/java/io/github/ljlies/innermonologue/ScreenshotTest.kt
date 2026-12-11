@@ -208,7 +208,7 @@ class ScreenshotTest {
         io.github.ljlies.innermonologue.ai.Bench.save(
             context,
             io.github.ljlies.innermonologue.ai.Bench.Result(
-                io.github.ljlies.innermonologue.ai.Bench.KEY,
+                io.github.ljlies.innermonologue.ai.Bench.key(context),
                 io.github.ljlies.innermonologue.ai.Bench.Run(500, 3100, 9200, 64),
                 io.github.ljlies.innermonologue.ai.Bench.Run(2400, 700, 3900, 64), null,
             ),

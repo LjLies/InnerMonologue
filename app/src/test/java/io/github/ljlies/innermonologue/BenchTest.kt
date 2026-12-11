@@ -39,7 +39,7 @@ class BenchTest {
     @Test
     fun resultKeptAndFollowsTheSetting() {
         val context = RuntimeEnvironment.getApplication()
-        val r = Bench.Result(Bench.KEY, cpu, Run(2000, 800, 4000, 64), null)
+        val r = Bench.Result(Bench.key(androidx.test.core.app.ApplicationProvider.getApplicationContext()), cpu, Run(2000, 800, 4000, 64), null)
         Bench.save(context, r)
         assertEquals(r, Bench.saved(context))
         assertTrue(Bench.useGpu(context))
