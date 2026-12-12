@@ -210,8 +210,12 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
         /** About [MAX_OUTPUT_TOKENS] tokens: sessions have no output limit of their own. */
         private const val MAX_OUTPUT_CHARS = MAX_OUTPUT_TOKENS * 4
 
-        /** Sets of instructions kept read: a note's to-do and tidy prompts, or a question's two. */
-        private const val PRIMED = 3
+        /**
+         * Sets of instructions kept read: a note's to-do and tidy prompts and a question's, since
+         * notes and questions share the model ([LoadedModel]), plus one (a long note's second part,
+         * or the keywords for a question).
+         */
+        private const val PRIMED = 4
         private const val TIMEOUT_MS = 6 * 60_000L
 
         /**

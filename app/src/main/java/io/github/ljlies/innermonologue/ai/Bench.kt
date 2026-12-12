@@ -179,8 +179,13 @@ object Bench {
             if (_state.value is State.Running) return
             cpu = null; cpuError = null; gpu = null; problem = null; finished = false; worstGap = 0
             _state.value = State.Running(gpu = false)
-            bound = context.bindService(Intent(context, BenchService::class.java), connection, Context.BIND_AUTO_CREATE)
-            main.postDelayed(timeout, TIMEOUT_MS)
+            // The app's own copy of the model goes first: not two copies at once
+            LoadedModel.releaseThen {
+                main.post {
+                    bound = context.bindService(Intent(context, BenchService::class.java), connection, Context.BIND_AUTO_CREATE)
+                    main.postDelayed(timeout, TIMEOUT_MS)
+                }
+            }
         }
 
         /** The time between two frames of the screen showing the test. */
