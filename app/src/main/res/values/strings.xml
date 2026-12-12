@@ -231,7 +231,7 @@
     <string name="cross_off">Cross off</string>
     <string name="none_of_these">None of these</string>
     <string name="settings_actions">To-dos and reminders</string>
-    <string name="settings_actions_desc">The writing assistant picks out things to do, reminders, and what you say you\'ve done</string>
+    <string name="settings_actions_desc">The writing assistant picks out things to do and reminders</string>
     <!-- Backup -->
     <string name="settings_backup">Your notes</string>
     <string name="settings_export">Export notes</string>

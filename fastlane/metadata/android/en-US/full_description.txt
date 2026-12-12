@@ -2,7 +2,7 @@ Speak a note from a home screen shortcut or a Quick Settings tile, and it starts
 
 Then a language model running on the phone gives the note a title and a category, and turns what you said into tidy text: filler words and false starts go, self-corrections are applied, lists become bullet points. What you actually said stays with the note, and so does the recording: tap a word in it to play from there, and see the words being said as it plays.
 
-The same model picks out what a note asks for: things to do, which go on a to-do list; reminders ("remind me tomorrow at eleven to call the dentist"), which ring at that time; and things you say you've done ("I've bought the books, cross it off"), which are crossed off the list. What it understood shows on the note, with a way to change or undo it.
+The same model picks out what a note asks for: things to do, which go on a to-do list; and reminders ("remind me tomorrow at eleven to call the dentist"), which ring at that time. What it understood shows on the note, with a way to change or undo it.
 
 Notes can be searched by their words or by what they're about ("pet injections" finds the note about the cat's vaccination), typing or speaking, and filtered by category. A question ("when is the dentist?") is answered from the notes found, showing which notes the answer came from. Notes can be exported to a file and imported back.
 

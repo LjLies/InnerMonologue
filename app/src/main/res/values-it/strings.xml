@@ -231,7 +231,7 @@
     <string name="cross_off">Spunta</string>
     <string name="none_of_these">Nessuna di queste</string>
     <string name="settings_actions">Cose da fare e promemoria</string>
-    <string name="settings_actions_desc">L\'assistente di scrittura trova le cose da fare, i promemoria e quello che dici di aver fatto</string>
+    <string name="settings_actions_desc">L\'assistente di scrittura trova le cose da fare e i promemoria</string>
     <!-- Backup -->
     <string name="settings_backup">Le tue note</string>
     <string name="settings_export">Esporta le note</string>
