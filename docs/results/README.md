@@ -44,3 +44,11 @@ English categories, told "same language" / told the language / with the prompt i
 ## ask/ — asking notes questions (research.md §7)
 
 The answer prompt's drafts and the script.
+
+## phone/ — shared Timings from the phones
+
+- `timings-pixel7a-alpha3.txt`, `timings-oneplus8t.txt`, `timings-pixel7a-e4b.txt`: 2026-12-11.
+- `timings-2026-12-12.txt`: LjL's log of 11–12 December (alpha5, method E), research.md §6
+  "Phone log, 12 December".
+- `replay-2026-12-12.txt`: that log's to-do requests replayed on the desktop, as sent, with an
+  extra NONE example, and with the note before the open list.

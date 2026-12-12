@@ -500,6 +500,90 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   other cases (the book list became copies of the open to-dos; "milk and eggs" became unsure) and
   didn't fix "Comprare le Batterie"; left out.
 
+### Phone log, 12 December (LjL, alpha5, method E, Gemma 4 E2B)
+
+*2026-12-12: LjL's shared Timings from 00:29 to 16:17, 22 to-do requests, 25 tidyings, 2
+questions; the notes were mostly LjL's own ideas for the app. Kept as
+`docs/results/phone/timings-2026-12-12.txt`. Replayed on the desktop (x86 CPU, same
+instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
+
+- **Kept loaded: works** (alpha4's fix). Notes less than 10 minutes apart reuse the read
+  instructions. Asking a question unloads the note model (the asking has its own copy), so the
+  next note loads and reads both instructions again.
+- **What a note costs.** Warm: to-dos 3–7 s, tidying 3–7 s, search vector ~1 s, about 9 s in
+  all. After a pause, add:
+  - loading: 0.5–1.4 s, or 6.6–7.5 s in the morning, when the file had left the phone's memory;
+  - reading the to-do instructions (E's, with the field list): 7–9 s;
+  - reading the tidy instructions: 3.2–4.2 s.
+
+  That makes 25–35 s. The to-do request's first words come 1.7 s after the request when warm,
+  but 4–5.4 s right after a load.
+- **Copying the open to-do list.** 6 of 22 answers were the open to-dos all over again (11–12
+  TODO/REMIND lines, 17–25 s). Every time the note asked for nothing (musings, a list of
+  colours) and the list had 14–16 long items; it never happened with 11 or fewer.
+  - `check()` dropped exact copies, and the reminders, since those notes didn't ask for one.
+  - A copy with one word changed became a new to-do.
+  - A REMIND copied with its time (`{"minutes_later": 30}`) would have rung again in a note with
+    "remind" in it.
+  - On the desktop the same requests copied in 5 of the 6, so it can be tested off the phone.
+  - Two prompt changes, tried on the desktop on all 22 requests, didn't help:
+    - an extra example (three open to-dos, a musing, answered NONE): still 5 of 6 copied;
+    - the voice note before the open list: still 5 of 6 copied, and one more note got a copied
+      reminder.
+
+    What would help is fewer or no open to-dos in the request (plan.md G1).
+- **Times, method E:**
+  - right: "today at noon", "at 6 pm today", "today at 1 pm … again at 6 pm" (two reminders),
+    "tra tre quarti d'ora" (45), "in 30 minutes";
+  - "Tomorrow at 6 PM/p.m." became `hours_later: 6` twice and `hours_later: 1` once, ringing
+    at 06:33, 06:52 and 01:37;
+  - "tomorrow" was never `days_later: 1` (0 of 7, "domani" too): it was dropped, or written as
+    `"weekday": "tomorrow"`, which `When` ignores.
+
+  All of these were said after midnight, meaning that same date, so dropping "tomorrow" gave
+  the time LjL meant, by luck. The model doesn't know the time.
+
+  On the desktop the same "tomorrow at 6 PM" notes gave yet other fields (`clock: "6"` with
+  evening, `weekday: "tomorrow"`, `hours_later: 1`), never `days_later`. Only 5 of 22 answers
+  were identical to the phone's: small numeric differences tip greedy decoding.
+- **A false crossing:** "I hit done now, and you will see what it does" → `DONE: 2`, crossing
+  off an unrelated open to-do. `DONE: 0` (4 times) is ignored by the parser.
+- **Reminder text:** "remind me about this in 30 minutes" (meaningless when it rings); "remind
+  me that…"/"ricordami che…" left in; a sentence split by the recogniser cut the "what" short.
+- **Tidying:**
+  - nearly every note filed as "Personal Planning", technical ones included;
+  - "remind me" became "remind the question answerer";
+  - "che è quello rossiccio" was dropped once;
+  - spoken edits ("make it a bulleted list") were followed once in 4;
+  - recogniser errors no prompt can know about ("Froid" for F-Droid, "Transport Amy" for
+    TransportAmi, "down/dump button" for Done button);
+  - one answer had no NOTE line; re-tidying fixed it.
+- **Asking:** "which notes have reminders that ring at night?" → "none": the model isn't given
+  the reminders' times.
+
+### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
+
+- **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.
+  "Yesterday at 3pm" gives yesterday, without the time.
+- **Jay-Lab/ChronoNano1.0-10M** (Apache-2.0 on Hugging Face):
+  - 10.7 M parameters, a byte-level encoder–decoder, English and Polish;
+  - input up to 256 bytes, a time phrase rather than a note;
+  - it outputs 40 fixed slots plus pointers to the numbers in the text, and a resolver does the
+    arithmetic: the same split as our fields and `When`;
+  - its data generators are in the repository.
+- **SemplificaAI/t5-temporal-normalizer** (ByT5-small, ~300 M; int8 ONNX ~300 MB; six
+  languages including Italian):
+  - no licence tag on Hugging Face (checked via its API), so the weights' licence is unclear;
+  - per ChatGPT's reading of its data generator: no "in N minutes/hours", no spoken clock
+    idioms;
+  - it also carries a pickled `training_args.bin`, which isn't needed and shouldn't be loaded.
+- **A Gemma 2B LoRA for TIMEX3 normalisation**: Gemma 2 is under Gemma terms, and those terms
+  also cover models trained on its outputs, so it's out.
+- **LiteRT-LM can apply LoRA weights**: 0.20.1's Python API has `LoraConfig(lora_path=…)` per
+  conversation and `lora_rank` in the engine settings. So a fine-tune of Gemma 4 E2B (Apache-2.0)
+  could ship as a small extra file. Still to check: the Kotlin API, and how an adapter is
+  converted.
+
 ## 7. Asking the notes, and search for sentences
 
 *2026-12-11, `tools/ask_test.py`, the notes and queries of `tools/embedding_test.py`, Gemma 4

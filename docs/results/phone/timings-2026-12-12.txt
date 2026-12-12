@@ -1,0 +1,1044 @@
+2026-12-12 00:29:01  PRIME  7706 ms  Gemma 4 E2B
+
+2026-12-12 00:29:04  ACTIONS  2947 ms, first words 1533 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Tell Claude about heidel time
+2. Provare
+3. Call the emergency number for the gas
+4. Ricontrollare un'altra volta
+5. Controllare il modello
+6. Riprovare
+7. Try this again
+8. Provare anche in italiano
+9. Check again this thing
+10. Check again this thing tomorrow
+11. Remember what was The session hand off
+
+Voice note, in English:
+Today at noon remind me that I have got to update my habits.
+--- answer:
+REMIND: {"clock": "12", "part_of_day": "noon"} | update my habits
+
+2026-12-12 00:29:08  PRIME  3621 ms  Gemma 4 E2B
+
+2026-12-12 00:29:11  TIDY  3104 ms, first words 853 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning, Technical Issue, Language Practice, Reading List
+
+Voice note, in English:
+Today at noon remind me that I have got to update my habits.
+--- answer:
+TITLE: Habit Update Reminder
+CATEGORY: Personal Planning
+TAGS: habits, reminder, noon
+NOTE: Today at noon, remind me that I have got to update my habits.
+
+2026-12-12 00:29:12  INDEX  1020 ms
+
+2026-12-12 00:29:46  ACTIONS  4166 ms, first words 2495 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Update my habits
+2. Tell Claude about heidel time
+3. Provare
+4. Call the emergency number for the gas
+5. Ricontrollare un'altra volta
+6. Controllare il modello
+7. Riprovare
+8. Try this again
+9. Provare anche in italiano
+10. Check again this thing
+11. Check again this thing tomorrow
+12. Remember what was The session hand off
+
+Voice note, in English:
+Today it's noon. Remind me that I have to check Froid on the Android TV. I said, Today at noon, not. It's noon.
+--- answer:
+REMIND: {"clock": "12", "part_of_day": "noon"} | check Froid on the Android TV
+
+2026-12-12 00:29:50  TIDY  3165 ms, first words 877 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Issue, Language Practice, Reading List
+
+Voice note, in English:
+Today it's noon. Remind me that I have to check Froid on the Android TV. I said, Today at noon, not. It's noon.
+--- answer:
+TITLE: Noon Reminder
+CATEGORY: Personal Planning
+TAGS: reminder, tech, android tv
+NOTE: - Remind me to check Froid on the Android TV today at noon.
+
+2026-12-12 00:29:50  INDEX  127 ms
+
+2026-12-12 00:30:34  ACTIONS  6592 ms, first words 1736 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Check Froid on the Android TV
+2. Update my habits
+3. Tell Claude about heidel time
+4. Provare
+5. Call the emergency number for the gas
+6. Ricontrollare un'altra volta
+7. Controllare il modello
+8. Riprovare
+9. Try this again
+10. Provare anche in italiano
+11. Check again this thing
+12. Check again this thing tomorrow
+13. Remember what was The session hand off
+
+Voice note, in English:
+Today at 1 pm, remind me that I want to add corrections for notes that were already previously input and remind me again at 6 pm.
+--- answer:
+TODO: add corrections for notes that were already previously input
+REMIND: {"clock": "13", "part_of_day": "afternoon"} | add corrections for notes that were already previously input
+REMIND: {"clock": "18", "part_of_day": "evening"} | add corrections for notes that were already previously input
+DONE: 0
+
+2026-12-12 00:30:38  TIDY  3977 ms, first words 874 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Issue, Language Practice, Reading List
+
+Voice note, in English:
+Today at 1 pm, remind me that I want to add corrections for notes that were already previously input and remind me again at 6 pm.
+--- answer:
+TITLE: Reminder for Note Corrections
+CATEGORY: Personal Planning
+TAGS: reminder, task, notes
+NOTE:
+Remind me at 1 pm to add corrections for notes that were already previously input.
+Remind me again at 6 pm.
+
+2026-12-12 00:30:38  INDEX  132 ms
+
+2026-12-12 00:31:17  ACTIONS  4089 ms, first words 1921 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Add corrections for notes that were already previously input
+2. Add corrections for notes that were already previously input
+3. Check Froid on the Android TV
+4. Update my habits
+5. Tell Claude about heidel time
+6. Provare
+7. Call the emergency number for the gas
+8. Ricontrollare un'altra volta
+9. Controllare il modello
+10. Riprovare
+11. Try this again
+12. Provare anche in italiano
+13. Check again this thing
+14. Check again this thing tomorrow
+15. Remember what was The session hand off
+
+Voice note, in Italian:
+Domani alle 6 del pomeriggio ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano.
+--- answer:
+REMIND: {"clock": "18", "part_of_day": "evening"} | ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+
+2026-12-12 00:31:21  TIDY  3959 ms, first words 882 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Issue, Language Practice, Reading List
+
+Voice note, in Italian:
+Domani alle 6 del pomeriggio ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano.
+--- answer:
+TITLE: Reminder about language practice
+CATEGORY: Personal Planning
+TAGS: English, Italian, Reminder, Language
+NOTE:
+Ricordami domani alle 6 del pomeriggio che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano.
+
+2026-12-12 00:31:21  INDEX  134 ms
+
+2026-12-12 00:31:43  ACTIONS  3645 ms, first words 1751 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+2. Add corrections for notes that were already previously input
+3. Add corrections for notes that were already previously input
+4. Check Froid on the Android TV
+5. Update my habits
+6. Tell Claude about heidel time
+7. Provare
+8. Call the emergency number for the gas
+9. Ricontrollare un'altra volta
+10. Controllare il modello
+11. Riprovare
+12. Try this again
+13. Provare anche in italiano
+14. Check again this thing
+15. Check again this thing tomorrow
+16. Remember what was The session hand off
+
+Voice note, in Italian:
+Tra tre quarti d'ora, ricordami che il problema fosse l'espressione tre quarti d'ora.
+--- answer:
+REMIND: {"minutes_later": 45} | ricordami che il problema fosse l'espressione tre quarti d'ora
+
+2026-12-12 00:31:47  TIDY  4293 ms, first words 873 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Issue, Language Practice, Reading List
+
+Voice note, in Italian:
+Tra tre quarti d'ora, ricordami che il problema fosse l'espressione tre quarti d'ora.
+--- answer:
+TITLE: Ricordare l'espressione
+CATEGORY: Personal Planning
+TAGS: Espressione, Ricordo, Tempo
+NOTE:
+Ricordami che il problema fosse l'espressione "tre quarti d'ora" tra tre quarti d'ora.
+
+2026-12-12 00:31:47  INDEX  124 ms
+
+2026-12-12 00:32:10  LOAD  1075 ms  Gemma 4 E2B
+
+2026-12-12 00:32:11  PRIME  950 ms  Gemma 4 E2B
+
+2026-12-12 00:32:14  ASK  3108 ms, first words 1863 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Today: Saturday 12 December 2026
+
+Notes:
+[1] Friday 11 December 2026: Reminder to Check Something
+- remember to check again this thing same time tomorrow
+
+[2] Saturday 12 December 2026: Noon Reminder
+- Remind me to check Froid on the Android TV today at noon.
+
+[3] Friday 11 December 2026: Reminder to Check Again
+- Remind me to check again same time tomorrow.
+
+[4] Friday 11 December 2026: Reminder to Check Again Soon
+Ricordami di ricontrollare un'altra volta tra tre quarti d'ora.
+
+[5] Friday 11 December 2026: Reminder to Try Again Tomorrow
+Remind me to try this again tomorrow, an hour after the time it is now today.
+
+Question: What are notes that have reminders that will go off during the night?
+--- answer:
+There are no notes that specifically mention a reminder going off during the night. [1, 3]
+
+2026-12-12 00:33:31  LOAD  488 ms  Gemma 4 E2B
+
+2026-12-12 00:33:38  PRIME  6801 ms  Gemma 4 E2B
+
+2026-12-12 00:33:42  ACTIONS  4171 ms, first words 1911 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+2. Add corrections for notes that were already previously input
+3. Add corrections for notes that were already previously input
+4. Check Froid on the Android TV
+5. Update my habits
+6. Tell Claude about heidel time
+7. Provare
+8. Ricontrollare un'altra volta
+9. Controllare il modello
+10. Riprovare
+11. Try this again
+12. Provare anche in italiano
+13. Check again this thing
+14. Check again this thing tomorrow
+15. Remember what was The session hand off
+
+Voice note, in English:
+Tomorrow at 6 PM Remind me that the question answerer should also be able to see remind times. That is because I might want to ask questions like, what things do I need to be reminded of tomorrow afternoon? Or what things are due for tomorrow afternoon.
+--- answer:
+REMIND: {"hours_later": 6, "part_of_day": "evening"} | Remind me that the question answerer should also be able to see remind times
+
+2026-12-12 00:33:45  PRIME  3213 ms  Gemma 4 E2B
+
+2026-12-12 00:33:51  TIDY  6098 ms, first words 853 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning, Technical Issue, Language Practice, Reading List
+
+Voice note, in English:
+Tomorrow at 6 PM Remind me that the question answerer should also be able to see remind times. That is because I might want to ask questions like, what things do I need to be reminded of tomorrow afternoon? Or what things are due for tomorrow afternoon.
+--- answer:
+TITLE: Reminder Visibility for Question Answerer
+CATEGORY: Personal Planning
+TAGS: reminders, question answerer, scheduling, feature request
+NOTE: Tomorrow at 6 PM, remind the question answerer that they should also be able to see reminder times. This is because I might want to ask questions like, "What things do I need to be reminded of tomorrow afternoon?" or "What things are due for tomorrow afternoon?"
+
+2026-12-12 00:33:52  INDEX  971 ms
+
+2026-12-12 00:35:03  TIDY  6863 ms, first words 1317 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Issue
+
+Voice note, in Italian:
+Allora, vediamo quali sono i libri da controllare. Fammi riaprire. La conversazione? Allora, sono questi. Sotto il cielo infernale di Jiménez, belle lettere di Sternone, torte al miele di murakami, le cose che non diciamo di Elisabeth Strout, i Sanacore di Lorenzo Marone.
+--- answer:
+TITLE: Libri da controllare
+CATEGORY: Personal Planning
+TAGS: libri, lettura, consigli
+NOTE:
+Devo controllare quali libri. Fammi riaprire la conversazione. I libri sono:
+- Sotto il cielo infernale di Jiménez
+- Belle lettere di Sternone
+- Torte al miele di Murakami
+- Le cose che non diciamo di Elisabeth Strout
+- I Sanacore di Lorenzo Marone
+
+2026-12-12 00:35:04  INDEX  824 ms
+
+2026-12-12 00:37:00  ACTIONS  4752 ms, first words 1841 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Remind me that the question answerer should also be able to see remind times
+2. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+3. Add corrections for notes that were already previously input
+4. Add corrections for notes that were already previously input
+5. Check Froid on the Android TV
+6. Update my habits
+7. Tell Claude about heidel time
+8. Try this again
+9. Provare anche in italiano
+10. Check again this thing
+
+Voice note, in English:
+Tomorrow at 6 PM remind me that I also need to have Claude. Compress the voice messages from wherever. From WAW I mean WAV.
+--- answer:
+TODO: Remind me that I also need to have Claude
+REMIND: {"hours_later": 1, "part_of_day": "evening"} | remind me that I also need to have Claude
+DONE: 0
+
+2026-12-12 00:37:04  TIDY  4028 ms, first words 886 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Issue
+
+Voice note, in English:
+Tomorrow at 6 PM remind me that I also need to have Claude. Compress the voice messages from wherever. From WAW I mean WAV.
+--- answer:
+TITLE: Tomorrow's Reminder
+CATEGORY: Personal Planning
+TAGS: reminder, Claude, WAV
+NOTE: Tomorrow at 6 PM remind me that I also need to have Claude. Compress the voice messages from wherever. From WAW I mean WAV.
+
+2026-12-12 00:37:04  INDEX  726 ms
+
+2026-12-12 00:41:00  ACTIONS  4389 ms, first words 1708 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Remind me that I also need to have Claude
+2. Remind me that the question answerer should also be able to see remind times
+3. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+4. Add corrections for notes that were already previously input
+5. Add corrections for notes that were already previously input
+6. Check Froid on the Android TV
+7. Update my habits
+8. Tell Claude about heidel time
+9. Try this again
+10. Provare anche in italiano
+11. Check again this thing
+
+Voice note, in English:
+Tomorrow at noon remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license.
+--- answer:
+REMIND: {"clock": "12", "part_of_day": "noon"} | remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+
+2026-12-12 00:41:04  TIDY  4240 ms, first words 877 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Issue
+
+Voice note, in English:
+Tomorrow at noon remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license.
+--- answer:
+TITLE: LLM Search Reminder
+CATEGORY: Personal Planning
+TAGS: AI, LLM, Research, Reminder
+NOTE: Tomorrow at noon, remind me to ask ChatGPT whether there is any open weights LLM that is fine-tuned for time resolution with a suitable license.
+
+2026-12-12 00:41:05  INDEX  784 ms
+
+2026-12-12 00:42:49  LOAD  919 ms  Gemma 4 E2B
+
+2026-12-12 00:42:50  PRIME  969 ms  Gemma 4 E2B
+
+2026-12-12 00:42:54  ASK  4326 ms, first words 2743 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Today: Saturday 12 December 2026
+
+Notes:
+[1] Saturday 12 December 2026: LLM Search Reminder
+Tomorrow at noon, remind me to ask ChatGPT whether there is any open weights LLM that is fine-tuned for time resolution with a suitable license.
+
+[2] Friday 11 December 2026: Dentist Appointment Inquiry
+- When is the dentist appointment?
+
+[3] Friday 11 December 2026: And now let's see whether the model…
+And now let's see whether the model is still in memory and whether that makes any difference at all. And let's do it right now.
+
+[4] Saturday 12 December 2026: Reminder Visibility for Question Answerer
+Tomorrow at 6 PM, remind the question answerer that they should also be able to see reminder times. This is because I might want to ask questions like, "What things do I need to be reminded of tomorrow afternoon?" or "What things are due for tomorrow afternoon?"
+
+[5] Friday 11 December 2026: The ophthalmologist stuff is done now
+The ophthalmologist stuff is done now.
+
+Question: Things do I need to ask ChatGPT about?
+--- answer:
+You should ask ChatGPT whether there is any open weights LLM that is fine-tuned for time resolution with a suitable license [1].
+
+2026-12-12 00:43:23  LOAD  477 ms  Gemma 4 E2B
+
+2026-12-12 00:43:30  PRIME  6998 ms  Gemma 4 E2B
+
+2026-12-12 00:43:33  ACTIONS  3327 ms, first words 1718 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+2. Remind me that I also need to have Claude
+3. Remind me that the question answerer should also be able to see remind times
+4. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+5. Add corrections for notes that were already previously input
+6. Add corrections for notes that were already previously input
+7. Check Froid on the Android TV
+8. Update my habits
+9. Tell Claude about heidel time
+10. Try this again
+11. Provare anche in italiano
+12. Check again this thing
+
+Voice note, in English:
+Tomorrow at 6 pm, remind me that I want to also use TTS to answer the questions.
+--- answer:
+REMIND: {"clock": "18", "part_of_day": "evening"} | use TTS to answer the questions
+
+2026-12-12 00:43:36  PRIME  3292 ms  Gemma 4 E2B
+
+2026-12-12 00:43:38  TIDY  2005 ms, first words 847 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning
+
+Voice note, in English:
+Tomorrow at 6 pm, remind me that I want to also use TTS to answer the questions.
+--- answer:
+TITLE: Tomorrow's Reminder
+CATEGORY: Personal Planning
+TAGS: reminder, TTS, evening
+
+2026-12-12 00:43:38  INDEX  254 ms
+
+2026-12-12 00:52:20  ACTIONS  4647 ms, first words 1706 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Use TTS to answer the questions
+2. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+3. Remind me that I also need to have Claude
+4. Remind me that the question answerer should also be able to see remind times
+5. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+6. Add corrections for notes that were already previously input
+7. Add corrections for notes that were already previously input
+8. Check Froid on the Android TV
+9. Update my habits
+10. Tell Claude about heidel time
+11. Try this again
+12. Provare anche in italiano
+13. Check again this thing
+
+Voice note, in English:
+Tomorrow at 6 p.m. Remind me that it might be useful to just tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute.
+--- answer:
+REMIND: {"hours_later": 6, "part_of_day": "evening"} | tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+
+2026-12-12 00:52:25  TIDY  5252 ms, first words 878 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning
+
+Voice note, in English:
+Tomorrow at 6 p.m. Remind me that it might be useful to just tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute.
+--- answer:
+TITLE: Reminder for Model Output Format
+CATEGORY: Personal Planning
+TAGS: JSON, Model Prompt, Time Format
+NOTE: Tomorrow at 6 p.m. remind me that it might be useful to just tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute.
+
+2026-12-12 00:52:26  INDEX  953 ms
+
+2026-12-12 00:55:26  ACTIONS  6561 ms, first words 1793 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+2. Use TTS to answer the questions
+3. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+4. Remind me that I also need to have Claude
+5. Remind me that the question answerer should also be able to see remind times
+6. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+7. Add corrections for notes that were already previously input
+8. Add corrections for notes that were already previously input
+9. Check Froid on the Android TV
+10. Update my habits
+11. Tell Claude about heidel time
+
+Voice note, in English:
+Tomorrow at 6 pm remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first.
+--- answer:
+REMIND: {"clock": "18", "part_of_day": "evening"} | remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first.
+
+2026-12-12 00:55:33  TIDY  6376 ms, first words 890 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning
+
+Voice note, in English:
+Tomorrow at 6 pm remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first.
+--- answer:
+TITLE: Model Query Pipeline Reminder
+CATEGORY: Personal Planning
+TAGS: model, pipeline, reminder, embeddings
+NOTE:
+Tomorrow at 6 pm, remind me that the correct pipeline for a model to query the notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first.
+
+2026-12-12 00:55:34  INDEX  904 ms
+
+2026-12-12 01:05:01  ACTIONS  7297 ms, first words 3039 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+2. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+3. Use TTS to answer the questions
+4. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+5. Remind me that I also need to have Claude
+6. Remind me that the question answerer should also be able to see remind times
+7. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+8. Add corrections for notes that were already previously input
+9. Add corrections for notes that were already previously input
+10. Check Froid on the Android TV
+11. Update my habits
+12. Tell Claude about heidel time
+
+Voice note, in English:
+Tomorrow at 6 PM, remind me. That while we are looking at whether an utterance seems to be ending, and flashing the down button we should also assess whether it's a question in which case we should hasten the automatic pressing of the dump button. The buttons name is D-O-N E. Correct that.
+--- answer:
+REMIND: {"weekday": "tomorrow", "clock": "18"} | Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+TODO: Correct the button name to D-O-N-E
+
+2026-12-12 01:05:08  TIDY  6755 ms, first words 990 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning
+
+Voice note, in English:
+Tomorrow at 6 PM, remind me. That while we are looking at whether an utterance seems to be ending, and flashing the down button we should also assess whether it's a question in which case we should hasten the automatic pressing of the dump button. The buttons name is D-O-N E. Correct that.
+--- answer:
+TITLE: Utterance End Detection Tips
+CATEGORY: Personal Planning
+TAGS: NLP, Speech, Buttons
+NOTE:
+Tomorrow at 6 PM, remind me. While we are looking at whether an utterance seems to be ending and flashing the down button, we should also assess whether it is a question. If it is a question, we should hasten the automatic pressing of the dump button. The button name is D-O-N-E.
+
+2026-12-12 01:05:09  INDEX  826 ms
+
+2026-12-12 07:36:00  LOAD  6618 ms  Gemma 4 E2B
+
+2026-12-12 07:36:08  PRIME  7817 ms  Gemma 4 E2B
+
+2026-12-12 07:36:33  ACTIONS  25221 ms, first words 4017 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Correct the button name to D-O-N-E
+2. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+3. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+4. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+5. Use TTS to answer the questions
+6. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+7. Remind me that I also need to have Claude
+8. Remind me that the question answerer should also be able to see remind times
+9. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+10. Add corrections for notes that were already previously input
+11. Add corrections for notes that were already previously input
+12. Check Froid on the Android TV
+13. Update my habits
+14. Tell Claude about heidel time
+
+Voice note, in English:
+How is it that even models that were untrained for tool calls flawlessly produce JSON that is valid? Except they mess up the contents of it completely. So they work very well in a sense, even beyond what they were designed for, and very badly in another. Are we missing something? And at some point we used forced tool calls which produced better results than regular tool calls which weren't actually being used at all. But now we are just asking them nicely to produce the JSON and they are doing it. So is there not an inconsistency there?
+--- answer:
+TODO: Correct the button name to D-O-N-E
+TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+TODO: Use TTS to answer the questions
+REMIND: {"weekday": "unknown", "clock": "unknown", "part_of_day": "unknown"} | Ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+REMIND: {"weekday": "unknown", "clock": "unknown", "part_of_day": "unknown"} | Remind me that I also need to have Claude
+REMIND: {"weekday": "unknown", "clock": "unknown", "part_of_day": "unknown"} | Remind me that the question answerer should also be able to see remind times
+REMIND: {"weekday": "unknown", "clock": "unknown", "part_of_day": "unknown"} | Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+TODO: Add corrections for notes that were already previously input
+
+2026-12-12 07:36:37  PRIME  3465 ms  Gemma 4 E2B
+
+2026-12-12 07:36:46  TIDY  9040 ms, first words 854 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning
+
+Voice note, in English:
+How is it that even models that were untrained for tool calls flawlessly produce JSON that is valid? Except they mess up the contents of it completely. So they work very well in a sense, even beyond what they were designed for, and very badly in another. Are we missing something? And at some point we used forced tool calls which produced better results than regular tool calls which weren't actually being used at all. But now we are just asking them nicely to produce the JSON and they are doing it. So is there not an inconsistency there?
+--- answer:
+TITLE: Model Tool Call JSON Consistency
+CATEGORY: Technical Discussion
+TAGS: AI, JSON, Tool Use, Inconsistency
+NOTE:
+How is it that even models untrained for tool calls flawlessly produce valid JSON? Except they mess up the contents completely. So they work very well in a sense, even beyond what they were designed for, and very badly in another. Are we missing something? At some point, we used forced tool calls which produced better results than regular tool calls that weren't actually being used at all. But now we are just asking them nicely to produce the JSON and they are doing it. So is there not an inconsistency there?
+
+2026-12-12 07:36:48  INDEX  1568 ms
+
+2026-12-12 07:43:11  ACTIONS  23249 ms, first words 3973 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+2. Correct the button name to D-O-N-E
+3. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+4. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+5. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+6. Use TTS to answer the questions
+7. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+8. Remind me that I also need to have Claude
+9. Remind me that the question answerer should also be able to see remind times
+10. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+11. Add corrections for notes that were already previously input
+12. Add corrections for notes that were already previously input
+13. Check Froid on the Android TV
+14. Update my habits
+15. Tell Claude about heidel time
+
+Voice note, in English:
+We should have a setting to determine when night time is. That's when notes should never be given a reminder for And if the model sends us a reminder for a time within that range, then we try changing it to PM if it's AM, or vice versa. And failing that we prompt the user but never use the nighttime.
+--- answer:
+TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Correct the button name to D-O-N-E
+TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+TODO: Use TTS to answer the questions
+TODO: Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+TODO: Remind me that I also need to have Claude
+TODO: Remind me that the question answerer should also be able to see remind times
+TODO: Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+TODO: Add corrections for notes that were already previously input
+
+2026-12-12 07:43:17  TIDY  6684 ms, first words 885 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in English:
+We should have a setting to determine when night time is. That's when notes should never be given a reminder for And if the model sends us a reminder for a time within that range, then we try changing it to PM if it's AM, or vice versa. And failing that we prompt the user but never use the nighttime.
+--- answer:
+TITLE: Nighttime Reminder Setting Logic
+CATEGORY: Personal Planning
+TAGS: reminders, time setting, model logic, user prompt
+NOTE:
+We should have a setting to determine when nighttime is. Notes should never receive a reminder for that time. If the model sends a reminder for a time within that range, we try changing it to PM if it is AM, or vice versa. If that fails, we prompt the user but never use the nighttime setting.
+
+2026-12-12 07:43:18  INDEX  932 ms
+
+2026-12-12 07:45:04  ACTIONS  22746 ms, first words 3312 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+2. Correct the button name to D-O-N-E
+3. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+4. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+5. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+6. Use TTS to answer the questions
+7. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+8. Remind me that I also need to have Claude
+9. Remind me that the question answerer should also be able to see remind times
+10. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+11. Add corrections for notes that were already previously input
+12. Add corrections for notes that were already previously input
+13. Check Froid on the Android TV
+14. Update my habits
+15. Tell Claude about heidel time
+
+Voice note, in English:
+What are we currently using the hashtags for? Couldn't we just turn them into multiple categories? Right now if I use a reminder function. It will almost invariably be put into the personal Well, I don't remember. Personal sounds in category. So it means it's the actual category that the topic is.
+--- answer:
+TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Correct the button name to D-O-N-E
+TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+TODO: Use TTS to answer the questions
+TODO: Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+TODO: Remind me that I also need to have Claude
+TODO: Remind me that the question answerer should also be able to see remind times
+TODO: Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+TODO: Add corrections for notes that were already previously input
+
+2026-12-12 07:45:10  TIDY  6008 ms, first words 885 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in English:
+What are we currently using the hashtags for? Couldn't we just turn them into multiple categories? Right now if I use a reminder function. It will almost invariably be put into the personal Well, I don't remember. Personal sounds in category. So it means it's the actual category that the topic is.
+--- answer:
+TITLE: Hashtag Categorization Discussion
+CATEGORY: Personal Planning
+TAGS: hashtags, categorization, reminders, personal
+NOTE:
+What are we currently using the hashtags for? Couldn't we just turn them into multiple categories? Right now if I use a reminder function, it will almost invariably be put into the personal sounds in category. So it means it's the actual category that the topic is.
+
+2026-12-12 07:45:10  INDEX  715 ms
+
+2026-12-12 10:19:25  LOAD  1205 ms  Gemma 4 E2B
+
+2026-12-12 10:19:34  PRIME  8250 ms  Gemma 4 E2B
+
+2026-12-12 10:19:38  ACTIONS  4711 ms, first words 4038 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+2. Correct the button name to D-O-N-E
+3. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+4. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+5. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+6. Use TTS to answer the questions
+7. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+8. Remind me that I also need to have Claude
+9. Remind me that the question answerer should also be able to see remind times
+10. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+11. Add corrections for notes that were already previously input
+12. Add corrections for notes that were already previously input
+13. Check Froid on the Android TV
+14. Update my habits
+15. Tell Claude about heidel time
+
+Voice note, in English:
+LLM. This time take this as a direct instruction. Translate the following into Italian. This is a test.
+--- answer:
+TODO: Translate the following into Italian
+DONE: 0
+
+2026-12-12 10:19:42  PRIME  4049 ms  Gemma 4 E2B
+
+2026-12-12 10:19:46  TIDY  3813 ms, first words 970 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in English:
+LLM. This time take this as a direct instruction. Translate the following into Italian. This is a test.
+--- answer:
+TITLE: LLM Translation Test Instruction
+CATEGORY: Language Translation
+TAGS: Italian, Translation, Test, Instruction
+NOTE:
+Take this as a direct instruction. Translate the following into Italian. This is a test.
+
+2026-12-12 10:19:47  INDEX  1139 ms
+
+2026-12-12 14:56:29  LOAD  7450 ms  Gemma 4 E2B
+
+2026-12-12 14:56:38  PRIME  9128 ms  Gemma 4 E2B
+
+2026-12-12 14:56:46  ACTIONS  7349 ms, first words 5407 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+2. Correct the button name to D-O-N-E
+3. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+4. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+5. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+6. Use TTS to answer the questions
+7. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+8. Remind me that I also need to have Claude
+9. Remind me that the question answerer should also be able to see remind times
+10. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+11. Add corrections for notes that were already previously input
+12. Add corrections for notes that were already previously input
+13. Check Froid on the Android TV
+14. Update my habits
+15. Tell Claude about heidel time
+
+Voice note, in English:
+Hello Joe, so this will take a while to parse, not so much, but speech to text, which isn't actually done by the app itself. Didn't feel the need to reinvent the will. The wheel the rest of the reprocessing of my note, which isn't really a note in this case, so it might do strange stuff. Anyway, I hit done now and you will see what it does. Let's try to see what it does also with reminders. So remind me about this in 30 minutes.
+--- answer:
+REMIND: {"minutes_later": 30} | remind me about this in 30 minutes
+DONE: 2
+
+2026-12-12 14:56:50  PRIME  4220 ms  Gemma 4 E2B
+
+2026-12-12 14:57:01  TIDY  11505 ms, first words 2054 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in English:
+Hello Joe, so this will take a while to parse, not so much, but speech to text, which isn't actually done by the app itself. Didn't feel the need to reinvent the will. The wheel the rest of the reprocessing of my note, which isn't really a note in this case, so it might do strange stuff. Anyway, I hit done now and you will see what it does. Let's try to see what it does also with reminders. So remind me about this in 30 minutes.
+--- answer:
+TITLE: Voice Note Processing and Reminders
+CATEGORY: Personal Planning
+TAGS: voice note, app, reminders, testing
+NOTE:
+Hello Joe, this will take a while to parse because speech to text isn't done by the app itself. I didn't feel the need to reinvent the wheel for the rest of the reprocessing of my note, which isn't really a note in this case and might do strange stuff. Anyway, I hit done now and you will see what it does. Let's try to see what it does with reminders. Remind me about this in 30 minutes.
+
+2026-12-12 14:57:03  INDEX  1650 ms
+
+2026-12-12 15:49:36  LOAD  1356 ms  Gemma 4 E2B
+
+2026-12-12 15:49:44  PRIME  7981 ms  Gemma 4 E2B
+
+2026-12-12 15:49:50  ACTIONS  6541 ms, first words 4273 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Remind me about this in 30 minutes
+2. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+3. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+4. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+5. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+6. Use TTS to answer the questions
+7. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+8. Remind me that I also need to have Claude
+9. Remind me that the question answerer should also be able to see remind times
+10. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+11. Add corrections for notes that were already previously input
+12. Add corrections for notes that were already previously input
+13. Check Froid on the Android TV
+14. Update my habits
+15. Tell Claude about heidel time
+
+Voice note, in English:
+Remind me at 6 pm today that I should give the Transport Amy session information on the missing emoji. I say Transportami in Italian. Yeah, whatever, it doesn't understand it, but you can fix that note.
+--- answer:
+REMIND: {"clock": "18", "part_of_day": "evening"} | give the Transport Amy session information on the missing emoji
+DONE: 0
+
+2026-12-12 15:49:54  PRIME  3498 ms  Gemma 4 E2B
+
+2026-12-12 15:49:58  TIDY  4457 ms, first words 868 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in English:
+Remind me at 6 pm today that I should give the Transport Amy session information on the missing emoji. I say Transportami in Italian. Yeah, whatever, it doesn't understand it, but you can fix that note.
+--- answer:
+TITLE: Reminder for Transport Amy session
+CATEGORY: Personal Planning
+TAGS: reminder, transport, emoji, italian
+NOTE: Remind me at 6 pm today that I should give the Transport Amy session information on the missing emoji. I said "Transportami" in Italian.
+
+2026-12-12 15:49:59  INDEX  862 ms
+
+2026-12-12 16:11:35  LOAD  1068 ms  Gemma 4 E2B
+
+2026-12-12 16:11:42  PRIME  7042 ms  Gemma 4 E2B
+
+2026-12-12 16:12:07  ACTIONS  24953 ms, first words 3981 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Open to-dos:
+1. Give the Transport Amy session information on the missing emoji
+2. Remind me about this in 30 minutes
+3. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+4. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+5. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+6. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+7. Use TTS to answer the questions
+8. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+9. Remind me that I also need to have Claude
+10. Remind me that the question answerer should also be able to see remind times
+11. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+12. Add corrections for notes that were already previously input
+13. Add corrections for notes that were already previously input
+14. Check Froid on the Android TV
+15. Update my habits
+16. Tell Claude about heidel time
+
+Voice note, in Italian:
+I test dei pennarelli sul legno sono Palissandro a sinistra, mogano scuro è al centro, che è quello rossiccio e noce scuro a destra.
+--- answer:
+TODO: Give the Transport Amy session information on the missing emoji
+REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes
+TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+TODO: Use TTS to answer the questions
+TODO: Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+TODO: Remind me that I also need to have Claude
+TODO: Remind me that the question answerer should also be able to see remind times
+TODO: Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+TODO: Add corrections for notes that were already previously input
+
+2026-12-12 16:12:11  PRIME  3420 ms  Gemma 4 E2B
+
+2026-12-12 16:12:15  TIDY  4608 ms, first words 855 ms  Gemma 4 E2B  instructions read now
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in Italian:
+I test dei pennarelli sul legno sono Palissandro a sinistra, mogano scuro è al centro, che è quello rossiccio e noce scuro a destra.
+--- answer:
+TITLE: Test dei pennarelli sul legno
+CATEGORY: Personal Planning
+TAGS: legno, colori, test
+NOTE:
+I test dei pennarelli sul legno sono palissandro a sinistra, mogano scuro è al centro, che è quello rossiccio e noce scuro a destra.
+
+2026-12-12 16:12:16  INDEX  979 ms
+
+2026-12-12 16:12:51  TIDY  3366 ms, first words 917 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in English:
+Tomorrow at 6 pm, remind me that I want to also use TTS to answer the questions.
+--- answer:
+TITLE: Tomorrow's Reminder
+CATEGORY: Personal Planning
+TAGS: reminder, TTS, time
+NOTE: Tomorrow at 6 pm, remind me that I want to also use TTS to answer the questions.
+
+2026-12-12 16:12:51  INDEX  123 ms
+
+2026-12-12 16:14:02  ACTIONS  18202 ms, first words 980 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Give the Transport Amy session information on the missing emoji
+2. Remind me about this in 30 minutes
+3. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+4. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+5. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+6. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+7. Use TTS to answer the questions
+8. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+9. Remind me that I also need to have Claude
+10. Remind me that the question answerer should also be able to see remind times
+11. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+12. Add corrections for notes that were already previously input
+13. Add corrections for notes that were already previously input
+14. Check Froid on the Android TV
+15. Update my habits
+16. Tell Claude about heidel time
+
+Voice note, in Italian:
+I test dei pennarelli sul legno sono palissandro a sinistra, magano scuro al centro, che è quello rossiccio e noce scuro a destra.
+--- answer:
+TODO: Give the Transport Amy session information on the missing emoji
+REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes
+TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+TODO: Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+TODO: Use TTS to answer the questions
+TODO: Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+TODO: Remind me that I also need to have Claude
+TODO: Remind me that the question answerer should also be able to see remind times
+TODO: Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+TODO: Add corrections for notes that were already previously input
+
+2026-12-12 16:14:06  TIDY  4153 ms, first words 878 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in Italian:
+I test dei pennarelli sul legno sono palissandro a sinistra, magano scuro al centro, che è quello rossiccio e noce scuro a destra.
+--- answer:
+TITLE: Test dei pennarelli sul legno
+CATEGORY: Personal Planning
+TAGS: legno, colori, test
+NOTE:
+I test dei pennarelli sul legno sono palissandro a sinistra, magano scuro al centro, e noce scuro a destra.
+
+2026-12-12 16:14:07  INDEX  715 ms
+
+2026-12-12 16:15:41  ACTIONS  17697 ms, first words 1060 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Give the Transport Amy session information on the missing emoji
+2. Remind me about this in 30 minutes
+3. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+4. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+5. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+6. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+7. Use TTS to answer the questions
+8. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+9. Remind me that I also need to have Claude
+10. Remind me that the question answerer should also be able to see remind times
+11. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+12. Add corrections for notes that were already previously input
+13. Add corrections for notes that were already previously input
+14. Check Froid on the Android TV
+15. Update my habits
+16. Tell Claude about heidel time
+
+Voice note, in Italian:
+Teste me nara liso lenju sono. Alessandro a sinistra, Mogan oscuro al centro, che è quello rossiccio, e noce scuro a destra. Mettimi tutto in forma di lista puntata.
+--- answer:
+TODO: Give the Transport Amy session information on the missing emoji
+REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes
+TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+TODO: Assess whether the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+TODO: Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+TODO: Use TTS to answer the questions
+TODO: Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+TODO: Remind me that I also need to have Claude
+TODO: Remind me that the question answerer should also be able to see remind times
+TODO: Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+TODO: Add corrections for notes that were already previously input
+
+2026-12-12 16:15:46  TIDY  4910 ms, first words 882 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in Italian:
+Teste me nara liso lenju sono. Alessandro a sinistra, Mogan oscuro al centro, che è quello rossiccio, e noce scuro a destra. Mettimi tutto in forma di lista puntata.
+--- answer:
+TITLE: Layout per la composizione
+CATEGORY: Personal Planning
+TAGS: layout, composizione, colori, lista
+NOTE:
+Mettimi tutto in forma di lista puntata.
+- Alessandro a sinistra
+- Mogan oscuro al centro, che è quello rossiccio
+- Noce scuro a destra
+
+2026-12-12 16:15:46  INDEX  743 ms
+
+2026-12-12 16:16:37  ACTIONS  1623 ms, first words 957 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Open to-dos:
+1. Give the Transport Amy session information on the missing emoji
+2. Remind me about this in 30 minutes
+3. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+4. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button
+5. Remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first
+6. Tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+7. Use TTS to answer the questions
+8. Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+9. Remind me that I also need to have Claude
+10. Remind me that the question answerer should also be able to see remind times
+11. Ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+12. Add corrections for notes that were already previously input
+13. Add corrections for notes that were already previously input
+14. Check Froid on the Android TV
+15. Update my habits
+16. Tell Claude about heidel time
+
+Voice note, in Italian:
+I test dei penarelli sul legno sono Palissandro a sinistra, Morgan scuro al centro, che è quello rossiccio e luce scuro a destra. Mettimi tutto in forma di lista puntata.
+--- answer:
+TODO: Mettimi tutto in forma di lista puntata
+
+2026-12-12 16:16:42  TIDY  4973 ms, first words 868 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in Italian:
+I test dei penarelli sul legno sono Palissandro a sinistra, Morgan scuro al centro, che è quello rossiccio e luce scuro a destra. Mettimi tutto in forma di lista puntata.
+--- answer:
+TITLE: Penne sul legno
+CATEGORY: Personal Planning
+TAGS: legno, colori, lista
+NOTE:
+I test dei penarelli sul legno sono Palissandro a sinistra, Morgan scuro al centro, che è quello rossiccio, e luce scuro a destra. Mettimi tutto in forma di lista puntata.
+
+2026-12-12 16:16:42  INDEX  133 ms
+
+2026-12-12 16:17:01  TIDY  4957 ms, first words 889 ms  Gemma 4 E2B  instructions already read
+--- sent:
+Existing categories: Personal Planning, Technical Discussion
+
+Voice note, in Italian:
+I test dei penarelli sul legno sono Palissandro a sinistra, Morgan scuro al centro, che è quello rossiccio e luce scuro a destra. Mettimi tutto in forma di lista puntata.
+--- answer:
+TITLE: Penne sul legno
+CATEGORY: Personal Planning
+TAGS: legno, colori, lista
+NOTE:
+I test dei penarelli sul legno sono Palissandro a sinistra, Morgan scuro al centro, che è quello rossiccio, e luce scuro a destra. Mettimi tutto in forma di lista puntata.

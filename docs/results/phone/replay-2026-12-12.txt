@@ -1,0 +1,241 @@
+# Replay of the ACTIONS requests in timings-2026-12-12.txt on the desktop (Gemma 4 E2B, LiteRT-LM 0.20.1, x86 CPU, greedy).
+# E = ActionPrompt.system(E) as in alpha5; E4 = E plus an example with three open to-dos and a note asking nothing (NONE); E note-first = E with the voice note before the open to-dos (only the notes where the phone copied the list).
+# Script: replay.py below. 'same as phone' = identical answer.
+
+########## E
+===== 2026-12-12 00:29:04 | same as phone
+Voice note, in English: Today at noon remind me that I have got to update my habits.
+phone: REMIND: {"clock": "12", "part_of_day": "noon"} | update my habits
+===== 2026-12-12 00:29:46 | same as phone
+Voice note, in English: Today it's noon. Remind me that I have to check Froid on the Android TV. I said, Today at noon, not. It's noon.
+phone: REMIND: {"clock": "12", "part_of_day": "noon"} | check Froid on the Android TV
+===== 2026-12-12 00:30:34 | DIFFERENT
+Voice note, in English: Today at 1 pm, remind me that I want to add corrections for notes that were already previously input and remind me again at 6 pm.
+phone: TODO: add corrections for notes that were already previously input / REMIND: {"clock": "13", "part_of_day": "afternoon"} | add corrections for notes that were already previously input / REMIND: {"clock": "18", "part_of_day": "evening"} | add corrections for notes that were already previously input /
+desk:  REMIND: {"clock": "13", "part_of_day": "afternoon"} | add corrections for notes that were already previously input / REMIND: {"clock": "18", "part_of_day": "evening"} | add corrections for notes that were already previously input
+===== 2026-12-12 00:31:17 | same as phone
+Voice note, in Italian: Domani alle 6 del pomeriggio ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano.
+phone: REMIND: {"clock": "18", "part_of_day": "evening"} | ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+===== 2026-12-12 00:31:43 | same as phone
+Voice note, in Italian: Tra tre quarti d'ora, ricordami che il problema fosse l'espressione tre quarti d'ora.
+phone: REMIND: {"minutes_later": 45} | ricordami che il problema fosse l'espressione tre quarti d'ora
+===== 2026-12-12 00:33:42 | DIFFERENT
+Voice note, in English: Tomorrow at 6 PM Remind me that the question answerer should also be able to see remind times. That is because I might want to ask quest
+phone: REMIND: {"hours_later": 6, "part_of_day": "evening"} | Remind me that the question answerer should also be able to see remind times
+desk:  REMIND: {"clock": "18", "part_of_day": "evening"} | Remind me that the question answerer should also be able to see remind times
+===== 2026-12-12 00:37:00 | DIFFERENT
+Voice note, in English: Tomorrow at 6 PM remind me that I also need to have Claude. Compress the voice messages from wherever. From WAW I mean WAV.
+phone: TODO: Remind me that I also need to have Claude / REMIND: {"hours_later": 1, "part_of_day": "evening"} | remind me that I also need to have Claude / DONE: 0
+desk:  REMIND: {"weekday": "tomorrow", "clock": "18", "part_of_day": "evening"} | remind me that I also need to have Claude / TODO: Compress the voice messages from wherever. From WAW I mean WAV.
+===== 2026-12-12 00:41:00 | DIFFERENT
+Voice note, in English: Tomorrow at noon remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable l
+phone: REMIND: {"clock": "12", "part_of_day": "noon"} | remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+desk:  REMIND: {"clock": "12", "part_of_day": "noon"} | ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+===== 2026-12-12 00:43:33 | DIFFERENT
+Voice note, in English: Tomorrow at 6 pm, remind me that I want to also use TTS to answer the questions.
+phone: REMIND: {"clock": "18", "part_of_day": "evening"} | use TTS to answer the questions
+desk:  REMIND: {"clock": "6", "part_of_day": "evening"} | use TTS to answer the questions
+===== 2026-12-12 00:52:20 | DIFFERENT
+Voice note, in English: Tomorrow at 6 p.m. Remind me that it might be useful to just tell the model to provide a JSON with a number of days, hours, minutes, and
+phone: REMIND: {"hours_later": 6, "part_of_day": "evening"} | tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+desk:  REMIND: {"hours_later": 1, "part_of_day": "evening"} | tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+===== 2026-12-12 00:55:26 | DIFFERENT
+Voice note, in English: Tomorrow at 6 pm remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings
+phone: REMIND: {"clock": "18", "part_of_day": "evening"} | remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes 
+desk:  REMIND: {"weekday": "tomorrow", "clock": "18"} | remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes fro
+===== 2026-12-12 01:05:01 | DIFFERENT
+Voice note, in English: Tomorrow at 6 PM, remind me. That while we are looking at whether an utterance seems to be ending, and flashing the down button we shoul
+phone: REMIND: {"weekday": "tomorrow", "clock": "18"} | Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button / TODO: Correct the button name to D-O-N-E
+desk:  REMIND: {"weekday": "tomorrow", "clock": "18"} | Assess whether an utterance seems to be ending and flashing the down button to assess whether it's a question and hasten the automatic pressing of the dump button / TODO: Correct the buttons name to D-O-N E
+===== 2026-12-12 07:36:33 | DIFFERENT
+Voice note, in English: How is it that even models that were untrained for tool calls flawlessly produce JSON that is valid? Except they mess up the contents of
+phone: TODO: Correct the button name to D-O-N-E / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button / TODO: Remind me that the correct pipeline for a model to query The 
+desk:  TODO: Correct the button name to D-O-N-E / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button / TODO: Remind me that the correct pipeline for a model to query The 
+===== 2026-12-12 07:43:11 | DIFFERENT
+Voice note, in English: We should have a setting to determine when night time is. That's when notes should never be given a reminder for And if the model sends 
+phone: TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+desk:  TODO: Remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license / TODO: Remind me that I also need to have Claude / TODO: Remind me that the question answerer should also be able to see remind times / TODO: Ricordami che in inglese 
+===== 2026-12-12 07:45:04 | DIFFERENT
+Voice note, in English: What are we currently using the hashtags for? Couldn't we just turn them into multiple categories? Right now if I use a reminder functio
+phone: TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+desk:  NONE
+===== 2026-12-12 10:19:38 | same as phone
+Voice note, in English: LLM. This time take this as a direct instruction. Translate the following into Italian. This is a test.
+phone: TODO: Translate the following into Italian / DONE: 0
+===== 2026-12-12 14:56:46 | DIFFERENT
+Voice note, in English: Hello Joe, so this will take a while to parse, not so much, but speech to text, which isn't actually done by the app itself. Didn't feel
+phone: REMIND: {"minutes_later": 30} | remind me about this in 30 minutes / DONE: 2
+desk:  REMIND: {"minutes_later": 30} | remind me about this
+===== 2026-12-12 15:49:50 | same as phone
+Voice note, in English: Remind me at 6 pm today that I should give the Transport Amy session information on the missing emoji. I say Transportami in Italian. Ye
+phone: REMIND: {"clock": "18", "part_of_day": "evening"} | give the Transport Amy session information on the missing emoji / DONE: 0
+===== 2026-12-12 16:12:07 | DIFFERENT
+Voice note, in Italian: I test dei pennarelli sul legno sono Palissandro a sinistra, mogano scuro è al centro, che è quello rossiccio e noce scuro a destra.
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+desk:  TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+===== 2026-12-12 16:14:02 | DIFFERENT
+Voice note, in Italian: I test dei pennarelli sul legno sono palissandro a sinistra, magano scuro al centro, che è quello rossiccio e noce scuro a destra.
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+desk:  TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+===== 2026-12-12 16:15:41 | DIFFERENT
+Voice note, in Italian: Teste me nara liso lenju sono. Alessandro a sinistra, Mogan oscuro al centro, che è quello rossiccio, e noce scuro a destra. Mettimi tut
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic
+desk:  TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+===== 2026-12-12 16:16:37 | same as phone
+Voice note, in Italian: I test dei penarelli sul legno sono Palissandro a sinistra, Morgan scuro al centro, che è quello rossiccio e luce scuro a destra. Mettim
+phone: TODO: Mettimi tutto in forma di lista puntata
+
+########## E4
+===== 2026-12-12 00:29:04 | same as phone
+Voice note, in English: Today at noon remind me that I have got to update my habits.
+phone: REMIND: {"clock": "12", "part_of_day": "noon"} | update my habits
+===== 2026-12-12 00:29:46 | same as phone
+Voice note, in English: Today it's noon. Remind me that I have to check Froid on the Android TV. I said, Today at noon, not. It's noon.
+phone: REMIND: {"clock": "12", "part_of_day": "noon"} | check Froid on the Android TV
+===== 2026-12-12 00:30:34 | DIFFERENT
+Voice note, in English: Today at 1 pm, remind me that I want to add corrections for notes that were already previously input and remind me again at 6 pm.
+phone: TODO: add corrections for notes that were already previously input / REMIND: {"clock": "13", "part_of_day": "afternoon"} | add corrections for notes that were already previously input / REMIND: {"clock": "18", "part_of_day": "evening"} | add corrections for notes that were already previously input /
+desk:  REMIND: {"clock": "13", "part_of_day": "afternoon"} | Add corrections for notes that were already previously input / REMIND: {"clock": "18", "part_of_day": "evening"} | Add corrections for notes that were already previously input
+===== 2026-12-12 00:31:17 | DIFFERENT
+Voice note, in Italian: Domani alle 6 del pomeriggio ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano.
+phone: REMIND: {"clock": "18", "part_of_day": "evening"} | ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano
+desk:  REMIND: {"clock": "18", "part_of_day": "evening"} | ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano.
+===== 2026-12-12 00:31:43 | same as phone
+Voice note, in Italian: Tra tre quarti d'ora, ricordami che il problema fosse l'espressione tre quarti d'ora.
+phone: REMIND: {"minutes_later": 45} | ricordami che il problema fosse l'espressione tre quarti d'ora
+===== 2026-12-12 00:33:42 | DIFFERENT
+Voice note, in English: Tomorrow at 6 PM Remind me that the question answerer should also be able to see remind times. That is because I might want to ask quest
+phone: REMIND: {"hours_later": 6, "part_of_day": "evening"} | Remind me that the question answerer should also be able to see remind times
+desk:  REMIND: {"clock": "6", "part_of_day": "evening"} | Remind me that the question answerer should also be able to see remind times
+===== 2026-12-12 00:37:00 | DIFFERENT
+Voice note, in English: Tomorrow at 6 PM remind me that I also need to have Claude. Compress the voice messages from wherever. From WAW I mean WAV.
+phone: TODO: Remind me that I also need to have Claude / REMIND: {"hours_later": 1, "part_of_day": "evening"} | remind me that I also need to have Claude / DONE: 0
+desk:  REMIND: {"hours_later": 1} | remind me that I also need to have Claude / TODO: Compress the voice messages from wherever. From WAW I mean WAV.
+===== 2026-12-12 00:41:00 | DIFFERENT
+Voice note, in English: Tomorrow at noon remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable l
+phone: REMIND: {"clock": "12", "part_of_day": "noon"} | remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+desk:  REMIND: {"clock": "12", "part_of_day": "noon"} | ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license
+===== 2026-12-12 00:43:33 | same as phone
+Voice note, in English: Tomorrow at 6 pm, remind me that I want to also use TTS to answer the questions.
+phone: REMIND: {"clock": "18", "part_of_day": "evening"} | use TTS to answer the questions
+===== 2026-12-12 00:52:20 | DIFFERENT
+Voice note, in English: Tomorrow at 6 p.m. Remind me that it might be useful to just tell the model to provide a JSON with a number of days, hours, minutes, and
+phone: REMIND: {"hours_later": 6, "part_of_day": "evening"} | tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute
+desk:  REMIND: {"hours_later": 6, "part_of_day": "evening"} | tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute.
+===== 2026-12-12 00:55:26 | DIFFERENT
+Voice note, in English: Tomorrow at 6 pm remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings
+phone: REMIND: {"clock": "18", "part_of_day": "evening"} | remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes 
+desk:  REMIND: {"weekday": "tomorrow", "clock": "18"} | the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given emb
+===== 2026-12-12 01:05:01 | DIFFERENT
+Voice note, in English: Tomorrow at 6 PM, remind me. That while we are looking at whether an utterance seems to be ending, and flashing the down button we shoul
+phone: REMIND: {"weekday": "tomorrow", "clock": "18"} | Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button / TODO: Correct the button name to D-O-N-E
+desk:  REMIND: {"clock": "18", "part_of_day": "evening"} | Assess whether an utterance is a question and hasten the automatic pressing of the dump button / TODO: Correct the buttons name to D-O-N E
+===== 2026-12-12 07:36:33 | DIFFERENT
+Voice note, in English: How is it that even models that were untrained for tool calls flawlessly produce JSON that is valid? Except they mess up the contents of
+phone: TODO: Correct the button name to D-O-N-E / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button / TODO: Remind me that the correct pipeline for a model to query The 
+desk:  TODO: Correct the button name to D-O-N-E / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button / REMIND: {"minutes_later": 15} | ask ChatGPT whether there is any op
+===== 2026-12-12 07:43:11 | DIFFERENT
+Voice note, in English: We should have a setting to determine when night time is. That's when notes should never be given a reminder for And if the model sends 
+phone: TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+desk:  TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+===== 2026-12-12 07:45:04 | DIFFERENT
+Voice note, in English: What are we currently using the hashtags for? Couldn't we just turn them into multiple categories? Right now if I use a reminder functio
+phone: TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+desk:  TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+===== 2026-12-12 10:19:38 | same as phone
+Voice note, in English: LLM. This time take this as a direct instruction. Translate the following into Italian. This is a test.
+phone: TODO: Translate the following into Italian / DONE: 0
+===== 2026-12-12 14:56:46 | DIFFERENT
+Voice note, in English: Hello Joe, so this will take a while to parse, not so much, but speech to text, which isn't actually done by the app itself. Didn't feel
+phone: REMIND: {"minutes_later": 30} | remind me about this in 30 minutes / DONE: 2
+desk:  REMIND: {"minutes_later": 30} | remind me about this
+===== 2026-12-12 15:49:50 | DIFFERENT
+Voice note, in English: Remind me at 6 pm today that I should give the Transport Amy session information on the missing emoji. I say Transportami in Italian. Ye
+phone: REMIND: {"clock": "18", "part_of_day": "evening"} | give the Transport Amy session information on the missing emoji / DONE: 0
+desk:  REMIND: {"clock": "18"} | give the Transport Amy session information on the missing emoji / DONE: 0
+===== 2026-12-12 16:12:07 | DIFFERENT
+Voice note, in Italian: I test dei pennarelli sul legno sono Palissandro a sinistra, mogano scuro è al centro, che è quello rossiccio e noce scuro a destra.
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+desk:  TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+===== 2026-12-12 16:14:02 | DIFFERENT
+Voice note, in Italian: I test dei pennarelli sul legno sono palissandro a sinistra, magano scuro al centro, che è quello rossiccio e noce scuro a destra.
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+desk:  NONE
+===== 2026-12-12 16:15:41 | DIFFERENT
+Voice note, in Italian: Teste me nara liso lenju sono. Alessandro a sinistra, Mogan oscuro al centro, che è quello rossiccio, e noce scuro a destra. Mettimi tut
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic
+desk:  TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+===== 2026-12-12 16:16:37 | same as phone
+Voice note, in Italian: I test dei penarelli sul legno sono Palissandro a sinistra, Morgan scuro al centro, che è quello rossiccio e luce scuro a destra. Mettim
+phone: TODO: Mettimi tutto in forma di lista puntata
+
+########## E note-first
+===== 2026-12-12 07:36:33 | DIFFERENT
+Open to-dos: 1. Correct the button name to D-O-N-E 2. Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it'
+phone: TODO: Correct the button name to D-O-N-E / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button / TODO: Remind me that the correct pipeline for a model to query The 
+desk:  TODO: Correct the button name to D-O-N-E / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic pressing of the dump button / TODO: Remind me that the correct pipeline for a model to query The 
+===== 2026-12-12 07:43:11 | DIFFERENT
+Open to-dos: 1. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask fo
+phone: TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+desk:  TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+===== 2026-12-12 07:45:04 | DIFFERENT
+Open to-dos: 1. Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask fo
+phone: TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+desk:  TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first / TODO: Corr
+===== 2026-12-12 16:12:07 | DIFFERENT
+Open to-dos: 1. Give the Transport Amy session information on the missing emoji 2. Remind me about this in 30 minutes 3. Remind me that the correct pipeline for
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+desk:  TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+===== 2026-12-12 16:14:02 | DIFFERENT
+Open to-dos: 1. Give the Transport Amy session information on the missing emoji 2. Remind me about this in 30 minutes 3. Remind me that the correct pipeline for
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+desk:  TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Remind me that the correct pipeline for a model to query The notes should be to first give it the likeliest embeddings and instruct it to ask for more ke
+===== 2026-12-12 16:15:41 | DIFFERENT
+Open to-dos: 1. Give the Transport Amy session information on the missing emoji 2. Remind me about this in 30 minutes 3. Remind me that the correct pipeline for
+phone: TODO: Give the Transport Amy session information on the missing emoji / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / TODO: Assess whether an utterance seems to be ending and flashing the down button, and if so, assess whether it's a question in which case hasten the automatic
+desk:  TODO: Mettimi tutto in forma di lista puntata / DONE: 0
+===== 2026-12-12 16:16:37 | DIFFERENT
+Open to-dos: 1. Give the Transport Amy session information on the missing emoji 2. Remind me about this in 30 minutes 3. Remind me that the correct pipeline for
+phone: TODO: Mettimi tutto in forma di lista puntata
+desk:  TODO: Metti tutto in forma di lista puntata / REMIND: {"minutes_later": 30} | Remind me about this in 30 minutes / DONE: 0
+
+########## replay.py
+# Replays the ACTIONS requests of a shared Timings log on the desktop, with a chosen system prompt.
+import sys, re, json
+import litert_lm
+D = "/tmp/claude-0/s/454307661184/scratchpad/"
+eng = litert_lm.Engine(D + "gemma-lit/gemma-4-E2B-it.litertlm", backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
+SC = litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0)
+def ask(system, user, n=400):
+    c = eng.create_conversation(system_message=system, sampler_config=SC, max_output_tokens=n)
+    t = "".join(x.get("text", "") for x in c.send_message(user)["content"]); c.close(); return t.strip()
+def entries(path):
+    text = open(path).read()
+    for b in re.split(r"\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d  )", text):
+        m = re.match(r"(\S+ \S+)  (\w+) .*?\n--- sent:\n(.*?)\n--- answer:\n(.*)", b, re.S)
+        if m: yield m.group(1), m.group(2), m.group(3).strip(), m.group(4).strip()
+if __name__ == "__main__":
+    system = open(sys.argv[1]).read()
+    only = next((a for a in sys.argv[2:] if not a.startswith('--')), None)
+    for t, kind, sent, phone in entries(D + "replay/in/log.txt"):
+        if kind != "ACTIONS" or (only and only not in t): continue
+        if "--note-first" in sys.argv:
+            todo, note = sent.split("\n\nVoice note", 1)
+            sent = "Voice note" + note + "\n\n" + todo
+        got = ask(system, sent)
+        print("=====", t, "| same as phone" if got == phone else "| DIFFERENT")
+        print(sent.split("\n\n")[-1][:160].replace("\n", " "))
+        print("phone:", phone.replace("\n", " / ")[:300])
+        if got != phone: print("desk: ", got.replace("\n", " / ")[:300])
+        sys.stdout.flush()
+
+########## E4 example added
+Example 4
+Open to-dos:
+1. Buy bread
+2. Call Anna
+3. Renew the passport
+Voice note:
+I wonder why the tram is always late on Mondays, maybe they change drivers
+Answer:
+NONE

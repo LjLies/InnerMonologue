@@ -1,236 +1,194 @@
 # Plan
 
-What's next, in the order proposed (2026-12-10). Each part says what's known, the design, the
-risks, and roughly what it costs to build. Findings go to research.md as they're made; decisions
-to design.md.
+What's next, in order. Rewritten 2026-12-12 from LjL's Timings log of 11–12 December (alpha5,
+reminder times by method E). The findings are in research.md §6 ("Phone log, 12 December"), the
+decisions in design.md. Finished work is listed briefly at the end, with a pointer to where it's
+described.
 
-Progress (2026-12-11): **A, B, C and D are built**, and from A the word search for whole sentences. At LjL's
-request, A's model answers and keyword retrieval come last, after C and D, since search by meaning
-already copes with sentences. Also done meanwhile, asked by LjL: the app opens to the notes
-(recording on open is off by default), speech apps suggested with F-Droid links, export/import.
+## G. Now: what the 12 December log showed
 
-## A. Asking your notes
+In order of harm. Each item says what went wrong, then what to do.
 
-**Can you type or say "find me that note where I talked about the dentist"?** Mostly yes,
-already. The search model embeds the whole sentence, and the topic dominates the filler: in the
-test (research.md §2) "what did I say about my mum's pills?" and "cosa volevo fare con il gatto
-dal veterinario?" found their notes first; "che cosa avevo detto sulla macchina?" came third. Word
-search, on the other hand, needs every word to match, so a whole sentence finds nothing by words.
+1. **The to-do request copies the open to-do list.** In 6 of 22 requests, the answer was the open
+   to-dos, all of them again, as TODO and REMIND lines. Every time, the note asked for nothing,
+   and the list had 14–16 long items. Those answers took 17–25 s instead of 2–7. `check()` dropped
+   the exact copies and the reminders, since the note asked for none. A slightly reworded copy
+   slipped through as a new to-do, and a copied `REMIND: {"minutes_later": 30}` would have rung
+   again had the note contained "remind".
+   - **LjL's question (2026-12-12): should a note cross off to-dos at all?** Crossing off is an
+     action, not a note, and it's the only reason every note carries the open list. Without the
+     list, the to-do request is short (fast to read), can't copy anything, and can't cross off
+     the wrong thing. Crossing off would happen where you mean it:
+     - tapping, in the To do view or on the reminder's notification (Done exists already);
+     - by voice, as a command rather than a note: the "Ask your notes" shortcut becomes "ask or
+       tell". "I called Anna" there finds the likely to-dos with EmbeddingGemma (a handful, not
+       30), and the model picks one, with Undo.
+     - The cost: "uhm I called Anna, and remind me…" in an ordinary note no longer crosses off
+       Anna. I'd accept that. **My recommendation; LjL to decide** (question 1).
+   - If notes keep crossing off: send only the to-dos the note could be about (EmbeddingGemma),
+     and drop the whole answer when it repeats several open to-dos (folded text or nearly the
+     same words), stopping the answer at the first copied line so it doesn't run on for 20 s.
+   - Tried on the desktop with this log's requests, and no use: an example of a note that asks
+     for nothing with several open to-dos (→ NONE), and putting the note before the list. The
+     copying stayed at 5 of 6 (research.md §6).
+2. **Reminder times, method E.** It read "tre quarti d'ora" right (45). But "tomorrow at 6 PM"
+   came out three ways:
+   - `hours_later: 6`, giving 06:33;
+   - `hours_later: 1`, giving 01:37;
+   - `weekday: "tomorrow"`.
 
-Design:
-- **Questions get an answer.** When the query is a sentence or a question (several words, "?",
-  "find", "cosa", "quando"…), Gemma is asked, after the results are shown: the 5 best notes
-  (hybrid search) and the question go in, an answer comes out, citing the notes it used
-  (labelled format like the tidy prompt, or JSON with LiteRT-LM's `ResponseFormat`). Shown as a
-  card above the results; the cited notes open with a tap. "When is the dentist?" → "Next
-  Tuesday (note of 9 Dec)".
-- **Better retrieval for sentences**: Gemma could also turn the question into keywords for the
-  word search ("dentist", "dentista"); try it, keep it only if it helps on a test set.
-  *Tried (research.md §7): it doubles what word search finds, but adds nothing to search by
-  meaning; kept only for choosing the notes to answer from when there's no search model.*
-- *Built 2026-12-11: answers as designed, plus an "Ask your notes" launcher shortcut that asks by
-  voice and answers at once.*
-- *Done:* word search stops requiring every word when the query has 3+ words: notes with some of
-  them follow, each word weighted by how rare it is, filler words and words most notes have left
-  out (`NoteStore.searchSome`).
+   "Tomorrow" was never given as `days_later: 1` (0 of 7, including "domani"). The app works on
+   the fields that came out, so these notes rang at night, or today by luck.
+   - **Fields closer to what the model writes:** say "in" (counted from now) or "at" (a day and
+     a time) explicitly, as LjL suggested ("relative or absolute"); accept "today"/"tomorrow"
+     as the day; one `time` "18:30" instead of `clock` + `part_of_day`. Test against B, C, D and
+     E on the battery (next point) before changing the app.
+   - **A larger battery of realistic notes:** whole notes in several languages, including this
+     log's, the earlier phone tests, "tomorrow at 6 PM" said after midnight, "immediately" (→
+     `minutes_later: 0`, which `When` must read as now), and two reminders in one note. It's
+     needed to compare anything here, including the time models in H1.
+   - **A cross-check:** when B, C or D's first request wrote HH:MM and the fields disagree, put
+     the reminder in "Check the time". With E there's nothing to cross-check against.
+3. **Night hours** (LjL's idea). A setting for when night is, by default 23:00–07:00.
+   - A reminder that would ring at night goes to "Check the time", never straight to an alarm.
+   - If the time was an hour without "morning"/"evening", the 12-hour flip (06:00 → 18:00) is
+     offered as the suggestion.
+   - An explicit night time ("at 3 am", "alle 2 di notte") and a short "in N minutes" are kept:
+     those are meant.
+   - The same setting answers "tomorrow" said after midnight: before the night ends, "tomorrow"
+     is the day that starts after you've slept, i.e. today's date (confirmed by LjL: the log's
+     "tomorrow" notes after midnight all meant the same date, and came out right only because
+     the model dropped "tomorrow").
+4. **Crossing off by mistake.** "I hit done now" crossed off open to-do 2, "Correct the button
+   name to D-O-N-E". The undo notification was the only trace. This goes away if notes stop
+   crossing off (G1). Otherwise, ideas, cheapest first:
+   - ignore a DONE when the note also asks for a reminder or a to-do about the same thing;
+   - put crossings in a "Check" state like unsure times: crossed only when confirmed. This is
+     slower, but it can't lose a to-do;
+   - require a done-word near the item's own words.
 
-Cost: Gemma loads in 0.3 s with its cache; reading 5 notes (~1500 tokens) and answering takes
-seconds on a phone CPU: the results show at once, the answer streams in. Build: small/medium.
+   `DONE: 0` (4 times) is ignored already.
+5. **Reminder text that makes no sense when it rings:**
+   - "Remind me about this in 30 minutes" should say what the note is about. When the "what" is
+     just "this"/"questo", use the note's title instead.
+   - "Remind me that…" and "Ricordami che…" are left at the start; cut them in code.
+   - "Remind me that I also need to have Claude" lost the rest of the sentence, which the
+     recogniser had split.
+6. **Asking the notes:**
+   - **Reminder times in the notes given to the model** (LjL): "which reminders ring during the
+     night?" was answered "none" because the model never sees the times. Give each note its
+     reminders and to-dos with their state ("Reminder: Sat 12 Dec 18:00, pending").
+   - **A second round when not found** (LjL): today the model gets the 5 best notes (by words
+     and meaning). If it answers NOT FOUND, ask it for keywords, search again, answer once more.
+     This costs two more requests (~5–8 s), but only when the first answer failed.
+   - **Spoken answers** (LjL): Android's TextToSpeech, already used by the engine test. Speak
+     only when the question was asked by voice (the launcher shortcut), or always?
+7. **Tidying:**
+   - **Category by subject:** almost every note went to "Personal Planning", technical ones
+     too, while "Technical Discussion" existed. The model files a reminder as planning. Tell it
+     to file by what the note is about, not by whether it asks for a reminder.
+   - **Never drop or change what was said:** "che è quello rossiccio" was dropped once; "remind
+     me" became "remind the question answerer".
+   - **A glossary** for names the recogniser mangles ("Froid" → F-Droid, "Transport Amy" →
+     TransportAmi, "down"/"dump button" → Done button). A list in Settings, given to the tidy
+     request as "words the speaker uses".
+   - **Spoken instructions about the note itself** ("correct that", "make it a bulleted list",
+     "translate this into Italian"): followed 1 time in 4 for the list, and that time the title
+     came out wrong. See question 4.
+   - The tidy answer with no NOTE (00:43) kept the transcript; re-tidying fixed it. Fine.
+8. **Keep the model loaded across a question.** Asking a question unloads the note model, so the
+   next note reloads and re-reads both instructions: ~11–14 s. Share one engine between the
+   asking and the processing.
+9. **Speed:**
+   - E's to-do instructions take 7–9 s to read once per load, against 3–4 s for tidying. A
+     shorter field list would help. Reading both instructions at load, rather than one after
+     the other, would hide some of it.
+   - After a load, the first words of the to-do request take 4–5 s, against 1.7 s once warm. To
+     measure: is that the to-do list, or the phone's CPU waking up?
 
-## B. To-dos, reminders, crossing off
+## H. Next
 
-*Built 2026-12-11; what changed from this design is in design.md (Decisions) and research.md §6:
-labelled lines rather than JSON, no "event day", open items numbered for the model rather than
-matched by vectors first.*
+1. **A model made for times** (ChatGPT's survey, LjL 2026-12-12; research.md §6):
+   - *Semplifica T5 temporal normaliser* (ByT5-small, 300 MB as int8 ONNX, six languages
+     including Italian): it reads one time phrase, not a whole note. Its training data has no
+     "in N minutes/hours" and no spoken idioms ("half past six", "tre quarti d'ora"). The
+     Hugging Face copy declares no licence (checked: no license tag); ask the author.
+   - *ChronoNano 1.0* (10.7 M, Apache-2.0, ONNX): English and Polish only. Its design is ours:
+     the model reads the phrase, code does the sums. Its data generators are published, so it
+     could be retrained with Italian.
+   - *hs-date-1* (4.8 M, MIT): dates only, no times. Not enough on its own.
+   - Each needs the time phrase cut out of the note first: Gemma's "when" as said (method D),
+     which once turned "tre quarti" into "un quarto".
+   - Test them on the battery (G2) on the desktop, with the phrase as Gemma cut it and as it
+     really was. Only then think about phones (ONNX Runtime for Android is ~10 MB more).
+   - **Fine-tuning Gemma 4 E2B with LoRA** (Gemma 4 is Apache-2.0):
+     - LiteRT-LM 0.20.1 can load LoRA weights per conversation (`LoraConfig`, in its Python API;
+       Kotlin and the adapter's file format to check), so a fine-tune could be a small extra
+       file used only by the to-do request.
+     - Train it for the whole to-do request, not times only, since most of this log's errors
+       weren't time phrases (copying, false crossings, "at" vs "in").
+     - Labels written by code from generated notes, plus real notes checked by hand.
+     - Training on a rented or free cloud GPU (QLoRA E2B ~7 GB). LjL has no GPU; I'd write the
+       notebook.
+     - Never train on outputs of Gemma 2 or 3 models (their terms cover models trained on their
+       outputs).
+2. **Compress recordings** (LjL): WAV is ~1.9 MB a minute. Opus in Ogg (Android 10+) is about 10×
+   smaller; AAC (.m4a) works from Android 8, the app's minimum. Compress once the note is
+   transcribed, keeping the WAV until then (it's the crash-proof format). Re-transcribing would
+   then decode first. Question 5.
+3. **The Done button glows** after a few seconds without new words, as planned. LjL's addition:
+   when the words so far look like a question (a "?" from the engine, or a question word first),
+   press Done sooner, by itself. Question 3: should Done also press itself for plain notes?
+4. **Adding to or correcting a note by voice** (LjL). Question 2.
+5. **Tags or several categories** (LjL). Question 6.
 
-Design:
-- **Understanding what a voice note is.** After transcription, Gemma classifies it and extracts
-  actions, as JSON constrained by a schema (LiteRT-LM `ResponseFormat.json`; to check that
-  constrained decoding works with Gemma 4 E2B on Android): a plain note; a **to-do list** (items);
-  a **reminder** (what, when); **done** ("I've done that thing about the books, cross it off");
-  or a mix.
-- **Dates computed by the app, not the model.** Small models are unreliable at date arithmetic,
-  so the model only says what was said, in a fixed form: day (today / tomorrow / +N days /
-  weekday / date), time ("11:00", "morning"), and what the event's day is relative to. "Remind me
-  tomorrow at eleven that I have to go to the dentist the next day" → reminder: tomorrow 11:00;
-  text: "Dentist" + event day: reminder day + 1 → the app writes "Dentist, Friday 12 December".
-  The prompt carries today's date, weekday and time. Rules for gaps: "eleven" → 11:00; a time
-  already past → the next one; no time → 9:00.
-- **Never silently wrong**: the note shows what was understood ("Reminder: Thu 11 Dec, 11:00 —
-  Dentist on Fri 12") with Change and Cancel, right after the note is tidied.
-- **Reminders**: AlarmManager exact alarms (`USE_EXACT_ALARM`: reminders are the app's core
-  function; re-scheduled after reboot and time changes); a notification with Done, Snooze, Open.
-- **To-dos**: a note's items become checkable; a "To do" filter lists open items of every note.
-- **Crossing off by voice**: the "done" description is matched against open to-dos (search
-  model vectors of each item, then Gemma picks); if one clearly matches, it's crossed off with
-  Undo (snackbar and notification); if several could, the app asks which. The voice command is
-  kept, marked as a command, out of the main list.
-- Data: `todos` (note, text, done time, vector), `reminders` (note or to-do, time, state).
+## Later (parked)
 
-Risks: classification mistakes (a note taken as a command): the confirmation card and Undo cover
-them; test on real Italian and English phrasing. Build: the largest part.
+- The speed test with and without loading, including reading the instructions, as the Timings
+  show.
+- A slow debug mode running each request on both CPU and GPU, flagging answers that differ.
+- A translation model for time phrases (Bergamot/Marian). Probably superseded by H1; drop if H1
+  works.
+- More downloadable models (Ministral 3 3B, Phi-4-mini): per-model entries and checksums, and
+  Settings made general (~40–60k tokens of work).
+- Sorting the notes list: a sort button next to the settings cogwheel.
+- Release build: `-dontobfuscate` for reproducible F-Droid builds; check whether Play's
+  `ai-delivery`, pulled in by LiteRT-LM, gets the app flagged on F-Droid.
+- Following the recording, exactly: forced alignment with a small CTC model, our own optional
+  recognition, or proposing a word-timing callback for Open Transcribe (from D).
+- An algorithmic time parser (method A) if a suitable multi-language library turns up.
+  HeidelTime was looked at and dropped: it needs TreeTagger, whose licence isn't free, and UIMA.
 
-## C. CPU or GPU, decided by the app
+## Questions for LjL
 
-*Built 2026-12-11, as designed (design.md, Decisions). Not run on a phone yet: how big the GPU's
-own cache is, and whether the frame check catches Knotwork's freeze, are to see on the Pixel 7a
-and the OnePlus 8T.*
+1. Should ordinary notes stop crossing off to-dos, leaving that to tapping and to a spoken
+   "ask or tell" command (G1)? I recommend yes.
+2. "Corrections for notes already input": should it be a button on a note ("Add to this note":
+   dictate more, merged and re-tidied), or a voice note that says which note to correct and the
+   app finds it? The first is much simpler.
+3. Done pressing itself: only for questions (Ask), or for notes too, after a longer silence?
+4. "LLM, take this as a direct instruction": should a spoken keyword turn the rest of a note
+   into an instruction for the model about that note (make a list, translate, fix a word),
+   rather than content? And what keyword: "LLM", "istruzione", something configurable?
+5. Compressed recordings: replace the WAV once transcribed, or keep both for a while (an
+   option)?
+6. Tags vs categories: tags today are only shown under the note and searchable as words; the
+   category chips filter the list. Should tags become tappable filters (several per note), with
+   the category kept as the one main topic? Or should the category go?
 
-Design:
-- After the model is installed, and from Settings ("Test speed"), a benchmark runs **in a separate
-  process** (a `:bench` service), so a GPU that crashes or hangs in native code takes down only
-  that process: load, a fixed 512-token prompt, 64 tokens of answer, first on the CPU, then on
-  the GPU.
-- **Screen freeze check**: while the GPU runs, the app's UI (showing the test's progress) times
-  its frames (`Choreographer`); gaps over half a second mean the GPU starves the screen
-  (Knotwork's known problem): GPU rejected.
-- The GPU is chosen if it works, doesn't freeze the screen, and is clearly faster (≥ 1.3×);
-  stored per model and LiteRT-LM version. Settings: Automatic (the result) / CPU / GPU.
-- The GPU has its own program cache: it counts against the free-space rule too.
+## Done
 
-Build: medium.
-
-## D. Following the recording: tap a word, see what's being said
-
-*Built 2026-12-11, the approximate version as designed (design.md, Decisions). To see on the
-phone: how far estimated timings drift on long notes, and whether Google's recognizer sends word
-timings. Still for later: forced alignment or our own recognition for exact words, and proposing
-a word-timing callback for Open Transcribe.*
-
-What engines give (research.md §1):
-- **Open Transcribe** (Scrib): a timing per sentence (`onTranscriptionSegment`). Scrib has word
-  timings internally but the contract doesn't carry them.
-- **Android speech services**, Android 14+: per-word timings exist in the API
-  (`EXTRA_REQUEST_WORD_TIMING` → `RECOGNITION_PARTS`, `RecognitionPart.getTimestampMillis`), but
-  they're optional; Marmalade doesn't send them; Google's: to check.
-- **Live Android sessions**: when each sentence arrives, the app knows how far the recording was:
-  a rough sentence timing, for any service.
-
-Design (no speech recognition of our own):
-- Always keep timed sentences: exact where the engine gives them, estimated otherwise (marked as
-  such). Ask for word timings where the API allows them, and use them when they come.
-- "What you said" shows the sentences; **tap a word → playback jumps** to its sentence (or its
-  word, with word timings). **While playing**, the current sentence is highlighted, and within it
-  the word estimated by its position (by characters; usually within a word or two).
-
-Exact words for any engine, later: forced alignment of the transcript to the audio with a small
-CTC model (wav2vec2/MMS family: licences and sizes to check), or our own optional speech
-recognition (whisper.cpp or sherpa-onnx, both give word timings). Also worth proposing upstream:
-a word-timing callback in the Open Transcribe contract, since Scrib already has the timings.
-
-Build: medium for the approximate version.
-
-## E. Next, from testing on the phone (2026-12-11)
-
-- **A small model made for times.** `When` reads times with English and Italian patterns, and
-  the reminder check looks for "remind", "ricord"… in six languages: neither scales to more
-  languages, and Gemma 4 E2B is unreliable both at rewriting times and at date arithmetic
-  (research.md §6). Look for a small model fine-tuned to find and normalise time expressions
-  (TIMEX3/TimeML-style temporal tagging and normalisation, multilingual, Apache/MIT, runnable on
-  a phone), which would replace both `When` and the second-guessing of Gemma's reminders. A
-  rule-based fallback with many languages to compare against: Duckling (BSD-3, Haskell; would
-  need porting or a server, so only a reference).
-- **Done 2026-12-11: read the fixed instructions once** (prefix caching; `NoteModel`, keyed by the
-  instructions' text, so instructions edited in the settings get their own). Was: Each note now starts a new conversation,
-  so the model reads the whole instructions every time (the to-do prompt is ~620 tokens). In
-  LiteRT-LM 0.20.1 the lower-level `Session` has `runPrefill` and `clone()` (Kotlin and Python),
-  and `Conversation.renderPrefaceIntoString()` gives the instructions in the model's chat
-  format: prefill them once per prompt, clone for each note. On the x86 test VM a note took
-  ~1.9 s fresh and ~0.8 s from a clone (research.md §6); on a phone's CPU prefill is slower, so
-  the saving should be larger. `Conversation.clone()` also exists but only after a first
-  exchange, which then stays in the context, so it's the `Session` way.
-- **Done 2026-12-11: a Timings screen** (Settings → Timings) for the next point.
-- **How long does a note take in all?** A note can now cost up to three model calls (to-dos,
-  tidying, keywords when asking). Measure on the Pixel 7a and OnePlus 8T before adding more
-  steps.
-- **Prompts in the note's language.** Naming the language ("Voice note, in Italian") left 1 of 5
-  Italian test notes with an English title; the tidy prompt translated into Italian, none
-  (research.md §2). Decided with LjL: one set of English prompts, the language named, rather than
-  translations to keep in step and test for every language. If English titles still show up,
-  next try naming the language in the instructions too; translation only as a last resort.
-- **Reminder times as JSON fields, counted by code** (`tools/time_test.py --json`): Gemma 4 E2B
-  35 of 40 in five languages (1.4 s), E4B 40 of 40, against 21 for E2B with today's way and
-  28/38 with a real tool. **Done (2026-12-11):** a second, narrow request for each reminder
-  (`WhenPrompt`: the note, the "when" and the "what" in, the JSON fields out), the sums in
-  `When` as in `resolve()`, in place of its English/Italian patterns. A time it can't read
-  waits in "Check the time". To try on the phones: how long the extra request takes (Timings,
-  "Reading a reminder's time"). Open, from the phone: the second request follows the first
-  one's wrong rewording ("tre quarti d'ora" → "in 30 minutes"; research.md §6); "tomorrow" is
-  written when no day was said; an empty tidy answer; a "Which one did you do?" that nothing
-  asked for. The Timings screen now keeps what each request sent and got back, and shares it.
-- The reminder check ("only if the note asks for one") stays as it is: in the tests Gemma adds
-  reminders nobody asked for ("Mia sorella deve andare dal medico martedì") more often than it
-  misses ones that were asked for.
-
-## Estimate
-
-A + C + D (approximate) + B together: about 170-200k tokens of work with tests, screenshots and
-docs, B being half of it. That fits a 200k budget only without surprises, so: compact first, then
-build in the order A, B, C, D, committing after each.
-
-## F. Next, from the shared Timings (2026-12-11; research.md §6, not started)
-
-1. **Find why the model isn't kept loaded** (ProcessingService's 10-minute wait). Reloading on the
-   CPU takes ~0.5 s because the file stays in the phone's memory cache (and XNNPACK's cache); the
-   real cost is reading the instructions again (2–3 s for each kind of request).
-2. **The speed test** (Settings) doesn't match real use: test once with loading and once with the
-   model already loaded, including reading the instructions, as the Timings show.
-3. **A slow debug mode** that runs the same requests on both CPU and GPU and flags (log + dialog)
-   any answer that differs. Small differences in the arithmetic can tip greedy decoding where two
-   words are nearly tied.
-4. **Translate the time phrase into English with a separate model** before the time request (LjL's
-   idea: English came out better). Open: which model (a small Marian/Opus-MT pair per language,
-   or another), its size and load time, and whether it renders "tre quarti d'ora" right. To be
-   tested offline first, against simply using Gemma 4 E4B.
-5. **"Immediately" and other empty answers** get the fallback, tomorrow 09:00, in "Check the
-   time". A better starting time for the dialog: now, or the next quarter hour.
-6. `DONE: 10?` is the model being unsure (the "?" marks it), hence "Which one did you do?". The
-   unwanted part is that it answered at all for a note that asked for nothing.
-7. **The open to-dos sent with every note** (up to `MAX_OPEN` = 30) are there so the model can say
-   which are done. It won't scale and slows every note: send only the ones the note could be
-   about, picked with the embeddings model (EmbeddingGemma, already used for search), and only
-   when the note sounds like it reports something done. Also: reminders' text keeps "ricordami
-   che" / "remind me that" (cosmetic).
-
-Follow-ups with LjL (same day):
-- 1: the GPU load stays 2.6–2.9 s on the Pixel 7a even with LiteRT-LM's GPU cache in use (the
-  app passes a cache folder for both). Presumably the weights still have to be copied to the GPU
-  each time; not verified.
-- 4: E4B is too slow for this; fast translation models such as those of Firefox's offline
-  translation (Bergamot/Marian, also used by Offline Translator on F-Droid) may be good enough for
-  short time phrases. The shared Pixel 7a Timings contain no E4B entries (all "Gemma 4 E2B"):
-  those runs were older than the 100 kept, or not recorded.
-- 5: "now" is no default. "Immediately" is a clear time the model should give as
-  `minutes_later: 0`. But `When.at` today treats 0 as nothing said (it only counts minutes/hours
-  later when they're above 0), so an explicit 0 must be read as "now".
-- 6: LjL's reading of `DONE: 10?`: with many earlier "check again" notes in the list, "check
-  again" may well suggest the previous check is done. Not an unreasonable guess.
-- 7: which 30 are sent: the first 30 of `store.openItems()` (order to check). A further model
-  call to tell whether a note reports something done would cost time: to measure.
-- Later (not now): **sorting the notes list**, with a sort button next to the settings cogwheel.
-- **Before changing what the time request reads:** build a larger battery of realistic whole
-  notes (not one template sentence) and score every way on it: the first request's "when" only,
-  the note only, both, and the first request giving the JSON fields itself (one pass, untested).
-  The evidence so far is thin and mixed (bare phrases 35/40; template notes 36 vs 32; LjL's three
-  "tre quarti" notes 0/3 vs 3/3), so no switch on it alone.
-- **Done (0.1.0-alpha5):** Settings → "Reminder times (test)" picks B, C, D or E (research.md
-  §6, `ActionPrompt.TimeMethod`), for LjL to compare on real notes; untranslated, test only.
-  A (an algorithmic parser) stays in mind if a suitable multi-language library turns up: it
-  would replace the second request, or double-check the model's answer and mark it unsure.
-- **Seen on the OnePlus (2026-12-11, 23:51):** "tomorrow at half past 6 in the afternoon" →
-  request 1 "tomorrow 18:30" (right) → request 2 `{"days_later": 1, "clock": "6", "part_of_day":
-  "afternoon"}` → 18:00: the half hour dropped, although its instructions give "half past four"
-  as 4:30. The opposite of "tre quarti" (there request 1 was wrong and request 2 followed it).
-  A cheap check for B/C/D: when request 1 wrote a clock time (HH:MM) and the fields disagree,
-  mark the reminder "Check the time". The same tidy request turned "heidel time" into "the meeting
-  time": the tidy prompt changed what was said.
-- **The Done button** (from other testers: not obvious that a note needs "Done", since asking a
-  question with an end-of-utterance engine doesn't): keep Done, but make it glow when the
-  recognizer has given no new words for a few seconds (the simplest of the signals; silence
-  detection or the engine's end-of-utterance would come later).
-- **HeidelTime** (A, LjL via ChatGPT; GPL-3.0, Java, rules in editable resource files, English and
-  Italian): extracts and normalises time expressions (TIMEX3) but doesn't combine them ("three
-  hours" + "from now" come out separately), so a small layer of our own would combine them.
-  "Half past six", "tre quarti d'ora" may need added rules. To check before relying on it:
-  whether it runs without a part-of-speech tagger (its usual pipeline uses TreeTagger, whose
-  licence isn't free), and whether its UIMA framework works on Android and how big it is.
+- ~~A. Asking your notes~~: answers from the 5 best notes, keywords when there's no search
+  model, the "Ask your notes" shortcut, word search for sentences (design.md, research.md §7).
+- ~~B. To-dos, reminders, crossing off~~ (design.md; research.md §6).
+- ~~C. CPU or GPU, decided by a test~~ (design.md). Seen on the phones: the test flatters the GPU,
+  because it leaves out loading (2.6–2.9 s on the GPU against 0.5 s on the CPU).
+- ~~D. Following the recording~~, the approximate version (design.md).
+- ~~E. Reading the instructions once~~ (prefix caching); ~~the Timings screen~~, now with the
+  model's name, what was sent and answered, and sharing; ~~prompts in the note's language~~
+  (English prompts, the language named); ~~reminder times as JSON fields counted by code~~
+  (`When`, `WhenPrompt`).
+- ~~F1. The model kept loaded 10 minutes~~ (0.1.0-alpha4): confirmed by the 12 December log, where
+  notes within 10 minutes reuse the instructions.
+- ~~The release build crashing at launch~~ (WorkManager's database renamed by R8; alpha3).
+- ~~Settings → "Reminder times (test)"~~ to pick B, C, D or E (alpha5).
