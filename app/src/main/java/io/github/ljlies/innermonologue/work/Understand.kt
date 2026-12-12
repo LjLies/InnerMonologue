@@ -30,13 +30,13 @@ object Understand {
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, onText: (String) -> Unit): Boolean {
         // No open to-dos go with the note: a note doesn't cross them off (docs/plan.md G1)
         val items = emptyList<Doable>()
-        val method = runCatching { ActionPrompt.TimeMethod.valueOf(Settings(context).timeMethod) }.getOrDefault(ActionPrompt.TimeMethod.B)
+        val method = runCatching { ActionPrompt.TimeMethod.valueOf(Settings(context).timeMethod) }.getOrDefault(ActionPrompt.TimeMethod.F)
         val output = model.generate(ActionPrompt.system(method), ActionPrompt.user(note.transcript, Language.of(note.transcript, Settings(context).noteLanguage)), Timings.Kind.ACTIONS, onText)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
         // The parts of each reminder's time: in the answer itself (E), or from a second, narrow
         // request that sees the first one's time (B, D) or only the note (C)
         val times = actions.filterIsInstance<Action.Remind>().associateWith { a ->
-            if (method == ActionPrompt.TimeMethod.E) return@associateWith When.fields(a.whenText)
+            if (method == ActionPrompt.TimeMethod.E || method == ActionPrompt.TimeMethod.F) return@associateWith When.fields(a.whenText)
             val whenText = if (method == ActionPrompt.TimeMethod.C) null else When.withSameTime(a.whenText, note.transcript)
             When.fields(model.generate(WhenPrompt.SYSTEM, WhenPrompt.user(note.transcript, whenText, a.what), Timings.Kind.WHEN) {})
         }

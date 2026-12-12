@@ -54,7 +54,7 @@ class Settings(context: Context) {
     /** The writing model picked ([io.github.ljlies.innermonologue.ai.Model] name). */
     /** How a reminder's time is read, for comparing on the phone (ActionPrompt.TimeMethod). */
     var timeMethod: String
-        get() = prefs.getString("time_method", null) ?: "B"
+        get() = prefs.getString("time_method", null) ?: "F"
         set(v) = prefs.edit { putString("time_method", v) }
 
     var writer: String

@@ -57,6 +57,7 @@ object ActionPrompt {
         C("C: two steps, the second sees only the note"),
         D("D: two steps, the first copies the time as said"),
         E("E: one step, the time as JSON"),
+        F("F: one step, JSON with \"in\" or a day"),
     }
 
     private val WHEN_ENGLISH = """For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening, tomorrow same time. Use 24-hour times. Never work out a date."""
@@ -74,12 +75,27 @@ object ActionPrompt {
 Example: "venerdì alle cinque di pomeriggio" -> {"weekday": "friday", "clock": "5", "part_of_day": "afternoon"}
 """
 
+    /**
+     * F: like [WHEN_JSON], but a time counted from now ("in") and a day ("day": today, tomorrow…)
+     * said apart, as LjL suggested: with E's fields Gemma wrote "tomorrow at 6 PM" as 6 hours
+     * later, and dropped "tomorrow" (docs/research.md §6).
+     */
+    private val WHEN_IN_OR_DAY = """For "when", write one JSON object with the parts of the time, copied as the speaker said them, leaving out the parts that weren't said; the app does the counting. The parts:
+- in: only for a time counted from now, as hours and minutes: "in 20 minutes" is {"minutes": 20}, "in three quarters of an hour" {"minutes": 45}, "in an hour and a half" {"hours": 1, "minutes": 30}, "in 2 hours" {"hours": 2}. Never for a time of day: "at 6" is clock 6, not in 6 hours.
+- day: the day said, in English: today, tomorrow, the day after tomorrow, a weekday such as friday ("next monday" is monday), next week, in 3 days, or a date as DD/MM.
+- clock: the time of day said, as H or H:MM: "at seven" is 7, "half past four" is 4:30, "a quarter past nine" 9:15, "alle otto e mezza" 8:30, "um halb neun" 8:30, "17h" 17.
+- part_of_day: morning, afternoon, evening, night, noon or midnight, if said; "tonight" is evening.
+- same_time: true for "same time" or "this time".
+Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_of_day": "evening"}; "tra un'ora e mezza" -> {"in": {"hours": 1, "minutes": 30}}"""
+
     /** The instructions for [method]. */
     fun system(method: TimeMethod): String = when (method) {
         TimeMethod.B, TimeMethod.C -> SYSTEM
         TimeMethod.D -> SYSTEM.replace(WHEN_ENGLISH, WHEN_AS_SAID)
         TimeMethod.E -> SYSTEM.replace(WHEN_ENGLISH, WHEN_JSON).replace("REMIND: when | what", "REMIND: {when as JSON} | what")
             .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"weekday": "saturday", "clock": "10"} | Take the bike in""")
+        TimeMethod.F -> SYSTEM.replace(WHEN_ENGLISH, WHEN_IN_OR_DAY).replace("REMIND: when | what", "REMIND: {when as JSON} | what")
+            .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"day": "saturday", "clock": "10"} | Take the bike in""")
     }
 
     /**

@@ -151,4 +151,22 @@ class ActionsTest {
             assertTrue("Open to-dos" !in system && "DONE" !in system)
         }
     }
+
+    /** Method F's fields, as Gemma wrote them on the desktop (docs/results/time/in-or-day.log). */
+    @Test
+    fun inOrDay() {
+        assertEquals(t(11, 18), at("""{"day": "tomorrow", "clock": "6", "part_of_day": "evening"}"""))
+        assertEquals(t(10, 16, 5), at("""{"in": {"minutes": 45}}"""))
+        assertEquals(t(10, 16, 50), at("""{"in": {"hours": 1, "minutes": 30}}"""))
+        assertEquals(t(12, 10), at("""{"day": "the day after tomorrow", "clock": "10"}"""))
+        assertEquals(t(17, 9), at("""{"day": "next week"}"""))
+        assertEquals(t(13, 9), at("""{"day": "in 3 days"}"""))
+        assertEquals(t(15, 9), at("""{"day": "15/12"}"""))
+        assertEquals(t(11, 12), at("""{"day": "today", "clock": "12", "part_of_day": "noon"}"""))
+        // Left untranslated, or "tonight" as a part of the day
+        assertEquals(t(11, 17), at("""{"day": "venerdì", "clock": "5"}"""))
+        assertEquals(t(11, 17), at("""{"day": "vendredi", "clock": "17"}"""))
+        assertEquals(t(10, 20), at("""{"clock": "8", "part_of_day": "tonight"}"""))
+        assertEquals(t(14, 9), at("""{"weekday": "montag"}"""))
+    }
 }
