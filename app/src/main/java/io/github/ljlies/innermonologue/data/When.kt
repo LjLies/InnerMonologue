@@ -61,11 +61,15 @@ object When {
             weekday = str("weekday"), date = str("date"), clock = str("clock"),
             partOfDay = part(str("part_of_day")), sameTime = str("same_time").lowercase() == "true",
         )
-        // Method F: "in" {hours, minutes} counted from now, and "day" said as words
+        // Method F: "in" {hours, minutes} counted from now, and "day" said as words. Days and
+        // weeks the model puts in "in" as often as in "day" ("in 3 days": {"in": {"days": 3}})
         val later = o.optJSONObject("in")
+        fun inN(vararg keys: String) = later?.let { l -> keys.sumOf { num(l, it) } } ?: 0.0
         return fields.copy(
-            minutesLater = fields.minutesLater + (later?.let { num(it, "minutes") } ?: 0.0),
-            hoursLater = fields.hoursLater + (later?.let { num(it, "hours") } ?: 0.0),
+            minutesLater = fields.minutesLater + inN("minutes", "minute"),
+            hoursLater = fields.hoursLater + inN("hours", "hour"),
+            daysLater = fields.daysLater + inN("days", "day").toInt(),
+            weeksLater = fields.weeksLater + inN("weeks", "week").toInt(),
         ).withDay(str("day").lowercase())
     }
 

@@ -168,5 +168,11 @@ class ActionsTest {
         assertEquals(t(11, 17), at("""{"day": "vendredi", "clock": "17"}"""))
         assertEquals(t(10, 20), at("""{"clock": "8", "part_of_day": "tonight"}"""))
         assertEquals(t(14, 9), at("""{"weekday": "montag"}"""))
+        // Days and weeks put in "in" (2026-12-12, desktop: "in 3 days" either way)
+        assertEquals(t(13, 9), at("""{"in": {"days": 3}}"""))
+        assertEquals(t(24, 9), at("""{"in": {"weeks": 2}}"""))
+        assertEquals(t(17, 9), at("""{"in": {"week": 1}}"""))
+        assertEquals(t(20, 17), at("""{"in": {"days": 10}, "clock": "5", "part_of_day": "afternoon"}"""))
+        assertEquals(t(14, 9), at("""{"day": "in 4 days", "clock": "9", "part_of_day": "morning"}"""))
     }
 }
