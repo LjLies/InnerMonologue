@@ -87,8 +87,10 @@ briefly at the end.
      instructions after it. The note (50–300 tokens) is read twice per note, once for the
      to-dos and once for tidying: sharing it would save one reading, under a second on the
      phone. Each set of instructions (600–900 tokens) is read once per load and then reused for
-     every note in the next 10 minutes: 3–9 s saved per note. So instructions first is clearly
-     better, unless the instructions could be kept across loads, which llama.cpp can do (H6).
+     every note in the next 10 minutes: 3–9 s saved per note. With the note first, the
+     instructions after it could never be reused, and would be read again for every note. So
+     instructions first is better in every case; llama.cpp, which can keep the read instructions
+     across loads (H6), would only widen the gap.
      Merging to-dos and tidying into one request would read the note once and answer once:
      worth a test later, against quality.
 
