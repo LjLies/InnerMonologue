@@ -556,10 +556,79 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
   - "che è quello rossiccio" was dropped once;
   - spoken edits ("make it a bulleted list") were followed once in 4;
   - recogniser errors no prompt can know about ("Froid" for F-Droid, "Transport Amy" for
-    TransportAmi, "down/dump button" for Done button);
+    TrasportaMi, "down/dump button" for Done button);
   - one answer had no NOTE line; re-tidying fixed it.
 - **Asking:** "which notes have reminders that ring at night?" → "none": the model isn't given
   the reminders' times.
+
+### After the log: changes tried on the desktop (2026-12-12)
+
+*Gemma 4 E2B, LiteRT-LM 0.20.1, x86 CPU, greedy. Raw outputs in `docs/results/actions/`
+(`no-list-*.log`), `docs/results/time/in-or-day.log`, `docs/results/tidy/` (`requests-*.log`,
+`addition.log`).*
+
+- **The to-do request without the open list** (`tools/action_test.py`, 20 notes; LjL decided
+  notes stop crossing off, plan.md G1):
+  - nothing copied: the old request with the list copied open to-dos into 3 of the 20 answers
+    with E's fields (and 1 with B's);
+  - reminders came out as before;
+  - "I've done that thing about the books, cross it off" became the to-do "Cross off the thing
+    about the books", and "Ho chiamato l'idraulico" the to-do "Fatto". Adding "or something
+    already done is not a TODO" to the rule fixed both;
+  - left: "Fatto quella cosa che dovevo comprare" → "Compra quella cosa"; "Find the notes" taken
+    as a to-do; an idea and the sister's appointment taken as to-dos, which `check()` drops as
+    copies of the whole note.
+- **"In" or a day, for reminder times** (LjL's "relative or absolute"; `in-or-day.log`; 72
+  notes: the 41 template notes and 3 "tre quarti" notes, 16 made-up whole notes, 12 of LjL's
+  log notes with their own times):
+
+  | Fields | Template (44) | Made-up (16) | LjL's log (12) | All (72) |
+  |---|---|---|---|---|
+  | E: minutes_later, hours_later, days_later, weekday… | 37 | 12 | 5 | 54 |
+  | F: "in" {hours, minutes}, "day": tomorrow / friday / 15/12… | 39 | 14 | 11 | 64 |
+
+  - With E, a note starting "Tomorrow at…" or "Domani alle…" lost "tomorrow" 10 times in 12.
+  - F's misses:
+    - weekdays left untranslated ("venerdì", "vendredi") and "tonight" as a part of the day:
+      both now read by the app;
+    - "tre quarti d'ora" once as `{"hours": 45}`;
+    - "the plumber is coming on Monday" taken as the reminder's day;
+    - "an hour before midnight" and "this time next week".
+
+  Built as method F, the default (alpha6).
+- **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
+  LjL's, plus the 10 notes of `tools/note_test.py`):
+  - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",
+    "joint, not joined" (the word fixed, the sentence kept).
+  - Never followed, with the rule in two wordings: "mettimi tutto in forma di lista puntata",
+    "D-O-N-E, correct that", "S-A-R-A-H with an h", "metti un titolo più breve", "translate
+    this into Italian".
+  - The first wording also translated "Traduci la lettera per la nonna in inglese", the
+    speaker's own to-do, into English; the second, with an example, didn't, but put "Scrivila
+    come una lista" in as a bullet.
+  - Not adopted.
+- **An addition to a finished note** (plan.md H4; `addition.log`). A separate request gets the
+  note and "the addition", told the addition may be content, a correction or a request about
+  the writing, and answers with the whole note. 6 of 8 right:
+  - right: "mettimi tutto in forma di lista puntata"; "the button is called Done, D-O-N-E, not
+    down or dump" (both places); "Sarah, with an h" (the title too); "un titolo più breve, tipo
+    Commercialista"; "Dune ce l'ho già, toglilo. Aggiungi Piranesi"; a fact added (kept as
+    "Also, …");
+  - wrong: "translate it into Italian" (ignored); "TransportAmi, one word" (added as text).
+- **Tags**: written for every note, shown under it, and in the word-search index (FTS column
+  `tags`); not part of the text the search model embeds (`Note.searchText` is title and body),
+  and not tappable. How much they help word search isn't measured.
+- **Google Play libraries in LiteRT-LM 0.20.1**:
+  - `litertlm-android` 0.20 depends on LiteRT 2.4.1 (0.19.0, which Knotwork uses, didn't).
+    LiteRT's `litert-api` brings `com.google.android.play:ai-delivery`, `asset-delivery`,
+    `core-common`, `play-services-basement` and `-tasks`, and WorkManager with them.
+  - Only `com.google.ai.edge.litert.deployment.AiPackModelProvider` uses them (models delivered
+    through the Play Store). No class of `litertlm-android` refers to Play, Google services or
+    LiteRT's Kotlin API.
+  - Excluded in `app/build.gradle.kts`: the release build passes R8, and its APK has no Play,
+    Google services or WorkManager classes.
+  - Not yet run on a phone without them (CPU and GPU).
+  - Gemma 4 E2B is 2.58 GB as `.litertlm` and 2.84 GB as llama.cpp's Q4_0 GGUF (§2): not smaller.
 
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
