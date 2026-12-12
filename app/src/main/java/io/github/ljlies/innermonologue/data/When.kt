@@ -121,10 +121,14 @@ object When {
         }
         val time = when {
             f.sameTime -> now.toLocalTime().truncatedTo(ChronoUnit.MINUTES)
+            // "midnight" or "noon" written as the clock: the part of the day
+            f.clock.isNotEmpty() && CLOCK.find(f.clock) == null && PARTS[f.clock.lowercase()] != null -> PARTS.getValue(f.clock.lowercase())
             f.clock.isNotEmpty() -> {
                 val (h, m) = CLOCK.find(f.clock)?.destructured ?: return null
                 var hour = h.toInt()
-                if (hour < 12 && (f.partOfDay in setOf("afternoon", "evening", "night") || (hour <= 6 && f.partOfDay != "morning"))) hour += 12
+                // 0 is midnight, not an afternoon hour; 12 is noon unless it's midnight
+                if (hour in 1..11 && (f.partOfDay in setOf("afternoon", "evening", "night") || (hour <= 6 && f.partOfDay != "morning"))) hour += 12
+                if (hour == 12 && f.partOfDay == "midnight") hour = 0
                 LocalTime.of(hour % 24, m.ifEmpty { "0" }.toInt().coerceIn(0, 59))
             }
             else -> PARTS[f.partOfDay] ?: DEFAULT_TIME

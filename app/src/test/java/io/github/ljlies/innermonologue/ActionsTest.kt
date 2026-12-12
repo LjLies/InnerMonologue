@@ -174,5 +174,12 @@ class ActionsTest {
         assertEquals(t(17, 9), at("""{"in": {"week": 1}}"""))
         assertEquals(t(20, 17), at("""{"in": {"days": 10}, "clock": "5", "part_of_day": "afternoon"}"""))
         assertEquals(t(14, 9), at("""{"day": "in 4 days", "clock": "9", "part_of_day": "morning"}"""))
+        // Midnight, however written (the battery, 2026-12-12): "0" was taken as an afternoon hour
+        assertEquals(t(11, 0), at("""{"clock": "0"}"""))
+        assertEquals(t(11, 0), at("""{"clock": "00"}"""))
+        assertEquals(t(11, 0), at("""{"clock": "0", "part_of_day": "midnight"}"""))
+        assertEquals(t(11, 0), at("""{"clock": "12", "part_of_day": "midnight"}"""))
+        assertEquals(t(11, 0), at("""{"clock": "midnight", "part_of_day": "night"}"""))
+        assertEquals(t(11, 12), at("""{"clock": "noon"}"""))
     }
 }
