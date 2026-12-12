@@ -596,6 +596,10 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     - "an hour before midnight" and "this time next week".
 
   Built as method F, the default (alpha6).
+  - Days counted from now, asked afterwards (`in-days.log`, 10 phrases): Gemma wrote "in 3
+    days" as `{"day": "in 3 days"}` or `{"in": {"days": 3}}` about equally often, and "in two
+    weeks" as `{"in": {"weeks": 2}}`. The app now reads days and weeks inside "in" too; all 10
+    then come out right ("in a day or two" as tomorrow).
 - **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
   LjL's, plus the 10 notes of `tools/note_test.py`):
   - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",

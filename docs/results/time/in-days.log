@@ -1,0 +1,10 @@
+Remind me in 3 days to call Anna. => REMIND: {"day": "in 3 days"} | call Anna
+In three days remind me to pay the rent. => REMIND: {"in": {"days": 3}} | pay the rent
+Ricordami tra tre giorni di chiamare Anna. => REMIND: {"in": {"days": 3}} | chiamare Anna
+Fra una settimana ricordami di rinnovare l'abbonamento. => REMIND: {"day": "next week"} | rinnovare l'abbonamento
+Remind me in two weeks to book the dentist. => REMIND: {"in": {"weeks": 2}} | book the dentist
+Remind me in 10 days at 5 pm to send the invoice. => REMIND: {"in": {"days": 10}, "clock": "5", "part_of_day": "afternoon"} | send the invoice
+Tra quattro giorni alle nove ricordami la visita. => REMIND: {"day": "in 4 days", "clock": "9", "part_of_day": "morning"} | ricordami la visita
+Rappelle-moi dans trois jours d'appeler Anna. => REMIND: {"day": "in 3 days"} | Appeler Anna
+Remind me next week to check the boiler. => REMIND: {"day": "next week"} | check the boiler
+Remind me in a day or two to water the plants. => REMIND: {"in": {"days": 1, "minutes": 0}} | water the plants
