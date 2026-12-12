@@ -140,6 +140,41 @@ class ScreenshotTest {
         )
     }
 
+    /** Done glows after the words stop: shot at two points of its breathing. */
+    @Test fun recordingPaused() {
+        val dir = System.getProperty("screenshots")
+        assumeTrue(dir != null)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            InnerMonologueTheme {
+                RecordScreen(
+                    RecordingState(
+                        phase = RecordingState.Phase.RECORDING, noteId = 5, startedAt = SystemClock.elapsedRealtime() - 23_000,
+                        levelDb = -62f, transcribing = true,
+                        text = "Allora, domani mattina devo ricordarmi di chiamare il dentista per spostare l'appuntamento.",
+                    ),
+                    onDone = {}, onDiscard = {},
+                )
+            }
+        }
+        compose.mainClock.advanceTimeBy(500)
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(5))
+        for ((name, ms) in listOf("4_recording_paused" to 1300L, "4_recording_paused_b" to 1200L)) {
+            compose.mainClock.advanceTimeBy(ms)
+            compose.waitForIdle()
+            val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+            File(dir!!).mkdirs()
+            File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        // Frames of the glow's movement, for an animated look (glow/NN.png)
+        File(dir, "glow").mkdirs()
+        repeat(28) { i ->
+            compose.mainClock.advanceTimeBy(100)
+            val frame = compose.onRoot().captureToImage().asAndroidBitmap()
+            File(dir, "glow/%02d.png".format(i)).outputStream().use { frame.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
     @Test fun note() {
         val store = RuntimeEnvironment.getApplication().store
         val id = store.add(notes[2])
