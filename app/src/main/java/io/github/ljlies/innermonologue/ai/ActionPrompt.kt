@@ -6,58 +6,48 @@ package io.github.ljlies.innermonologue.ai
 import java.text.Normalizer
 
 /**
- * Asks the language model what a voice note asks for: things to do, reminders, open to-dos that
- * are now done. The model only says what was said ("tomorrow 11:00"); the app works out dates
+ * Asks the language model what a voice note asks for: things to do and reminders. Crossing off
+ * open to-dos by voice is no longer a note's job (docs/plan.md G1). The model only says what was
+ * said ("tomorrow 11:00"); the app works out dates
  * ([io.github.ljlies.innermonologue.data.When]), because small models get date arithmetic wrong.
  *
- * The wording and the examples were tried on Gemma 4 E2B with 18 English and Italian voice notes
- * (docs/research.md §6); without the examples it copied the open to-dos as new ones. What it
- * still gets wrong (an idea taken as a to-do, a reminder nobody asked for) is caught by [check].
+ * The wording and the examples were tried on Gemma 4 E2B with English and Italian voice notes
+ * (docs/research.md §6). What it still gets wrong (an idea taken as a to-do, a reminder nobody
+ * asked for) is caught by [check].
  */
 object ActionPrompt {
     val SYSTEM = """
-        |You read a transcribed voice note and find what the speaker asks for. The app can keep a to-do list, set reminders that ring at a time, and cross off open to-dos that are done.
+        |You read a transcribed voice note and find what the speaker asks for. The app can keep a to-do list and set reminders that ring at a time.
         |
         |Answer with one line per action and nothing else, in these forms:
         |TODO: a thing to do
         |REMIND: when | what to remind
-        |DONE: the number of an open to-do
         |If the voice note asks for none of these, answer only: NONE
         |
         |Rules:
-        |- TODO: only when the speaker says that they themselves must, need or want to do, buy or get something ("I need", "I have to", "devo", "mi serve"), one line each, short, in the language of the voice note. An idea, a fact, an opinion, or what someone else has to do is not a TODO. Not what goes in a REMIND. Never copy the open to-dos.
+        |- TODO: only when the speaker says that they themselves must, need or want to do, buy or get something ("I need", "I have to", "devo", "mi serve"), one line each, short, in the language of the voice note. An idea, a fact, an opinion, what someone else has to do, or something already done is not a TODO. Not what goes in a REMIND.
         |- REMIND: only when the speaker asks to be reminded or alerted, or to remember something at a given time ("remind me", "remember to … tomorrow", "ricordami", "avvisami"). For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening, tomorrow same time. Use 24-hour times. Never work out a date. If you aren't sure what day or time the speaker means, end the "when" with a question mark: tomorrow evening? | … For "what to remind", write it short, in the language of the voice note, so that it makes sense on its own when it rings.
-        |- DONE: only when the speaker says something is done, bought or can be crossed off. One line for each open to-do it is about. If the speaker doesn't make clear which one and several could fit, write their numbers on one line with question marks: DONE: 2? 5?
         |
         |Example 1
-        |Open to-dos:
-        |1. Buy bread
-        |2. Call Anna
         |Voice note:
         |uhm so I called Anna, and remind me on Saturday at ten to take the bike in, oh and I need stamps
         |Answer:
-        |DONE: 2
         |REMIND: saturday 10:00 | Take the bike in
         |TODO: Buy stamps
         |
         |Example 2
-        |Open to-dos:
-        |1. Comprare il pane
         |Voice note:
         |ieri sera ho visto un documentario sulle balene, incredibile quanto cantano
         |Answer:
         |NONE
         |
         |Example 3
-        |Open to-dos:
-        |(none)
         |Voice note:
         |idea for the party: a seventies theme. And Marco has to renew his passport before the trip
         |Answer:
         |NONE
     """.trimMargin()
 
-    /** At most this many open to-dos are shown to the model, the newest. */
     /**
      * Ways of getting a reminder's time, to compare on the phone (docs/research.md §6), all ending
      * in the JSON fields that [io.github.ljlies.innermonologue.data.When] counts.
@@ -92,13 +82,13 @@ Example: "venerdì alle cinque di pomeriggio" -> {"weekday": "friday", "clock": 
             .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"weekday": "saturday", "clock": "10"} | Take the bike in""")
     }
 
-    const val MAX_OPEN = 30
-
-    fun user(open: List<String>, transcript: String, language: String? = null): String = buildString {
-        append("Open to-dos:\n")
-        if (open.isEmpty()) append("(none)\n") else open.forEachIndexed { i, t -> append(i + 1).append(". ").append(t).append('\n') }
-        append(if (language != null) "\nVoice note, in $language:\n" else "\nVoice note:\n").append(transcript.trim())
-    }
+    /**
+     * The request: the voice note alone. Open to-dos used to come with it, so that a note could
+     * cross them off; with 14 or more the model copied them all back (docs/research.md §6), and
+     * crossing off is an action better taken where it's meant (docs/plan.md G1).
+     */
+    fun user(transcript: String, language: String? = null): String =
+        (if (language != null) "Voice note, in $language:\n" else "Voice note:\n") + transcript.trim()
 
     sealed interface Action {
         data class Todo(val text: String) : Action

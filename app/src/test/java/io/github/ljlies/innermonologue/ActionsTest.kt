@@ -141,4 +141,14 @@ class ActionsTest {
         // A short note that is a to-do isn't taken for an echo
         assertEquals(listOf(Action.Todo("comprare il latte")), ActionPrompt.check(listOf(Action.Todo("comprare il latte")), "devo comprare il latte", open))
     }
+
+    /** The note goes alone: open to-dos made the model copy them back (docs/research.md §6). */
+    @Test
+    fun theNoteGoesAlone() {
+        assertEquals("Voice note, in Italian:\nricordami domani", ActionPrompt.user("ricordami domani ", "Italian"))
+        for (m in ActionPrompt.TimeMethod.entries) {
+            val system = ActionPrompt.system(m)
+            assertTrue("Open to-dos" !in system && "DONE" !in system)
+        }
+    }
 }
