@@ -109,6 +109,8 @@ android {
 }
 
 dependencies {
+    // Reminder times: InTime (GPL-3.0-or-later, plain Kotlin, no dependencies)
+    implementation(project(":intime"))
     // All Apache-2.0. No Google Play Services anywhere.
     val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(composeBom)
