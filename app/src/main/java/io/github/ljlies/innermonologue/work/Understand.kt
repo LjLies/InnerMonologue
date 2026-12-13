@@ -43,11 +43,17 @@ object Understand {
         }
         // A note's one reminder: its time as InTime reads it in what was said, when it can (the
         // model's reading is kept for other languages, and for notes with several reminders)
-        val reminders = actions.filterIsInstance<Action.Remind>()
-        val found = reminders.singleOrNull()?.let { a ->
-            inTime(note.transcript, Language.of(note.transcript, Settings(context).noteLanguage), saidAt(note))?.let { a to it }
-        }
-        return apply(context, store, note, actions, items, times, listOfNotNull(found).toMap())
+        // When InTime reads the note's language but finds no time, the model's reading is used, but
+        // always waits for the person to check it (LjL, 2026-12-13)
+        val language = Language.of(note.transcript, Settings(context).noteLanguage)
+        val one = actions.filterIsInstance<Action.Remind>().singleOrNull()
+        val found = one?.let { inTime(note.transcript, language, saidAt(note)) }
+        val missed = one != null && found == null && readsLanguage(language)
+        return apply(
+            context, store, note, actions, items, times,
+            found = if (one != null && found != null) mapOf(one to found) else emptyMap(),
+            unsure = if (missed) setOf(one!!) else emptySet(),
+        )
     }
 
     /** A reminder's time as InTime read it: the moment, the words it came from, and its parts. */
@@ -60,6 +66,9 @@ object Understand {
      * The time in [transcript] as InTime reads it, said at [said]; null in a language it doesn't
      * read, or if it finds no time. [language] null: not known, so InTime tries each of its own.
      */
+    /** Whether InTime reads [language] (null: not known, so it tries all of its own). */
+    fun readsLanguage(language: String?): Boolean = language == null || language in IN_TIME
+
     fun inTime(transcript: String, language: String?, said: LocalDateTime): Found? {
         val started = System.currentTimeMillis()
         val code = if (language == null) null else IN_TIME[language] ?: return null
@@ -82,6 +91,7 @@ object Understand {
         context: Context, store: NoteStore, note: Note, actions: List<Action>, items: List<Doable>,
         times: Map<Action.Remind, When.Fields?> = emptyMap(),
         found: Map<Action.Remind, Found> = emptyMap(),
+        unsure: Set<Action.Remind> = emptySet(),
     ): Boolean {
         val zone = ZoneId.systemDefault()
         val said = LocalDateTime.ofInstant(Instant.ofEpochMilli(note.created), zone)
@@ -101,7 +111,7 @@ object Understand {
                 val parsed = f?.at ?: times[a]?.let { When.at(it, said) }
                 val at = parsed ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
                 val millis = at.atZone(zone).toInstant().toEpochMilli()
-                val check = (f == null && !a.sure) || parsed == null
+                val check = (f == null && (!a.sure || a in unsure)) || parsed == null
                 store.addReminder(note.id, a.what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
                 told += context.getString(
                     if (check) R.string.understood_reminder_check_line else R.string.understood_reminder_line,

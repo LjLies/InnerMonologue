@@ -79,6 +79,14 @@ class UnderstandTest {
     }
 
     @Test
+    fun noTimeForInTimeMeansTheModelsWaitsToBeChecked() {
+        val n = note("Ricordami quando torna Marco di restituirgli il libro")
+        val remind = Action.Remind("{\"day\": \"tomorrow\"}", "restituire il libro a Marco")
+        Understand.apply(context, store, n, listOf(remind), emptyList(), mapOf(remind to When.fields(remind.whenText)), unsure = setOf(remind))
+        assertEquals(Reminder.State.CHECK, store.reminders.value.single().state)
+    }
+
+    @Test
     fun anUnsureTimeWaitsToBeChecked() {
         val n = note("remind me sometime tomorrow evening-ish to call Bea, and around noon about the bins")
         Understand.apply(

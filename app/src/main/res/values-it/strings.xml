@@ -196,7 +196,7 @@
     <string name="about_privacy">Registrazioni e note sono conservate solo sul telefono. Il testo lo scrive l\'app vocale che scegli, lo riordina un modello linguistico che funziona sul telefono, e la ricerca usa un altro piccolo modello sul telefono. InnerMonologue va online solo per scaricare quei modelli, quando lo chiedi, da Hugging Face.</string>
     <string name="about_how_title">Come funziona</string>
     <string name="about_how">Mentre parli, la registrazione viene salvata e l\'app vocale la trascrive. Quando hai finito, il modello linguistico (Gemma 4 E2B) dà alla nota un titolo e una categoria e riordina il testo. Se l\'app vocale o il modello non sono pronti, la registrazione aspetta e viene elaborata dopo.</string>
-    <string name="about_license">InnerMonologue è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e i modelli Gemma 4 E2B ed EmbeddingGemma 2, tutti con la Apache License 2.0.</string>
+    <string name="about_license">InnerMonologue è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e i modelli Gemma 4 E2B ed EmbeddingGemma 2, tutti con la Apache License 2.0, e InTime, con la GPL come InnerMonologue, per leggere gli orari dei promemoria.</string>
     <string name="about_source">Codice sorgente</string>
     <!-- To-dos and reminders -->
     <string name="tomorrow_at">Domani, %1$s</string>
