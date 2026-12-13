@@ -69,6 +69,7 @@ class BenchService : Service() {
                     putLong("first", run.firstMs)
                     putLong("total", run.totalMs)
                     putInt("tokens", run.tokens)
+                    putLong("again", run.againMs)
                 })
             } catch (e: Throwable) {
                 Log.w(TAG, "Test on ${if (gpu) "GPU" else "CPU"} failed", e)
@@ -98,30 +99,38 @@ class BenchService : Service() {
             model.cacheOk(this, cache, gpu)
             val loaded = SystemClock.elapsedRealtime()
             onLoaded()
-            val conversation = engine.createConversation(
-                ConversationConfig(
-                    systemInstruction = Contents.of(NotePrompt.system()),
-                    samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0),
-                    maxOutputToken = ANSWER_TOKENS,
-                ),
-            )
-            var first = 0L
-            var chunks = 0
-            val sent = SystemClock.elapsedRealtime()
-            try {
-                runBlocking {
-                    conversation.sendMessageAsync(NotePrompt.user(SAMPLE, listOf("Casa", "Lavoro", "Salute"))).collect {
-                        if (chunks++ == 0) first = SystemClock.elapsedRealtime()
-                    }
-                }
-            } finally {
-                runCatching { conversation.close() }
-            }
-            val end = SystemClock.elapsedRealtime()
-            return Bench.Run(loaded - t0, (if (first == 0L) end else first) - sent, end - sent, chunks)
+            // Once just loaded, then again on the loaded model, as the next note finds it
+            val (first, total, chunks) = answer(engine)
+            val (_, again, _) = answer(engine)
+            return Bench.Run(loaded - t0, first, total, chunks, again)
         } finally {
             runCatching { engine.close() }
         }
+    }
+
+    /** The sample note through [engine] in a new conversation: time to the first word, total, chunks. */
+    private fun answer(engine: Engine): Triple<Long, Long, Int> {
+        val conversation = engine.createConversation(
+            ConversationConfig(
+                systemInstruction = Contents.of(NotePrompt.system()),
+                samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0),
+                maxOutputToken = ANSWER_TOKENS,
+            ),
+        )
+        var first = 0L
+        var chunks = 0
+        val sent = SystemClock.elapsedRealtime()
+        try {
+            runBlocking {
+                conversation.sendMessageAsync(NotePrompt.user(SAMPLE, listOf("Casa", "Lavoro", "Salute"))).collect {
+                    if (chunks++ == 0) first = SystemClock.elapsedRealtime()
+                }
+            }
+        } finally {
+            runCatching { conversation.close() }
+        }
+        val end = SystemClock.elapsedRealtime()
+        return Triple((if (first == 0L) end else first) - sent, end - sent, chunks)
     }
 
     companion object {

@@ -31,7 +31,7 @@ import java.io.File
  * research.md §2), and then the GPU isn't chosen even if it's faster.
  */
 object Bench {
-    /** How much faster the GPU must be to be chosen: being as fast isn't worth its risks. */
+    /** How much faster the GPU must be to be chosen ([Run.costMs]): being as fast isn't worth its risks. */
     const val GPU_MARGIN = 1.3
 
     /** A frame later than this while the GPU writes means the screen froze. */
@@ -46,8 +46,18 @@ object Bench {
     /** A backend that takes longer than this for the test is taken as hung. */
     const val TIMEOUT_MS = 4 * 60_000L
 
-    /** One backend's run: loading, the time to the first word, and the whole answer. */
-    data class Run(val loadMs: Long, val firstMs: Long, val totalMs: Long, val tokens: Int) {
+    /**
+     * One backend's run: loading, then the time to the first word and the whole answer just after
+     * loading (reading the instructions included), and the whole answer again on the loaded model,
+     * as the next note finds it.
+     */
+    data class Run(val loadMs: Long, val firstMs: Long, val totalMs: Long, val tokens: Int, val againMs: Long) {
+        /**
+         * What a loading costs the notes, the measure the backends are compared on: loading and
+         * two answers, since the model stays loaded for the next (LjL, 2026-12-13).
+         */
+        val costMs: Long get() = loadMs + totalMs + againMs
+
         /** Words (tokens) a second while writing. */
         val perSecond: Double get() = if (totalMs > firstMs && tokens > 1) (tokens - 1) * 1000.0 / (totalMs - firstMs) else 0.0
     }
@@ -77,7 +87,7 @@ object Bench {
     fun decide(cpu: Run?, gpu: Run?, gpuProblem: Problem?): Boolean {
         if (gpu == null || gpuProblem != null) return false
         if (cpu == null) return true // the CPU failed and the GPU worked
-        return cpu.totalMs >= gpu.totalMs * GPU_MARGIN
+        return cpu.costMs >= gpu.costMs * GPU_MARGIN
     }
 
     /** A result holds for this model and this LiteRT-LM: either changing calls for a new test. */
@@ -101,8 +111,9 @@ object Bench {
         Settings(context).benchResult = toJson(r).toString()
     }
 
-    private fun runJson(r: Run?) = r?.let { JSONObject().put("load", it.loadMs).put("first", it.firstMs).put("total", it.totalMs).put("tokens", it.tokens) }
-    private fun runFrom(o: JSONObject?) = o?.let { Run(it.getLong("load"), it.getLong("first"), it.getLong("total"), it.getInt("tokens")) }
+    private fun runJson(r: Run?) = r?.let { JSONObject().put("load", it.loadMs).put("first", it.firstMs).put("total", it.totalMs).put("tokens", it.tokens).put("again", it.againMs) }
+    // A result from before the second answer was timed has no "again": it isn't comparable
+    private fun runFrom(o: JSONObject?) = o?.let { Run(it.getLong("load"), it.getLong("first"), it.getLong("total"), it.getInt("tokens"), it.getLong("again")) }
 
     fun toJson(r: Result): JSONObject = JSONObject().put("key", r.key).put("cpu", runJson(r.cpu)).put("gpu", runJson(r.gpu))
         .put("problem", r.gpuProblem?.name).put("cpuError", r.cpuError)
@@ -218,7 +229,7 @@ object Bench {
                 }
                 BenchService.MSG_LOADED -> if (data.getBoolean("gpu")) gpuLoaded = true
                 BenchService.MSG_RUN_DONE -> {
-                    val run = Run(data.getLong("load"), data.getLong("first"), data.getLong("total"), data.getInt("tokens"))
+                    val run = Run(data.getLong("load"), data.getLong("first"), data.getLong("total"), data.getInt("tokens"), data.getLong("again"))
                     if (data.getBoolean("gpu")) gpu = run else cpu = run
                 }
                 BenchService.MSG_RUN_FAILED -> {

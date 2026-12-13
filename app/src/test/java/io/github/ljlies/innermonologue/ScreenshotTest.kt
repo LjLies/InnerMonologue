@@ -244,8 +244,8 @@ class ScreenshotTest {
             context,
             io.github.ljlies.innermonologue.ai.Bench.Result(
                 io.github.ljlies.innermonologue.ai.Bench.key(context),
-                io.github.ljlies.innermonologue.ai.Bench.Run(500, 3100, 9200, 64),
-                io.github.ljlies.innermonologue.ai.Bench.Run(2400, 700, 3900, 64), null,
+                io.github.ljlies.innermonologue.ai.Bench.Run(500, 3100, 9200, 64, 8700),
+                io.github.ljlies.innermonologue.ai.Bench.Run(2400, 700, 3900, 64, 3500), null,
             ),
         )
         shoot("6_processor") { io.github.ljlies.innermonologue.ui.ProcessorDialog(Settings.PROCESSOR_AUTO, {}, {}) }
