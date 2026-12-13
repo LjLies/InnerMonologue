@@ -116,12 +116,12 @@
     <string name="processor_auto_untested">Automatico: il processore finché non si fa il test di velocità. Tocca per provare.</string>
     <string name="processor_auto_gpu">Automatico: processore grafico, %1$s volte più veloce</string>
     <string name="processor_auto_cpu">Automatico: processore (%1$s)</string>
-    <string name="bench_explain">Il test di velocità carica il modello sul processore e scrive due volte un pezzo di nota, appena caricato e già caricato, poi fa lo stesso sul processore grafico. Richiede diversi minuti, fino a cinque. Sceglie il processore grafico solo se funziona, non blocca lo schermo ed è chiaramente più veloce, caricamento compreso.</string>
+    <string name="bench_explain">Il test di velocità carica il modello sul processore e scrive due volte un pezzo di nota, appena caricato e già caricato, poi fa lo stesso sul processore grafico. Richiede un minuto o due. Sceglie il processore grafico solo se funziona, non blocca lo schermo ed è chiaramente più veloce, caricamento compreso.</string>
     <string name="bench_start">Prova la velocità</string>
     <string name="bench_again">Prova di nuovo</string>
     <string name="bench_running_cpu">Provo il processore…</string>
     <string name="bench_running_gpu">Provo il processore grafico…</string>
-    <string name="bench_keep_open">Richiede diversi minuti. Tieni aperta questa schermata: serve a controllare che lo schermo non si blocchi.</string>
+    <string name="bench_keep_open">Richiede un minuto o due. Tieni aperta questa schermata: serve a controllare che lo schermo non si blocchi.</string>
     <string name="bench_run">caricamento %1$s s, poi %2$s s (prima parola dopo %3$s s, poi %4$s al secondo); di nuovo, già caricato, %5$s s</string>
     <string name="bench_cpu_line">Processore: %1$s</string>
     <string name="bench_gpu_line">Processore grafico: %1$s</string>
