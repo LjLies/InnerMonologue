@@ -28,9 +28,20 @@ times (G5), tags or several categories (H5), the engine (H6).
    LjL: crossing off is an action, not a note. The to-do request now gets the note alone: nothing
    to copy, nothing to cross off by mistake, and less to read. Crossing off is by tapping (To do
    view, reminder notification) for now.
-   - **Embeddings before the model** (LjL's recurring point). Asking already does it: the 5 notes
-     given to the model are the best 5 of the search, by meaning and by words (A). Crossing off
-     would do it too, through search, as below. So would G5's questions about times.
+   - **Embeddings before the model** (LjL's recurring point). **Built for asking since 11
+     December** (A): the model gets the 5 best notes of the search, by meaning (EmbeddingGemma) and
+     by words, not just on screen. With no search model installed, it asks the model for keywords
+     instead. `AskPrompt.MAX_NOTES` = 5. LjL: 5 may be few. Each note is ~100–300 tokens, so 8–10
+     would cost a few seconds more of reading on the GPU; to try.
+     - What was never built is the other list: the open to-dos sent with every note, so that a
+       note could cross them off. That was the first 30 (`MAX_OPEN` = 30, not chosen by
+       embeddings), and it didn't scale. LjL proposed choosing them with embeddings (11 December,
+       F7). It went away with G1, as notes no longer cross off.
+     - Crossing off through search would choose by embeddings (below), and so would G5's
+       questions about times.
+     - **Note for Claude:** when LjL asks for "embeddings before the model", say plainly that
+       asking already does it, and what is still missing (crossing off, questions about times).
+       LjL asked this several times without being told (2026-12-13).
    - **Later: crossing off as an "assist" in search** (LjL). Search already gathers notes, and
      the search model can pick the few open to-dos a sentence could be about. "I called Anna"
      typed or said in search would offer to cross off "Call Anna". Open:
@@ -70,6 +81,10 @@ times (G5), tags or several categories (H5), the engine (H6).
      language has its own. LjL: the "this" note was a silly test note anyway.
    - Better: the model writes the reminder's text as something that makes sense alone. Part of
      G8's prompt.
+   - LjL's idea for what's left over ("Remind me to", "I have to", "Don't forget to", "Remember I
+     must"): a separate, narrow request that only removes such openings from reminder texts. It
+     runs later, while the phone is idle and charging. A leftover "Remind me to" is cosmetic,
+     not breaking, so it can wait for a moment that costs nothing.
 5. **Asking the notes:**
    - **Reminder times in the notes given to the model** (LjL): "which reminders ring during the
      night?" was answered "none" because the model never sees the times. Give each note its
@@ -170,7 +185,16 @@ times (G5), tags or several categories (H5), the engine (H6).
      - "sette meno dieci" and the other "to" times;
      - asking "are you sure?" never changes an answer;
      - examples in the prompt don't fix what they show (research.md §6, F2).
-     When a library comes back, check:
+     **Checked on InTime (2026-12-13, research.md §6):**
+     - phrases it never saw: 242 of our 244. LjL's own battery is still LjL's to run;
+     - not fitted to its examples: its tests share none of our templates, and its held-out
+       first run was 95.1%;
+     - "to" times and dropped minutes: all right;
+     - its JSON: the app uses InTime's own `resolve`, whose rules are When's;
+     - a ~200 KB jar, ~1 ms a note, GPL-3.0, built from source (submodule);
+     - it finds the time in a whole note, and says which words.
+
+     The checklist, as written beforehand:
      - its score on phrases it never saw: LjL's own battery, and our 222 cases
        (`docs/results/time/battery/battery.py` and `battery_wide.py`), against F's 185 of 210 /
        75 of 82 / 123 of 140 (the latter with the When fixes);
@@ -191,10 +215,15 @@ times (G5), tags or several categories (H5), the engine (H6).
      - Train on a rented or free cloud GPU (QLoRA E2B ~7 GB); I'd write the notebook.
      - Never train on outputs of Gemma 2 or 3 models: their terms cover models trained on their
        outputs.
-2. **Compress recordings** (LjL: replace the WAV, the compression needn't be extreme). Mostly
-   mechanical: Android's own encoder (`MediaCodec` and `MediaMuxer`, AAC in .m4a) needs no
-   library, and nothing to tune. The work is in what reads recordings, listed below. Fifth in
-   order. WAV is ~1.9
+2. **Compress recordings** (LjL: replace the WAV, the compression needn't be extreme; an
+   unencumbered format). Mostly mechanical, and nothing to tune. The work is in what reads
+   recordings, listed below. Fifth in order.
+   - **Opus in Ogg**, from Android 10: `MediaCodec` has an Opus encoder and `MediaMuxer` writes
+     Ogg from API 29. Opus is royalty-free (RFC 6716), and speech at 24–32 kbit/s is about
+     0.2 MB a minute, against 1.9 MB for WAV.
+   - Android 8 and 9 (the app's minimum is 8) have neither, and AAC isn't unencumbered, so their
+     recordings stay WAV. A FLAC encoder exists there, but nothing to put its output in, and it
+     only halves the size. WAV is ~1.9
    MB a minute. Once the note is transcribed, re-encode it (AAC in .m4a works from Android 8,
    the app's minimum; Opus from Android 10) and delete the WAV. Recording stays WAV: it's the
    format that survives a crash. Playback, following the recording, export/import and
