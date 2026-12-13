@@ -626,6 +626,56 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     - "a couple of hours", "un par de horas", "ein paar Stunden" → 2 minutes, 30 minutes, 1 hour.
   - **The app's own bug**: midnight written as clock "0" or "00" was taken as an afternoon
     hour (12:00), and "midnight" as the clock wasn't read. Fixed in alpha6.
+- **Relative times without "in"** (`battery_no_in.py`, `no-in.log`; 2026-12-13): 22 phrasings
+  like "30 minutes from now", "da qui a due ore", "d'ici une heure", "zwei Stunden ab jetzt",
+  "de aquí a una hora". F 21 of 22, E 20. Both missed only "una settimana da oggi" (tomorrow).
+- **A wider battery of 140** (`battery_wide.py`, `wide.log`; 2026-12-13), with "now" the same
+  Thursday at 15:20:
+  - it covers:
+    - "three hours hence", "give it forty-five minutes", "two hours later", "in twenty";
+    - "a week from tomorrow", "a fortnight from now", "two weeks from Monday", British
+      "Monday week";
+    - "this time tomorrow", "same time next week", "domani a quest'ora", "morgen um diese
+      Zeit";
+    - "first thing tomorrow", "after lunch", "before bed", "end of the day";
+    - "half seven", "dreiviertel acht", "fünf vor halb neun", "cinque meno un quarto del
+      pomeriggio", "ocho menos veinte";
+    - "tra otto giorni", "fra quindici giorni", "dans huit jours", "dentro de quince días"
+      (7 or 8 days, 14 or 15 days: either counts);
+    - "domani l'altro", "Christmas Eve", "la vigilia di Natale", "on Saturday the 12th at 5";
+    - digits as speech recognition writes them: "6 30 this evening", "oh nine hundred",
+      "alle 18 e 30".
+  - **F 115 of 140, E 109.** F by language: English 36/47, Italian 29/37, German 16/20,
+    French 17/18, Spanish 17/18.
+  - 8 of F's misses were the app's: When didn't read what the model wrote:
+    - dates in words: "december 20th", "20 dicembre", "20 décembre";
+    - holidays: "christmas eve", "vigilia di Natale";
+    - "this time" written as the clock ("quest'ora", "this time");
+    - "this time tomorrow" said, but only "tomorrow" given. B and D already added "same time"
+      from the transcript; E and F didn't.
+
+    All fixed (alpha6 branch). That makes F **123 of 140**.
+  - F's remaining 17 misses:
+    - counted from another day: "a week from tomorrow" (the day after tomorrow, at midnight),
+      "two weeks from Monday" and "Monday week" (both just Monday), "tra otto giorni" ("eight
+      days from now", unreadable);
+    - "to" times again: "ten minutes before six" (6:00), "a quarter to midnight" (00:45),
+      "sette meno dieci" (7:50), "ocho menos veinte" (8:40), "fünf vor halb neun" (8:45);
+    - minutes lost or misread:
+      - "twenty past five" as in 25 minutes;
+      - "3:45 pm" as 15;
+      - "fra 2 ore e un quarto" as 2 hours and 1 minute;
+      - "dreiviertel acht" as in 3 h 45 min;
+      - "morgen um zehn nach drei" as 10 in the morning;
+    - dates:
+      - "on the 15th" as the 15th at midnight;
+      - "il 15 alle dieci" as today;
+      - "domani l'altro" as tomorrow.
+  - Handled well:
+    - "in twenty", "hence", "first thing", "before bed";
+    - "half seven" as 7:30, though tomorrow morning rather than tonight, and "um halb acht";
+    - every "quindici/otto giorni" form, and "oh nine hundred";
+    - Spanish and French almost entirely.
 - **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
   LjL's, plus the 10 notes of `tools/note_test.py`):
   - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",

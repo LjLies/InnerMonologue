@@ -1,7 +1,8 @@
 # The battery (battery.py) on Gemma 4 E2B with E, F and G's instructions; times worked out as the
 # app's When does (ported here, with F's "in"/"day" and G's "relative").
 import sys, re, json, datetime as dt
-import litert_lm, battery
+import litert_lm, importlib, os
+battery = importlib.import_module(os.environ.get("BATTERY", "battery"))
 D = "/tmp/claude-0/s/454307661184/scratchpad/"
 eng = litert_lm.Engine(D + "gemma-lit/gemma-4-E2B-it.litertlm", backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
 SC = litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0)
