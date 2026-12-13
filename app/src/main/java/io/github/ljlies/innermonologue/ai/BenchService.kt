@@ -62,7 +62,7 @@ class BenchService : Service() {
         for (gpu in listOf(false, true)) {
             send(reply, MSG_PHASE, Bundle().apply { putBoolean("gpu", gpu); putInt("pid", Process.myPid()) })
             try {
-                val run = runOne(gpu)
+                val run = runOne(gpu) { send(reply, MSG_LOADED, Bundle().apply { putBoolean("gpu", gpu) }) }
                 send(reply, MSG_RUN_DONE, Bundle().apply {
                     putBoolean("gpu", gpu)
                     putLong("load", run.loadMs)
@@ -82,7 +82,7 @@ class BenchService : Service() {
         Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 500)
     }
 
-    private fun runOne(gpu: Boolean): Bench.Run {
+    private fun runOne(gpu: Boolean, onLoaded: () -> Unit): Bench.Run {
         val model = Model.writer(this)
         val cache = model.cacheSetting(this, gpu)
         val t0 = SystemClock.elapsedRealtime()
@@ -97,6 +97,7 @@ class BenchService : Service() {
             engine.initialize()
             model.cacheOk(this, cache, gpu)
             val loaded = SystemClock.elapsedRealtime()
+            onLoaded()
             val conversation = engine.createConversation(
                 ConversationConfig(
                     systemInstruction = Contents.of(NotePrompt.system()),
@@ -130,6 +131,7 @@ class BenchService : Service() {
         const val MSG_RUN_DONE = 3
         const val MSG_RUN_FAILED = 4
         const val MSG_ALL_DONE = 5
+        const val MSG_LOADED = 6
 
         /** Tokens of answer: enough to time the writing. */
         private const val ANSWER_TOKENS = 64

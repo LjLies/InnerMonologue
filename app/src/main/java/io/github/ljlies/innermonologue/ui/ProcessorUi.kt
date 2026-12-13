@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -97,6 +98,12 @@ fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () ->
         }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { runner.notWatched() }
+    // The screen stays on while the test runs: one that turns off can't be watched for freezes
+    val view = androidx.compose.ui.platform.LocalView.current
+    DisposableEffect(running) {
+        view.keepScreenOn = running
+        onDispose { view.keepScreenOn = false }
+    }
 
     AlertDialog(
         onDismissRequest = { if (!running) onDismiss() },

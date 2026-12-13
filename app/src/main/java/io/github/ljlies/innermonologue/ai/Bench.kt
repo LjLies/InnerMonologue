@@ -34,8 +34,14 @@ object Bench {
     /** How much faster the GPU must be to be chosen: being as fast isn't worth its risks. */
     const val GPU_MARGIN = 1.3
 
-    /** A frame later than this while the GPU works means the screen froze. */
+    /** A frame later than this while the GPU writes means the screen froze. */
     const val FREEZE_MS = 500L
+
+    /**
+     * The same while the GPU loads the model: a stutter once on loading is bearable, so only a
+     * longer one counts (LjL, 2026-12-13; a run on his phone was failed for a freeze, perhaps then).
+     */
+    const val FREEZE_LOADING_MS = 1000L
 
     /** A backend that takes longer than this for the test is taken as hung. */
     const val TIMEOUT_MS = 4 * 60_000L
@@ -150,6 +156,8 @@ object Bench {
         private var bound = false
         private var finished = false
         private var worstGap = 0L
+        private var worstLoadingGap = 0L
+        private var gpuLoaded = false
 
         private val replies = Messenger(Handler(Looper.getMainLooper()) { msg -> onReply(msg); true })
 
@@ -177,7 +185,7 @@ object Bench {
 
         fun start() {
             if (_state.value is State.Running) return
-            cpu = null; cpuError = null; gpu = null; problem = null; finished = false; worstGap = 0
+            cpu = null; cpuError = null; gpu = null; problem = null; finished = false; worstGap = 0; worstLoadingGap = 0; gpuLoaded = false
             _state.value = State.Running(gpu = false)
             // The app's own copy of the model goes first: not two copies at once
             LoadedModel.releaseThen {
@@ -190,7 +198,8 @@ object Bench {
 
         /** The time between two frames of the screen showing the test. */
         fun frame(gapMs: Long) {
-            if (_state.value == State.Running(gpu = true) && problem == null) worstGap = maxOf(worstGap, gapMs)
+            if (_state.value != State.Running(gpu = true) || problem != null) return
+            if (gpuLoaded) worstGap = maxOf(worstGap, gapMs) else worstLoadingGap = maxOf(worstLoadingGap, gapMs)
         }
 
         /** The screen stopped being shown while the GPU ran. */
@@ -207,6 +216,7 @@ object Bench {
                     main.removeCallbacks(timeout)
                     main.postDelayed(timeout, TIMEOUT_MS)
                 }
+                BenchService.MSG_LOADED -> if (data.getBoolean("gpu")) gpuLoaded = true
                 BenchService.MSG_RUN_DONE -> {
                     val run = Run(data.getLong("load"), data.getLong("first"), data.getLong("total"), data.getInt("tokens"))
                     if (data.getBoolean("gpu")) gpu = run else cpu = run
@@ -222,7 +232,7 @@ object Bench {
             if (finished) return
             finished = true
             main.removeCallbacks(timeout)
-            if (gpu != null && problem == null && worstGap > FREEZE_MS) problem = Problem.FROZE
+            if (gpu != null && problem == null && (worstGap > FREEZE_MS || worstLoadingGap > FREEZE_LOADING_MS)) problem = Problem.FROZE
             if (bound) runCatching { context.unbindService(connection) }
             bound = false
             val result = Result(key(context), cpu, gpu, problem, cpuError)
