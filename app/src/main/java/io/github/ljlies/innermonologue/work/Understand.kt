@@ -9,6 +9,7 @@ import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.ActionPrompt
 import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
 import io.github.ljlies.innermonologue.ai.NoteModel
+import io.github.ljlies.innermonologue.ai.NotePrompt
 import io.github.ljlies.innermonologue.ai.Timings
 import io.github.ljlies.innermonologue.ai.WhenPrompt
 import io.github.ljlies.innermonologue.data.Doable
@@ -55,6 +56,61 @@ object Understand {
             found = if (one != null && found != null) mapOf(one to found) else emptyMap(),
             unsure = if (missed) setOf(one!!) else emptySet(),
         )
+    }
+
+    /** What a note's counts call for (docs/plan.md G8). */
+    enum class Plan { NOTHING, ONE_REMINDER, ONE_TODO, ASK }
+
+    /**
+     * From the tidy request's counts of [reminders] and [todos], and the number of [times] to come
+     * InTime finds in the note: nothing, one reminder, one to-do, or [Plan.ASK], the to-do
+     * request that lists each item. Two times to come with one reminder counted means the count
+     * was probably short ("alle 5 chiama Anna e alle 7 le medicine" was counted as 1).
+     */
+    fun plan(reminders: Int, todos: Int, times: Int): Plan = when {
+        reminders + todos == 0 -> Plan.NOTHING
+        reminders == 1 && todos == 0 && times <= 1 -> Plan.ONE_REMINDER
+        reminders == 0 && todos == 1 -> Plan.ONE_TODO
+        else -> Plan.ASK
+    }
+
+    /**
+     * After a tidy request that also counted reminders and to-dos ([counted]): does what the counts
+     * call for, with the note's [title] as the text of a single reminder or to-do. Asks the to-do
+     * request when there are several, or when the counts are missing.
+     */
+    suspend fun afterTidy(context: Context, store: NoteStore, model: NoteModel, note: Note, title: String, counted: NotePrompt.Parsed) {
+        val reminders = counted.reminders
+        val todos = counted.todos
+        val language = Language.of(note.transcript, Settings(context).noteLanguage)
+        val said = saidAt(note)
+        val times = futureTimes(note.transcript, language, said)
+        val what = if (reminders == null || todos == null) Plan.ASK else plan(reminders, todos, times)
+        val text = title.ifBlank { note.transcript.take(80) }
+        when (what) {
+            Plan.NOTHING -> store.update(note.id) { it.copy(understood = true) }
+            Plan.ASK -> run(context, store, model, note) {}
+            Plan.ONE_TODO -> apply(context, store, note, listOf(Action.Todo(text)), emptyList())
+            Plan.ONE_REMINDER -> {
+                val remind = Action.Remind("", text)
+                val found = inTime(note.transcript, language, said, Settings(context).night)
+                // no time InTime could read: the reminder waits to be checked, as with the model's guesses
+                apply(
+                    context, store, note, listOf(remind), emptyList(),
+                    found = if (found != null) mapOf(remind to found) else emptyMap(),
+                    unsure = if (found == null) setOf(remind) else emptySet(),
+                )
+            }
+        }
+    }
+
+    /** How many times to come InTime finds in [transcript]: not said about the past, not only how long. */
+    fun futureTimes(transcript: String, language: String?, said: LocalDateTime): Int {
+        val code = if (language == null) null else IN_TIME[language] ?: return 0
+        return InTime.analyse(transcript, code, said).times.count { t ->
+            !t.past && !t.parts.copy(duration = null).isEmpty &&
+                InTime.resolve(t.parts, said).start?.let { !it.isBefore(said.minusHours(1)) } == true
+        }
     }
 
     /** A reminder's time as InTime read it: the moment, the words it came from, and its parts. */
