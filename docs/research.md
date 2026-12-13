@@ -781,8 +781,11 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
   - Still wrong: time words that are names or titles ("chiamare Natale", "Domenico", "Otto e
     mezzo"), idioms ("24/7"), addresses, working hours stated as a fact. The model marking a
     note as a reminder doesn't help with these inside a reminder.
-  - A time said as today but already over is returned by InTime; the app treats one more than
-    an hour before the note as not found, so the reminder waits to be checked.
+  - A time said as today but already over, and a duration alone ("per mezz'ora"), are returned
+    by InTime as said; the app decides. It treats a time more than an hour before the note as not
+    found, so the reminder waits to be checked, and a duration alone as no time. (A first version
+    dropped lone durations in InTime itself; LjL pointed out that "for the next ten minutes" is
+    worth keeping parseable, so that decision moved to the app.)
   - Comparing InTime with the model's own reading was considered and rejected: the model is
     wrong too often to referee, and G8 aims to drop that model run.
 - **The speed test with and without loading, on LjL's phones** (alpha6, 2026-12-13; screenshots):
