@@ -749,6 +749,23 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     With that, C's bullet errors are A's two: the shopping list and the shelf steps written as
     sentences.
   - **C adopted** (alpha6).
+- **InTime, the rule-based time library from a separate session** (LjLies/InTime, branch
+  `claude/ecstatic-fermi-o81953`, commit 349cfdc; `docs/results/time/intime/`; 2026-12-13). It is
+  pure Kotlin, has no dependencies, is about 200 KB, takes about 1 ms a note, and is GPL-3.0.
+  - It never saw our batteries: they are in this repository, which its instructions put off
+    limits, and its tests share none of our note templates.
+  - On our 244 cases, as whole notes (the 82, the 140, and the 22 without "in"): **242**,
+    against F's 75, 123 (with the When fixes) and 21. Every "to" time, every dropped minute,
+    "Monday week", "a week from tomorrow", "domani l'altro", the holidays and "this time
+    tomorrow" all came out right.
+  - Its two misses: "before bed tonight" gave 19:00 (we accepted 21 to 23), and "on the 15th"
+    gave nothing.
+  - On LjL's real notes from the logs: "alle 7 meno 10" gave 18:50, and "Tomorrow at 6 pm,
+    remind me…" was right. Notes with no time gave {}, except "ho letto due libri in tre
+    giorni", which gave in 3 days. That one doesn't matter if the parser only runs on what
+    the model marked as a reminder.
+  - Its own held-out first run, on its subagents' final batteries, was 95.1%. Our 99.2%
+    suggests our batteries are easier than its batteries, not that it fitted ours.
 - **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
   LjL's, plus the 10 notes of `tools/note_test.py`):
   - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",
