@@ -786,6 +786,40 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     found, so the reminder waits to be checked, and a duration alone as no time. (A first version
     dropped lone durations in InTime itself; LjL pointed out that "for the next ten minutes" is
     worth keeping parseable, so that decision moved to the app.)
+- **One request per note (G8)** (2026-12-13; `docs/results/g8/`). Gemma 4 E2B on the desktop,
+  greedy. Today a note takes two requests: the tidy request, then the to-do request (TODO and
+  REMIND lines, with each time as JSON). The question was whether the tidy request alone can say
+  what the note asks for, without the tidying getting worse.
+  - Asked for after the note (a yes/no, a count, or the full TODO/REMIND lines under ACTIONS), the
+    model often wrote the note and stopped: the answer was missing in 36, 16 and 15 of 53 notes,
+    13, 3 and 4 of them notes with a reminder. The full lines also made the tidying worse
+    ("translate this" not followed, a meeting note split into bullets). Asked for before the note,
+    between TAGS and NOTE, it was never missing, and tidying was as good as today's.
+  - Counting reminders: "how many reminders the speaker asks for" took "ricordami alle 5 di
+    chiamare Anna, e alle 7 di prendere le medicine" as 1 (one "ricordami"); counting "how many
+    different times the speaker asks to be reminded at" got 69 of 73 notes right, and 20 of the 23
+    with several reminders. LjL's point: a list at one time ("remind me tomorrow to buy milk, call
+    Anna and pay the bill") is one time, and its items are to-dos.
+  - Reminders and to-dos (as the buckets the app acts on: 0, 1, 2 or more), on 83 notes:
+
+    | asked | requests | right | a single item where there's none |
+    |---|---|---|---|
+    | today's to-do request (its TODO and REMIND lines) | 2 | 56 | 6 |
+    | `THINGS:` before the note | 1 | 63 | 7 |
+    | `ITEMS:` before the note, lists that only inform excluded | 1 | 68 | 9 |
+    | **`REMINDERS:` (by time) and `TODOS:` before the note** | 1 | **73** | **2** |
+
+    The two counts apart also got the reminders right in 78 of 83 notes, against 75 for today's
+    request, kept 118 of 125 facts (today 117) and bullets right in 82 (today 79). One request
+    counted a recipe as 6 things and the steps for a shelf as 5: lists that only inform. Counted
+    apart, those came to 0, except the shelf (4). The two single items where there was none were
+    requests about the note ("translate this", "metti un titolo più breve"), H4's job.
+  - The text of a single item: asking for it as a third line (`ITEM:`) before the note made the
+    model stop there, with no note, in 57 of 83 answers. So a single reminder or to-do takes the
+    note's title; the titles are fair ("Lampadina per il bagno", "Fix Bike Tyre") but some carry
+    the request ("Update Habits Reminder"), for G4's idle-time trimming.
+  - In LjL's 21 real notes of the set, the counts give nothing for 5, one reminder for 10, one
+    to-do for 1 and several for 5: about three notes in four would need one request.
   - Comparing InTime with the model's own reading was considered and rejected: the model is
     wrong too often to referee, and G8 aims to drop that model run.
 - **The speed test with and without loading, on LjL's phones** (alpha6, 2026-12-13; screenshots):
