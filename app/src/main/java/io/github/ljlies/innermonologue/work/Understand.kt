@@ -36,7 +36,7 @@ object Understand {
         // The parts of each reminder's time: in the answer itself (E), or from a second, narrow
         // request that sees the first one's time (B, D) or only the note (C)
         val times = actions.filterIsInstance<Action.Remind>().associateWith { a ->
-            if (method == ActionPrompt.TimeMethod.E || method == ActionPrompt.TimeMethod.F) return@associateWith When.fields(a.whenText)
+            if (method == ActionPrompt.TimeMethod.E || method == ActionPrompt.TimeMethod.F) return@associateWith When.fields(a.whenText)?.let { When.withSameTime(it, note.transcript) }
             val whenText = if (method == ActionPrompt.TimeMethod.C) null else When.withSameTime(a.whenText, note.transcript)
             When.fields(model.generate(WhenPrompt.SYSTEM, WhenPrompt.user(note.transcript, whenText, a.what), Timings.Kind.WHEN) {})
         }

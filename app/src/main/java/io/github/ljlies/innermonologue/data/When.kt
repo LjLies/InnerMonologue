@@ -78,12 +78,29 @@ object When {
         if (day.isEmpty()) return this
         DATE.find(day)?.let { return copy(date = it.value) }
         IN_DAYS.find(day)?.let { return copy(daysLater = it.groupValues[1].toInt()) }
+        dateInWords(day)?.let { return copy(date = it) }
         return when {
             day in setOf("today", "tonight", "this evening", "this morning") -> this
             "after tomorrow" in day -> copy(daysLater = 2)
             day == "tomorrow" || day.startsWith("tomorrow ") -> copy(daysLater = 1)
             day == "next week" -> copy(weeksLater = 1)
             else -> weekdayOf(day)?.let { copy(weekday = WEEKDAYS[it]) } ?: this
+        }
+    }
+
+    /**
+     * A date the model wrote in words, as "d/m": "december 20th", "20 dicembre", "20. Dezember",
+     * a holiday ("christmas eve", "vigilia di Natale"), or a day of the month alone ("15", "the
+     * 15th"), which is "15" and taken as the next such day. Null if [day] is none of these.
+     */
+    private fun dateInWords(day: String): String? {
+        HOLIDAYS.entries.firstOrNull { (names, _) -> names.any { it in day } }?.let { return it.value }
+        val month = MONTHS.indexOfFirst { names -> names.any { Regex("""(^|[^\p{L}])$it""").containsMatchIn(day) } }
+        val n = Regex("""\b(\d{1,2})(?:st|nd|rd|th|\.|º)?\b""").find(day)?.groupValues?.get(1)?.toInt()?.takeIf { it in 1..31 }
+        return when {
+            month >= 0 && n != null -> "$n/${month + 1}"
+            month < 0 && n != null && LONE_DAY.matches(day) -> "$n"
+            else -> null
         }
     }
 
@@ -106,7 +123,9 @@ object When {
         val later = (f.minutesLater * 60 + f.hoursLater * 3600).toLong()
         val weekday = f.weekday.takeIf { it.isNotBlank() }?.let(::weekdayOf)
         val dated = DATE.find(f.date)
-        if (later > 0 && f.clock.isEmpty() && weekday == null && dated == null && f.daysLater == 0) {
+        // A day of the month alone: the next one, this month or the next
+        val lone = f.date.trim().toIntOrNull()?.takeIf { dated == null && it in 1..31 }
+        if (later > 0 && f.clock.isEmpty() && weekday == null && dated == null && lone == null && f.daysLater == 0) {
             return now.plusSeconds(later).truncatedTo(ChronoUnit.MINUTES)
         }
         var day = now.toLocalDate().plusDays(f.daysLater + 7L * f.weeksLater)
@@ -115,12 +134,18 @@ object When {
             day = runCatching { LocalDate.of(now.year, m.toInt(), d.toInt()) }.getOrNull() ?: return null
             if (day < now.toLocalDate()) day = day.plusYears(1)
         }
+        if (lone != null) {
+            val month = now.toLocalDate().withDayOfMonth(1).let { if (lone < now.dayOfMonth) it.plusMonths(1) else it }
+            day = runCatching { month.withDayOfMonth(lone) }.getOrNull() ?: return null
+        }
         if (weekday != null) {
             val ahead = (DayOfWeek.of(weekday + 1).value - now.dayOfWeek.value + 7) % 7
             day = now.toLocalDate().plusDays(if (ahead == 0) 7L else ahead.toLong())
         }
         val time = when {
-            f.sameTime -> now.toLocalTime().truncatedTo(ChronoUnit.MINUTES)
+            // "same time", or "this time" written as the clock ("clock": "quest'ora")
+            f.sameTime || (f.clock.none { it.isDigit() } && SAME_TIME.containsMatchIn(words(f.clock))) ->
+                now.toLocalTime().truncatedTo(ChronoUnit.MINUTES)
             // "midnight" or "noon" written as the clock: the part of the day
             f.clock.isNotEmpty() && CLOCK.find(f.clock) == null && PARTS[f.clock.lowercase()] != null -> PARTS.getValue(f.clock.lowercase())
             f.clock.isNotEmpty() -> {
@@ -143,11 +168,21 @@ object When {
      * stessa ora") and the model left that out, as Gemma does, giving only "tomorrow".
      */
     fun withSameTime(whenText: String, transcript: String): String {
-        fun words(s: String) = " " + s.lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), " ") + " "
         val untimed = !SAME_TIME.containsMatchIn(words(whenText)) && whenText.none { it.isDigit() }
         return if (untimed && SAME_TIME.containsMatchIn(words(transcript))) "${whenText.trim()} same time" else whenText
     }
 
+    /**
+     * [f] with [Fields.sameTime] set when the speaker said "this time tomorrow" ("domani a
+     * quest'ora", "morgen um diese Zeit") and the model gave no clock (E and F, which answer in
+     * fields, not in words that [withSameTime] could add to).
+     */
+    fun withSameTime(f: Fields, transcript: String): Fields =
+        if (f.clock.none { it.isDigit() } && f.minutesLater == 0.0 && f.hoursLater == 0.0 && SAME_TIME.containsMatchIn(words(transcript))) {
+            f.copy(sameTime = true)
+        } else f
+
+    private fun words(s: String) = " " + s.lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), " ") + " "
     private val WEEKDAYS = listOf("mon", "tue", "wed", "thu", "fri", "sat", "sun")
     private val IN_DAYS = Regex("""in (\d+) days?""")
     private val WEEKDAY_NAMES = listOf(
@@ -161,7 +196,20 @@ object When {
     )
     private val DATE = Regex("""(\d{1,2})/(\d{1,2})""")
     private val CLOCK = Regex("""(\d{1,2})(?:[:.h](\d{2}))?""")
-    private val SAME_TIME = Regex(" (?:same|stessa|stess|quest) (?:time|ora) | this time ")
+    private val SAME_TIME = Regex(" (?:same|stessa|stess|quest|questa|diese|même|meme|misma|esta) (?:time|ora|zeit|heure|hora) | this time ")
+    private val LONE_DAY = Regex("""(?:the |il |le |el |am |on )?\d{1,2}(?:st|nd|rd|th|\.|º)?""")
+    private val MONTHS = listOf(
+        listOf("jan", "genn", "janv", "ene", "jän"), listOf("feb", "febbr", "févr", "fevr"), listOf("mar", "mär"),
+        listOf("apr", "avr", "abr"), listOf("may", "magg", "mai", "mayo"), listOf("jun", "giu", "juin"),
+        listOf("jul", "lug", "juil"), listOf("aug", "ago", "août", "aout"), listOf("sep", "sett"),
+        listOf("oct", "ott", "okt"), listOf("nov"), listOf("dec", "dic", "déc", "dez"),
+    )
+    private val HOLIDAYS = mapOf(
+        listOf("christmas eve", "vigilia di natale", "veille de noël", "nochebuena", "heiligabend", "heiliger abend") to "24/12",
+        listOf("new year's eve", "new years eve", "san silvestro", "saint-sylvestre", "nochevieja", "silvester") to "31/12",
+        listOf("christmas", "natale", "noël", "navidad", "weihnacht") to "25/12",
+        listOf("new year", "capodanno", "jour de l'an", "año nuevo", "neujahr") to "1/1",
+    )
     private val PARTS = mapOf(
         "morning" to LocalTime.of(9, 0), "afternoon" to LocalTime.of(15, 0), "evening" to LocalTime.of(19, 0),
         "night" to LocalTime.of(21, 0), "noon" to LocalTime.NOON, "midnight" to LocalTime.MIDNIGHT,
