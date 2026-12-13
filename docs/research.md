@@ -766,6 +766,25 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     the model marked as a reminder.
   - Its own held-out first run, on its subagents' final batteries, was 95.1%. Our 99.2%
     suggests our batteries are easier than its batteries, not that it fitted ours.
+- **InTime on whole notes: false positives** (LjL's alpha7 log and a trap battery, 2026-12-13;
+  LjLies/InTime#1, `tests/traps/` there).
+  - From the log: "il 25 dicembre facciamo un pranzo" gave 13:00 ("un" read as one o'clock) and
+    "You said" showed "il 25 dicembre facciamo un"; "il 25 dicembre è Natale" read "è" as "e".
+  - Its batteries were time phrases: almost every case had a time, so reading one where there
+    was none was never penalised. Its 99% measured recall, not precision.
+  - Traps (amounts, past events, ordinals, durations, names, times next to other words), scored
+    on the time and on the words said: the original library got **61 of 105** and, on a set
+    written before any fix and scored once after them, **49 of 98**.
+  - With general rules for each kind (in the InTime PR): 96 of 105, and 81 of 98 held out on
+    the first run (86 after adding past phrases it showed missing). Its other batteries are
+    unchanged (1938 of 1952) and our 244 cases went from 242 to 243.
+  - Still wrong: time words that are names or titles ("chiamare Natale", "Domenico", "Otto e
+    mezzo"), idioms ("24/7"), addresses, working hours stated as a fact. The model marking a
+    note as a reminder doesn't help with these inside a reminder.
+  - A time said as today but already over is returned by InTime; the app treats one more than
+    an hour before the note as not found, so the reminder waits to be checked.
+  - Comparing InTime with the model's own reading was considered and rejected: the model is
+    wrong too often to referee, and G8 aims to drop that model run.
 - **The speed test with and without loading, on LjL's phones** (alpha6, 2026-12-13; screenshots):
 
   | | Loading | Answer just after loading (first word) | Again, loaded |
