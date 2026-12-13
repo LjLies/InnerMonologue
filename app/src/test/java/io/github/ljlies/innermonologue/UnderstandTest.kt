@@ -64,6 +64,21 @@ class UnderstandTest {
     }
 
     @Test
+    fun inTimeKeepsToTheTimeAndLeavesTheRestOfTheNote() {
+        val now = LocalDateTime.of(2026, 12, 13, 18, 57)
+        // From LjL's log, 13 December: "un" was read as one o'clock and the words ran on
+        val lunch = Understand.inTime("Ricordami che il 25 dicembre facciamo un pranzo.", "Italian", now)!!
+        assertEquals(LocalDateTime.of(2026, 12, 25, 9, 0), lunch.at)
+        assertEquals("il 25 dicembre", lunch.words)
+        assertEquals("il 25 dicembre", Understand.inTime("Ricordami che il 25 dicembre è Natale.", "Italian", now)!!.words)
+        // amounts and things that happened are not when to remind
+        assertNull(Understand.inTime("Ricordami di pagare l'IMU, sono 300 euro.", "Italian", now))
+        assertNull(Understand.inTime("Ieri alle 5 ho visto Marco, ricordami di richiamarlo.", "Italian", now))
+        // said as today but over hours ago: not found, so the reminder waits to be checked
+        assertNull(Understand.inTime("Stamattina alle 7 è suonata la sveglia, ricordami di cambiarla.", "Italian", now))
+    }
+
+    @Test
     fun inTimesReadingWinsOverTheModels() {
         val n = note("Ricordami la vigilia di Natale di preparare il pranzo")
         val remind = Action.Remind("{\"day\": \"christmas\", \"part_of_day\": \"evening\"}", "preparare il pranzo", sure = false)

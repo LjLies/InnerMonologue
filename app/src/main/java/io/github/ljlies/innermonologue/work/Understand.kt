@@ -76,6 +76,10 @@ object Understand {
         val at = if (reading.parts.isEmpty) null else InTime.resolve(reading.parts, said).start
         val words = reading.matchedText(transcript)?.trim().orEmpty()
         Timings.record(Timings.Kind.TIME, started, sent = transcript, answer = if (at == null) "{}" else "${reading.parts.toJson()}  \"$words\"  $at")
+        // a time over more than an hour before the note was said is something that happened
+        // ("stamattina alle 7 è suonata la sveglia", said in the evening), not when to remind:
+        // treated as not found, so the reminder waits to be checked
+        if (at != null && at.isBefore(said.minusHours(1))) return null
         return at?.let { Found(it, words.ifEmpty { reading.parts.toJson() }, reading.parts.toJson()) }
     }
 
