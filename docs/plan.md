@@ -107,6 +107,13 @@ briefly at the end.
    - *hs-date-1* (4.8 M, MIT): dates only, no times.
    - Each needs the time phrase cut out of the note first: Gemma's "when" as said (method D).
    - Test them on the battery (G2) on the desktop.
+   - **A time parser of our own** (LjL, 2026-12-13): separate sessions each build a library to
+     beat the model, judged on LjL's own battery. A parser could replace the model's "when"
+     altogether, or check it (ask the person when the two disagree). The model's failures that
+     prompted it:
+     - "sette meno dieci" and the other "to" times;
+     - asking "are you sure?" never changes an answer;
+     - examples in the prompt don't fix what they show (research.md §6, F2).
    - **Fine-tuning Gemma 4 E2B with LoRA** (Apache-2.0). LiteRT-LM 0.20.1 can load LoRA weights
      per conversation (`LoraConfig` in its Python API; Kotlin and the adapter's format to check),
      so a fine-tune could be a small extra file used only by the to-do request.
