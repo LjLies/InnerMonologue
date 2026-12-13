@@ -114,6 +114,19 @@ briefly at the end.
      - "sette meno dieci" and the other "to" times;
      - asking "are you sure?" never changes an answer;
      - examples in the prompt don't fix what they show (research.md §6, F2).
+     When a library comes back, check:
+     - its score on phrases it never saw: LjL's own battery, and our 222 cases
+       (`docs/results/time/battery/battery.py` and `battery_wide.py`), against F's 185 of 210 /
+       75 of 82 / 123 of 140 (the latter with the When fixes);
+     - whether it was fitted to its own subagents' failed examples: compare its score on those
+       with its score on ours;
+     - "to" times ("sette meno dieci", "ten to six", "Viertel vor neun") and dropped minutes,
+       F's blind spots;
+     - that its JSON reads with When as it is (or what When needs), and that `resolve` follows
+       the same rules;
+     - its size, speed on a phone-class CPU, licence of every part, and how F-Droid would build
+       it;
+     - whether it finds the time in a whole note, or needs the phrase cut out first.
    - **Fine-tuning Gemma 4 E2B with LoRA** (Apache-2.0). LiteRT-LM 0.20.1 can load LoRA weights
      per conversation (`LoraConfig` in its Python API; Kotlin and the adapter's format to check),
      so a fine-tune could be a small extra file used only by the to-do request.
