@@ -676,6 +676,38 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     - "half seven" as 7:30, though tomorrow morning rather than tonight, and "um halb acht";
     - every "quindici/otto giorni" form, and "oh nine hundred";
     - Spanish and French almost entirely.
+- **Asking the model whether it's sure** (LjL's idea; `run_sure.py`, `sure.log`; 2026-12-13).
+  After F's answer, the same conversation was asked either "Are you sure? If so, repeat the
+  same answer exactly; otherwise give a corrected one." or "Repeat your answer if you are sure
+  of it, or else give a different one." Over the 222 cases of both batteries, each wording:
+  190 right and 32 wrong first answers, **every one repeated unchanged**, even "fra tre quarti
+  d'ora" as 45 hours. The second turn is cheap (1.4 s on the desktop, the first exchange
+  cached) but tells nothing.
+- **Reading the time back to a fresh conversation** (`run_judge.py`, `judge.log`). The note,
+  "Recorded: Thursday 10 December at 15:20" and "Reminder set for: Saturday 12 December at
+  12:20", then "YES or NO". It says NO to nearly everything:
+
+  | | YES | NO |
+  |---|---|---|
+  | right times | 44 | 77 |
+  | wrong times | 2 | 18 |
+
+  The run stopped at 141 cases on an unreadable time; the pattern was already plain. As a
+  check it would ask about most good reminders.
+- **E and F disagreeing** (`ef_agree.py`, from `efg.log` and `wide.log`). Run both prompts and
+  ask the person when their times differ:
+
+  | | E agrees | E differs |
+  |---|---|---|
+  | F right | 161 | 27 |
+  | F wrong | 15 | 19 |
+
+  - It would catch 19 of F's 34 wrong times.
+  - It would ask about 27 of 188 right ones: one reminder in five asked about in all.
+  - It costs a second full request per note with a reminder.
+  - The 15 it misses are mostly the "to" times and dropped minutes, where both prompts make the
+    same mistake.
+  - (Counted before today's When fixes, which turn some of the wrong ones right.)
 - **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
   LjL's, plus the 10 notes of `tools/note_test.py`):
   - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",
