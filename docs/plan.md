@@ -238,9 +238,12 @@ Then the things that need a design first:
      The app would ship no codec, only use the phone's. But AAC is a licensed format, not an
      unencumbered one, even if the basic AAC-LC patents are largely expired.
    - **Android 8 and 9:** neither Opus nor Ogg. Choices: keep WAV there, or use AAC there only.
-   - LjL's doubt (2026-12-13) was that Opus is meant for voice only and low quality, which it
-     isn't. If the transcription check passes, Opus at 32–48 kbit/s on Android 10+ meets every
-     requirement with no encoder of our own.
+   - Both stay options (LjL, 2026-12-13). Opus is the unencumbered one, if the transcription check
+     passes. LjL's doubt was that Opus is meant for voice only and low quality, which it isn't.
+   - **Hardware encoders:** phones often encode AAC in hardware, Opus rarely: Android's Opus
+     encoder is the software `c2.android.opus.encoder`. For notes this doesn't matter. Encoding
+     a minute of speech in software takes well under a second, once, after transcription, so
+     hardware AAC is no reason to choose it.
 3. **~~The Done button glows~~ — built (alpha6).** Once something was said and then nothing more
    for 2.5 s, Done breathes: a glow swelling every 2 s with a wave going out, and the first time
    a short buzz (made stronger and earlier on 2026-12-13: the first version was too subtle). Next
