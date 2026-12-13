@@ -600,6 +600,32 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     days" as `{"day": "in 3 days"}` or `{"in": {"days": 3}}` about equally often, and "in two
     weeks" as `{"in": {"weeks": 2}}`. The app now reads days and weeks inside "in" too; all 10
     then come out right ("in a day or two" as tomorrow).
+- **A battery of 82 ways of saying when** (`docs/results/time/battery/`; 2026-12-12). It covers
+  English and Italian (26 each) and German, French and Spanish (10 each): "a couple of hours",
+  "due o tre ore", "half past ten", "ten to six", "nove meno un quarto", "twelve hundred",
+  "domattina", "um halb sieben", "dans une heure et quart", "pasado mañana a las diez"…
+  - Each expression is set in a rambling note, with "now" Thursday 15:20.
+  - Every fair reading counts as right ("half past ten": 22:30 or tomorrow 10:30).
+
+  | Fields | Right (of 82) |
+  |---|---|
+  | E (minutes_later, days_later, weekday…) | 66 |
+  | F ("in" or "day") | 73; **75** with the midnight fix |
+  | G (LjL's explicit `"relative": true/false`, then numbers or day and clock) | 60 |
+  | F, with "to" times as "9-15" | 70 |
+
+  - G put numbers in the wrong unit: "a couple of hours" as 2 minutes, "in a week" as 1 day,
+    "dopodomani alle dieci" as relative 1 day and 10 hours.
+  - The minus form wasn't used for "ten to six" (clock 6), and German got worse.
+  - F's misses with the midnight fix:
+    - "to" times: "ten to six" → 6, "a quarter to nine" → 9:15, "nove meno un quarto" → 9:45,
+      "nueve menos cuarto" → 9:45, "sei meno dieci" → 5:10. German "Viertel vor neun" and
+      French "neuf heures moins le quart" came out right;
+    - minutes dropped: "half past ten" → 10, "um halb sieben" → 6, "Viertel nach acht" → 8;
+      "five past seven" → 7:30;
+    - "a couple of hours", "un par de horas", "ein paar Stunden" → 2 minutes, 30 minutes, 1 hour.
+  - **The app's own bug**: midnight written as clock "0" or "00" was taken as an afternoon
+    hour (12:00), and "midnight" as the clock wasn't read. Fixed in alpha6.
 - **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
   LjL's, plus the 10 notes of `tools/note_test.py`):
   - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",
