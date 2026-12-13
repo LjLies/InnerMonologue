@@ -3,7 +3,9 @@
 
 package io.github.ljlies.innermonologue.ui
 
+import android.os.Build
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -58,6 +60,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.ljlies.innermonologue.R
@@ -87,6 +90,19 @@ fun RecordScreen(state: RecordingState, onDone: () -> Unit, onDiscard: () -> Uni
     val heard = if (state.transcribing) lastWords else lastVoice
     val quiet = now - lastVoice > GLOW_QUIET_MS || now - heard > GLOW_NOISY_MS
     val glow = recording && heard > 0 && now - heard > GLOW_QUIET_MS && quiet
+    // The first time it glows in a recording, a short buzz too, for a phone not being looked at;
+    // only once, so that pausing to think isn't nagged. It follows the system's touch feedback
+    // setting, and needs no permission.
+    val view = LocalView.current
+    var buzzed by remember { mutableStateOf(false) }
+    LaunchedEffect(glow) {
+        if (glow && !buzzed) {
+            buzzed = true
+            view.performHapticFeedback(
+                if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS,
+            )
+        }
+    }
     val elapsed = if (recording) now - state.startedAt else state.durationMs
     var confirmDiscard by remember { mutableStateOf(false) }
     // -60 dBFS (quiet room) to -10 (loud voice) → 1.0 to 1.35
@@ -174,11 +190,11 @@ fun RecordScreen(state: RecordingState, onDone: () -> Unit, onDiscard: () -> Uni
 /** Louder than this (dBFS) counts as the voice; a quiet room is about -60, speech -35 to -10. */
 private const val VOICE_DB = -40f
 
-/** Silence after the last words before Done glows. */
-private const val GLOW_QUIET_MS = 3500L
+/** Silence after the last words before Done glows (3.5 s was too late, LjL 2026-12-13). */
+private const val GLOW_QUIET_MS = 2500L
 
 /** No new words for this long glows even if the room isn't quiet. */
-private const val GLOW_NOISY_MS = 8000L
+private const val GLOW_NOISY_MS = 6000L
 
 /** Pills drawn on top of each other: denser near the button, so the glow fades out softly. */
 private const val GLOW_LAYERS = 10
@@ -193,9 +209,9 @@ private fun Modifier.glow(on: Boolean, color: androidx.compose.ui.graphics.Color
     val strength by animateFloatAsState(if (on) 1f else 0f, tween(500), label = "glow")
     // No animation running (and redrawing the screen) while it's off
     if (strength == 0f) return this
-    // One breath every 2.8 s, eased by a cosine, as WakeBridge's round button breathes
+    // One breath every 2 s, eased by a cosine (2.8 s, as WakeBridge's, was too subtle)
     val phase by rememberInfiniteTransition(label = "breath").animateFloat(
-        0f, 1f, infiniteRepeatable(tween(2800, easing = LinearEasing)), label = "breath",
+        0f, 1f, infiniteRepeatable(tween(2000, easing = LinearEasing)), label = "breath",
     )
     val breath = (1 - kotlin.math.cos(phase * 2 * Math.PI).toFloat()) / 2
     return drawBehind {
@@ -207,10 +223,10 @@ private fun Modifier.glow(on: Boolean, color: androidx.compose.ui.graphics.Color
             )
         }
         // A soft glow, layers fading outwards, that breathes...
-        val reach = 7f + 5f * breath
-        for (i in GLOW_LAYERS downTo 1) pill(reach * i / GLOW_LAYERS, 0.045f + 0.02f * breath)
-        // ...and with each breath a faint wave drifting outwards
-        pill(3f + 13f * phase, 0.10f * (1f - phase))
+        val reach = 8f + 7f * breath
+        for (i in GLOW_LAYERS downTo 1) pill(reach * i / GLOW_LAYERS, 0.06f + 0.05f * breath)
+        // ...and with each breath a wave drifting outwards
+        pill(3f + 16f * phase, 0.18f * (1f - phase))
     }
 }
 

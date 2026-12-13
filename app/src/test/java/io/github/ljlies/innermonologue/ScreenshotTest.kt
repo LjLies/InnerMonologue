@@ -159,7 +159,7 @@ class ScreenshotTest {
         }
         compose.mainClock.advanceTimeBy(500)
         org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(5))
-        for ((name, ms) in listOf("4_recording_paused" to 1300L, "4_recording_paused_b" to 1200L)) {
+        for ((name, ms) in listOf("4_recording_paused" to 1300L, "4_recording_paused_b" to 1000L)) {
             compose.mainClock.advanceTimeBy(ms)
             compose.waitForIdle()
             val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
@@ -168,7 +168,7 @@ class ScreenshotTest {
         }
         // Frames of the glow's movement, for an animated look (glow/NN.png)
         File(dir, "glow").mkdirs()
-        repeat(28) { i ->
+        repeat(20) { i ->
             compose.mainClock.advanceTimeBy(100)
             val frame = compose.onRoot().captureToImage().asAndroidBitmap()
             File(dir, "glow/%02d.png".format(i)).outputStream().use { frame.compress(Bitmap.CompressFormat.PNG, 100, it) }
