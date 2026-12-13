@@ -729,6 +729,26 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     bed" (same time).
   - Examples move answers around more than they fix them. Not adopted. This is what led to
     trying a parser instead (plan.md).
+- **Titles in the note's language, and stray bullets** (`docs/results/tidy/title-language/`;
+  2026-12-13). Setup:
+  - 27 notes: LjL's from the 13 December log, 8 new short ones (Italian, French, German) and
+    `note_test.py`'s 10.
+  - Sent as the app sends them: English existing categories, "Voice note, in Italian:".
+  - On the phone, Italian notes got English titles ("Reminder for another test"), and some
+    bodies got one bullet, or "- One. - Two." on one line.
+
+  | Tidy prompt | Titles not in the note's language (of 20) | Bullets wrong (of 27) |
+  |---|---|---|
+  | A: as it was | 7 | 2 |
+  | B: "TITLE: a short title in the language of the voice note" | 1 | 6 |
+  | C: B, plus "for a voice note in Italian, the title and the note are in Italian. Only the labels are in English." | **0** | 3 |
+  | D: B, plus the language named again in the request | 1 | 5 |
+
+  - The extra bullet errors of B to D are single bullets, like the phone's. The app now writes
+    a lone bullet as plain text, and splits bullets run together on one line (`cleanBody`).
+    With that, C's bullet errors are A's two: the shopping list and the shelf steps written as
+    sentences.
+  - **C adopted** (alpha6).
 - **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
   LjL's, plus the 10 notes of `tools/note_test.py`):
   - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",
