@@ -134,9 +134,13 @@ start (`App.recoverInterrupted`).
   Crossing off is an action, done by tapping; by voice it may come back as an "assist" in
   search (plan.md G1). Commands and "which one?" stay for notes made before.
 - **Done glows when the words stop** (`RecordScreen`, 2026-12-12): testers didn't see that a
-  note needs Done. 3.5 s after the last words (and a quiet room, or 8 s without words), Done
-  breathes: a soft layered glow swelling every 2.8 s with a faint wave going out, faded in and
-  out; nothing animates while it's off.
+  note needs Done. 2.5 s after the last words (and a quiet room, or 6 s without words), Done
+  breathes: a layered glow swelling every 2 s with a wave going out, faded in and out; nothing
+  animates while it's off. The first glow of a recording also gives one short buzz, through the
+  system's touch feedback (no permission, off if the person turned touch feedback off), for a
+  phone not being looked at. Only once, so that pausing to think isn't nagged.
+  - 2026-12-13: the first version (3.5 s, a breath every 2.8 s as WakeBridge's, fainter) was
+    too subtle (LjL).
 - **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brings Play's model delivery through
   LiteRT 2.4.1, used only by a class the app never touches; `app/build.gradle.kts` excludes the
   `com.google.android.play` and `com.google.android.gms` groups (research.md §6).

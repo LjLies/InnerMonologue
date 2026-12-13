@@ -128,7 +128,8 @@ briefly at the end.
    format that survives a crash. Playback, following the recording, export/import and
    re-transcribing have to read the new format (re-transcribing decodes first).
 3. **~~The Done button glows~~ — built (alpha6).** Once something was said and then nothing more
-   for 3.5 s, Done breathes: a soft glow swelling every 2.8 s with a faint wave going out. Next
+   for 2.5 s, Done breathes: a glow swelling every 2 s with a wave going out, and the first time
+   a short buzz (made stronger and earlier on 2026-12-13: the first version was too subtle). Next
    (LjL): in Ask, when the words look like a question (a "?" from the engine, or a question word
    first), Done presses itself. Notes only glow.
 4. **Adding to a note** (LjL). Not just a button: a text box with a microphone, like the
