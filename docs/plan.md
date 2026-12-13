@@ -17,8 +17,12 @@ Mechanical things first, which need little tweaking, and tests that take time bu
 5. **Compressed recordings** (H2).
 6. **The slow CPU-against-GPU debug mode** (Later).
 
-Then the things that need a design first: adding to a note (H4, a mockup first), asking about
-times (G5), tags or several categories (H5), the engine (H6).
+Then the things that need a design first:
+- **the search "assist"** (G1): crossing off, and acting on what a search finds;
+- adding to a note (H4, a mockup first);
+- asking about times (G5);
+- tags or several categories (H5);
+- the engine (H6).
 
 ## G. Now: from the 12 December log
 
@@ -42,7 +46,9 @@ times (G5), tags or several categories (H5), the engine (H6).
      - **Note for Claude:** when LjL asks for "embeddings before the model", say plainly that
        asking already does it, and what is still missing (crossing off, questions about times).
        LjL asked this several times without being told (2026-12-13).
-   - **Later: crossing off as an "assist" in search** (LjL). Search already gathers notes, and
+   - **Next to design: crossing off as an "assist" in search** (LjL; the way crossing off comes
+     back). Its candidates are the open to-dos and reminders, chosen by embeddings: short lines,
+     so 20–30 of them cost the model little to read, unlike whole notes (G1's old list was 30). Search already gathers notes, and
      the search model can pick the few open to-dos a sentence could be about. "I called Anna"
      typed or said in search would offer to cross off "Call Anna". Open:
      - how to tell what the user wants (today the model is only asked when the search looks like
@@ -216,18 +222,25 @@ times (G5), tags or several categories (H5), the engine (H6).
      - Never train on outputs of Gemma 2 or 3 models: their terms cover models trained on their
        outputs.
 2. **Compress recordings** (LjL: replace the WAV, the compression needn't be extreme; an
-   unencumbered format). Mostly mechanical, and nothing to tune. The work is in what reads
-   recordings, listed below. Fifth in order.
-   - **Opus in Ogg**, from Android 10: `MediaCodec` has an Opus encoder and `MediaMuxer` writes
-     Ogg from API 29. Opus is royalty-free (RFC 6716), and speech at 24–32 kbit/s is about
-     0.2 MB a minute, against 1.9 MB for WAV.
-   - Android 8 and 9 (the app's minimum is 8) have neither, and AAC isn't unencumbered, so their
-     recordings stay WAV. A FLAC encoder exists there, but nothing to put its output in, and it
-     only halves the size. WAV is ~1.9
-   MB a minute. Once the note is transcribed, re-encode it (AAC in .m4a works from Android 8,
-   the app's minimum; Opus from Android 10) and delete the WAV. Recording stays WAV: it's the
-   format that survives a crash. Playback, following the recording, export/import and
-   re-transcribing have to read the new format (re-transcribing decodes first).
+   unencumbered format, and nothing that hurts transcribing the recording again). Recording
+   stays WAV, the format that survives a crash. Once the note is transcribed, the WAV is
+   re-encoded and deleted. Playback, following the recording, export/import and re-transcribing
+   (which decodes first) then read the new format. WAV is ~1.9 MB a minute. Fifth in order.
+   - **Opus in Ogg** (Android 10 and later: `MediaCodec`'s Opus encoder and `MediaMuxer`'s Ogg
+     output, API 29). "Ogg" here means Opus in Ogg: Android has no Vorbis encoder.
+     - Opus isn't for voice only. It has a speech mode (SILK) and a music mode (CELT), and is
+       used for music at 64–128 kbit/s. It is royalty-free (RFC 6716).
+     - At 32–48 kbit/s mono, speech sounds the same as the original, at 0.25–0.35 MB a minute.
+       Speech recognition is reported to lose accuracy only well below that (around 12 kbit/s and
+       less): to confirm on the phone, by transcribing the same note again from WAV and from Opus.
+   - **AAC in .m4a**, from Android 8. Every Android has an AAC encoder (a software one,
+     `c2.android.aac.encoder`, and often a hardware one), so no encoder of our own is needed.
+     The app would ship no codec, only use the phone's. But AAC is a licensed format, not an
+     unencumbered one, even if the basic AAC-LC patents are largely expired.
+   - **Android 8 and 9:** neither Opus nor Ogg. Choices: keep WAV there, or use AAC there only.
+   - LjL's doubt (2026-12-13) was that Opus is meant for voice only and low quality, which it
+     isn't. If the transcription check passes, Opus at 32–48 kbit/s on Android 10+ meets every
+     requirement with no encoder of our own.
 3. **~~The Done button glows~~ — built (alpha6).** Once something was said and then nothing more
    for 2.5 s, Done breathes: a glow swelling every 2 s with a wave going out, and the first time
    a short buzz (made stronger and earlier on 2026-12-13: the first version was too subtle). Next
