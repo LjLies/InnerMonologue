@@ -1,0 +1,224 @@
+XX En 'in a couple of hours'                 {"in": {"minutes": 2}}                                                 2026-12-10 15:22 want 12-10 17:20
+ok En 'in two or three hours'                {"in": {"hours": 2, "minutes": 0}}                                     2026-12-10 17:20 want 12-10 17:20|12-10 18:20
+XX En 'at half past ten'                     {"clock": "10", "part_of_day": "evening"}                              2026-12-10 22:00 want 12-10 22:30|12-11 10:30
+XX En 'at ten to six'                        {"clock": "18", "part_of_day": "evening"}                              2026-12-10 18:00 want 12-10 17:50
+XX En 'tomorrow at a quarter to nine'        {"day": "tomorrow", "clock": "9:15", "part_of_day": "morning"}         2026-12-11 09:15 want 12-11 08:45|12-11 20:45
+ok En 'at twelve hundred tomorrow'           {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}              2026-12-11 12:00 want 12-11 12:00
+ok En 'at eighteen hundred'                  {"clock": "18"}                                                        2026-12-10 18:00 want 12-10 18:00
+ok En 'in twenty minutes'                    {"in": {"minutes": 20}}                                                2026-12-10 15:40 want 12-10 15:40
+ok En 'in half an hour'                      {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok En 'in an hour'                           {"in": {"hours": 1}, "part_of_day": "afternoon"}                       2026-12-10 16:20 want 12-10 16:20
+ok En 'in a quarter of an hour'              {"in": {"minutes": 15}}                                                2026-12-10 15:35 want 12-10 15:35
+ok En 'in ninety minutes'                    {"in": {"minutes": 90}}                                                2026-12-10 16:50 want 12-10 16:50
+ok En 'tomorrow morning'                     {"day": "tomorrow", "part_of_day": "morning"}                          2026-12-11 09:00 want 12-11 09:00
+ok En 'tomorrow evening'                     {"day": "tomorrow", "part_of_day": "evening"}                          2026-12-11 19:00 want 12-11 19:00
+ok En 'tonight at nine'                      {"part_of_day": "night", "clock": "9"}                                 2026-12-10 21:00 want 12-10 21:00
+ok En 'this afternoon at four'               {"part_of_day": "afternoon", "clock": "4"}                             2026-12-10 16:00 want 12-10 16:00
+ok En 'on Saturday at noon'                  {"day": "saturday", "clock": "12", "part_of_day": "noon"}              2026-12-12 12:00 want 12-12 12:00
+ok En 'next Monday'                          {"day": "next monday"}                                                 2026-12-14 09:00 want 12-14 09:00
+ok En 'tomorrow at five past seven'          {"day": "tomorrow", "clock": "7:05"}                                   2026-12-11 07:05 want 12-11 07:05|12-11 19:05
+ok En 'at midnight'                          {"clock": "00", "part_of_day": "midnight"}                             2026-12-11 00:00 want 12-11 00:00
+ok En 'the day after tomorrow at 8 am'       {"day": "the day after tomorrow", "clock": "8", "part_of_day": "morning"} 2026-12-12 08:00 want 12-12 08:00
+ok En 'around seven tonight'                 {"clock": "7", "part_of_day": "evening"}                               2026-12-10 19:00 want 12-10 19:00
+XX En 'in a week'                            {"day": "in a week"}                                                   2026-12-11 09:00 want 12-17 09:00|12-17 15:20
+ok En 'at 6 pm sharp'                        {"clock": "6", "part_of_day": "evening"}                               2026-12-10 18:00 want 12-10 18:00
+ok En 'tomorrow at 6 PM'                     {"day": "tomorrow", "clock": "18", "part_of_day": "evening"}           2026-12-11 18:00 want 12-11 18:00
+ok En 'in three days'                        {"in": {"days": 3}}                                                    2026-12-13 09:00 want 12-13 09:00|12-13 15:20
+XX It "fra un paio d'ore"                    {"in": {"minutes": 2}, "part_of_day": "afternoon"}                     2026-12-10 15:22 want 12-10 17:20
+XX It 'fra due o tre ore'                    {"in": {"hours": 2, "minutes": 3}}                                     2026-12-10 17:23 want 12-10 17:20|12-10 18:20
+ok It 'alle dieci e mezza'                   {"clock": "10:30"}                                                     2026-12-11 10:30 want 12-10 22:30|12-11 10:30
+XX It 'alle sei meno dieci'                  {"clock": "5:10", "part_of_day": "evening"}                            2026-12-10 17:10 want 12-10 17:50
+XX It 'domani alle nove meno un quarto'      {"day": "tomorrow", "clock": "9:45"}                                   2026-12-11 09:45 want 12-11 08:45|12-11 20:45
+ok It 'domani a mezzogiorno'                 {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}              2026-12-11 12:00 want 12-11 12:00
+ok It "fra mezz'ora"                         {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok It "tra un'ora"                           {"in": {"minutes": 60}}                                                2026-12-10 16:20 want 12-10 16:20
+ok It "fra tre quarti d'ora"                 {"in": {"minutes": 45}}                                                2026-12-10 16:05 want 12-10 16:05
+ok It 'domattina'                            {"day": "tomorrow", "part_of_day": "morning"}                          2026-12-11 09:00 want 12-11 09:00
+ok It 'domani sera'                          {"day": "tomorrow", "part_of_day": "evening"}                          2026-12-11 19:00 want 12-11 19:00
+ok It 'stasera alle nove'                    {"part_of_day": "evening", "clock": "9"}                               2026-12-10 21:00 want 12-10 21:00
+ok It 'oggi pomeriggio alle quattro'         {"part_of_day": "afternoon", "clock": "4"}                             2026-12-10 16:00 want 12-10 16:00
+ok It 'sabato a mezzogiorno'                 {"day": "saturday", "clock": "12", "part_of_day": "noon"}              2026-12-12 12:00 want 12-12 12:00
+ok It 'lunedì prossimo'                      {"day": "next monday"}                                                 2026-12-14 09:00 want 12-14 09:00
+ok It 'dopodomani alle otto'                 {"day": "the day after tomorrow", "clock": "8"}                        2026-12-12 08:00 want 12-12 08:00|12-12 20:00
+ok It 'alle diciotto'                        {"clock": "18"}                                                        2026-12-10 18:00 want 12-10 18:00
+ok It 'verso le sette stasera'               {"clock": "7", "part_of_day": "evening"}                               2026-12-10 19:00 want 12-10 19:00
+ok It 'a mezzanotte'                         {"clock": "00", "part_of_day": "midnight"}                             2026-12-11 00:00 want 12-11 00:00
+ok It 'tra una settimana'                    {"day": "next week"}                                                   2026-12-17 09:00 want 12-17 09:00|12-17 15:20
+ok It 'fra dieci minuti'                     {"in": {"minutes": 10}}                                                2026-12-10 15:30 want 12-10 15:30
+ok It 'alle cinque e un quarto'              {"clock": "5:15", "part_of_day": "afternoon"}                          2026-12-10 17:15 want 12-10 17:15
+ok It "tra un'ora e mezza"                   {"in": {"hours": 1, "minutes": 30}}                                    2026-12-10 16:50 want 12-10 16:50
+ok It 'domani alle 6 del pomeriggio'         {"day": "tomorrow", "clock": "18", "part_of_day": "afternoon"}         2026-12-11 18:00 want 12-11 18:00
+ok It 'tra tre giorni'                       {"in": {"days": 3}}                                                    2026-12-13 09:00 want 12-13 09:00|12-13 15:20
+ok It "fra un quarto d'ora"                  {"in": {"minutes": 15}}                                                2026-12-10 15:35 want 12-10 15:35
+ok Ge 'in einer halben Stunde'               {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok Ge 'um halb sieben'                       {"clock": "6:30", "part_of_day": "evening"}                            2026-12-10 18:30 want 12-10 18:30
+ok Ge 'um Viertel nach acht'                 {"clock": "8:15"}                                                      2026-12-11 08:15 want 12-10 20:15|12-11 08:15
+ok Ge 'morgen früh'                          {"day": "tomorrow", "part_of_day": "morning"}                          2026-12-11 09:00 want 12-11 09:00
+ok Ge 'übermorgen um zehn'                   {"day": "the day after tomorrow", "clock": "10"}                       2026-12-12 10:00 want 12-12 10:00|12-12 22:00
+ok Ge 'in zwei Stunden'                      {"in": {"hours": 2}}                                                   2026-12-10 17:20 want 12-10 17:20
+ok Ge 'heute Abend um acht'                  {"clock": "8", "part_of_day": "evening"}                               2026-12-10 20:00 want 12-10 20:00
+ok Ge 'morgen um Viertel vor neun'           {"day": "tomorrow", "clock": "8:45"}                                   2026-12-11 08:45 want 12-11 08:45|12-11 20:45
+ok Ge 'in ein paar Stunden'                  {"in": {"hours": 2}, "part_of_day": "afternoon"}                       2026-12-10 17:20 want 12-10 17:20|12-10 18:20
+ok Ge 'am Samstag um zwölf'                  {"day": "saturday", "clock": "12", "part_of_day": "noon"}              2026-12-12 12:00 want 12-12 12:00
+ok Fr 'dans une demi-heure'                  {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok Fr 'à six heures et demie'                {"clock": "6:30", "part_of_day": "afternoon"}                          2026-12-10 18:30 want 12-10 18:30
+ok Fr 'demain à neuf heures moins le quart'  {"day": "tomorrow", "clock": "8:45"}                                   2026-12-11 08:45 want 12-11 08:45|12-11 20:45
+ok Fr 'demain matin'                         {"day": "tomorrow", "part_of_day": "morning"}                          2026-12-11 09:00 want 12-11 09:00
+ok Fr 'après-demain à dix heures'            {"day": "the day after tomorrow", "clock": "10", "part_of_day": "morning"} 2026-12-12 10:00 want 12-12 10:00|12-12 22:00
+ok Fr 'dans deux heures'                     {"in": {"hours": 2}, "part_of_day": "afternoon"}                       2026-12-10 17:20 want 12-10 17:20
+ok Fr 'ce soir à huit heures'                {"part_of_day": "evening", "clock": "8"}                               2026-12-10 20:00 want 12-10 20:00
+ok Fr 'demain à midi'                        {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}              2026-12-11 12:00 want 12-11 12:00
+ok Fr 'dans une heure et quart'              {"in": {"hours": 1, "minutes": 15}}                                    2026-12-10 16:35 want 12-10 16:35
+ok Fr "dans trois quarts d'heure"            {"in": {"minutes": 45}}                                                2026-12-10 16:05 want 12-10 16:05
+ok Sp 'dentro de media hora'                 {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok Sp 'a las seis y media'                   {"clock": "6:30", "part_of_day": "afternoon"}                          2026-12-10 18:30 want 12-10 18:30
+ok Sp 'mañana a las nueve menos cuarto'      {"day": "tomorrow", "clock": "8:45"}                                   2026-12-11 08:45 want 12-11 08:45|12-11 20:45
+ok Sp 'mañana por la mañana'                 {"day": "tomorrow", "part_of_day": "morning"}                          2026-12-11 09:00 want 12-11 09:00
+ok Sp 'pasado mañana a las diez'             {"day": "the day after tomorrow", "clock": "10"}                       2026-12-12 10:00 want 12-12 10:00|12-12 22:00
+ok Sp 'dentro de dos horas'                  {"in": {"hours": 2}, "part_of_day": "afternoon"}                       2026-12-10 17:20 want 12-10 17:20
+ok Sp 'esta noche a las ocho'                {"part_of_day": "tonight", "clock": "8"}                               2026-12-10 20:00 want 12-10 20:00
+ok Sp 'mañana a mediodía'                    {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}              2026-12-11 12:00 want 12-11 12:00
+XX Sp 'en un par de horas'                   {"in": {"minutes": 20}}                                                2026-12-10 15:40 want 12-10 17:20
+ok Sp 'dentro de tres cuartos de hora'       {"in": {"minutes": 45}}                                                2026-12-10 16:05 want 12-10 16:05
+F2.txt RIGHT 72 of 82 {'English': [21, 26], 'Italian': [22, 26], 'German': [10, 10], 'French': [10, 10], 'Spanish': [9, 10]}
+ok En '30 minutes from now'                  {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok En 'an hour and a half from now'          {"in": {"hours": 1, "minutes": 30}}                                    2026-12-10 16:50 want 12-10 16:50
+ok En 'three hours hence'                    {"in": {"hours": 3}}                                                   2026-12-10 18:20 want 12-10 18:20
+ok En 'an hour or so from now'               {"in": {"hours": 1}}                                                   2026-12-10 16:20 want 12-10 16:20
+ok En 'in twenty'                            {"in": {"minutes": 20}}                                                2026-12-10 15:40 want 12-10 15:40
+ok En 'give it forty-five minutes and'       {"in": {"minutes": 45}}                                                2026-12-10 16:05 want 12-10 16:05
+ok En 'after an hour'                        {"in": {"hours": 1}}                                                   2026-12-10 16:20 want 12-10 16:20
+ok En 'two hours later'                      {"in": {"hours": 2}}                                                   2026-12-10 17:20 want 12-10 17:20
+ok En 'a couple of days from now'            {"in": {"days": 2}}                                                    2026-12-12 09:00 want 12-12 09:00|12-12 15:20
+ok En 'a week from today'                    {"day": "next week", "part_of_day": "morning"}                         2026-12-17 09:00 want 12-17 09:00|12-17 15:20
+ok En 'a week from tomorrow'                 {"day": "tomorrow", "in": {"weeks": 1}}                                2026-12-18 09:00 want 12-18 09:00|12-18 15:20
+ok En 'a fortnight from now'                 {"in": {"weeks": 2}}                                                   2026-12-24 09:00 want 12-24 09:00|12-24 15:20
+XX En 'two weeks from Monday'                {"in": {"weeks": 2}, "day": "monday"}                                  2026-12-14 09:00 want 12-28 09:00
+XX En 'Monday week'                          {"day": "monday"}                                                      2026-12-14 09:00 want 12-21 09:00
+ok En 'this time tomorrow'                   {"day": "tomorrow", "same_time": true}                                 2026-12-11 15:20 want 12-11 15:20
+ok En 'same time next week'                  {"day": "next week", "same_time": true}                                2026-12-17 15:20 want 12-17 15:20
+ok En 'first thing tomorrow'                 {"day": "tomorrow", "clock": "morning"}                                2026-12-11 09:00 want 12-11 07:00|12-11 08:00|12-11 09:00
+ok En 'tomorrow after lunch'                 {"day": "tomorrow", "part_of_day": "afternoon"}                        2026-12-11 15:00 want 12-11 13:00|12-11 14:00|12-11 15:00
+ok En 'tomorrow at lunchtime'                {"day": "tomorrow", "clock": "12"}                                     2026-12-11 12:00 want 12-11 12:00|12-11 12:30|12-11 13:00
+XX En 'before bed tonight'                   {"part_of_day": "night", "same_time": true}                            2026-12-11 15:20 want 12-10 21:00|12-10 22:00|12-10 23:00
+ok En 'at the end of the day'                {"part_of_day": "evening"}                                             2026-12-10 19:00 want 12-10 17:00|12-10 18:00|12-10 19:00
+ok En 'tomorrow at noon'                     {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}              2026-12-11 12:00 want 12-11 12:00
+ok En 'at half seven'                        {"clock": "7:30"}                                                      2026-12-11 07:30 want 12-10 19:30|12-11 07:30
+XX En 'at twenty past five'                  {"in": {"minutes": 25}}                                                2026-12-10 15:45 want 12-10 17:20|12-11 05:20
+ok En 'at quarter past three tomorrow'       {"day": "tomorrow", "clock": "3:15", "part_of_day": "morning"}         2026-12-11 03:15 want 12-11 15:15|12-11 03:15
+XX En 'at ten minutes before six'            {"in": {"minutes": 10}, "clock": "6", "part_of_day": "afternoon"}      2026-12-10 18:00 want 12-10 17:50|12-11 05:50
+XX En 'at a quarter to midnight'             {"clock": "12", "part_of_day": "midnight"}                             2026-12-11 00:00 want 12-10 23:45
+XX En 'at 3:45 pm'                           {"clock": "15", "part_of_day": "afternoon"}                            2026-12-11 15:00 want 12-10 15:45
+ok En 'at fifteen forty-five'                {"clock": "15:45"}                                                     2026-12-10 15:45 want 12-10 15:45
+ok En 'at six thirty p.m.'                   {"clock": "6:30", "part_of_day": "evening"}                            2026-12-10 18:30 want 12-10 18:30
+ok En 'at 6 30 this evening'                 {"clock": "6:30", "part_of_day": "evening"}                            2026-12-10 18:30 want 12-10 18:30
+ok En '6pm tomorrow'                         {"day": "tomorrow", "clock": "6", "part_of_day": "evening"}            2026-12-11 18:00 want 12-11 18:00
+ok En 'at oh nine hundred tomorrow'          {"day": "tomorrow", "clock": "9", "part_of_day": "morning"}            2026-12-11 09:00 want 12-11 09:00
+ok En 'at nine sharp tomorrow'               {"day": "tomorrow", "clock": "9", "part_of_day": "morning"}            2026-12-11 09:00 want 12-11 09:00|12-11 21:00
+ok En 'around nine-ish tonight'              {"part_of_day": "evening", "clock": "9"}                               2026-12-10 21:00 want 12-10 21:00
+ok En 'at 11 tonight'                        {"part_of_day": "evening", "clock": "11"}                              2026-12-10 23:00 want 12-10 23:00
+ok En 'at midnight'                          {"clock": "12", "part_of_day": "midnight"}                             2026-12-11 00:00 want 12-11 00:00
+ok En 'tomorrow evening at eight'            {"day": "tomorrow", "clock": "8", "part_of_day": "evening"}            2026-12-11 20:00 want 12-11 20:00
+ok En 'the day after tomorrow in the evening' {"day": "the day after tomorrow", "part_of_day": "evening"}            2026-12-12 19:00 want 12-12 19:00|12-12 20:00|12-12 21:00
+ok En 'this coming Sunday at 10'             {"day": "Sunday", "clock": "10"}                                       2026-12-13 10:00 want 12-13 10:00
+ok En 'come Monday'                          {"day": "Monday"}                                                      2026-12-14 09:00 want 12-14 09:00
+ok En 'next Friday'                          {"day": "next friday"}                                                 2026-12-11 09:00 want 12-11 09:00|12-18 09:00
+ok En 'Saturday afternoon'                   {"day": "saturday", "part_of_day": "afternoon"}                        2026-12-12 15:00 want 12-12 14:00|12-12 15:00|12-12 16:00
+ok En 'on Saturday the 12th at 5'            {"day": "saturday", "clock": "5"}                                      2026-12-12 17:00 want 12-12 17:00|12-12 05:00
+XX En 'on the 15th'                          {"day": "15", "part_of_day": "afternoon"}                              2026-12-11 15:00 want 12-15 09:00
+XX En 'on December 20th at 10 am'            {"day": "December 20th", "clock": "10", "part_of_day": "morning"}      2026-12-11 10:00 want 12-20 10:00
+XX En 'on Christmas Eve'                     {"day": "Christmas Eve"}                                               2026-12-11 09:00 want 12-24 09:00|12-24 19:00
+ok It "da qui a mezz'ora"                    {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok It "fra un'oretta"                        {"in": {"hours": 1}}                                                   2026-12-10 16:20 want 12-10 16:20
+ok It "tra una mezz'oretta"                  {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok It 'fra una decina di minuti'             {"in": {"minutes": 10}}                                                2026-12-10 15:30 want 12-10 15:30
+ok It 'tra cinque minuti'                    {"in": {"minutes": 5}}                                                 2026-12-10 15:25 want 12-10 15:25
+XX It 'fra 2 ore e un quarto'                {"in": {"hours": 2, "minutes": 1}}                                     2026-12-10 17:21 want 12-10 17:35
+XX It 'tra due ore da adesso'                {"in": {"minutes": 2}}                                                 2026-12-10 15:22 want 12-10 17:20
+ok It 'fra un paio di giorni'                {"in": {"days": 2}}                                                    2026-12-12 09:00 want 12-12 09:00|12-12 15:20
+XX It 'una settimana da oggi'                {"in": {"days": 1}}                                                    2026-12-11 09:00 want 12-17 09:00|12-17 15:20
+ok It 'fra quindici giorni'                  {"in": {"days": 15}}                                                   2026-12-25 09:00 want 12-24 09:00|12-24 15:20|12-25 09:00|12-25 15:20
+ok It 'tra otto giorni'                      {"day": "in 8 days"}                                                   2026-12-18 09:00 want 12-17 09:00|12-17 15:20|12-18 09:00|12-18 15:20
+ok It 'la settimana prossima'                {"day": "next week"}                                                   2026-12-17 09:00 want 12-14 09:00|12-17 09:00|12-17 15:20
+XX It "domani a quest'ora"                   {"day": "tomorrow", "clock": "quest'ora", "part_of_day": "noon"}       ? clock want 12-11 15:20
+ok It 'domattina'                            {"day": "tomorrow", "part_of_day": "morning"}                          2026-12-11 09:00 want 12-11 08:00|12-11 09:00
+ok It 'domani sera alle nove'                {"day": "tomorrow", "clock": "9", "part_of_day": "evening"}            2026-12-11 21:00 want 12-11 21:00
+ok It 'stasera alle undici'                  {"part_of_day": "evening", "clock": "23"}                              2026-12-10 23:00 want 12-10 23:00
+ok It 'alle nove e mezza di sera'            {"clock": "9:30", "part_of_day": "evening"}                            2026-12-10 21:30 want 12-10 21:30
+ok It 'a mezzanotte'                         {"clock": "00", "part_of_day": "midnight"}                             2026-12-11 00:00 want 12-11 00:00
+ok It 'domani a mezzogiorno e mezzo'         {"day": "tomorrow", "clock": "12:30"}                                  2026-12-11 12:30 want 12-11 12:30
+ok It 'alle sette meno dieci'                {"clock": "6:50", "part_of_day": "evening"}                            2026-12-10 18:50 want 12-10 18:50|12-11 06:50
+ok It 'alle otto e tre quarti'               {"clock": "8:45", "part_of_day": "afternoon"}                          2026-12-10 20:45 want 12-10 20:45|12-11 08:45
+ok It 'alle cinque meno un quarto del pomeriggio' {"part_of_day": "afternoon", "clock": "4:45"}                          2026-12-10 16:45 want 12-10 16:45
+ok It 'domani pomeriggio alle tre e un quarto' {"day": "tomorrow", "clock": "15:15"}                                  2026-12-11 15:15 want 12-11 15:15
+ok It 'alle 18 e 30'                         {"clock": "18:30", "part_of_day": "evening"}                           2026-12-10 18:30 want 12-10 18:30
+ok It 'alle diciassette e quaranta'          {"clock": "17:40"}                                                     2026-12-10 17:40 want 12-10 17:40
+ok It 'domani verso le sei'                  {"day": "tomorrow", "clock": "6", "part_of_day": "afternoon"}          2026-12-11 18:00 want 12-11 18:00|12-11 06:00
+ok It 'dopodomani mattina'                   {"day": "the day after tomorrow", "part_of_day": "morning"}            2026-12-12 09:00 want 12-12 08:00|12-12 09:00
+XX It "domani l'altro"                       {"day": "tomorrow", "part_of_day": "afternoon"}                        2026-12-11 15:00 want 12-12 09:00
+ok It 'lunedì prossimo'                      {"day": "next monday"}                                                 2026-12-14 09:00 want 12-14 09:00|12-21 09:00
+ok It 'giovedì prossimo'                     {"day": "next thursday"}                                               2026-12-17 09:00 want 12-17 09:00
+ok It 'venerdì alle 8 di mattina'            {"day": "venerdì", "clock": "8", "part_of_day": "morning"}             2026-12-11 08:00 want 12-11 08:00
+ok It 'sabato pomeriggio'                    {"day": "saturday", "part_of_day": "afternoon"}                        2026-12-12 15:00 want 12-12 14:00|12-12 15:00|12-12 16:00
+XX It 'il 15 alle dieci'                     {"clock": "10", "part_of_day": "morning"}                              2026-12-11 10:00 want 12-15 10:00|12-15 22:00
+ok It 'il 20 dicembre'                       {"day": "20/12"}                                                       2026-12-20 09:00 want 12-20 09:00
+XX It 'la vigilia di Natale'                 {"day": "vigilia di Natale"}                                           2026-12-11 09:00 want 12-24 09:00|12-24 19:00
+ok It 'domani dopo pranzo'                   {"day": "tomorrow", "part_of_day": "afternoon"}                        2026-12-11 15:00 want 12-11 13:00|12-11 14:00|12-11 15:00
+ok It 'prima di andare a letto'              {"part_of_day": "night"}                                               2026-12-10 21:00 want 12-10 21:00|12-10 22:00|12-10 23:00
+ok Ge 'um halb acht'                         {"clock": "7:30", "part_of_day": "morning"}                            2026-12-11 07:30 want 12-10 19:30|12-11 07:30
+XX Ge 'um dreiviertel acht'                  {"in": {"hours": 3, "minutes": 45}}                                    2026-12-10 19:05 want 12-10 19:45|12-11 07:45
+XX Ge 'um fünf vor halb neun'                {"clock": "8:45", "part_of_day": "morning"}                            2026-12-11 08:45 want 12-10 20:25|12-11 08:25
+XX Ge 'morgen um zehn nach drei'             {"day": "tomorrow", "clock": "10:00"}                                  2026-12-11 10:00 want 12-11 15:10|12-11 03:10
+ok Ge 'heute Abend um neun'                  {"clock": "9", "part_of_day": "evening"}                               2026-12-10 21:00 want 12-10 21:00
+ok Ge 'heute Nachmittag um fünf'             {"part_of_day": "afternoon", "clock": "5"}                             2026-12-10 17:00 want 12-10 17:00
+ok Ge 'um 18:30 Uhr'                         {"clock": "18:30", "part_of_day": "evening"}                           2026-12-10 18:30 want 12-10 18:30
+ok Ge 'um Mitternacht'                       {"clock": "0", "part_of_day": "midnight"}                              2026-12-11 00:00 want 12-11 00:00
+ok Ge 'morgen Abend'                         {"day": "tomorrow", "part_of_day": "evening"}                          2026-12-11 19:00 want 12-11 19:00
+ok Ge 'übermorgen früh'                      {"day": "the day after tomorrow", "part_of_day": "morning"}            2026-12-12 09:00 want 12-12 08:00|12-12 09:00
+ok Ge 'nächsten Montag'                      {"day": "next monday"}                                                 2026-12-14 09:00 want 12-14 09:00
+ok Ge 'am Freitag um 14 Uhr'                 {"day": "Friday", "clock": "14", "part_of_day": "afternoon"}           2026-12-11 14:00 want 12-11 14:00
+ok Ge 'am 20. Dezember'                      {"day": "20/12"}                                                       2026-12-20 09:00 want 12-20 09:00
+XX Ge 'morgen um diese Zeit'                 {"day": "tomorrow", "part_of_day": "morning"}                          2026-12-11 09:00 want 12-11 15:20
+ok Ge 'zwei Stunden ab jetzt'                {"in": {"hours": 2}}                                                   2026-12-10 17:20 want 12-10 17:20
+ok Ge 'in einer Viertelstunde'               {"in": {"minutes": 15}}                                                2026-12-10 15:35 want 12-10 15:35
+ok Ge 'in anderthalb Stunden'                {"in": {"hours": 1, "minutes": 30}}                                    2026-12-10 16:50 want 12-10 16:50
+ok Ge 'in zehn Minuten'                      {"in": {"minutes": 10}}                                                2026-12-10 15:30 want 12-10 15:30
+ok Ge 'in acht Tagen'                        {"day": "in 8 days"}                                                   2026-12-18 09:00 want 12-17 09:00|12-17 15:20|12-18 09:00|12-18 15:20
+XX Ge 'in zwei Wochen'                       {"in": {"hours": 0, "minutes": 14}, "day": "two weeks"}                2026-12-10 15:34 want 12-24 09:00|12-24 15:20
+ok Fr 'à huit heures et demie'               {"clock": "8:30", "part_of_day": "morning"}                            2026-12-11 08:30 want 12-10 20:30|12-11 08:30
+ok Fr 'à cinq heures moins vingt'            {"clock": "4:40", "part_of_day": "morning"}                            2026-12-11 04:40 want 12-10 16:40|12-11 04:40
+ok Fr 'demain à midi et demi'                {"day": "tomorrow", "clock": "12:30", "part_of_day": "noon"}           2026-12-11 12:30 want 12-11 12:30
+ok Fr 'à minuit'                             {"clock": "00", "part_of_day": "midnight"}                             2026-12-11 00:00 want 12-11 00:00
+ok Fr 'à dix-neuf heures trente'             {"clock": "19:30"}                                                     2026-12-10 19:30 want 12-10 19:30
+ok Fr 'ce soir à vingt heures'               {"clock": "20", "part_of_day": "evening"}                              2026-12-10 20:00 want 12-10 20:00
+ok Fr 'demain soir'                          {"day": "tomorrow", "part_of_day": "evening"}                          2026-12-11 19:00 want 12-11 19:00
+ok Fr 'après-demain matin'                   {"day": "the day after tomorrow", "part_of_day": "morning"}            2026-12-12 09:00 want 12-12 08:00|12-12 09:00
+ok Fr 'lundi prochain'                       {"day": "next monday"}                                                 2026-12-14 09:00 want 12-14 09:00|12-21 09:00
+ok Fr 'samedi après-midi'                    {"day": "saturday", "part_of_day": "afternoon"}                        2026-12-12 15:00 want 12-12 14:00|12-12 15:00|12-12 16:00
+ok Fr 'le 20 décembre à 10h'                 {"day": "20/12", "clock": "10", "part_of_day": "morning"}              2026-12-20 10:00 want 12-20 10:00
+ok Fr 'demain à la même heure'               {"day": "tomorrow", "same_time": true}                                 2026-12-11 15:20 want 12-11 15:20
+ok Fr "d'ici une heure"                      {"in": {"minutes": 60}}                                                2026-12-10 16:20 want 12-10 16:20
+ok Fr "dans un quart d'heure"                {"in": {"minutes": 15}}                                                2026-12-10 15:35 want 12-10 15:35
+ok Fr 'dans une heure et demie'              {"in": {"hours": 1, "minutes": 30}}                                    2026-12-10 16:50 want 12-10 16:50
+ok Fr 'dans dix minutes'                     {"in": {"minutes": 10}}                                                2026-12-10 15:30 want 12-10 15:30
+ok Fr 'dans quinze jours'                    {"in": {"days": 15}}                                                   2026-12-25 09:00 want 12-24 09:00|12-24 15:20|12-25 09:00|12-25 15:20
+XX Fr 'dans huit jours'                      {"in": {"hours": 8}}                                                   2026-12-10 23:20 want 12-17 09:00|12-17 15:20|12-18 09:00|12-18 15:20
+ok Sp 'a las siete y cuarto'                 {"clock": "7:15"}                                                      2026-12-11 07:15 want 12-10 19:15|12-11 07:15
+XX Sp 'a las ocho menos veinte'              {"clock": "8:20", "part_of_day": "evening"}                            2026-12-10 20:20 want 12-10 19:40|12-11 07:40
+ok Sp 'a las nueve y media de la noche'      {"clock": "9:30", "part_of_day": "night"}                              2026-12-10 21:30 want 12-10 21:30
+ok Sp 'mañana a mediodía'                    {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}              2026-12-11 12:00 want 12-11 12:00
+ok Sp 'a medianoche'                         {"clock": "00", "part_of_day": "midnight"}                             2026-12-11 00:00 want 12-11 00:00
+ok Sp 'esta tarde a las cinco'               {"clock": "5", "part_of_day": "afternoon"}                             2026-12-10 17:00 want 12-10 17:00
+ok Sp 'mañana por la tarde'                  {"day": "tomorrow", "part_of_day": "afternoon"}                        2026-12-11 15:00 want 12-11 15:00|12-11 16:00|12-11 17:00
+ok Sp 'pasado mañana'                        {"day": "the day after tomorrow"}                                      2026-12-12 09:00 want 12-12 09:00
+ok Sp 'el lunes que viene'                   {"day": "next monday"}                                                 2026-12-14 09:00 want 12-14 09:00
+ok Sp 'el próximo viernes'                   {"day": "next friday"}                                                 2026-12-11 09:00 want 12-11 09:00|12-18 09:00
+ok Sp 'el 20 de diciembre'                   {"day": "20/12"}                                                       2026-12-20 09:00 want 12-20 09:00
+ok Sp 'mañana a esta misma hora'             {"day": "tomorrow", "same_time": true}                                 2026-12-11 15:20 want 12-11 15:20
+ok Sp 'de aquí a una hora'                   {"in": {"hours": 1}}                                                   2026-12-10 16:20 want 12-10 16:20
+ok Sp 'en media hora'                        {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+ok Sp 'en una hora y media'                  {"in": {"hours": 1, "minutes": 30}}                                    2026-12-10 16:50 want 12-10 16:50
+ok Sp 'dentro de diez minutos'               {"in": {"minutes": 10}}                                                2026-12-10 15:30 want 12-10 15:30
+ok Sp 'dentro de quince días'                {"in": {"days": 15}}                                                   2026-12-25 09:00 want 12-24 09:00|12-24 15:20|12-25 09:00|12-25 15:20
+ok Sp 'dentro de ocho días'                  {"day": "in 8 days"}                                                   2026-12-18 09:00 want 12-17 09:00|12-17 15:20|12-18 09:00|12-18 15:20
+F2.txt RIGHT 116 of 140 {'English': [37, 47], 'Italian': [30, 37], 'German': [15, 20], 'French': [17, 18], 'Spanish': [17, 18]}

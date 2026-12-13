@@ -708,6 +708,27 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
   - The 15 it misses are mostly the "to" times and dropped minutes, where both prompts make the
     same mistake.
   - (Counted before today's When fixes, which turn some of the wrong ones right.)
+- **F2: F with one example each of what it got wrong** (`F2.txt`, `f2.log`, `ef2_compare.py`;
+  2026-12-13). Added to F's fields:
+  - "ten to six" 5:50, "alle sette meno dieci" 6:50, "a quarter to nine" 8:45;
+  - "il 20 dicembre" 20/12, "Christmas Eve" 24/12;
+  - "domani a quest'ora" as {"day": "tomorrow", "same_time": true}.
+
+  Results:
+  - **On the 210 cases that aren't the examples themselves: F 185, F2 181.**
+  - Even the phrases given as examples mostly came out wrong:
+    - "Christmas Eve" stayed "Christmas Eve", "December 20th" stayed as written;
+    - "domani a quest'ora" still put "quest'ora" in the clock;
+    - "ten to six" became 18;
+    - only "il 20 dicembre" (20/12) and "sette meno dieci" (6:50) were right.
+  - F2 gained "five past seven", "tre quarti d'ora", "this time tomorrow", "le 20 décembre" (as
+    20/12), "tra otto giorni", and "a week from tomorrow". For that one it wrote
+    {"day": "tomorrow", "in": {"weeks": 1}} unprompted: the shape LjL proposed for an anchor.
+  - It lost "a couple of hours" and "fra un paio d'ore" (2 minutes), "a quarter to nine"
+    (9:15), "sei meno dieci" (5:10), "in zwei Wochen", "dans huit jours" (8 hours), and "before
+    bed" (same time).
+  - Examples move answers around more than they fix them. Not adopted. This is what led to
+    trying a parser instead (plan.md).
 - **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
   LjL's, plus the 10 notes of `tools/note_test.py`):
   - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",
