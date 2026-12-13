@@ -161,6 +161,11 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
             if (smallState is Model.State.Installed && largeState is Model.State.Installed) Row2(
                 stringResource(R.string.settings_writer), active.title,
             ) { dialog = "writer" }
+            // Where the model runs: next to the models, where it's looked for (LjL, 2026-12-13)
+            if (writer is Model.State.Installed) Row2(
+                stringResource(R.string.settings_processor),
+                processorSummary(processor, (benchState as? Bench.State.Done)?.result ?: remember(benchState) { Bench.saved(context) }),
+            ) { dialog = "processor" }
             // For LjL's testing, not translated (docs/plan.md F)
             Row2("Reminder times (test)", ActionPrompt.TimeMethod.valueOf(timeMethod).label) { dialog = "time_method" }
             SwitchRow(stringResource(R.string.settings_tidy), stringResource(R.string.settings_tidy_desc), tidy) {
@@ -171,10 +176,6 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 actions = it
                 s.actions = it
             }
-            if (writer is Model.State.Installed) Row2(
-                stringResource(R.string.settings_processor),
-                processorSummary(processor, (benchState as? Bench.State.Done)?.result ?: remember(benchState) { Bench.saved(context) }),
-            ) { dialog = "processor" }
             Row2(
                 stringResource(R.string.settings_instructions),
                 stringResource(if (s.writingStyle == null) R.string.settings_instructions_default else R.string.settings_instructions_custom),
