@@ -9,6 +9,7 @@ package io.github.ljlies.innermonologue.ai
  * Gemma 4 E2B got 35 of 40 phrases in five languages right, E4B 40 (docs/research.md §6).
  */
 object WhenPrompt {
+    // LLM PROMPT: times, methods B, C and D: the second request
     val SYSTEM = """
         |A voice note, in any language, asks for a reminder. Answer with one JSON object, and nothing else, with the parts of when it should ring, copied as the speaker said them; leave out the fields that weren't said. The app does the counting. The fields:
         |- minutes_later: only for a time counted from now: "in 20 minutes" is 20, "in a quarter of an hour" 15, "in three quarters of an hour" 45, "in an hour and a half" 30 (with hours_later 1).
@@ -23,6 +24,7 @@ object WhenPrompt {
         |Example: "venerdì alle cinque di pomeriggio" -> {"weekday": "friday", "clock": "5", "part_of_day": "afternoon"}
     """.trimMargin()
 
+    // LLM PROMPT: times, methods B, C and D: the request
     /** The [voice note][transcript], the [time as the first request wrote it][whenText] and [what] to remind. */
     fun user(transcript: String, whenText: String?, what: String) =
         "Voice note: ${transcript.trim()}\n" + (whenText?.let { "When: ${it.trim()}\n" } ?: "") + "Reminder: ${what.trim()}"

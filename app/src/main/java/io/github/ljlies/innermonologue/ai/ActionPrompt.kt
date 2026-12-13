@@ -16,6 +16,7 @@ import java.text.Normalizer
  * asked for) is caught by [check].
  */
 object ActionPrompt {
+    // LLM PROMPT: to-dos and reminders: the instructions
     val SYSTEM = """
         |You read a transcribed voice note and find what the speaker asks for. The app can keep a to-do list and set reminders that ring at a time.
         |
@@ -60,8 +61,11 @@ object ActionPrompt {
         F("F: one step, JSON with \"in\" or a day"),
     }
 
+    // LLM PROMPT: times, methods B and C: how to write "when"
     private val WHEN_ENGLISH = """For "when", write the day and time as said, in English, such as: tomorrow 11:00, friday 17:00, today 19:30, in 20 minutes, in 2 hours, after tomorrow morning, next monday 09:00, 15/12, wednesday evening, tomorrow same time. Use 24-hour times. Never work out a date."""
+    // LLM PROMPT: times, method D: how to write "when"
     private val WHEN_AS_SAID = """For "when", copy the words for the day and time exactly as the speaker said them, in the language of the voice note, such as: tomorrow at eleven, venerdì alle cinque, in twenty minutes, tra un quarto d'ora, the day after tomorrow in the morning, lunedì prossimo, il 15 dicembre, same time tomorrow. Don't translate them and never work anything out."""
+    // LLM PROMPT: times, method E: the JSON fields
     private val WHEN_JSON = """For "when", write one JSON object with the parts of the time, copied as the speaker said them, leaving out the fields that weren't said; the app does the counting. The fields:
 - minutes_later: only for a time counted from now: "in 20 minutes" is 20, "in a quarter of an hour" 15, "in three quarters of an hour" 45, "in an hour and a half" 30 (with hours_later 1).
 - hours_later: only for a time counted from now: "in 2 hours" is 2. Never for a time of day: "at seven" is clock 7.
@@ -75,6 +79,7 @@ object ActionPrompt {
 Example: "venerdì alle cinque di pomeriggio" -> {"weekday": "friday", "clock": "5", "part_of_day": "afternoon"}
 """
 
+    // LLM PROMPT: times, method F (the default): the JSON fields
     /**
      * F: like [WHEN_JSON], but a time counted from now ("in") and a day ("day": today, tomorrow…)
      * said apart, as LjL suggested: with E's fields Gemma wrote "tomorrow at 6 PM" as 6 hours
@@ -88,6 +93,7 @@ Example: "venerdì alle cinque di pomeriggio" -> {"weekday": "friday", "clock": 
 - same_time: true for "same time" or "this time".
 Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_of_day": "evening"}; "tra un'ora e mezza" -> {"in": {"hours": 1, "minutes": 30}}"""
 
+    // LLM PROMPT: to-dos and reminders: how each method changes the instructions
     /** The instructions for [method]. */
     fun system(method: TimeMethod): String = when (method) {
         TimeMethod.B, TimeMethod.C -> SYSTEM
@@ -98,6 +104,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"day": "saturday", "clock": "10"} | Take the bike in""")
     }
 
+    // LLM PROMPT: to-dos and reminders: the request
     /**
      * The request: the voice note alone. Open to-dos used to come with it, so that a note could
      * cross them off; with 14 or more the model copied them all back (docs/research.md §6), and

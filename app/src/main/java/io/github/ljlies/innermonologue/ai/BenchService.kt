@@ -134,6 +134,7 @@ class BenchService : Service() {
         /** Tokens of answer: enough to time the writing. */
         private const val ANSWER_TOKENS = 64
 
+        // LLM PROMPT: speed test: the sample voice note
         /** A rambling voice note: 308 of Gemma's tokens; about 650 with the instructions. */
         private val SAMPLE = """
             allora ehm stavo pensando alla questione del giardino, cioè il problema è che le piante di pomodoro l'anno

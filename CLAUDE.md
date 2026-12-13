@@ -7,3 +7,5 @@
 - The rules shared by LjL's apps (store texts, releases) are in the user's global instructions;
   the layout and look follow the family (CheckLater, Keyfob, WakeBridge).
 - `NotePrompt`'s wording was tried on real model output; change it together with its tests.
+- Every text sent to a language model (instructions, requests, examples) has a `// LLM PROMPT:`
+  comment above it, so that searching for it on GitHub finds them all; give new ones the same.

@@ -10,6 +10,7 @@ import java.text.Normalizer
  * invented Italian and English notes (docs/research.md §2); keep changes there in step.
  */
 object NotePrompt {
+    // LLM PROMPT: tidying: the default writing instructions
     /**
      * How the note itself is written: the part the user can change in the settings. The rest of
      * the instructions (the answer's format, the language, the categories) stays fixed, because
@@ -21,6 +22,7 @@ object NotePrompt {
         - Write sentences in short paragraphs, the way the speaker would write the note by hand; don't put each sentence on its own bullet. When the speaker lists several things (things to buy, to do or to read, steps in order), write those as bullet points ("- "). For example, "I need milk, eggs and, uh, bread" becomes three bullets; "I saw Marco, he left his job, he wants to open a shop" stays one paragraph.
     """.trimIndent()
 
+    // LLM PROMPT: tidying: the instructions
     /** The instructions for a note (or the first part of a long one), with [style] for the writing. */
     fun system(style: String = DEFAULT_STYLE): String = """
         |You turn a transcribed voice note into a clear written note for the person who spoke it. The transcript comes from speech recognition: it may contain filler words, repetitions, false starts, self-corrections and misheard words, and its full stops and capital letters are often wrong: a full stop may only mean the speaker paused, and a sentence may run on into the next. Punctuate by the meaning.
@@ -38,6 +40,7 @@ object NotePrompt {
         |${style.trim()}
     """.trimMargin()
 
+    // LLM PROMPT: tidying a long note: the instructions for the later parts
     /** The instructions for a part after the first of a long note: only its text is wanted. */
     fun systemContinuation(style: String = DEFAULT_STYLE): String = """
         |You turn part of a transcribed voice note into clear written text for the person who spoke it. The transcript comes from speech recognition: it may contain filler words, repetitions, false starts, self-corrections and misheard words, and its full stops and capital letters are often wrong: a full stop may only mean the speaker paused, and a sentence may run on into the next. Punctuate by the meaning.
@@ -46,6 +49,7 @@ object NotePrompt {
         |${style.trim()}
     """.trimMargin()
 
+    // LLM PROMPT: tidying: the request
     /** [language]: the note's language in English ("Italian"), named to the model if known. */
     fun user(transcript: String, categories: List<String>, language: String? = null): String = buildString {
         append("Existing categories: ")
@@ -54,6 +58,7 @@ object NotePrompt {
         append(transcript.trim())
     }
 
+    // LLM PROMPT: tidying a long note: the request for a later part
     fun userContinuation(part: String, language: String? = null): String =
         (if (language != null) "Part of the voice note, in $language:\n" else "Part of the voice note:\n") + part.trim()
 
