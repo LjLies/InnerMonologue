@@ -1,0 +1,142 @@
+WARNING: Logging before InitGoogle() is written to STDERR
+W0000 00:00:1797120788.056073    6343 litert_lm_loader.cc:441] Section not found: SP_Tokenizer (tf_lite_prefill_decode)
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0xfe82240, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1797120788.125262    6342 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=976, num_signatures=4
+INFO: [magic_number_utils.cc:110]   signature=decode, subgraph_index=0, num_tensors=2703, num_inputs=35, num_outputs=32, num_ops=2068
+INFO: [magic_number_utils.cc:110]   signature=prefill_1024, subgraph_index=1, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+INFO: [magic_number_utils.cc:110]   signature=prefill_128, subgraph_index=2, num_tensors=1454, num_inputs=35, num_outputs=30, num_ops=1107
+INFO: [magic_number_utils.cc:110]   signature=verify, subgraph_index=3, num_tensors=2887, num_inputs=35, num_outputs=32, num_ops=2243
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [magic_number_utils.cc:552] 439 tensors of signature decode have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:552] 271 tensors of signature prefill_1024 have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:552] 270 tensors of signature prefill_128 have been updated for magic number  32003 to target number 4096
+INFO: [magic_number_utils.cc:552] 444 tensors of signature verify have been updated for magic number  32003 to target number 4096
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1797120788.240726    6342 litert_lm_loader.cc:441] Section not found: ExecutorMetadataProto
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:110]   signature=embedder, subgraph_index=0, num_tensors=16, num_inputs=1, num_outputs=1, num_ops=8
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:110]   signature=eoi, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2541] Tracked constant output tensor eoi_embedding with locked address
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:110]   signature=eoa, subgraph_index=0, num_tensors=1, num_inputs=0, num_outputs=1, num_ops=0
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:2541] Tracked constant output tensor eoa_embedding with locked address
+INFO: [magic_number_utils.cc:102] Loaded: num_subgraphs=1, num_signatures=1
+INFO: [magic_number_utils.cc:110]   signature=per_layer_embedder, subgraph_index=0, num_tensors=83, num_inputs=1, num_outputs=1, num_ops=42
+INFO: [magic_number_utils.cc:114] Magic number configs: num_configs=1
+INFO: [magic_number_utils.cc:121]   config[0]: magic_number=32003, target_number=4096, signature_prefix=null
+INFO: [compiled_model.cc:1177] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x1424a6e0, name=GPU WebGPU
+INFO: [gpu_registry.cc:121] Statically linked GPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x1355f6a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+W0000 00:00:1797120788.409935    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+I0000 00:00:1797120791.176349    6347 llm_litert_compiled_model_executor.cc:2024] Sampler handles decode input: false (can_handle_input=false, decode_takes_tokens=false, speculative_decoding_off=true, local_mask_ok=true)
+ok En '30 minutes from now'                  {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120791.956123    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'two hours from now'                   {"in": {"hours": 2}}                                                   2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120794.401044    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'an hour from now'                     {"in": {"hours": 1}}                                                   2026-12-10 16:20 want 12-10 16:20
+W0000 00:00:1797120796.736325    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'half an hour from now'                {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120799.380182    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'three days from now'                  {"in": {"days": 3}}                                                    2026-12-13 09:00 want 12-13 09:00|12-13 15:20
+W0000 00:00:1797120801.898173    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'a week from now'                      {"in": {"days": 7}}                                                    2026-12-17 09:00 want 12-17 09:00|12-17 15:20
+W0000 00:00:1797120804.360866    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En '45 minutes from now'                  {"in": {"minutes": 45}}                                                2026-12-10 16:05 want 12-10 16:05
+W0000 00:00:1797120806.575808    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'an hour and a half from now'          {"in": {"hours": 1, "minutes": 30}}                                    2026-12-10 16:50 want 12-10 16:50
+W0000 00:00:1797120809.181607    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It "da qui a mezz'ora"                    {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120811.876921    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It 'da qui a due ore'                     {"in": {"hours": 2}}                                                   2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120814.539848    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It "tra mezz'ora da adesso"               {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120817.597156    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It "fra un'ora da ora"                    {"in": {"hours": 1}}                                                   2026-12-10 16:20 want 12-10 16:20
+W0000 00:00:1797120820.366328    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It 'da qui a tre giorni'                  {"in": {"days": 3}}                                                    2026-12-13 09:00 want 12-13 09:00|12-13 15:20
+W0000 00:00:1797120823.466061    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+XX It 'una settimana da oggi'                {"day": "tomorrow", "part_of_day": "morning"}                          2026-12-11 09:00 want 12-17 09:00|12-17 15:20
+W0000 00:00:1797120826.660069    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Ge 'zwei Stunden ab jetzt'                {"in": {"hours": 2}}                                                   2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120829.007438    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Ge 'eine halbe Stunde ab jetzt'           {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120831.573792    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Fr "d'ici une heure"                      {"in": {"hours": 1}}                                                   2026-12-10 16:20 want 12-10 16:20
+W0000 00:00:1797120834.294319    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Fr "d'ici deux heures"                    {"in": {"hours": 2}, "part_of_day": "afternoon"}                       2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120837.119434    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Fr "d'ici une demi-heure"                 {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120839.440631    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Sp 'de aquí a una hora'                   {"in": {"hours": 1}}                                                   2026-12-10 16:20 want 12-10 16:20
+W0000 00:00:1797120841.848773    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Sp 'de aquí a dos horas'                  {"in": {"hours": 2}}                                                   2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120844.255552    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Sp 'media hora a partir de ahora'         {"in": {"minutes": 30}}                                                2026-12-10 15:50 want 12-10 15:50
+F.txt RIGHT 21 of 22 {'English': [8, 8], 'Italian': [5, 6], 'German': [2, 2], 'French': [3, 3], 'Spanish': [3, 3]}
+W0000 00:00:1797120846.714320    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En '30 minutes from now'                  {"minutes_later": 30}                                                  2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120849.357164    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'two hours from now'                   {"hours_later": 2}                                                     2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120852.008002    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'an hour from now'                     {"minutes_later": 60}                                                  2026-12-10 16:20 want 12-10 16:20
+W0000 00:00:1797120854.633076    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'half an hour from now'                {"minutes_later": 30}                                                  2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120858.179113    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'three days from now'                  {"days_later": 3}                                                      2026-12-13 09:00 want 12-13 09:00|12-13 15:20
+W0000 00:00:1797120860.903849    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'a week from now'                      {"weeks_later": 1}                                                     2026-12-17 09:00 want 12-17 09:00|12-17 15:20
+W0000 00:00:1797120863.625445    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En '45 minutes from now'                  {"minutes_later": 45}                                                  2026-12-10 16:05 want 12-10 16:05
+W0000 00:00:1797120865.690811    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok En 'an hour and a half from now'          {"minutes_later": 90}                                                  2026-12-10 16:50 want 12-10 16:50
+W0000 00:00:1797120868.688693    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It "da qui a mezz'ora"                    {"minutes_later": 30}                                                  2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120871.920244    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It 'da qui a due ore'                     {"hours_later": 2}                                                     2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120874.645851    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It "tra mezz'ora da adesso"               {"minutes_later": 30}                                                  2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120877.577805    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It "fra un'ora da ora"                    {"minutes_later": 60}                                                  2026-12-10 16:20 want 12-10 16:20
+W0000 00:00:1797120880.275880    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok It 'da qui a tre giorni'                  {"days_later": 3}                                                      2026-12-13 09:00 want 12-13 09:00|12-13 15:20
+W0000 00:00:1797120883.581967    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+XX It 'una settimana da oggi'                {"days_later": 1}                                                      2026-12-11 09:00 want 12-17 09:00|12-17 15:20
+W0000 00:00:1797120886.926212    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Ge 'zwei Stunden ab jetzt'                {"hours_later": 2}                                                     2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120889.997099    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Ge 'eine halbe Stunde ab jetzt'           {"minutes_later": 30}                                                  2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120893.161422    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Fr "d'ici une heure"                      {"minutes_later": 60}                                                  2026-12-10 16:20 want 12-10 16:20
+W0000 00:00:1797120896.436825    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Fr "d'ici deux heures"                    {"hours_later": 2}                                                     2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120899.162041    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Fr "d'ici une demi-heure"                 {"minutes_later": 30}                                                  2026-12-10 15:50 want 12-10 15:50
+W0000 00:00:1797120902.330712    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+XX Sp 'de aquí a una hora'                   {"clock": "1"}                                                         2026-12-11 13:00 want 12-10 16:20
+W0000 00:00:1797120904.959692    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Sp 'de aquí a dos horas'                  {"hours_later": 2}                                                     2026-12-10 17:20 want 12-10 17:20
+W0000 00:00:1797120907.647925    6342 mel_filterbank.cc:163] Missing 10 bands  starting at 0 in mel-frequency design. Perhaps too many channels or not enough frequency resolution in spectrum. (fft_length: 257 sample_rate: 16000 mel_channel_count: 128 lower_frequency_limit: 0 upper_frequency_limit: 8000
+ok Sp 'media hora a partir de ahora'         {"minutes_later": 30}                                                  2026-12-10 15:50 want 12-10 15:50
+E.txt RIGHT 20 of 22 {'English': [8, 8], 'Italian': [5, 6], 'German': [2, 2], 'French': [3, 3], 'Spanish': [2, 3]}
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0xfe82240, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x1355f6a0, name=CpuAccelerator
+INFO: [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x1424a6e0, name=GPU WebGPU

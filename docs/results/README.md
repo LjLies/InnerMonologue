@@ -44,3 +44,22 @@ English categories, told "same language" / told the language / with the prompt i
 ## ask/ — asking notes questions (research.md §7)
 
 The answer prompt's drafts and the script.
+
+## phone/ — shared Timings from the phones
+
+- `timings-pixel7a-alpha3.txt`, `timings-oneplus8t.txt`, `timings-pixel7a-e4b.txt`: 2026-12-11.
+- `timings-2026-12-12.txt`: LjL's log of 11–12 December (alpha5, method E), research.md §6
+  "Phone log, 12 December".
+- `replay-2026-12-12.txt`: that log's to-do requests replayed on the desktop, as sent, with an
+  extra NONE example, and with the note before the open list.
+
+## 2026-12-12, after the phone log (research.md §6, "After the log")
+
+- `actions/no-list-*.log`: `tools/action_test.py` with the note alone (b, e: B's and E's
+  instructions without DONE; b2, e2: plus "something already done is not a TODO", adopted) and,
+  for comparison, the old instructions with the open list (old-b, old-e).
+- `time/in-or-day.log` (`in_or_day.py`, `in-or-day-F.txt`): E's fields against F's ("in" or a
+  day), 72 notes.
+- `tidy/requests-1.log`, `requests-2.log` (`requests.py`, the two wordings): requests about the
+  note inside the note. `tidy/addition.log` (`addition.py`, `addition.txt`): an addition to a
+  finished note, as a separate request.

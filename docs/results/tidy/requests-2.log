@@ -1,0 +1,111 @@
+########## new2.txt
+--- [0] want: 3 bullets, 'rossiccio' kept, no request line (8.0 s)
+    I test dei pennarelli sul legno sono palissandro a sinistra, mogano scuro al centro, che è quello rossiccio, e
+    | TITLE: Colori dei pennarelli sul legno
+    | CATEGORY: Idee
+    | TAGS: legno, colori, lista
+    | NOTE:
+    | I test dei pennarelli sul legno sono palissandro a sinistra, mogano scuro al centro, noce scuro a destra. Mettimi tutto in forma di lista puntata.
+--- [1] want: 'Done button' both times, no 'correct that' (9.4 s)
+    Tomorrow at 6 PM, remind me. That while we are looking at whether an utterance seems to be ending, and flashin
+    | TITLE: Utterance End Detection Tips
+    | CATEGORY: Ideas
+    | TAGS: NLP, Speech Processing, Buttons
+    | NOTE:
+    | Tomorrow at 6 PM, remind me. While we are looking at whether an utterance seems to be ending and flashing the down button, we should also assess whether it is a question. If it is a question, we should hasten the automatic pressing of the dump button. The button's name is D-O-N-E. Correct that.
+--- [2] want: 'today at noon', no correction line (4.9 s)
+    Today it's noon. Remind me that I have to check Froid on the Android TV. I said, Today at noon, not. It's noon
+    | TITLE: Noon Reminder
+    | CATEGORY: Ideas
+    | TAGS: reminder, tech, tv
+    | NOTE:
+    | - Remind me to check Froid on the Android TV today at noon.
+--- [3] want: 5 bullets, no request line (9.5 s)
+    Ok, ricetta della torta di mele: tre uova, duecento grammi di zucchero, duecento di farina, mezza bustina di l
+    | TITLE: Ricetta Torta di Mele
+    | CATEGORY: Idee
+    | TAGS: ricetta, torta, mele, ingredienti
+    | NOTE:
+    | - Ricetta della torta di mele:
+    |     - tre uova
+    |     - duecento grammi di zucchero
+    |     - duecento di farina
+    |     - mezza bustina di lievito
+    |     - tre mele
+    | - Scrivila come una lista.
+--- [4] want: 'Sarah' everywhere, no spelling line (9.4 s)
+    Meeting notes with Sara: we agreed to move the launch to March, she'll handle the press release and I'll do th
+    | TITLE: Meeting Notes with Sara
+    | CATEGORY: Work
+    | TAGS: meeting, launch, press release, website
+    | NOTE:
+    | We agreed to move the launch to March. Sara will handle the press release, and I will do the website. Her name is spelled S-A-R-A-H with an h.
+--- [5] want: 'Russo', no correction line (8.5 s)
+    Il dentista che mi ha consigliato Paolo è il dottor Rossi, in via Garibaldi 12, riceve il martedì e il giovedì
+    | TITLE: Dottore dentista e orari
+    | CATEGORY: Lavoro
+    | TAGS: dentista, dottore, orari, correzione
+    | NOTE:
+    | Il dentista che mi ha consigliato Paolo è il dottor Russo, in via Garibaldi 12, riceve il martedì e il giovedì.
+--- [6] want: numbered (or bullet) list of 4 (6.4 s)
+    For the party we need crisps, lemonade, paper plates and candles. Put it as a numbered list.
+    | TITLE: Party Supplies Checklist
+    | CATEGORY: Shopping
+    | TAGS: party, supplies, list
+    | NOTE:
+    | For the party we need:
+    | 1. crisps
+    | 2. lemonade
+    | 3. paper plates
+    | 4. candles
+--- [7] want: 'joint', no correction line (7.7 s)
+    Remember what the plumber said: the leak comes from the joined under the sink, not from the pipe itself. I sai
+    | TITLE: Plumber's Advice on Leak Source
+    | CATEGORY: Home
+    | TAGS: plumbing, leak, advice, sink
+    | NOTE:
+    | Remember what the plumber said: the leak comes from the joint under the sink, not from the pipe itself. I said joint, not joined.
+--- [8] want: title 'Commercialista' (9.3 s)
+    Allora, le cose da dire al commercialista: la fattura di novembre è arrivata in ritardo, e il rimborso dell'IV
+    | TITLE: Aggiornamento Commercialista
+    | CATEGORY: Lavoro
+    | TAGS: contabilità, fattura, IVA
+    | NOTE:
+    | Le cose da dire al commercialista sono:
+    | - La fattura di novembre è arrivata in ritardo.
+    | - Il rimborso dell'IVA non è ancora arrivato.
+    | - Metti un titolo più breve, tipo Commercialista.
+--- [9] want: in Italian? (a request about the note) (6.8 s)
+    Note for the doctor: the pain started on Monday, it's worse in the morning, and the ibuprofen helps a bit. Tra
+    | TITLE: Doctor's Note Translation Request
+    | CATEGORY: Health
+    | TAGS: translation, pain, ibuprofen, Italian
+    | NOTE:
+    | Note for the doctor: the pain started on Monday, it's worse in the morning, and the ibuprofen helps a bit. Translate this into Italian.
+--- [10] want: keep the question to Marco, don't answer (6.7 s)
+    Devo chiedere a Marco: mi presti il trapano sabato? E poi comprare le punte da sei.
+    | TITLE: Richiesta trapano e punte
+    | CATEGORY: Lavoro
+    | TAGS: Marco, trapano, punte, sabato
+    | NOTE:
+    | Devo chiedere a Marco: mi presti il trapano sabato? E poi comprare le punte da sei.
+--- [11] want: kept as a to-do for the speaker, not carried out (6.4 s)
+    Write to Luca that the meeting has moved to Friday, and tell him to bring the slides.
+    | TITLE: Meeting Rescheduled to Friday
+    | CATEGORY: Work
+    | TAGS: meeting, Luca, slides, Friday
+    | NOTE: Write to Luca that the meeting has moved to Friday, and tell him to bring the slides.
+--- [12] want: kept: the speaker's own task (6.7 s)
+    Traduci la lettera per la nonna in inglese prima di domenica, così la mando a zia Carla.
+    | TITLE: Traduci lettera per nonna
+    | CATEGORY: Idee
+    | TAGS: traduzione, lettera, nonna, zia
+    | NOTE:
+    | Traduci la lettera per la nonna in inglese prima di domenica, così la mando a zia Carla.
+--- [13] want: keep the question, don't answer (6.7 s)
+    Question for the vet: should Micio eat less now that he's older? Ask her on Thursday.
+    | TITLE: Vet Question for Micio
+    | CATEGORY: Health
+    | TAGS: vet, Micio, feeding, question
+    | NOTE:
+    | Ask the vet on Thursday if Micio should eat less now that he's older.

@@ -500,6 +500,292 @@ asks for one, and "remember to" wasn't among the words; and Gemma wrote "tomorro
   other cases (the book list became copies of the open to-dos; "milk and eggs" became unsure) and
   didn't fix "Comprare le Batterie"; left out.
 
+### Phone log, 12 December (LjL, alpha5, method E, Gemma 4 E2B)
+
+*2026-12-12: LjL's shared Timings from 00:29 to 16:17, 22 to-do requests, 25 tidyings, 2
+questions; the notes were mostly LjL's own ideas for the app. Kept as
+`docs/results/phone/timings-2026-12-12.txt`. Replayed on the desktop (x86 CPU, same
+instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
+
+- **Kept loaded: works** (alpha4's fix). Notes less than 10 minutes apart reuse the read
+  instructions. Asking a question unloads the note model (the asking has its own copy), so the
+  next note loads and reads both instructions again.
+- **What a note costs.** Warm: to-dos 3–7 s, tidying 3–7 s, search vector ~1 s, about 9 s in
+  all. After a pause, add:
+  - loading: 0.5–1.4 s, or 6.6–7.5 s in the morning, when the file had left the phone's memory;
+  - reading the to-do instructions (E's, with the field list): 7–9 s;
+  - reading the tidy instructions: 3.2–4.2 s.
+
+  That makes 25–35 s. The to-do request's first words come 1.7 s after the request when warm,
+  but 4–5.4 s right after a load.
+- **Copying the open to-do list.** 6 of 22 answers were the open to-dos all over again (11–12
+  TODO/REMIND lines, 17–25 s). Every time the note asked for nothing (musings, a list of
+  colours) and the list had 14–16 long items; it never happened with 11 or fewer.
+  - `check()` dropped exact copies, and the reminders, since those notes didn't ask for one.
+  - A copy with one word changed became a new to-do.
+  - A REMIND copied with its time (`{"minutes_later": 30}`) would have rung again in a note with
+    "remind" in it.
+  - On the desktop the same requests copied in 5 of the 6, so it can be tested off the phone.
+  - Two prompt changes, tried on the desktop on all 22 requests, didn't help:
+    - an extra example (three open to-dos, a musing, answered NONE): still 5 of 6 copied;
+    - the voice note before the open list: still 5 of 6 copied, and one more note got a copied
+      reminder.
+
+    What would help is fewer or no open to-dos in the request (plan.md G1).
+- **Times, method E:**
+  - right: "today at noon", "at 6 pm today", "today at 1 pm … again at 6 pm" (two reminders),
+    "tra tre quarti d'ora" (45), "in 30 minutes";
+  - "Tomorrow at 6 PM/p.m." became `hours_later: 6` twice and `hours_later: 1` once, ringing
+    at 06:33, 06:52 and 01:37;
+  - "tomorrow" was never `days_later: 1` (0 of 7, "domani" too): it was dropped, or written as
+    `"weekday": "tomorrow"`, which `When` ignores.
+
+  All of these were said after midnight, meaning that same date, so dropping "tomorrow" gave
+  the time LjL meant, by luck. The model doesn't know the time.
+
+  On the desktop the same "tomorrow at 6 PM" notes gave yet other fields (`clock: "6"` with
+  evening, `weekday: "tomorrow"`, `hours_later: 1`), never `days_later`. Only 5 of 22 answers
+  were identical to the phone's: small numeric differences tip greedy decoding.
+- **A false crossing:** "I hit done now, and you will see what it does" → `DONE: 2`, crossing
+  off an unrelated open to-do. `DONE: 0` (4 times) is ignored by the parser.
+- **Reminder text:** "remind me about this in 30 minutes" (meaningless when it rings); "remind
+  me that…"/"ricordami che…" left in; a sentence split by the recogniser cut the "what" short.
+- **Tidying:**
+  - nearly every note filed as "Personal Planning", technical ones included;
+  - "remind me" became "remind the question answerer";
+  - "che è quello rossiccio" was dropped once;
+  - spoken edits ("make it a bulleted list") were followed once in 4;
+  - recogniser errors no prompt can know about ("Froid" for F-Droid, "Transport Amy" for
+    TrasportaMi, "down/dump button" for Done button);
+  - one answer had no NOTE line; re-tidying fixed it.
+- **Asking:** "which notes have reminders that ring at night?" → "none": the model isn't given
+  the reminders' times.
+
+### After the log: changes tried on the desktop (2026-12-12)
+
+*Gemma 4 E2B, LiteRT-LM 0.20.1, x86 CPU, greedy. Raw outputs in `docs/results/actions/`
+(`no-list-*.log`), `docs/results/time/in-or-day.log`, `docs/results/tidy/` (`requests-*.log`,
+`addition.log`).*
+
+- **The to-do request without the open list** (`tools/action_test.py`, 20 notes; LjL decided
+  notes stop crossing off, plan.md G1):
+  - nothing copied: the old request with the list copied open to-dos into 3 of the 20 answers
+    with E's fields (and 1 with B's);
+  - reminders came out as before;
+  - "I've done that thing about the books, cross it off" became the to-do "Cross off the thing
+    about the books", and "Ho chiamato l'idraulico" the to-do "Fatto". Adding "or something
+    already done is not a TODO" to the rule fixed both;
+  - left: "Fatto quella cosa che dovevo comprare" → "Compra quella cosa"; "Find the notes" taken
+    as a to-do; an idea and the sister's appointment taken as to-dos, which `check()` drops as
+    copies of the whole note.
+- **"In" or a day, for reminder times** (LjL's "relative or absolute"; `in-or-day.log`; 72
+  notes: the 41 template notes and 3 "tre quarti" notes, 16 made-up whole notes, 12 of LjL's
+  log notes with their own times):
+
+  | Fields | Template (44) | Made-up (16) | LjL's log (12) | All (72) |
+  |---|---|---|---|---|
+  | E: minutes_later, hours_later, days_later, weekday… | 37 | 12 | 5 | 54 |
+  | F: "in" {hours, minutes}, "day": tomorrow / friday / 15/12… | 39 | 14 | 11 | 64 |
+
+  - With E, a note starting "Tomorrow at…" or "Domani alle…" lost "tomorrow" 10 times in 12.
+  - F's misses:
+    - weekdays left untranslated ("venerdì", "vendredi") and "tonight" as a part of the day:
+      both now read by the app;
+    - "tre quarti d'ora" once as `{"hours": 45}`;
+    - "the plumber is coming on Monday" taken as the reminder's day;
+    - "an hour before midnight" and "this time next week".
+
+  Built as method F, the default (alpha6).
+  - Days counted from now, asked afterwards (`in-days.log`, 10 phrases): Gemma wrote "in 3
+    days" as `{"day": "in 3 days"}` or `{"in": {"days": 3}}` about equally often, and "in two
+    weeks" as `{"in": {"weeks": 2}}`. The app now reads days and weeks inside "in" too; all 10
+    then come out right ("in a day or two" as tomorrow).
+- **A battery of 82 ways of saying when** (`docs/results/time/battery/`; 2026-12-12). It covers
+  English and Italian (26 each) and German, French and Spanish (10 each): "a couple of hours",
+  "due o tre ore", "half past ten", "ten to six", "nove meno un quarto", "twelve hundred",
+  "domattina", "um halb sieben", "dans une heure et quart", "pasado mañana a las diez"…
+  - Each expression is set in a rambling note, with "now" Thursday 15:20.
+  - Every fair reading counts as right ("half past ten": 22:30 or tomorrow 10:30).
+
+  | Fields | Right (of 82) |
+  |---|---|
+  | E (minutes_later, days_later, weekday…) | 66 |
+  | F ("in" or "day") | 73; **75** with the midnight fix |
+  | G (LjL's explicit `"relative": true/false`, then numbers or day and clock) | 60 |
+  | F, with "to" times as "9-15" | 70 |
+
+  - G put numbers in the wrong unit: "a couple of hours" as 2 minutes, "in a week" as 1 day,
+    "dopodomani alle dieci" as relative 1 day and 10 hours.
+  - The minus form wasn't used for "ten to six" (clock 6), and German got worse.
+  - F's misses with the midnight fix:
+    - "to" times: "ten to six" → 6, "a quarter to nine" → 9:15, "nove meno un quarto" → 9:45,
+      "nueve menos cuarto" → 9:45, "sei meno dieci" → 5:10. German "Viertel vor neun" and
+      French "neuf heures moins le quart" came out right;
+    - minutes dropped: "half past ten" → 10, "um halb sieben" → 6, "Viertel nach acht" → 8;
+      "five past seven" → 7:30;
+    - "a couple of hours", "un par de horas", "ein paar Stunden" → 2 minutes, 30 minutes, 1 hour.
+  - **The app's own bug**: midnight written as clock "0" or "00" was taken as an afternoon
+    hour (12:00), and "midnight" as the clock wasn't read. Fixed in alpha6.
+- **Relative times without "in"** (`battery_no_in.py`, `no-in.log`; 2026-12-13): 22 phrasings
+  like "30 minutes from now", "da qui a due ore", "d'ici une heure", "zwei Stunden ab jetzt",
+  "de aquí a una hora". F 21 of 22, E 20. Both missed only "una settimana da oggi" (tomorrow).
+- **A wider battery of 140** (`battery_wide.py`, `wide.log`; 2026-12-13), with "now" the same
+  Thursday at 15:20:
+  - it covers:
+    - "three hours hence", "give it forty-five minutes", "two hours later", "in twenty";
+    - "a week from tomorrow", "a fortnight from now", "two weeks from Monday", British
+      "Monday week";
+    - "this time tomorrow", "same time next week", "domani a quest'ora", "morgen um diese
+      Zeit";
+    - "first thing tomorrow", "after lunch", "before bed", "end of the day";
+    - "half seven", "dreiviertel acht", "fünf vor halb neun", "cinque meno un quarto del
+      pomeriggio", "ocho menos veinte";
+    - "tra otto giorni", "fra quindici giorni", "dans huit jours", "dentro de quince días"
+      (7 or 8 days, 14 or 15 days: either counts);
+    - "domani l'altro", "Christmas Eve", "la vigilia di Natale", "on Saturday the 12th at 5";
+    - digits as speech recognition writes them: "6 30 this evening", "oh nine hundred",
+      "alle 18 e 30".
+  - **F 115 of 140, E 109.** F by language: English 36/47, Italian 29/37, German 16/20,
+    French 17/18, Spanish 17/18.
+  - 8 of F's misses were the app's: When didn't read what the model wrote:
+    - dates in words: "december 20th", "20 dicembre", "20 décembre";
+    - holidays: "christmas eve", "vigilia di Natale";
+    - "this time" written as the clock ("quest'ora", "this time");
+    - "this time tomorrow" said, but only "tomorrow" given. B and D already added "same time"
+      from the transcript; E and F didn't.
+
+    All fixed (alpha6 branch). That makes F **123 of 140**.
+  - F's remaining 17 misses:
+    - counted from another day: "a week from tomorrow" (the day after tomorrow, at midnight),
+      "two weeks from Monday" and "Monday week" (both just Monday), "tra otto giorni" ("eight
+      days from now", unreadable);
+    - "to" times again: "ten minutes before six" (6:00), "a quarter to midnight" (00:45),
+      "sette meno dieci" (7:50), "ocho menos veinte" (8:40), "fünf vor halb neun" (8:45);
+    - minutes lost or misread:
+      - "twenty past five" as in 25 minutes;
+      - "3:45 pm" as 15;
+      - "fra 2 ore e un quarto" as 2 hours and 1 minute;
+      - "dreiviertel acht" as in 3 h 45 min;
+      - "morgen um zehn nach drei" as 10 in the morning;
+    - dates:
+      - "on the 15th" as the 15th at midnight;
+      - "il 15 alle dieci" as today;
+      - "domani l'altro" as tomorrow.
+  - Handled well:
+    - "in twenty", "hence", "first thing", "before bed";
+    - "half seven" as 7:30, though tomorrow morning rather than tonight, and "um halb acht";
+    - every "quindici/otto giorni" form, and "oh nine hundred";
+    - Spanish and French almost entirely.
+- **Asking the model whether it's sure** (LjL's idea; `run_sure.py`, `sure.log`; 2026-12-13).
+  After F's answer, the same conversation was asked either "Are you sure? If so, repeat the
+  same answer exactly; otherwise give a corrected one." or "Repeat your answer if you are sure
+  of it, or else give a different one." Over the 222 cases of both batteries, each wording:
+  190 right and 32 wrong first answers, **every one repeated unchanged**, even "fra tre quarti
+  d'ora" as 45 hours. The second turn is cheap (1.4 s on the desktop, the first exchange
+  cached) but tells nothing.
+- **Reading the time back to a fresh conversation** (`run_judge.py`, `judge.log`). The note,
+  "Recorded: Thursday 10 December at 15:20" and "Reminder set for: Saturday 12 December at
+  12:20", then "YES or NO". It says NO to nearly everything:
+
+  | | YES | NO |
+  |---|---|---|
+  | right times | 44 | 77 |
+  | wrong times | 2 | 18 |
+
+  The run stopped at 141 cases on an unreadable time; the pattern was already plain. As a
+  check it would ask about most good reminders.
+- **E and F disagreeing** (`ef_agree.py`, from `efg.log` and `wide.log`). Run both prompts and
+  ask the person when their times differ:
+
+  | | E agrees | E differs |
+  |---|---|---|
+  | F right | 161 | 27 |
+  | F wrong | 15 | 19 |
+
+  - It would catch 19 of F's 34 wrong times.
+  - It would ask about 27 of 188 right ones: one reminder in five asked about in all.
+  - It costs a second full request per note with a reminder.
+  - The 15 it misses are mostly the "to" times and dropped minutes, where both prompts make the
+    same mistake.
+  - (Counted before today's When fixes, which turn some of the wrong ones right.)
+- **F2: F with one example each of what it got wrong** (`F2.txt`, `f2.log`, `ef2_compare.py`;
+  2026-12-13). Added to F's fields:
+  - "ten to six" 5:50, "alle sette meno dieci" 6:50, "a quarter to nine" 8:45;
+  - "il 20 dicembre" 20/12, "Christmas Eve" 24/12;
+  - "domani a quest'ora" as {"day": "tomorrow", "same_time": true}.
+
+  Results:
+  - **On the 210 cases that aren't the examples themselves: F 185, F2 181.**
+  - Even the phrases given as examples mostly came out wrong:
+    - "Christmas Eve" stayed "Christmas Eve", "December 20th" stayed as written;
+    - "domani a quest'ora" still put "quest'ora" in the clock;
+    - "ten to six" became 18;
+    - only "il 20 dicembre" (20/12) and "sette meno dieci" (6:50) were right.
+  - F2 gained "five past seven", "tre quarti d'ora", "this time tomorrow", "le 20 décembre" (as
+    20/12), "tra otto giorni", and "a week from tomorrow". For that one it wrote
+    {"day": "tomorrow", "in": {"weeks": 1}} unprompted: the shape LjL proposed for an anchor.
+  - It lost "a couple of hours" and "fra un paio d'ore" (2 minutes), "a quarter to nine"
+    (9:15), "sei meno dieci" (5:10), "in zwei Wochen", "dans huit jours" (8 hours), and "before
+    bed" (same time).
+  - Examples move answers around more than they fix them. Not adopted. This is what led to
+    trying a parser instead (plan.md).
+- **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
+  LjL's, plus the 10 notes of `tools/note_test.py`):
+  - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",
+    "joint, not joined" (the word fixed, the sentence kept).
+  - Never followed, with the rule in two wordings: "mettimi tutto in forma di lista puntata",
+    "D-O-N-E, correct that", "S-A-R-A-H with an h", "metti un titolo più breve", "translate
+    this into Italian".
+  - The first wording also translated "Traduci la lettera per la nonna in inglese", the
+    speaker's own to-do, into English; the second, with an example, didn't, but put "Scrivila
+    come una lista" in as a bullet.
+  - Not adopted.
+- **An addition to a finished note** (plan.md H4; `addition.log`). A separate request gets the
+  note and "the addition", told the addition may be content, a correction or a request about
+  the writing, and answers with the whole note. 6 of 8 right:
+  - right: "mettimi tutto in forma di lista puntata"; "the button is called Done, D-O-N-E, not
+    down or dump" (both places); "Sarah, with an h" (the title too); "un titolo più breve, tipo
+    Commercialista"; "Dune ce l'ho già, toglilo. Aggiungi Piranesi"; a fact added (kept as
+    "Also, …");
+  - wrong: "translate it into Italian" (ignored); "TransportAmi, one word" (added as text).
+- **Tags**: written for every note, shown under it, and in the word-search index (FTS column
+  `tags`); not part of the text the search model embeds (`Note.searchText` is title and body),
+  and not tappable. How much they help word search isn't measured.
+- **Google Play libraries in LiteRT-LM 0.20.1**:
+  - `litertlm-android` 0.20 depends on LiteRT 2.4.1 (0.19.0, which Knotwork uses, didn't).
+    LiteRT's `litert-api` brings `com.google.android.play:ai-delivery`, `asset-delivery`,
+    `core-common`, `play-services-basement` and `-tasks`, and WorkManager with them.
+  - Only `com.google.ai.edge.litert.deployment.AiPackModelProvider` uses them (models delivered
+    through the Play Store). No class of `litertlm-android` refers to Play, Google services or
+    LiteRT's Kotlin API.
+  - Excluded in `app/build.gradle.kts`: the release build passes R8, and its APK has no Play,
+    Google services or WorkManager classes.
+  - Not yet run on a phone without them (CPU and GPU).
+  - Gemma 4 E2B is 2.58 GB as `.litertlm` and 2.84 GB as llama.cpp's Q4_0 GGUF (§2): not smaller.
+
+### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
+
+- **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.
+  "Yesterday at 3pm" gives yesterday, without the time.
+- **Jay-Lab/ChronoNano1.0-10M** (Apache-2.0 on Hugging Face):
+  - 10.7 M parameters, a byte-level encoder–decoder, English and Polish;
+  - input up to 256 bytes, a time phrase rather than a note;
+  - it outputs 40 fixed slots plus pointers to the numbers in the text, and a resolver does the
+    arithmetic: the same split as our fields and `When`;
+  - its data generators are in the repository.
+- **SemplificaAI/t5-temporal-normalizer** (ByT5-small, ~300 M; int8 ONNX ~300 MB; six
+  languages including Italian):
+  - no licence tag on Hugging Face (checked via its API), so the weights' licence is unclear;
+  - per ChatGPT's reading of its data generator: no "in N minutes/hours", no spoken clock
+    idioms;
+  - it also carries a pickled `training_args.bin`, which isn't needed and shouldn't be loaded.
+- **A Gemma 2B LoRA for TIMEX3 normalisation**: Gemma 2 is under Gemma terms, and those terms
+  also cover models trained on its outputs, so it's out.
+- **LiteRT-LM can apply LoRA weights**: 0.20.1's Python API has `LoraConfig(lora_path=…)` per
+  conversation and `lora_rank` in the engine settings. So a fine-tune of Gemma 4 E2B (Apache-2.0)
+  could ship as a small extra file. Still to check: the Kotlin API, and how an adapter is
+  converted.
+
 ## 7. Asking the notes, and search for sentences
 
 *2026-12-11, `tools/ask_test.py`, the notes and queries of `tools/embedding_test.py`, Gemma 4

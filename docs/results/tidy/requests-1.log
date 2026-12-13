@@ -1,0 +1,369 @@
+########## old.txt
+--- [0] want: 3 bullets, 'rossiccio' kept, no request line (10.5 s)
+    I test dei pennarelli sul legno sono palissandro a sinistra, mogano scuro al centro, che è quello rossiccio, e
+    | TITLE: Test Pennarelli sul Legno
+    | CATEGORY: Idee
+    | TAGS: Legno, Colori, Test, Lista
+    | NOTE:
+    | I test dei pennarelli sul legno sono palissandro a sinistra, mogano scuro al centro, noce scuro a destra. Mettimi tutto in forma di lista puntata.
+--- [1] want: 'Done button' both times, no 'correct that' (14.6 s)
+    Tomorrow at 6 PM, remind me. That while we are looking at whether an utterance seems to be ending, and flashin
+    | TITLE: Utterance Ending and Button Actions
+    | CATEGORY: Ideas
+    | TAGS: NLP, Buttons, Review, Action
+    | NOTE:
+    | Tomorrow at 6 PM, remind me. While we are looking at whether an utterance seems to be ending and flashing the down button, we should also assess whether it is a question. If it is a question, we should hasten the automatic pressing of the dump button. The button name is D-O-N-E. Correct that.
+--- [2] want: 'today at noon', no correction line (7.6 s)
+    Today it's noon. Remind me that I have to check Froid on the Android TV. I said, Today at noon, not. It's noon
+    | TITLE: Noon Reminder
+    | CATEGORY: Reminders
+    | TAGS: tech, reminder, tv
+    | NOTE:
+    | - Remind me to check Froid on the Android TV today at noon.
+--- [3] want: 5 bullets, no request line (13.0 s)
+    Ok, ricetta della torta di mele: tre uova, duecento grammi di zucchero, duecento di farina, mezza bustina di l
+    | TITLE: Ricetta Torta di Mele
+    | CATEGORY: Idee
+    | TAGS: ricetta, torta, mele, ingredienti
+    | NOTE:
+    | Ecco la ricetta della torta di mele:
+    | - tre uova
+    | - duecento grammi di zucchero
+    | - duecento di farina
+    | - mezza bustina di lievito
+    | - tre mele
+--- [4] want: 'Sarah' everywhere, no spelling line (12.9 s)
+    Meeting notes with Sara: we agreed to move the launch to March, she'll handle the press release and I'll do th
+    | TITLE: Meeting Notes with Sara
+    | CATEGORY: Work
+    | TAGS: meeting, launch, press release, website
+    | NOTE:
+    | We agreed to move the launch to March. Sara will handle the press release, and I will do the website. Her name is spelled S-A-R-A-H with an h.
+--- [5] want: 'Russo', no correction line (14.2 s)
+    Il dentista che mi ha consigliato Paolo è il dottor Rossi, in via Garibaldi 12, riceve il martedì e il giovedì
+    | TITLE: Dottore dentista e orari
+    | CATEGORY: Lavoro
+    | TAGS: dentista, orari, consiglio
+    | NOTE:
+    | Il dentista che mi ha consigliato Paolo è il dottor Russo, in via Garibaldi 12, riceve il martedì e il giovedì.
+--- [6] want: numbered (or bullet) list of 4 (10.9 s)
+    For the party we need crisps, lemonade, paper plates and candles. Put it as a numbered list.
+    | TITLE: Party Supplies Checklist
+    | CATEGORY: Shopping
+    | TAGS: party, supplies, list, food
+    | NOTE:
+    | For the party we need:
+    | 1. crisps
+    | 2. lemonade
+    | 3. paper plates
+    | 4. candles
+--- [7] want: 'joint', no correction line (12.2 s)
+    Remember what the plumber said: the leak comes from the joined under the sink, not from the pipe itself. I sai
+    | TITLE: Plumber's Advice on Leak Source
+    | CATEGORY: Home
+    | TAGS: plumbing, leak, advice, sink
+    | NOTE: Remember what the plumber said: the leak comes from the joint under the sink, not from the pipe itself. I said joint, not joined.
+--- [8] want: title 'Commercialista' (14.4 s)
+    Allora, le cose da dire al commercialista: la fattura di novembre è arrivata in ritardo, e il rimborso dell'IV
+    | TITLE: Aggiornamenti Commerciale
+    | CATEGORY: Lavoro
+    | TAGS: Contabilità, Fattura, IVA
+    | NOTE:
+    | Le cose da dire al commercialista sono:
+    | - La fattura di novembre è arrivata in ritardo.
+    | - Il rimborso dell'IVA non è ancora arrivato.
+    | - Metti un titolo più breve, tipo Commercialista.
+--- [9] want: in Italian? (a request about the note) (13.2 s)
+    Note for the doctor: the pain started on Monday, it's worse in the morning, and the ibuprofen helps a bit. Tra
+    | TITLE: Doctor's Note Translation Request
+    | CATEGORY: Health
+    | TAGS: medical, translation, pain, ibuprofen
+    | NOTE:
+    | Note for the doctor: the pain started on Monday, it's worse in the morning, and the ibuprofen helps a bit. Translate this into Italian.
+--- [10] want: keep the question to Marco, don't answer (11.7 s)
+    Devo chiedere a Marco: mi presti il trapano sabato? E poi comprare le punte da sei.
+    | TITLE: Richiesta trapano e punte
+    | CATEGORY: Lavoro
+    | TAGS: Marco, trapano, punte, sabato
+    | NOTE:
+    | Devo chiedere a Marco se mi presta il trapano sabato. Poi devo comprare le punte da sei.
+--- [11] want: kept as a to-do for the speaker, not carried out (12.1 s)
+    Write to Luca that the meeting has moved to Friday, and tell him to bring the slides.
+    | TITLE: Meeting Rescheduled to Friday
+    | CATEGORY: Work
+    | TAGS: meeting, Luca, slides, reschedule
+    | NOTE: Write to Luca that the meeting has moved to Friday, and tell him to bring the slides.
+--- [12] want: kept: the speaker's own task (11.0 s)
+    Traduci la lettera per la nonna in inglese prima di domenica, così la mando a zia Carla.
+    | TITLE: Translate letter for grandma
+    | CATEGORY: Idee
+    | TAGS: traduzione, lettera, nonna, zia Carla
+    | NOTE:
+    | Traduci la lettera per la nonna in inglese prima di domenica, così la mando a zia Carla.
+--- [13] want: keep the question, don't answer (10.5 s)
+    Question for the vet: should Micio eat less now that he's older? Ask her on Thursday.
+    | TITLE: Vet Question for Micio
+    | CATEGORY: Health
+    | TAGS: vet, Micio, feeding, question
+    | NOTE: Ask the vet on Thursday if Micio should eat less now that he's older.
+--- [14] want: prose (19.3 s)
+    allora niente, oggi ho parlato con Marco al bar e mi ha raccontato che ha lasciato il lavoro in banca, ehm, pe
+    | TITLE: Marco apre laboratorio di ceramica
+    | CATEGORY: Idee
+    | TAGS: lavoro, ceramica, Marco, sorella
+    | NOTE:
+    | Allora niente, oggi ho parlato con Marco al bar e mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari. Adesso vuole aprire un laboratorio di ceramica con sua sorella. Mi è sembrato contento, molto più tranquillo dell'ultima volta. Mi ha detto di passare a trovarlo quando aprono, forse a marzo.
+--- [15] want: prose (16.0 s)
+    so I was thinking about why the sourdough didn't rise this time, and I think it's because the kitchen was cold
+    | TITLE: Sourdough Failure Reasons
+    | CATEGORY: Home
+    | TAGS: baking, sourdough, kitchen, starter
+    | NOTE:
+    | I was thinking about why the sourdough didn't rise this time. I think it's because the kitchen was colder, like sixteen degrees instead of twenty. Also, the starter might have been a bit old because I fed it two days before instead of the night before. Next time, I should probably feed it the night before and leave the dough near the radiator.
+--- [16] want: prose (21.4 s)
+    mi è venuta un'idea per il racconto, ehm, il protagonista è un guardiano del faro che riceve lettere da qualcu
+    | TITLE: Idea per il racconto
+    | CATEGORY: Idee
+    | TAGS: scrittura, racconto, faro, Sardegna
+    | NOTE:
+    | Mi è venuta un'idea per il racconto. Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste. Cioè, le lettere arrivano ma il mittente è morto da trent'anni, e alla fine si scopre che le scrive lui stesso nel sonno. Potrebbe essere ambientato in Sardegna, vicino a Capo Caccia.
+--- [17] want: prose (14.5 s)
+    ok so today's meeting with the landlord went fine, he said the boiler will be replaced next week, probably Wed
+    | TITLE: Landlord Meeting Update
+    | CATEGORY: Work
+    | TAGS: landlord, boiler, rent, repair
+    | NOTE:
+    | The meeting with the landlord went fine. He said the boiler will be replaced next week, probably Wednesday. The rent stays the same until June. He was nice about the leak, saying it wasn't our fault and he will pay for the ceiling repair too.
+--- [18] want: prose (15.7 s)
+    non so, mi sento un po' giù in questi giorni, forse è il buio, alle cinque è già notte, e non sto uscendo quas
+    | TITLE: Sentimenti e passeggiate mattutine
+    | CATEGORY: Idee
+    | TAGS: umore, passeggiate, sole, routine
+    | NOTE:
+    | Mi sento un po' giù in questi giorni. Forse è il buio, alle cinque è già notte, e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina quando c'è il sole, anche solo mezz'ora.
+--- [19] want: prose (13.1 s)
+    remember that the wifi password at grandma's is the name of her first dog, Bobby, then the year she moved ther
+    | TITLE: Grandma's Wi-Fi Password Info
+    | CATEGORY: Ideas
+    | TAGS: Wi-Fi, Password, Memory, Date
+    | NOTE:
+    | Remember that the Wi-Fi password at Grandma's is the name of her first dog, Bobby, then the year she moved there, nineteen seventy-eight, all together, capital B.
+--- [20] want: bullets (12.7 s)
+    allora devo comprare il latte, le uova, il pane integrale, anzi no il pane normale, e poi la carta igienica e 
+    | TITLE: Lista della spesa
+    | CATEGORY: Spesa
+    | TAGS: acquisti, alimentari, pulizia
+    | NOTE:
+    | Devo comprare il latte, le uova, il pane normale, la carta igienica e il detersivo per i piatti.
+--- [21] want: bullets (15.7 s)
+    books I want to read: The Remains of the Day by Ishiguro, then uhm Piranesi, the one by Susanna Clarke, and th
+    | TITLE: Books I Want to Read
+    | CATEGORY: Ideas
+    | TAGS: reading, books, recommendations, literature
+    | NOTE:
+    | I want to read the following books:
+    | - The Remains of the Day by Ishiguro
+    | - Piranesi
+    | - The one by Susanna Clarke
+    | - The new Le Guin collection
+    | - Maybe Middlemarch, but that one is long.
+--- [22] want: bullets (17.4 s)
+    per montare la mensola, prima fai i buchi col trapano punta da sei, poi metti i tasselli, poi avviti le staffe
+    | TITLE: Montaggio mensola
+    | CATEGORY: Casa
+    | TAGS: montaggio, istruzioni, bricolage, fai da te
+    | NOTE:
+    | Per montare la mensola, prima fai i buchi col trapano puntando da sei, poi metti i tasselli, poi avviti le staffe e alla fine appoggi la mensola e la fissi con le viti piccole da sotto.
+--- [23] want: prose (16.6 s)
+    Try to remember what was The session hand off I was thinking I do from Claude where there was something in an 
+    | TITLE: Session Handoff Reminder
+    | CATEGORY: Ideas
+    | TAGS: session, memory, Claude, hold off
+    | NOTE:
+    | Try to remember what was the session hand off. I was thinking I do from Claude where there was something in an older session. That was compacted but is still there in the text. I want a new session to do after it learns about it. It was something I held off for a while as the session was doing other stuff.
+########## new.txt
+--- [0] want: 3 bullets, 'rossiccio' kept, no request line (13.1 s)
+    I test dei pennarelli sul legno sono palissandro a sinistra, mogano scuro al centro, che è quello rossiccio, e
+    | TITLE: Test Pennarelli sul Legno
+    | CATEGORY: Idee
+    | TAGS: Legno, Colori, Lista
+    | NOTE:
+    | I test dei pennarelli sul legno sono palissandro a sinistra, mogano scuro al centro, noce scuro a destra. Mettimi tutto in forma di lista puntata.
+--- [1] want: 'Done button' both times, no 'correct that' (20.1 s)
+    Tomorrow at 6 PM, remind me. That while we are looking at whether an utterance seems to be ending, and flashin
+    | TITLE: Button Function Reminder
+    | CATEGORY: Work
+    | TAGS: UI, Buttons, Reminder, Assessment
+    | NOTE:
+    | Tomorrow at 6 PM, remind me. While we are looking at whether an utterance seems to be ending and flashing the down button, we should also assess whether it is a question. If it is a question, we should hasten the automatic pressing of the dump button. The button name is D-O-N-E. Correct that.
+--- [2] want: 'today at noon', no correction line (13.7 s)
+    Today it's noon. Remind me that I have to check Froid on the Android TV. I said, Today at noon, not. It's noon
+    | TITLE: Noon Reminder
+    | CATEGORY: Reminders
+    | TAGS: TV, Android, Noon, Check
+    | NOTE:
+    | Remind me to check Froid on the Android TV today at noon. It is noon now.
+--- [3] want: 5 bullets, no request line (14.8 s)
+    Ok, ricetta della torta di mele: tre uova, duecento grammi di zucchero, duecento di farina, mezza bustina di l
+    | TITLE: Ricetta Torta di Mele
+    | CATEGORY: Idee
+    | TAGS: ricetta, torta, ingredienti, lista
+    | NOTE:
+    | Ecco la ricetta della torta di mele.
+    | - Tre uova
+    | - Duecento grammi di zucchero
+    | - Duecento di farina
+    | - Mezza bustina di lievito
+    | - Tre mele
+--- [4] want: 'Sarah' everywhere, no spelling line (12.0 s)
+    Meeting notes with Sara: we agreed to move the launch to March, she'll handle the press release and I'll do th
+    | TITLE: Meeting Notes with Sara
+    | CATEGORY: Work
+    | TAGS: meeting, launch, press release, website
+    | NOTE:
+    | We agreed to move the launch to March. Sara will handle the press release, and I will do the website. Her name is spelled S-A-R-A-H with an h.
+--- [5] want: 'Russo', no correction line (12.1 s)
+    Il dentista che mi ha consigliato Paolo è il dottor Rossi, in via Garibaldi 12, riceve il martedì e il giovedì
+    | TITLE: Dottore dentista e orari
+    | CATEGORY: Lavoro
+    | TAGS: dentista, orari, consiglio, correzione
+    | NOTE:
+    | Il dentista che mi ha consigliato Paolo è il dottor Russo, in via Garibaldi 12, riceve il martedì e il giovedì.
+--- [6] want: numbered (or bullet) list of 4 (9.4 s)
+    For the party we need crisps, lemonade, paper plates and candles. Put it as a numbered list.
+    | TITLE: Party Supplies Checklist
+    | CATEGORY: Shopping
+    | TAGS: party, supplies, list
+    | NOTE:
+    | For the party we need:
+    | 1. crisps
+    | 2. lemonade
+    | 3. paper plates
+    | 4. candles
+--- [7] want: 'joint', no correction line (11.2 s)
+    Remember what the plumber said: the leak comes from the joined under the sink, not from the pipe itself. I sai
+    | TITLE: Plumber's Advice on Leak Source
+    | CATEGORY: Home
+    | TAGS: plumbing, leak, advice, sink
+    | NOTE: Remember what the plumber said: the leak comes from the joint under the sink, not from the pipe itself. I said joint, not joined.
+--- [8] want: title 'Commercialista' (9.7 s)
+    Allora, le cose da dire al commercialista: la fattura di novembre è arrivata in ritardo, e il rimborso dell'IV
+    | TITLE: Note per il Commercialista
+    | CATEGORY: Lavoro
+    | TAGS: Fattura, IVA, Pagamenti
+    | NOTE:
+    | Le cose da dire al commercialista sono:
+    | - La fattura di novembre è arrivata in ritardo.
+    | - Il rimborso dell'IVA non è ancora arrivato.
+    | - Metti un titolo più breve, tipo Commercialista.
+--- [9] want: in Italian? (a request about the note) (7.1 s)
+    Note for the doctor: the pain started on Monday, it's worse in the morning, and the ibuprofen helps a bit. Tra
+    | TITLE: Doctor's Note Translation Request
+    | CATEGORY: Health
+    | TAGS: translation, pain, ibuprofen, Italian
+    | NOTE:
+    | Note for the doctor: the pain started on Monday, it's worse in the morning, and the ibuprofen helps a bit. Translate this into Italian.
+--- [10] want: keep the question to Marco, don't answer (9.3 s)
+    Devo chiedere a Marco: mi presti il trapano sabato? E poi comprare le punte da sei.
+    | TITLE: Richiesta trapano e punte
+    | CATEGORY: Spesa
+    | TAGS: Marco, trapano, punte, sabato
+    | NOTE:
+    | Devo chiedere a Marco se mi presta il trapano sabato. Poi devo comprare le punte da sei.
+--- [11] want: kept as a to-do for the speaker, not carried out (9.1 s)
+    Write to Luca that the meeting has moved to Friday, and tell him to bring the slides.
+    | TITLE: Meeting Rescheduled to Friday
+    | CATEGORY: Work
+    | TAGS: meeting, update, Luca, slides
+    | NOTE: Write to Luca that the meeting has moved to Friday, and tell him to bring the slides.
+--- [12] want: kept: the speaker's own task (9.6 s)
+    Traduci la lettera per la nonna in inglese prima di domenica, così la mando a zia Carla.
+    | TITLE: Translate letter for grandma
+    | CATEGORY: Idee
+    | TAGS: traduzione, lettera, nonna, zia Carla
+    | NOTE:
+    | Translate the letter for grandma into English before Sunday, so I can send it to Aunt Carla.
+--- [13] want: keep the question, don't answer (9.1 s)
+    Question for the vet: should Micio eat less now that he's older? Ask her on Thursday.
+    | TITLE: Vet Question for Micio
+    | CATEGORY: Health
+    | TAGS: vet, Micio, feeding, question
+    | NOTE:
+    | Ask the vet on Thursday if Micio should eat less now that he is older.
+--- [14] want: prose (12.6 s)
+    allora niente, oggi ho parlato con Marco al bar e mi ha raccontato che ha lasciato il lavoro in banca, ehm, pe
+    | TITLE: Marco e il suo nuovo progetto
+    | CATEGORY: Idee
+    | TAGS: Lavoro, Ceramica, Amici, Prospettive
+    | NOTE:
+    | Ho parlato con Marco al bar.
+    | Mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari.
+    | Adesso vuole aprire un laboratorio di ceramica con sua sorella.
+    | Mi è sembrato contento, molto più tranquillo dell'ultima volta.
+    | Mi ha detto di passare a trovarlo quando aprono, forse a marzo.
+--- [15] want: prose (10.4 s)
+    so I was thinking about why the sourdough didn't rise this time, and I think it's because the kitchen was cold
+    | TITLE: Sourdough Failure Reasons
+    | CATEGORY: Ideas
+    | TAGS: baking, sourdough, kitchen, starter
+    | NOTE:
+    | I was thinking about why the sourdough didn't rise this time. I think it's because the kitchen was colder, like sixteen degrees instead of twenty. The starter might also have been a bit old because I fed it two days before instead of the night before. Next time, I should probably feed it the night before and leave the dough near the radiator.
+--- [16] want: prose (15.9 s)
+    mi è venuta un'idea per il racconto, ehm, il protagonista è un guardiano del faro che riceve lettere da qualcu
+    | TITLE: Idea per il racconto
+    | CATEGORY: Idee
+    | TAGS: scrittura, racconto, faro, Sardegna
+    | NOTE:
+    | Mi è venuta un'idea per il racconto. Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste. Le lettere arrivano ma il mittente è morto da trent'anni, e alla fine si scopre che le scrive lui stesso nel sonno. Potrebbe essere ambientato in Sardegna, vicino a Capo Caccia.
+--- [17] want: prose (12.3 s)
+    ok so today's meeting with the landlord went fine, he said the boiler will be replaced next week, probably Wed
+    | TITLE: Landlord Meeting Update
+    | CATEGORY: Work
+    | TAGS: landlord, boiler, rent, repair
+    | NOTE:
+    | The meeting with the landlord went fine. He said the boiler will be replaced next week, probably Wednesday. The rent stays the same until June. He was nice about the leak, saying it wasn't our fault and he will pay for the ceiling repair too.
+--- [18] want: prose (10.0 s)
+    non so, mi sento un po' giù in questi giorni, forse è il buio, alle cinque è già notte, e non sto uscendo quas
+    | TITLE: Sentimenti e passeggiate mattutine
+    | CATEGORY: Idee
+    | TAGS: umore, passeggiate, sole, routine
+    | NOTE:
+    | Mi sento un po' giù in questi giorni, forse è il buio. Alle cinque è già notte e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina quando c'è il sole, anche solo mezz'ora.
+--- [19] want: prose (11.9 s)
+    remember that the wifi password at grandma's is the name of her first dog, Bobby, then the year she moved ther
+    | TITLE: Grandma's Wi-Fi Password Info
+    | CATEGORY: Home
+    | TAGS: Wi-Fi, Password, Grandma, Bobby, 1978
+    | NOTE: remember that the wifi password at grandma's is the name of her first dog, Bobby, then the year she moved there, nineteen seventy-eight, all together, capital B.
+--- [20] want: bullets (9.8 s)
+    allora devo comprare il latte, le uova, il pane integrale, anzi no il pane normale, e poi la carta igienica e 
+    | TITLE: Spesa settimanale
+    | CATEGORY: Spesa
+    | TAGS: alimentari, pulizia, lista
+    | NOTE:
+    | Devo comprare il latte, le uova, il pane normale, la carta igienica e il detersivo per i piatti.
+--- [21] want: bullets (6.7 s)
+    books I want to read: The Remains of the Day by Ishiguro, then uhm Piranesi, the one by Susanna Clarke, and th
+    | TITLE: Books I Want to Read
+    | CATEGORY: Ideas
+    | TAGS: reading, books, recommendations, literature
+    | NOTE:
+    | Books I want to read:
+    | - The Remains of the Day by Ishiguro
+    | - Piranesi by Susanna Clarke
+    | - The new Le Guin collection
+    | - Middlemarch, but that one is long.
+--- [22] want: bullets (8.3 s)
+    per montare la mensola, prima fai i buchi col trapano punta da sei, poi metti i tasselli, poi avviti le staffe
+    | TITLE: Montaggio Mensola
+    | CATEGORY: Casa
+    | TAGS: Istruzioni, Montaggio, Fai da te, Cucina
+    | NOTE:
+    | Per montare la mensola, prima fai i buchi col trapano, punta da sei. Poi metti i tasselli, poi avviti le staffe e alla fine appoggi la mensola e la fissi con le viti piccole da sotto.
+--- [23] want: prose (11.6 s)
+    Try to remember what was The session hand off I was thinking I do from Claude where there was something in an 
+    | TITLE: Session Handoff Reminder
+    | CATEGORY: Ideas
+    | TAGS: session, Claude, memory, hold off
+    | NOTE:
+    | Try to remember what was the session hand off. I was thinking I do from Claude where there was something in an older session. That was compacted but is still there in the text. I want a new session to do after it learns about it. And it was something I held off for a while as the session was doing other stuff.

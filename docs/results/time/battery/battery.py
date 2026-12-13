@@ -1,0 +1,125 @@
+# Ways of saying when, in five languages, set in made-up notes. "Now" is Thursday 2026-12-10 15:20.
+# Each expression lists every answer a person could fairly mean ("half past ten" at 15:20: tonight
+# or tomorrow morning).
+T = "2026-12-10 "; M = "2026-12-11 "; A = "2026-12-12 "
+EXPR = {
+ "en": [
+  ("in a couple of hours", [T+"17:20"]),
+  ("in two or three hours", [T+"17:20", T+"18:20"]),
+  ("at half past ten", [T+"22:30", M+"10:30"]),
+  ("at ten to six", [T+"17:50"]),
+  ("tomorrow at a quarter to nine", [M+"08:45", M+"20:45"]),
+  ("at twelve hundred tomorrow", [M+"12:00"]),
+  ("at eighteen hundred", [T+"18:00"]),
+  ("in twenty minutes", [T+"15:40"]),
+  ("in half an hour", [T+"15:50"]),
+  ("in an hour", [T+"16:20"]),
+  ("in a quarter of an hour", [T+"15:35"]),
+  ("in ninety minutes", [T+"16:50"]),
+  ("tomorrow morning", [M+"09:00"]),
+  ("tomorrow evening", [M+"19:00"]),
+  ("tonight at nine", [T+"21:00"]),
+  ("this afternoon at four", [T+"16:00"]),
+  ("on Saturday at noon", [A+"12:00"]),
+  ("next Monday", ["2026-12-14 09:00"]),
+  ("tomorrow at five past seven", [M+"07:05", M+"19:05"]),
+  ("at midnight", [M+"00:00"]),
+  ("the day after tomorrow at 8 am", [A+"08:00"]),
+  ("around seven tonight", [T+"19:00"]),
+  ("in a week", ["2026-12-17 09:00", "2026-12-17 15:20"]),
+  ("at 6 pm sharp", [T+"18:00"]),
+  ("tomorrow at 6 PM", [M+"18:00"]),
+  ("in three days", ["2026-12-13 09:00", "2026-12-13 15:20"]),
+ ],
+ "it": [
+  ("fra un paio d'ore", [T+"17:20"]),
+  ("fra due o tre ore", [T+"17:20", T+"18:20"]),
+  ("alle dieci e mezza", [T+"22:30", M+"10:30"]),
+  ("alle sei meno dieci", [T+"17:50"]),
+  ("domani alle nove meno un quarto", [M+"08:45", M+"20:45"]),
+  ("domani a mezzogiorno", [M+"12:00"]),
+  ("fra mezz'ora", [T+"15:50"]),
+  ("tra un'ora", [T+"16:20"]),
+  ("fra tre quarti d'ora", [T+"16:05"]),
+  ("domattina", [M+"09:00"]),
+  ("domani sera", [M+"19:00"]),
+  ("stasera alle nove", [T+"21:00"]),
+  ("oggi pomeriggio alle quattro", [T+"16:00"]),
+  ("sabato a mezzogiorno", [A+"12:00"]),
+  ("lunedì prossimo", ["2026-12-14 09:00"]),
+  ("dopodomani alle otto", [A+"08:00", A+"20:00"]),
+  ("alle diciotto", [T+"18:00"]),
+  ("verso le sette stasera", [T+"19:00"]),
+  ("a mezzanotte", [M+"00:00"]),
+  ("tra una settimana", ["2026-12-17 09:00", "2026-12-17 15:20"]),
+  ("fra dieci minuti", [T+"15:30"]),
+  ("alle cinque e un quarto", [T+"17:15"]),
+  ("tra un'ora e mezza", [T+"16:50"]),
+  ("domani alle 6 del pomeriggio", [M+"18:00"]),
+  ("tra tre giorni", ["2026-12-13 09:00", "2026-12-13 15:20"]),
+  ("fra un quarto d'ora", [T+"15:35"]),
+ ],
+ "de": [
+  ("in einer halben Stunde", [T+"15:50"]),
+  ("um halb sieben", [T+"18:30"]),
+  ("um Viertel nach acht", [T+"20:15", M+"08:15"]),
+  ("morgen früh", [M+"09:00"]),
+  ("übermorgen um zehn", [A+"10:00", A+"22:00"]),
+  ("in zwei Stunden", [T+"17:20"]),
+  ("heute Abend um acht", [T+"20:00"]),
+  ("morgen um Viertel vor neun", [M+"08:45", M+"20:45"]),
+  ("in ein paar Stunden", [T+"17:20", T+"18:20"]),
+  ("am Samstag um zwölf", [A+"12:00"]),
+ ],
+ "fr": [
+  ("dans une demi-heure", [T+"15:50"]),
+  ("à six heures et demie", [T+"18:30"]),
+  ("demain à neuf heures moins le quart", [M+"08:45", M+"20:45"]),
+  ("demain matin", [M+"09:00"]),
+  ("après-demain à dix heures", [A+"10:00", A+"22:00"]),
+  ("dans deux heures", [T+"17:20"]),
+  ("ce soir à huit heures", [T+"20:00"]),
+  ("demain à midi", [M+"12:00"]),
+  ("dans une heure et quart", [T+"16:35"]),
+  ("dans trois quarts d'heure", [T+"16:05"]),
+ ],
+ "es": [
+  ("dentro de media hora", [T+"15:50"]),
+  ("a las seis y media", [T+"18:30"]),
+  ("mañana a las nueve menos cuarto", [M+"08:45", M+"20:45"]),
+  ("mañana por la mañana", [M+"09:00"]),
+  ("pasado mañana a las diez", [A+"10:00", A+"22:00"]),
+  ("dentro de dos horas", [T+"17:20"]),
+  ("esta noche a las ocho", [T+"20:00"]),
+  ("mañana a mediodía", [M+"12:00"]),
+  ("en un par de horas", [T+"17:20"]),
+  ("dentro de tres cuartos de hora", [T+"16:05"]),
+ ],
+}
+# Notes as people ramble them; {e} is the time. Rotated over each language's expressions.
+NOTES = {
+ "en": ["Remind me {e} to call the plumber about the boiler.",
+        "Uhm, okay, {e} remind me that I have to send the photos to Marta.",
+        "So I need to take the pills, remind me {e}, yeah.",
+        "The meeting notes aren't finished, remind me {e} to finish them, and the slides too."],
+ "it": ["Ricordami {e} di chiamare l'idraulico per la caldaia.",
+        "Allora, ehm, {e} ricordami che devo mandare le foto a Marta.",
+        "Devo prendere le pastiglie, ricordamelo {e}, ecco.",
+        "Gli appunti della riunione non sono finiti, ricordami {e} di finirli, e anche le slide."],
+ "de": ["Erinnere mich {e} daran, den Klempner wegen der Heizung anzurufen.",
+        "Also, ähm, {e} erinnere mich, dass ich Marta die Fotos schicken muss."],
+ "fr": ["Rappelle-moi {e} d'appeler le plombier pour la chaudière.",
+        "Bon, euh, {e} rappelle-moi d'envoyer les photos à Marta."],
+ "es": ["Recuérdame {e} llamar al fontanero por la caldera.",
+        "Bueno, eh, {e} recuérdame que tengo que mandar las fotos a Marta."],
+}
+NAMES = {"en": "English", "it": "Italian", "de": "German", "fr": "French", "es": "Spanish"}
+def cases():
+    for l, exprs in EXPR.items():
+        for i, (e, want) in enumerate(exprs):
+            n = NOTES[l][i % len(NOTES[l])].format(e=e)
+            if n[0].islower(): n = n[0].upper() + n[1:]
+            yield n, NAMES[l], want, e
+if __name__ == "__main__":
+    c = list(cases()); print(len(c))
+    for x in c[:5]: print(x)

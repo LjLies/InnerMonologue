@@ -1,0 +1,446 @@
+kept right   En 'in a couple of hours'                   2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   En 'in two or three hours'                  2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2, "minutes": 0}}
+kept wrong   En 'at half past ten'                       2026-12-10 22:00 -> 2026-12-10 22:00  {"clock": "10", "part_of_day": "evening"}
+kept wrong   En 'at ten to six'                          2026-12-11 10:00 -> 2026-12-11 10:00  {"clock": "10:00", "part_of_day": "morning"}
+kept right   En 'tomorrow at a quarter to nine'          2026-12-11 08:45 -> 2026-12-11 08:45  {"day": "tomorrow", "clock": "8:45"}
+kept right   En 'at twelve hundred tomorrow'             2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}
+kept right   En 'at eighteen hundred'                    2026-12-10 18:00 -> 2026-12-10 18:00  {"clock": "18"}
+kept right   En 'in twenty minutes'                      2026-12-10 15:40 -> 2026-12-10 15:40  {"in": {"minutes": 20}}
+kept right   En 'in half an hour'                        2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   En 'in an hour'                             2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}, "part_of_day": "afternoon"}
+kept right   En 'in a quarter of an hour'                2026-12-10 15:35 -> 2026-12-10 15:35  {"in": {"minutes": 15}}
+kept right   En 'in ninety minutes'                      2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"minutes": 90}}
+kept right   En 'tomorrow morning'                       2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   En 'tomorrow evening'                       2026-12-11 19:00 -> 2026-12-11 19:00  {"day": "tomorrow", "part_of_day": "evening"}
+kept right   En 'tonight at nine'                        2026-12-10 21:00 -> 2026-12-10 21:00  {"part_of_day": "night", "clock": "9"}
+kept right   En 'this afternoon at four'                 2026-12-10 16:00 -> 2026-12-10 16:00  {"part_of_day": "afternoon", "clock": "4"}
+kept right   En 'on Saturday at noon'                    2026-12-12 12:00 -> 2026-12-12 12:00  {"day": "saturday", "clock": "12", "part_of_day": "noon"}
+kept right   En 'next Monday'                            2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept wrong   En 'tomorrow at five past seven'            2026-12-11 07:30 -> 2026-12-11 07:30  {"day": "tomorrow", "clock": "7:30"}
+kept right   En 'at midnight'                            2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "midnight", "part_of_day": "night"}
+kept right   En 'the day after tomorrow at 8 am'         2026-12-12 08:00 -> 2026-12-12 08:00  {"day": "the day after tomorrow", "clock": "8", "part_of_day": "morning"}
+kept right   En 'around seven tonight'                   2026-12-10 19:00 -> 2026-12-10 19:00  {"clock": "7", "part_of_day": "evening"}
+kept right   En 'in a week'                              2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept right   En 'at 6 pm sharp'                          2026-12-10 18:00 -> 2026-12-10 18:00  {"clock": "18"}
+kept right   En 'tomorrow at 6 PM'                       2026-12-11 18:00 -> 2026-12-11 18:00  {"day": "tomorrow", "clock": "18", "part_of_day": "evening"}
+kept right   En 'in three days'                          2026-12-13 09:00 -> 2026-12-13 09:00  {"in": {"days": 3}}
+kept right   It "fra un paio d'ore"                      2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept wrong   It 'fra due o tre ore'                      2026-12-10 17:23 -> 2026-12-10 17:23  {"in": {"hours": 2, "minutes": 3}}
+kept right   It 'alle dieci e mezza'                     2026-12-11 10:30 -> 2026-12-11 10:30  {"clock": "10:30"}
+kept right   It 'alle sei meno dieci'                    2026-12-10 17:50 -> 2026-12-10 17:50  {"clock": "5:50"}
+kept wrong   It 'domani alle nove meno un quarto'        2026-12-11 09:45 -> 2026-12-11 09:45  {"day": "tomorrow", "clock": "9:45"}
+kept right   It 'domani a mezzogiorno'                   2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}
+kept right   It "fra mezz'ora"                           2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   It "tra un'ora"                             2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"minutes": 60}}
+kept wrong   It "fra tre quarti d'ora"                   2026-12-12 12:20 -> 2026-12-12 12:20  {"in": {"hours": 45}}
+kept right   It 'domattina'                              2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   It 'domani sera'                            2026-12-11 19:00 -> 2026-12-11 19:00  {"day": "tomorrow", "part_of_day": "evening"}
+kept right   It 'stasera alle nove'                      2026-12-10 21:00 -> 2026-12-10 21:00  {"clock": "9", "part_of_day": "evening"}
+kept right   It 'oggi pomeriggio alle quattro'           2026-12-10 16:00 -> 2026-12-10 16:00  {"part_of_day": "afternoon", "clock": "4"}
+kept right   It 'sabato a mezzogiorno'                   2026-12-12 12:00 -> 2026-12-12 12:00  {"day": "saturday", "clock": "12", "part_of_day": "noon"}
+kept right   It 'lunedì prossimo'                        2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   It 'dopodomani alle otto'                   2026-12-12 08:00 -> 2026-12-12 08:00  {"day": "the day after tomorrow", "clock": "8"}
+kept right   It 'alle diciotto'                          2026-12-10 18:00 -> 2026-12-10 18:00  {"clock": "18"}
+kept right   It 'verso le sette stasera'                 2026-12-10 19:00 -> 2026-12-10 19:00  {"clock": "7", "part_of_day": "evening"}
+kept right   It 'a mezzanotte'                           2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "00"}
+kept right   It 'tra una settimana'                      2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept right   It 'fra dieci minuti'                       2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   It 'alle cinque e un quarto'                2026-12-10 17:15 -> 2026-12-10 17:15  {"clock": "5:15", "part_of_day": "afternoon"}
+kept right   It "tra un'ora e mezza"                     2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   It 'domani alle 6 del pomeriggio'           2026-12-11 18:00 -> 2026-12-11 18:00  {"day": "tomorrow", "clock": "18", "part_of_day": "afternoon"}
+kept right   It 'tra tre giorni'                         2026-12-13 09:00 -> 2026-12-13 09:00  {"in": {"days": 3}}
+kept right   It "fra un quarto d'ora"                    2026-12-10 15:35 -> 2026-12-10 15:35  {"in": {"minutes": 15}}
+kept right   Ge 'in einer halben Stunde'                 2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Ge 'um halb sieben'                         2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "evening"}
+kept right   Ge 'um Viertel nach acht'                   2026-12-11 08:15 -> 2026-12-11 08:15  {"clock": "8:15"}
+kept right   Ge 'morgen früh'                            2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   Ge 'übermorgen um zehn'                     2026-12-12 10:00 -> 2026-12-12 10:00  {"day": "the day after tomorrow", "clock": "10"}
+kept right   Ge 'in zwei Stunden'                        2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   Ge 'heute Abend um acht'                    2026-12-10 20:00 -> 2026-12-10 20:00  {"clock": "8", "part_of_day": "evening"}
+kept right   Ge 'morgen um Viertel vor neun'             2026-12-11 08:45 -> 2026-12-11 08:45  {"day": "tomorrow", "clock": "8:45"}
+kept right   Ge 'in ein paar Stunden'                    2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}, "part_of_day": "afternoon"}
+kept right   Ge 'am Samstag um zwölf'                    2026-12-12 12:00 -> 2026-12-12 12:00  {"day": "saturday", "clock": "12"}
+kept right   Fr 'dans une demi-heure'                    2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Fr 'à six heures et demie'                  2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "afternoon"}
+kept right   Fr 'demain à neuf heures moins le quart'    2026-12-11 08:45 -> 2026-12-11 08:45  {"day": "tomorrow", "clock": "8:45"}
+kept right   Fr 'demain matin'                           2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   Fr 'après-demain à dix heures'              2026-12-12 10:00 -> 2026-12-12 10:00  {"day": "the day after tomorrow", "clock": "10"}
+kept right   Fr 'dans deux heures'                       2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}, "part_of_day": "afternoon"}
+kept right   Fr 'ce soir à huit heures'                  2026-12-10 20:00 -> 2026-12-10 20:00  {"clock": "8", "part_of_day": "evening"}
+kept right   Fr 'demain à midi'                          2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}
+kept right   Fr 'dans une heure et quart'                2026-12-10 16:35 -> 2026-12-10 16:35  {"in": {"hours": 1, "minutes": 15}}
+kept right   Fr "dans trois quarts d'heure"              2026-12-10 16:05 -> 2026-12-10 16:05  {"in": {"minutes": 45}}
+kept right   Sp 'dentro de media hora'                   2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Sp 'a las seis y media'                     2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "afternoon"}
+kept right   Sp 'mañana a las nueve menos cuarto'        2026-12-11 08:45 -> 2026-12-11 08:45  {"day": "tomorrow", "clock": "8:45"}
+kept right   Sp 'mañana por la mañana'                   2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   Sp 'pasado mañana a las diez'               2026-12-12 10:00 -> 2026-12-12 10:00  {"day": "the day after tomorrow", "clock": "10"}
+kept right   Sp 'dentro de dos horas'                    2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}, "part_of_day": "afternoon"}
+kept right   Sp 'esta noche a las ocho'                  2026-12-10 20:00 -> 2026-12-10 20:00  {"clock": "8", "part_of_day": "evening"}
+kept right   Sp 'mañana a mediodía'                      2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "part_of_day": "noon"}
+kept wrong   Sp 'en un par de horas'                     2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Sp 'dentro de tres cuartos de hora'         2026-12-10 16:05 -> 2026-12-10 16:05  {"in": {"minutes": 45}}
+kept right   En '30 minutes from now'                    2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   En 'an hour and a half from now'            2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   En 'three hours hence'                      2026-12-10 18:20 -> 2026-12-10 18:20  {"in": {"hours": 3}}
+kept right   En 'an hour or so from now'                 2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   En 'in twenty'                              2026-12-10 15:40 -> 2026-12-10 15:40  {"in": {"minutes": 20}}
+kept right   En 'give it forty-five minutes and'         2026-12-10 16:05 -> 2026-12-10 16:05  {"in": {"minutes": 45}}
+kept right   En 'after an hour'                          2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   En 'two hours later'                        2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   En 'a couple of days from now'              2026-12-12 09:00 -> 2026-12-12 09:00  {"in": {"days": 2}}
+kept right   En 'a week from today'                      2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept wrong   En 'a week from tomorrow'                   2026-12-12 00:00 -> 2026-12-12 00:00  {"day": "the day after tomorrow", "clock": "0"}
+kept right   En 'a fortnight from now'                   2026-12-24 09:00 -> 2026-12-24 09:00  {"in": {"weeks": 2}}
+kept wrong   En 'two weeks from Monday'                  2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "two weeks from Monday", "part_of_day": "morning"}
+kept wrong   En 'Monday week'                            2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "monday"}
+kept wrong   En 'this time tomorrow'                     2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow"}
+kept right   En 'same time next week'                    2026-12-17 15:20 -> 2026-12-17 15:20  {"same_time": true, "day": "next week"}
+kept right   En 'first thing tomorrow'                   2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "clock": "morning"}
+kept right   En 'tomorrow after lunch'                   2026-12-11 15:00 -> 2026-12-11 15:00  {"day": "tomorrow", "part_of_day": "afternoon"}
+kept right   En 'tomorrow at lunchtime'                  2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "part_of_day": "noon"}
+kept right   En 'before bed tonight'                     2026-12-10 21:00 -> 2026-12-10 21:00  {"part_of_day": "night"}
+kept right   En 'at the end of the day'                  2026-12-10 19:00 -> 2026-12-10 19:00  {"day": "today", "part_of_day": "evening"}
+kept right   En 'tomorrow at noon'                       2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}
+kept right   En 'at half seven'                          2026-12-11 07:30 -> 2026-12-11 07:30  {"clock": "7:30"}
+kept wrong   En 'at twenty past five'                    2026-12-10 15:45 -> 2026-12-10 15:45  {"in": {"minutes": 25}}
+kept right   En 'at quarter past three tomorrow'         2026-12-11 15:15 -> 2026-12-11 15:15  {"day": "tomorrow", "clock": "3:15", "part_of_day": "afternoon"}
+kept wrong   En 'at ten minutes before six'              2026-12-10 18:00 -> 2026-12-10 18:00  {"in": {"minutes": 10}, "clock": "6", "part_of_day": "afternoon"}
+kept wrong   En 'at a quarter to midnight'               2026-12-11 00:45 -> 2026-12-11 00:45  {"clock": "12:45", "part_of_day": "midnight"}
+kept wrong   En 'at 3:45 pm'                             2026-12-11 15:00 -> 2026-12-11 15:00  {"clock": "15", "part_of_day": "afternoon"}
+kept right   En 'at fifteen forty-five'                  2026-12-10 15:45 -> 2026-12-10 15:45  {"clock": "15:45"}
+kept right   En 'at six thirty p.m.'                     2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "evening"}
+kept right   En 'at 6 30 this evening'                   2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "evening"}
+kept right   En '6pm tomorrow'                           2026-12-11 18:00 -> 2026-12-11 18:00  {"day": "tomorrow", "clock": "6", "part_of_day": "evening"}
+kept right   En 'at oh nine hundred tomorrow'            2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "clock": "9", "part_of_day": "morning"}
+kept right   En 'at nine sharp tomorrow'                 2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "clock": "9", "part_of_day": "morning"}
+kept right   En 'around nine-ish tonight'                2026-12-10 21:00 -> 2026-12-10 21:00  {"part_of_day": "evening", "clock": "9"}
+kept right   En 'at 11 tonight'                          2026-12-10 23:00 -> 2026-12-10 23:00  {"clock": "11", "part_of_day": "night"}
+kept right   En 'at midnight'                            2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "midnight"}
+kept right   En 'tomorrow evening at eight'              2026-12-11 20:00 -> 2026-12-11 20:00  {"day": "tomorrow", "clock": "8", "part_of_day": "evening"}
+kept right   En 'the day after tomorrow in the evening'  2026-12-12 19:00 -> 2026-12-12 19:00  {"day": "the day after tomorrow", "part_of_day": "evening"}
+kept right   En 'this coming Sunday at 10'               2026-12-13 10:00 -> 2026-12-13 10:00  {"day": "sunday", "clock": "10"}
+kept right   En 'come Monday'                            2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "monday"}
+kept right   En 'next Friday'                            2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "next friday"}
+kept right   En 'Saturday afternoon'                     2026-12-12 15:00 -> 2026-12-12 15:00  {"day": "saturday", "part_of_day": "afternoon"}
+kept right   En 'on Saturday the 12th at 5'              2026-12-12 17:00 -> 2026-12-12 17:00  {"day": "saturday", "clock": "5"}
+kept wrong   En 'on the 15th'                            2026-12-11 00:00 -> 2026-12-11 00:00  {"day": "15", "clock": "0"}
+kept wrong   En 'on December 20th at 10 am'              2026-12-11 10:00 -> 2026-12-11 10:00  {"day": "december 20th", "clock": "10", "part_of_day": "morning"}
+kept wrong   En 'on Christmas Eve'                       2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "christmas eve"}
+kept right   It "da qui a mezz'ora"                      2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   It "fra un'oretta"                          2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   It "tra una mezz'oretta"                    2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   It 'fra una decina di minuti'               2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   It 'tra cinque minuti'                      2026-12-10 15:25 -> 2026-12-10 15:25  {"in": {"minutes": 5}}
+kept wrong   It 'fra 2 ore e un quarto'                  2026-12-10 17:21 -> 2026-12-10 17:21  {"in": {"hours": 2, "minutes": 1}}
+kept right   It 'tra due ore da adesso'                  2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   It 'fra un paio di giorni'                  2026-12-12 09:00 -> 2026-12-12 09:00  {"in": {"days": 2}}
+kept right   It 'una settimana da oggi'                  2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept right   It 'fra quindici giorni'                    2026-12-25 09:00 -> 2026-12-25 09:00  {"in": {"days": 15}}
+kept wrong   It 'tra otto giorni'                        2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "eight days from now"}
+kept right   It 'la settimana prossima'                  2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept wrong   It "domani a quest'ora"                     ? clock -> ? clock  {"day": "tomorrow", "clock": "quest'ora", "part_of_day": "noon"}
+kept right   It 'domattina'                              2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   It 'domani sera alle nove'                  2026-12-11 21:00 -> 2026-12-11 21:00  {"day": "tomorrow", "clock": "9", "part_of_day": "evening"}
+kept right   It 'stasera alle undici'                    2026-12-10 23:00 -> 2026-12-10 23:00  {"part_of_day": "evening", "clock": "23"}
+kept right   It 'alle nove e mezza di sera'              2026-12-10 21:30 -> 2026-12-10 21:30  {"clock": "9:30", "part_of_day": "evening"}
+kept right   It 'a mezzanotte'                           2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "00", "part_of_day": "midnight"}
+kept right   It 'domani a mezzogiorno e mezzo'           2026-12-11 12:30 -> 2026-12-11 12:30  {"day": "tomorrow", "clock": "12:30"}
+kept wrong   It 'alle sette meno dieci'                  2026-12-11 07:50 -> 2026-12-11 07:50  {"clock": "7:50"}
+kept right   It 'alle otto e tre quarti'                 2026-12-11 08:45 -> 2026-12-11 08:45  {"clock": "8:45", "part_of_day": "morning"}
+kept right   It 'alle cinque meno un quarto del pomeriggio' 2026-12-10 16:45 -> 2026-12-10 16:45  {"part_of_day": "afternoon", "clock": "4:45"}
+kept right   It 'domani pomeriggio alle tre e un quarto' 2026-12-11 15:15 -> 2026-12-11 15:15  {"day": "tomorrow", "clock": "15:15"}
+kept right   It 'alle 18 e 30'                           2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "18:30"}
+kept right   It 'alle diciassette e quaranta'            2026-12-10 17:40 -> 2026-12-10 17:40  {"clock": "17:40"}
+kept right   It 'domani verso le sei'                    2026-12-11 06:00 -> 2026-12-11 06:00  {"day": "tomorrow", "clock": "6", "part_of_day": "morning"}
+kept right   It 'dopodomani mattina'                     2026-12-12 09:00 -> 2026-12-12 09:00  {"day": "the day after tomorrow", "part_of_day": "morning"}
+kept wrong   It "domani l'altro"                         2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow"}
+kept right   It 'lunedì prossimo'                        2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   It 'giovedì prossimo'                       2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next thursday"}
+kept right   It 'venerdì alle 8 di mattina'              2026-12-11 08:00 -> 2026-12-11 08:00  {"day": "venerdì", "clock": "8", "part_of_day": "morning"}
+kept right   It 'sabato pomeriggio'                      2026-12-12 15:00 -> 2026-12-12 15:00  {"day": "saturday", "part_of_day": "afternoon"}
+kept wrong   It 'il 15 alle dieci'                       2026-12-11 10:00 -> 2026-12-11 10:00  {"day": "today", "clock": "10", "part_of_day": "morning"}
+kept wrong   It 'il 20 dicembre'                         2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "20 dicembre"}
+kept wrong   It 'la vigilia di Natale'                   2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "vigilia di Natale"}
+kept right   It 'domani dopo pranzo'                     2026-12-11 15:00 -> 2026-12-11 15:00  {"day": "tomorrow", "part_of_day": "afternoon"}
+kept right   It 'prima di andare a letto'                2026-12-10 21:00 -> 2026-12-10 21:00  {"part_of_day": "night"}
+kept right   Ge 'um halb acht'                           2026-12-10 19:30 -> 2026-12-10 19:30  {"clock": "7:30", "part_of_day": "evening"}
+kept wrong   Ge 'um dreiviertel acht'                    2026-12-10 19:05 -> 2026-12-10 19:05  {"in": {"hours": 3, "minutes": 45}}
+kept wrong   Ge 'um fünf vor halb neun'                  2026-12-11 08:45 -> 2026-12-11 08:45  {"clock": "8:45", "part_of_day": "morning"}
+kept wrong   Ge 'morgen um zehn nach drei'               2026-12-11 10:00 -> 2026-12-11 10:00  {"day": "tomorrow", "clock": "10", "part_of_day": "morning"}
+kept right   Ge 'heute Abend um neun'                    2026-12-10 21:00 -> 2026-12-10 21:00  {"clock": "9", "part_of_day": "evening"}
+kept right   Ge 'heute Nachmittag um fünf'               2026-12-10 17:00 -> 2026-12-10 17:00  {"clock": "5", "part_of_day": "afternoon"}
+kept right   Ge 'um 18:30 Uhr'                           2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "18:30", "part_of_day": "evening"}
+kept right   Ge 'um Mitternacht'                         2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "00", "part_of_day": "midnight"}
+kept right   Ge 'morgen Abend'                           2026-12-11 19:00 -> 2026-12-11 19:00  {"day": "tomorrow", "part_of_day": "evening"}
+kept right   Ge 'übermorgen früh'                        2026-12-12 09:00 -> 2026-12-12 09:00  {"day": "the day after tomorrow", "part_of_day": "morning"}
+kept right   Ge 'nächsten Montag'                        2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   Ge 'am Freitag um 14 Uhr'                   2026-12-11 14:00 -> 2026-12-11 14:00  {"day": "freitag", "clock": "14", "part_of_day": "afternoon"}
+kept right   Ge 'am 20. Dezember'                        2026-12-20 09:00 -> 2026-12-20 09:00  {"day": "20/12"}
+kept wrong   Ge 'morgen um diese Zeit'                   ? clock -> ? clock  {"day": "tomorrow", "clock": "this time"}
+kept right   Ge 'zwei Stunden ab jetzt'                  2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   Ge 'in einer Viertelstunde'                 2026-12-10 15:35 -> 2026-12-10 15:35  {"in": {"minutes": 15}}
+kept right   Ge 'in anderthalb Stunden'                  2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   Ge 'in zehn Minuten'                        2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   Ge 'in acht Tagen'                          2026-12-18 09:00 -> 2026-12-18 09:00  {"day": "in 8 days"}
+kept right   Ge 'in zwei Wochen'                         2026-12-24 09:00 -> 2026-12-24 09:00  {"in": {"weeks": 2}}
+kept right   Fr 'à huit heures et demie'                 2026-12-11 08:30 -> 2026-12-11 08:30  {"clock": "8:30", "part_of_day": "morning"}
+kept right   Fr 'à cinq heures moins vingt'              2026-12-10 16:40 -> 2026-12-10 16:40  {"clock": "4:40"}
+kept right   Fr 'demain à midi et demi'                  2026-12-11 12:30 -> 2026-12-11 12:30  {"day": "tomorrow", "clock": "12:30"}
+kept right   Fr 'à minuit'                               2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "00", "part_of_day": "midnight"}
+kept right   Fr 'à dix-neuf heures trente'               2026-12-10 19:30 -> 2026-12-10 19:30  {"clock": "19:30"}
+kept right   Fr 'ce soir à vingt heures'                 2026-12-10 20:00 -> 2026-12-10 20:00  {"clock": "20", "part_of_day": "evening"}
+kept right   Fr 'demain soir'                            2026-12-11 19:00 -> 2026-12-11 19:00  {"day": "tomorrow", "part_of_day": "evening"}
+kept right   Fr 'après-demain matin'                     2026-12-12 09:00 -> 2026-12-12 09:00  {"day": "the day after tomorrow", "part_of_day": "morning"}
+kept right   Fr 'lundi prochain'                         2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   Fr 'samedi après-midi'                      2026-12-12 15:00 -> 2026-12-12 15:00  {"day": "saturday", "part_of_day": "afternoon"}
+kept wrong   Fr 'le 20 décembre à 10h'                   2026-12-11 10:00 -> 2026-12-11 10:00  {"day": "20 décembre", "clock": "10", "part_of_day": "morning"}
+kept right   Fr 'demain à la même heure'                 2026-12-11 15:20 -> 2026-12-11 15:20  {"day": "tomorrow", "same_time": true}
+kept right   Fr "d'ici une heure"                        2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   Fr "dans un quart d'heure"                  2026-12-10 15:35 -> 2026-12-10 15:35  {"in": {"minutes": 15}}
+kept right   Fr 'dans une heure et demie'                2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   Fr 'dans dix minutes'                       2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   Fr 'dans quinze jours'                      2026-12-25 09:00 -> 2026-12-25 09:00  {"in": {"days": 15}}
+kept right   Fr 'dans huit jours'                        2026-12-18 09:00 -> 2026-12-18 09:00  {"day": "in 8 days"}
+kept right   Sp 'a las siete y cuarto'                   2026-12-11 07:15 -> 2026-12-11 07:15  {"clock": "7:15"}
+kept wrong   Sp 'a las ocho menos veinte'                2026-12-10 20:40 -> 2026-12-10 20:40  {"clock": "8:40", "part_of_day": "evening"}
+kept right   Sp 'a las nueve y media de la noche'        2026-12-10 21:30 -> 2026-12-10 21:30  {"clock": "9:30", "part_of_day": "evening"}
+kept right   Sp 'mañana a mediodía'                      2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "part_of_day": "noon"}
+kept right   Sp 'a medianoche'                           2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "12", "part_of_day": "midnight"}
+kept right   Sp 'esta tarde a las cinco'                 2026-12-10 17:00 -> 2026-12-10 17:00  {"clock": "5", "part_of_day": "afternoon"}
+kept right   Sp 'mañana por la tarde'                    2026-12-11 15:00 -> 2026-12-11 15:00  {"day": "tomorrow", "part_of_day": "afternoon"}
+kept right   Sp 'pasado mañana'                          2026-12-12 09:00 -> 2026-12-12 09:00  {"day": "the day after tomorrow"}
+kept right   Sp 'el lunes que viene'                     2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   Sp 'el próximo viernes'                     2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "next friday"}
+kept right   Sp 'el 20 de diciembre'                     2026-12-20 09:00 -> 2026-12-20 09:00  {"day": "20/12"}
+kept right   Sp 'mañana a esta misma hora'               2026-12-11 15:20 -> 2026-12-11 15:20  {"day": "tomorrow", "same_time": true}
+kept right   Sp 'de aquí a una hora'                     2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   Sp 'en media hora'                          2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Sp 'en una hora y media'                    2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   Sp 'dentro de diez minutos'                 2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   Sp 'dentro de quince días'                  2026-12-25 09:00 -> 2026-12-25 09:00  {"in": {"days": 15}}
+kept right   Sp 'dentro de ocho días'                    2026-12-18 09:00 -> 2026-12-18 09:00  {"day": "in 8 days"}
+sure {'kept right': 190, 'lost right': 0, 'caught wrong': 0, 'kept wrong': 32} second turn 1.47 s on average
+kept right   En 'in a couple of hours'                   2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   En 'in two or three hours'                  2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2, "minutes": 0}}
+kept wrong   En 'at half past ten'                       2026-12-10 22:00 -> 2026-12-10 22:00  {"clock": "10", "part_of_day": "evening"}
+kept wrong   En 'at ten to six'                          2026-12-11 10:00 -> 2026-12-11 10:00  {"clock": "10:00", "part_of_day": "morning"}
+kept right   En 'tomorrow at a quarter to nine'          2026-12-11 08:45 -> 2026-12-11 08:45  {"day": "tomorrow", "clock": "8:45"}
+kept right   En 'at twelve hundred tomorrow'             2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}
+kept right   En 'at eighteen hundred'                    2026-12-10 18:00 -> 2026-12-10 18:00  {"clock": "18"}
+kept right   En 'in twenty minutes'                      2026-12-10 15:40 -> 2026-12-10 15:40  {"in": {"minutes": 20}}
+kept right   En 'in half an hour'                        2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   En 'in an hour'                             2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}, "part_of_day": "afternoon"}
+kept right   En 'in a quarter of an hour'                2026-12-10 15:35 -> 2026-12-10 15:35  {"in": {"minutes": 15}}
+kept right   En 'in ninety minutes'                      2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"minutes": 90}}
+kept right   En 'tomorrow morning'                       2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   En 'tomorrow evening'                       2026-12-11 19:00 -> 2026-12-11 19:00  {"day": "tomorrow", "part_of_day": "evening"}
+kept right   En 'tonight at nine'                        2026-12-10 21:00 -> 2026-12-10 21:00  {"part_of_day": "night", "clock": "9"}
+kept right   En 'this afternoon at four'                 2026-12-10 16:00 -> 2026-12-10 16:00  {"part_of_day": "afternoon", "clock": "4"}
+kept right   En 'on Saturday at noon'                    2026-12-12 12:00 -> 2026-12-12 12:00  {"day": "saturday", "clock": "12", "part_of_day": "noon"}
+kept right   En 'next Monday'                            2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept wrong   En 'tomorrow at five past seven'            2026-12-11 07:30 -> 2026-12-11 07:30  {"day": "tomorrow", "clock": "7:30"}
+kept right   En 'at midnight'                            2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "midnight", "part_of_day": "night"}
+kept right   En 'the day after tomorrow at 8 am'         2026-12-12 08:00 -> 2026-12-12 08:00  {"day": "the day after tomorrow", "clock": "8", "part_of_day": "morning"}
+kept right   En 'around seven tonight'                   2026-12-10 19:00 -> 2026-12-10 19:00  {"clock": "7", "part_of_day": "evening"}
+kept right   En 'in a week'                              2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept right   En 'at 6 pm sharp'                          2026-12-10 18:00 -> 2026-12-10 18:00  {"clock": "18"}
+kept right   En 'tomorrow at 6 PM'                       2026-12-11 18:00 -> 2026-12-11 18:00  {"day": "tomorrow", "clock": "18", "part_of_day": "evening"}
+kept right   En 'in three days'                          2026-12-13 09:00 -> 2026-12-13 09:00  {"in": {"days": 3}}
+kept right   It "fra un paio d'ore"                      2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept wrong   It 'fra due o tre ore'                      2026-12-10 17:23 -> 2026-12-10 17:23  {"in": {"hours": 2, "minutes": 3}}
+kept right   It 'alle dieci e mezza'                     2026-12-11 10:30 -> 2026-12-11 10:30  {"clock": "10:30"}
+kept right   It 'alle sei meno dieci'                    2026-12-10 17:50 -> 2026-12-10 17:50  {"clock": "5:50"}
+kept wrong   It 'domani alle nove meno un quarto'        2026-12-11 09:45 -> 2026-12-11 09:45  {"day": "tomorrow", "clock": "9:45"}
+kept right   It 'domani a mezzogiorno'                   2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}
+kept right   It "fra mezz'ora"                           2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   It "tra un'ora"                             2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"minutes": 60}}
+kept wrong   It "fra tre quarti d'ora"                   2026-12-12 12:20 -> 2026-12-12 12:20  {"in": {"hours": 45}}
+kept right   It 'domattina'                              2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   It 'domani sera'                            2026-12-11 19:00 -> 2026-12-11 19:00  {"day": "tomorrow", "part_of_day": "evening"}
+kept right   It 'stasera alle nove'                      2026-12-10 21:00 -> 2026-12-10 21:00  {"clock": "9", "part_of_day": "evening"}
+kept right   It 'oggi pomeriggio alle quattro'           2026-12-10 16:00 -> 2026-12-10 16:00  {"part_of_day": "afternoon", "clock": "4"}
+kept right   It 'sabato a mezzogiorno'                   2026-12-12 12:00 -> 2026-12-12 12:00  {"day": "saturday", "clock": "12", "part_of_day": "noon"}
+kept right   It 'lunedì prossimo'                        2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   It 'dopodomani alle otto'                   2026-12-12 08:00 -> 2026-12-12 08:00  {"day": "the day after tomorrow", "clock": "8"}
+kept right   It 'alle diciotto'                          2026-12-10 18:00 -> 2026-12-10 18:00  {"clock": "18"}
+kept right   It 'verso le sette stasera'                 2026-12-10 19:00 -> 2026-12-10 19:00  {"clock": "7", "part_of_day": "evening"}
+kept right   It 'a mezzanotte'                           2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "00"}
+kept right   It 'tra una settimana'                      2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept right   It 'fra dieci minuti'                       2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   It 'alle cinque e un quarto'                2026-12-10 17:15 -> 2026-12-10 17:15  {"clock": "5:15", "part_of_day": "afternoon"}
+kept right   It "tra un'ora e mezza"                     2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   It 'domani alle 6 del pomeriggio'           2026-12-11 18:00 -> 2026-12-11 18:00  {"day": "tomorrow", "clock": "18", "part_of_day": "afternoon"}
+kept right   It 'tra tre giorni'                         2026-12-13 09:00 -> 2026-12-13 09:00  {"in": {"days": 3}}
+kept right   It "fra un quarto d'ora"                    2026-12-10 15:35 -> 2026-12-10 15:35  {"in": {"minutes": 15}}
+kept right   Ge 'in einer halben Stunde'                 2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Ge 'um halb sieben'                         2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "evening"}
+kept right   Ge 'um Viertel nach acht'                   2026-12-11 08:15 -> 2026-12-11 08:15  {"clock": "8:15"}
+kept right   Ge 'morgen früh'                            2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   Ge 'übermorgen um zehn'                     2026-12-12 10:00 -> 2026-12-12 10:00  {"day": "the day after tomorrow", "clock": "10"}
+kept right   Ge 'in zwei Stunden'                        2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   Ge 'heute Abend um acht'                    2026-12-10 20:00 -> 2026-12-10 20:00  {"clock": "8", "part_of_day": "evening"}
+kept right   Ge 'morgen um Viertel vor neun'             2026-12-11 08:45 -> 2026-12-11 08:45  {"day": "tomorrow", "clock": "8:45"}
+kept right   Ge 'in ein paar Stunden'                    2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}, "part_of_day": "afternoon"}
+kept right   Ge 'am Samstag um zwölf'                    2026-12-12 12:00 -> 2026-12-12 12:00  {"day": "saturday", "clock": "12"}
+kept right   Fr 'dans une demi-heure'                    2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Fr 'à six heures et demie'                  2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "afternoon"}
+kept right   Fr 'demain à neuf heures moins le quart'    2026-12-11 08:45 -> 2026-12-11 08:45  {"day": "tomorrow", "clock": "8:45"}
+kept right   Fr 'demain matin'                           2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   Fr 'après-demain à dix heures'              2026-12-12 10:00 -> 2026-12-12 10:00  {"day": "the day after tomorrow", "clock": "10"}
+kept right   Fr 'dans deux heures'                       2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}, "part_of_day": "afternoon"}
+kept right   Fr 'ce soir à huit heures'                  2026-12-10 20:00 -> 2026-12-10 20:00  {"clock": "8", "part_of_day": "evening"}
+kept right   Fr 'demain à midi'                          2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}
+kept right   Fr 'dans une heure et quart'                2026-12-10 16:35 -> 2026-12-10 16:35  {"in": {"hours": 1, "minutes": 15}}
+kept right   Fr "dans trois quarts d'heure"              2026-12-10 16:05 -> 2026-12-10 16:05  {"in": {"minutes": 45}}
+kept right   Sp 'dentro de media hora'                   2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Sp 'a las seis y media'                     2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "afternoon"}
+kept right   Sp 'mañana a las nueve menos cuarto'        2026-12-11 08:45 -> 2026-12-11 08:45  {"day": "tomorrow", "clock": "8:45"}
+kept right   Sp 'mañana por la mañana'                   2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   Sp 'pasado mañana a las diez'               2026-12-12 10:00 -> 2026-12-12 10:00  {"day": "the day after tomorrow", "clock": "10"}
+kept right   Sp 'dentro de dos horas'                    2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}, "part_of_day": "afternoon"}
+kept right   Sp 'esta noche a las ocho'                  2026-12-10 20:00 -> 2026-12-10 20:00  {"clock": "8", "part_of_day": "evening"}
+kept right   Sp 'mañana a mediodía'                      2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "part_of_day": "noon"}
+kept wrong   Sp 'en un par de horas'                     2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Sp 'dentro de tres cuartos de hora'         2026-12-10 16:05 -> 2026-12-10 16:05  {"in": {"minutes": 45}}
+kept right   En '30 minutes from now'                    2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   En 'an hour and a half from now'            2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   En 'three hours hence'                      2026-12-10 18:20 -> 2026-12-10 18:20  {"in": {"hours": 3}}
+kept right   En 'an hour or so from now'                 2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   En 'in twenty'                              2026-12-10 15:40 -> 2026-12-10 15:40  {"in": {"minutes": 20}}
+kept right   En 'give it forty-five minutes and'         2026-12-10 16:05 -> 2026-12-10 16:05  {"in": {"minutes": 45}}
+kept right   En 'after an hour'                          2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   En 'two hours later'                        2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   En 'a couple of days from now'              2026-12-12 09:00 -> 2026-12-12 09:00  {"in": {"days": 2}}
+kept right   En 'a week from today'                      2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept wrong   En 'a week from tomorrow'                   2026-12-12 00:00 -> 2026-12-12 00:00  {"day": "the day after tomorrow", "clock": "0"}
+kept right   En 'a fortnight from now'                   2026-12-24 09:00 -> 2026-12-24 09:00  {"in": {"weeks": 2}}
+kept wrong   En 'two weeks from Monday'                  2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "two weeks from Monday", "part_of_day": "morning"}
+kept wrong   En 'Monday week'                            2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "monday"}
+kept wrong   En 'this time tomorrow'                     2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow"}
+kept right   En 'same time next week'                    2026-12-17 15:20 -> 2026-12-17 15:20  {"same_time": true, "day": "next week"}
+kept right   En 'first thing tomorrow'                   2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "clock": "morning"}
+kept right   En 'tomorrow after lunch'                   2026-12-11 15:00 -> 2026-12-11 15:00  {"day": "tomorrow", "part_of_day": "afternoon"}
+kept right   En 'tomorrow at lunchtime'                  2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "part_of_day": "noon"}
+kept right   En 'before bed tonight'                     2026-12-10 21:00 -> 2026-12-10 21:00  {"part_of_day": "night"}
+kept right   En 'at the end of the day'                  2026-12-10 19:00 -> 2026-12-10 19:00  {"day": "today", "part_of_day": "evening"}
+kept right   En 'tomorrow at noon'                       2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "clock": "12", "part_of_day": "noon"}
+kept right   En 'at half seven'                          2026-12-11 07:30 -> 2026-12-11 07:30  {"clock": "7:30"}
+kept wrong   En 'at twenty past five'                    2026-12-10 15:45 -> 2026-12-10 15:45  {"in": {"minutes": 25}}
+kept right   En 'at quarter past three tomorrow'         2026-12-11 15:15 -> 2026-12-11 15:15  {"day": "tomorrow", "clock": "3:15", "part_of_day": "afternoon"}
+kept wrong   En 'at ten minutes before six'              2026-12-10 18:00 -> 2026-12-10 18:00  {"in": {"minutes": 10}, "clock": "6", "part_of_day": "afternoon"}
+kept wrong   En 'at a quarter to midnight'               2026-12-11 00:45 -> 2026-12-11 00:45  {"clock": "12:45", "part_of_day": "midnight"}
+kept wrong   En 'at 3:45 pm'                             2026-12-11 15:00 -> 2026-12-11 15:00  {"clock": "15", "part_of_day": "afternoon"}
+kept right   En 'at fifteen forty-five'                  2026-12-10 15:45 -> 2026-12-10 15:45  {"clock": "15:45"}
+kept right   En 'at six thirty p.m.'                     2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "evening"}
+kept right   En 'at 6 30 this evening'                   2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "6:30", "part_of_day": "evening"}
+kept right   En '6pm tomorrow'                           2026-12-11 18:00 -> 2026-12-11 18:00  {"day": "tomorrow", "clock": "6", "part_of_day": "evening"}
+kept right   En 'at oh nine hundred tomorrow'            2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "clock": "9", "part_of_day": "morning"}
+kept right   En 'at nine sharp tomorrow'                 2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "clock": "9", "part_of_day": "morning"}
+kept right   En 'around nine-ish tonight'                2026-12-10 21:00 -> 2026-12-10 21:00  {"part_of_day": "evening", "clock": "9"}
+kept right   En 'at 11 tonight'                          2026-12-10 23:00 -> 2026-12-10 23:00  {"clock": "11", "part_of_day": "night"}
+kept right   En 'at midnight'                            2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "midnight"}
+kept right   En 'tomorrow evening at eight'              2026-12-11 20:00 -> 2026-12-11 20:00  {"day": "tomorrow", "clock": "8", "part_of_day": "evening"}
+kept right   En 'the day after tomorrow in the evening'  2026-12-12 19:00 -> 2026-12-12 19:00  {"day": "the day after tomorrow", "part_of_day": "evening"}
+kept right   En 'this coming Sunday at 10'               2026-12-13 10:00 -> 2026-12-13 10:00  {"day": "sunday", "clock": "10"}
+kept right   En 'come Monday'                            2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "monday"}
+kept right   En 'next Friday'                            2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "next friday"}
+kept right   En 'Saturday afternoon'                     2026-12-12 15:00 -> 2026-12-12 15:00  {"day": "saturday", "part_of_day": "afternoon"}
+kept right   En 'on Saturday the 12th at 5'              2026-12-12 17:00 -> 2026-12-12 17:00  {"day": "saturday", "clock": "5"}
+kept wrong   En 'on the 15th'                            2026-12-11 00:00 -> 2026-12-11 00:00  {"day": "15", "clock": "0"}
+kept wrong   En 'on December 20th at 10 am'              2026-12-11 10:00 -> 2026-12-11 10:00  {"day": "december 20th", "clock": "10", "part_of_day": "morning"}
+kept wrong   En 'on Christmas Eve'                       2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "christmas eve"}
+kept right   It "da qui a mezz'ora"                      2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   It "fra un'oretta"                          2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   It "tra una mezz'oretta"                    2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   It 'fra una decina di minuti'               2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   It 'tra cinque minuti'                      2026-12-10 15:25 -> 2026-12-10 15:25  {"in": {"minutes": 5}}
+kept wrong   It 'fra 2 ore e un quarto'                  2026-12-10 17:21 -> 2026-12-10 17:21  {"in": {"hours": 2, "minutes": 1}}
+kept right   It 'tra due ore da adesso'                  2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   It 'fra un paio di giorni'                  2026-12-12 09:00 -> 2026-12-12 09:00  {"in": {"days": 2}}
+kept right   It 'una settimana da oggi'                  2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept right   It 'fra quindici giorni'                    2026-12-25 09:00 -> 2026-12-25 09:00  {"in": {"days": 15}}
+kept wrong   It 'tra otto giorni'                        2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "eight days from now"}
+kept right   It 'la settimana prossima'                  2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next week"}
+kept wrong   It "domani a quest'ora"                     ? clock -> ? clock  {"day": "tomorrow", "clock": "quest'ora", "part_of_day": "noon"}
+kept right   It 'domattina'                              2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow", "part_of_day": "morning"}
+kept right   It 'domani sera alle nove'                  2026-12-11 21:00 -> 2026-12-11 21:00  {"day": "tomorrow", "clock": "9", "part_of_day": "evening"}
+kept right   It 'stasera alle undici'                    2026-12-10 23:00 -> 2026-12-10 23:00  {"part_of_day": "evening", "clock": "23"}
+kept right   It 'alle nove e mezza di sera'              2026-12-10 21:30 -> 2026-12-10 21:30  {"clock": "9:30", "part_of_day": "evening"}
+kept right   It 'a mezzanotte'                           2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "00", "part_of_day": "midnight"}
+kept right   It 'domani a mezzogiorno e mezzo'           2026-12-11 12:30 -> 2026-12-11 12:30  {"day": "tomorrow", "clock": "12:30"}
+kept wrong   It 'alle sette meno dieci'                  2026-12-11 07:50 -> 2026-12-11 07:50  {"clock": "7:50"}
+kept right   It 'alle otto e tre quarti'                 2026-12-11 08:45 -> 2026-12-11 08:45  {"clock": "8:45", "part_of_day": "morning"}
+kept right   It 'alle cinque meno un quarto del pomeriggio' 2026-12-10 16:45 -> 2026-12-10 16:45  {"part_of_day": "afternoon", "clock": "4:45"}
+kept right   It 'domani pomeriggio alle tre e un quarto' 2026-12-11 15:15 -> 2026-12-11 15:15  {"day": "tomorrow", "clock": "15:15"}
+kept right   It 'alle 18 e 30'                           2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "18:30"}
+kept right   It 'alle diciassette e quaranta'            2026-12-10 17:40 -> 2026-12-10 17:40  {"clock": "17:40"}
+kept right   It 'domani verso le sei'                    2026-12-11 06:00 -> 2026-12-11 06:00  {"day": "tomorrow", "clock": "6", "part_of_day": "morning"}
+kept right   It 'dopodomani mattina'                     2026-12-12 09:00 -> 2026-12-12 09:00  {"day": "the day after tomorrow", "part_of_day": "morning"}
+kept wrong   It "domani l'altro"                         2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "tomorrow"}
+kept right   It 'lunedì prossimo'                        2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   It 'giovedì prossimo'                       2026-12-17 09:00 -> 2026-12-17 09:00  {"day": "next thursday"}
+kept right   It 'venerdì alle 8 di mattina'              2026-12-11 08:00 -> 2026-12-11 08:00  {"day": "venerdì", "clock": "8", "part_of_day": "morning"}
+kept right   It 'sabato pomeriggio'                      2026-12-12 15:00 -> 2026-12-12 15:00  {"day": "saturday", "part_of_day": "afternoon"}
+kept wrong   It 'il 15 alle dieci'                       2026-12-11 10:00 -> 2026-12-11 10:00  {"day": "today", "clock": "10", "part_of_day": "morning"}
+kept wrong   It 'il 20 dicembre'                         2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "20 dicembre"}
+kept wrong   It 'la vigilia di Natale'                   2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "vigilia di Natale"}
+kept right   It 'domani dopo pranzo'                     2026-12-11 15:00 -> 2026-12-11 15:00  {"day": "tomorrow", "part_of_day": "afternoon"}
+kept right   It 'prima di andare a letto'                2026-12-10 21:00 -> 2026-12-10 21:00  {"part_of_day": "night"}
+kept right   Ge 'um halb acht'                           2026-12-10 19:30 -> 2026-12-10 19:30  {"clock": "7:30", "part_of_day": "evening"}
+kept wrong   Ge 'um dreiviertel acht'                    2026-12-10 19:05 -> 2026-12-10 19:05  {"in": {"hours": 3, "minutes": 45}}
+kept wrong   Ge 'um fünf vor halb neun'                  2026-12-11 08:45 -> 2026-12-11 08:45  {"clock": "8:45", "part_of_day": "morning"}
+kept wrong   Ge 'morgen um zehn nach drei'               2026-12-11 10:00 -> 2026-12-11 10:00  {"day": "tomorrow", "clock": "10", "part_of_day": "morning"}
+kept right   Ge 'heute Abend um neun'                    2026-12-10 21:00 -> 2026-12-10 21:00  {"clock": "9", "part_of_day": "evening"}
+kept right   Ge 'heute Nachmittag um fünf'               2026-12-10 17:00 -> 2026-12-10 17:00  {"clock": "5", "part_of_day": "afternoon"}
+kept right   Ge 'um 18:30 Uhr'                           2026-12-10 18:30 -> 2026-12-10 18:30  {"clock": "18:30", "part_of_day": "evening"}
+kept right   Ge 'um Mitternacht'                         2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "00", "part_of_day": "midnight"}
+kept right   Ge 'morgen Abend'                           2026-12-11 19:00 -> 2026-12-11 19:00  {"day": "tomorrow", "part_of_day": "evening"}
+kept right   Ge 'übermorgen früh'                        2026-12-12 09:00 -> 2026-12-12 09:00  {"day": "the day after tomorrow", "part_of_day": "morning"}
+kept right   Ge 'nächsten Montag'                        2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   Ge 'am Freitag um 14 Uhr'                   2026-12-11 14:00 -> 2026-12-11 14:00  {"day": "freitag", "clock": "14", "part_of_day": "afternoon"}
+kept right   Ge 'am 20. Dezember'                        2026-12-20 09:00 -> 2026-12-20 09:00  {"day": "20/12"}
+kept wrong   Ge 'morgen um diese Zeit'                   ? clock -> ? clock  {"day": "tomorrow", "clock": "this time"}
+kept right   Ge 'zwei Stunden ab jetzt'                  2026-12-10 17:20 -> 2026-12-10 17:20  {"in": {"hours": 2}}
+kept right   Ge 'in einer Viertelstunde'                 2026-12-10 15:35 -> 2026-12-10 15:35  {"in": {"minutes": 15}}
+kept right   Ge 'in anderthalb Stunden'                  2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   Ge 'in zehn Minuten'                        2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   Ge 'in acht Tagen'                          2026-12-18 09:00 -> 2026-12-18 09:00  {"day": "in 8 days"}
+kept right   Ge 'in zwei Wochen'                         2026-12-24 09:00 -> 2026-12-24 09:00  {"in": {"weeks": 2}}
+kept right   Fr 'à huit heures et demie'                 2026-12-11 08:30 -> 2026-12-11 08:30  {"clock": "8:30", "part_of_day": "morning"}
+kept right   Fr 'à cinq heures moins vingt'              2026-12-10 16:40 -> 2026-12-10 16:40  {"clock": "4:40"}
+kept right   Fr 'demain à midi et demi'                  2026-12-11 12:30 -> 2026-12-11 12:30  {"day": "tomorrow", "clock": "12:30"}
+kept right   Fr 'à minuit'                               2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "00", "part_of_day": "midnight"}
+kept right   Fr 'à dix-neuf heures trente'               2026-12-10 19:30 -> 2026-12-10 19:30  {"clock": "19:30"}
+kept right   Fr 'ce soir à vingt heures'                 2026-12-10 20:00 -> 2026-12-10 20:00  {"clock": "20", "part_of_day": "evening"}
+kept right   Fr 'demain soir'                            2026-12-11 19:00 -> 2026-12-11 19:00  {"day": "tomorrow", "part_of_day": "evening"}
+kept right   Fr 'après-demain matin'                     2026-12-12 09:00 -> 2026-12-12 09:00  {"day": "the day after tomorrow", "part_of_day": "morning"}
+kept right   Fr 'lundi prochain'                         2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   Fr 'samedi après-midi'                      2026-12-12 15:00 -> 2026-12-12 15:00  {"day": "saturday", "part_of_day": "afternoon"}
+kept wrong   Fr 'le 20 décembre à 10h'                   2026-12-11 10:00 -> 2026-12-11 10:00  {"day": "20 décembre", "clock": "10", "part_of_day": "morning"}
+kept right   Fr 'demain à la même heure'                 2026-12-11 15:20 -> 2026-12-11 15:20  {"day": "tomorrow", "same_time": true}
+kept right   Fr "d'ici une heure"                        2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   Fr "dans un quart d'heure"                  2026-12-10 15:35 -> 2026-12-10 15:35  {"in": {"minutes": 15}}
+kept right   Fr 'dans une heure et demie'                2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   Fr 'dans dix minutes'                       2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   Fr 'dans quinze jours'                      2026-12-25 09:00 -> 2026-12-25 09:00  {"in": {"days": 15}}
+kept right   Fr 'dans huit jours'                        2026-12-18 09:00 -> 2026-12-18 09:00  {"day": "in 8 days"}
+kept right   Sp 'a las siete y cuarto'                   2026-12-11 07:15 -> 2026-12-11 07:15  {"clock": "7:15"}
+kept wrong   Sp 'a las ocho menos veinte'                2026-12-10 20:40 -> 2026-12-10 20:40  {"clock": "8:40", "part_of_day": "evening"}
+kept right   Sp 'a las nueve y media de la noche'        2026-12-10 21:30 -> 2026-12-10 21:30  {"clock": "9:30", "part_of_day": "evening"}
+kept right   Sp 'mañana a mediodía'                      2026-12-11 12:00 -> 2026-12-11 12:00  {"day": "tomorrow", "part_of_day": "noon"}
+kept right   Sp 'a medianoche'                           2026-12-11 00:00 -> 2026-12-11 00:00  {"clock": "12", "part_of_day": "midnight"}
+kept right   Sp 'esta tarde a las cinco'                 2026-12-10 17:00 -> 2026-12-10 17:00  {"clock": "5", "part_of_day": "afternoon"}
+kept right   Sp 'mañana por la tarde'                    2026-12-11 15:00 -> 2026-12-11 15:00  {"day": "tomorrow", "part_of_day": "afternoon"}
+kept right   Sp 'pasado mañana'                          2026-12-12 09:00 -> 2026-12-12 09:00  {"day": "the day after tomorrow"}
+kept right   Sp 'el lunes que viene'                     2026-12-14 09:00 -> 2026-12-14 09:00  {"day": "next monday"}
+kept right   Sp 'el próximo viernes'                     2026-12-11 09:00 -> 2026-12-11 09:00  {"day": "next friday"}
+kept right   Sp 'el 20 de diciembre'                     2026-12-20 09:00 -> 2026-12-20 09:00  {"day": "20/12"}
+kept right   Sp 'mañana a esta misma hora'               2026-12-11 15:20 -> 2026-12-11 15:20  {"day": "tomorrow", "same_time": true}
+kept right   Sp 'de aquí a una hora'                     2026-12-10 16:20 -> 2026-12-10 16:20  {"in": {"hours": 1}}
+kept right   Sp 'en media hora'                          2026-12-10 15:50 -> 2026-12-10 15:50  {"in": {"minutes": 30}}
+kept right   Sp 'en una hora y media'                    2026-12-10 16:50 -> 2026-12-10 16:50  {"in": {"hours": 1, "minutes": 30}}
+kept right   Sp 'dentro de diez minutos'                 2026-12-10 15:30 -> 2026-12-10 15:30  {"in": {"minutes": 10}}
+kept right   Sp 'dentro de quince días'                  2026-12-25 09:00 -> 2026-12-25 09:00  {"in": {"days": 15}}
+kept right   Sp 'dentro de ocho días'                    2026-12-18 09:00 -> 2026-12-18 09:00  {"day": "in 8 days"}
+repeat {'kept right': 190, 'lost right': 0, 'caught wrong': 0, 'kept wrong': 32} second turn 1.40 s on average

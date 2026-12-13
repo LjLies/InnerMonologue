@@ -18,7 +18,7 @@ speak ──► RecordingService ──► WAV file (audio/note-<time>.wav)
 Done ──► engine finishes ──► note: TIDYING   (whole recording transcribed)
                           └─► note: TRANSCRIBING (engine stopped early / failed / none chosen)
 ProcessingService: TRANSCRIBING ──► file transcription ──► TIDYING ──► Gemma 4 E2B ──► DONE
-                                                   (to-dos, reminders, crossings; then the tidy note)
+                                                   (to-dos, reminders; then the tidy note)
 ```
 
 Each note has a `Stage` (`data/Note.kt`): RECORDING, TRANSCRIBING, TIDYING, DONE. Whatever can't
@@ -35,7 +35,7 @@ start (`App.recoverInterrupted`).
 | `record` | `RecordingService`: microphone foreground service; tees audio to the file and the live session; finishes the note |
 | `transcribe` | `Transcriber` (live + file), `QueuedSession` (queue + writer thread, so the mic never waits), `RecognizerTranscriber` (SpeechRecognizer + `EXTRA_AUDIO_SOURCE`, pipe live / file afterwards, segmented session), `OpenTranscribeTranscriber` (AIDL, `openStream` or `transcribe`), `Engines` (discovery), `EngineTest` (TTS sentence → engine, watching for a microphone opened meanwhile) |
 | `ai` | `Bench` + `BenchService` (the CPU/GPU speed test in its own process), `Model` (the pinned `.litertlm` files: Gemma 4 E2B, EmbeddingGemma 2; SHA-256), `ModelDownloadService` (queued, resumable), `NoteModel` (LiteRT-LM engine; fresh conversation per request, greedy, loop guard, timeout), `NotePrompt` (fixed format + editable writing rules, answer parser, chunking, loop detection), `SearchModel` (LiteRT-LM `EmbeddingEngine`, shared, closed when idle) |
-| `work` | `ProcessingService`: transcription from files, then the model's part (`Understand`: to-dos, reminders, crossings; then tidying), newest note first; then the search vectors of new or edited notes; unloads the models when done |
+| `work` | `ProcessingService`: transcription from files, then the model's part (`Understand`: to-dos and reminders; then tidying), newest note first; then the search vectors of new or edited notes; the writing model is `ai/LoadedModel`'s, shared with questions |
 | `data` | `Note` (with timed `Segment`s and `Word`s), `Timing` (pieces of the transcript in the recording), `NoteStore` (SQLite + FTS4 unicode61 index + `vectors`, `todos`, `reminders` tables; StateFlows), `Search` (hybrid ranking), `When` (the reminder's time from the parts the model read), `Backup` (export/import zip) |
 | `remind` | `Reminders`: exact alarms kept in step with the `reminders` table, the ringing notification (Done, In 15 minutes), the "understood" notification with Undo |
 | `ui` | Compose, Material 3, the family's look (soft cards, rounded shapes, own palette: teal) |
@@ -86,8 +86,11 @@ start (`App.recoverInterrupted`).
   A vector is keyed by its model and the text it was made from, so edits and a future model
   change re-index by themselves. Brute-force cosine over all notes: thousands take milliseconds.
 - **To-dos and reminders: the model says what was said, the app works out when** (research.md
-  §6). `ActionPrompt` asks for `TODO` / `REMIND: when | what` / `DONE: n` lines, with three
-  examples; then, for each reminder, a second narrow request (`WhenPrompt`: the note, its "when"
+  §6). `ActionPrompt` gets the note alone and asks for `TODO` / `REMIND: when | what` lines,
+  with three examples. By default (method F, 2026-12-12) the "when" is one JSON object: `in`
+  {hours, minutes} for a time counted from now, or `day` (today, tomorrow, a weekday, a date)
+  with `clock` and `part_of_day`, saying apart what LjL called relative and absolute times. The
+  older methods B–D, kept in Settings for comparing, have for each reminder a second narrow request (`WhenPrompt`: the note, its "when"
   and "what" in; one JSON object of time parts out: `days_later`, `weekday`, `clock`,
   `part_of_day`, `same_time`…), and `When` does the sums, counted
   from when the note was recorded (so a note tidied later still means its own "tomorrow"). Gaps:
@@ -99,7 +102,12 @@ start (`App.recoverInterrupted`).
   was said (put back from the transcript when Gemma leaves it out of the "when").
 - **The instructions are read once per model load** (`NoteModel`): for each system text a
   LiteRT-LM `Session` that has read it (the preface `Conversation.renderMessageIntoString` puts
-  before a request) is kept, two at most, and each request continues a `clone()` of it. The key
+  before a request) is kept, four at most, and each request continues a `clone()` of it.
+- **One loaded model for notes and questions** (`LoadedModel`, 2026-12-12): whoever needs the
+  writing model next (the processing of a note, a question) gets the same copy, with the
+  instructions it has read, one at a time; it's unloaded 10 minutes after its last use, or
+  when the speed test starts. Before, a question unloaded the notes' copy, and the next note
+  loaded it and read its instructions again. The key
   is the text itself, so edited instructions simply get a session of their own. Same answers as
   a fresh conversation (18 of 18); if the session way ever fails, a fresh conversation every
   time from then on. Sessions have no output limit, so answers are cut at ~4096 characters.
@@ -120,8 +128,18 @@ start (`App.recoverInterrupted`).
   crossings with Undo; "which one?" when the model wasn't sure), and as a notification with Undo.
   A note that only crossed things off is a *command* (`Kind.COMMAND`): not tidied, out of the
   list, reachable from what it crossed off.
-- **Open items numbered for the model**: the newest 30 open to-dos and reminders not done, so
-  "cross it off" works for both. No vector pre-filter yet; to add if lists grow long.
+- **Notes don't cross off to-dos** (LjL, 2026-12-12; was: the newest 30 open items numbered for
+  the model with every note). With 14 or more, the model copied them all back into its answer,
+  and a note that only mentioned "done" crossed off an unrelated to-do (research.md §6).
+  Crossing off is an action, done by tapping; by voice it may come back as an "assist" in
+  search (plan.md G1). Commands and "which one?" stay for notes made before.
+- **Done glows when the words stop** (`RecordScreen`, 2026-12-12): testers didn't see that a
+  note needs Done. 3.5 s after the last words (and a quiet room, or 8 s without words), Done
+  breathes: a soft layered glow swelling every 2.8 s with a faint wave going out, faded in and
+  out; nothing animates while it's off.
+- **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brings Play's model delivery through
+  LiteRT 2.4.1, used only by a class the app never touches; `app/build.gradle.kts` excludes the
+  `com.google.android.play` and `com.google.android.gms` groups (research.md §6).
 - **Reminders ring with `USE_EXACT_ALARM`** (Android 13+; `SCHEDULE_EXACT_ALARM` on 12): reminders
   are what the app is for. Alarms follow the table (`Reminders.follow`), so editing or deleting a
   reminder anywhere is enough; a restart, a time change or an update only needs the process to
