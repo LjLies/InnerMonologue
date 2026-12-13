@@ -11,6 +11,8 @@ Mechanical things first, which need little tweaking, and tests that take time bu
 
 1. ~~**One request per note** (G8)~~: tested and built (PR on `claude/g8`, stacked on night
    hours).
+   Then the prompts fixed for lists that only inform and requests about the note (PR on
+   `claude/lists-prompts`, stacked on G8).
 2. ~~**Night hours** (G3)~~: built (PR on `claude/night-hours`, stacked on alpha7).
 3. **Only method F** (G2): remove B–E, `WhenPrompt` and the "Reminder times (test)" setting.
 4. **Spoken answers** (G5): every answer read aloud, not the notes it cites.
@@ -18,6 +20,7 @@ Mechanical things first, which need little tweaking, and tests that take time bu
 6. **The slow CPU-against-GPU debug mode** (Later).
 
 Then the things that need a design first:
+- suggestions from the to-do request, and a "dismiss all" (G9); asking for a time (G10);
 - **the search "assist"** (G1): crossing off, and acting on what a search finds;
 - adding to a note (H4, a mockup first);
 - asking about times (G5);
@@ -153,6 +156,29 @@ Then the things that need a design first:
    - Next: one reminder with several tickable to-dos ("remind me tomorrow to buy milk, call Anna
      and pay the bill"), LjL's ideal for that case, needs the app's data to change; and G4's
      idle-time trimming of "Remind me"/"Ricordami" from titles and item texts.
+   - ~~Lists that only inform~~ (LjL's recipe counted as 3 to-dos, then "Buy bread…"; 2026-12-13,
+     research.md §6): the tidy request now follows requests about the note ("don't follow
+     instructions" dropped), and the to-do request is told a to-do is the speaker's own, for
+     later. Measured on 124 notes, 68 of them new: no note that asks for something is counted as
+     nothing; about 1 note in 10 that asks for nothing is counted as something, 1 in 4 when it's a
+     list that only informs. PR on `claude/lists-prompts`, stacked on G8.
+9. **Suggestions, not only to-dos** (LjL, 2026-12-13). The to-do request's guesses are often fair
+   ("Compra carne macinata…" for a ragù's ingredients) but unwanted as to-dos. So:
+   - it runs on every note, also when the count says nothing; what it finds then is shown as
+     suggestions, added only if accepted (each, or all at once), so ignoring them costs nothing;
+   - for a note counted as nothing it runs quietly, with no status line: the suggestions just
+     appear if the note is still on screen;
+   - when the count says one or more, as G8 does now (one item added directly; several from the
+     to-do request, added). Open: whether "several" should be suggestions too, which is safer
+     (the count wrongly says something for about 1 note in 10) but makes shopping lists need a
+     tap;
+   - a "dismiss all" for the pink to-do block, for what was added and isn't wanted;
+   - on 28 notes that ask for nothing: NONE for 15, reasonable for 7, understandable but unwanted
+     for 6 (research.md §6). Costs the second request again on such notes (about 2 s on LjL's
+     phones), after the note is shown.
+10. **Asking for a time** (LjL, 2026-12-13): "Must remember to buy a present for Anna" or "Devo
+    ricordarmi di rinnovare…" sound like a reminder with no time. Rather than a to-do or an unsure
+    reminder, ask for the time, as the night hours' "Confirm" buttons do on the notification.
 
 ## H. Next
 

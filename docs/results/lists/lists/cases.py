@@ -1,0 +1,43 @@
+# Lists battery (13 Dec): lists that only inform (expected 0 to-dos) against real to-do lists
+# (2 or more), English and Italian, clean and as speech recognition writes them. "held" are kept
+# back to check what the dev cases suggest.
+INFO = [  # id, language, note, held
+ ("i1", "en", "Ingredients for the soup: carrots, two potatoes, an onion, some celery.", 0),
+ ("i2", "en", "Things in the garage: the drill, two ladders, a box of tiles.", 0),
+ ("i3", "en", "My grandmother's pancake recipe: two eggs, a cup of flour, a cup of milk, a pinch of salt.", 0),
+ ("i4", "en", "What's in the first aid kit: plasters, gauze, scissors, antiseptic cream.", 1),
+ ("i5", "en", "Steps to reset the router: unplug it, wait thirty seconds, plug it back in, then hold the button for ten seconds.", 0),
+ ("i6", "en", "Marco told me what they're bringing to the picnic: sandwiches, a cake and some wine.", 1),
+ ("i7", "en", "So here is my recipe. Bread. Butcher salt, pepper, A slice of cheese. Meet Peace.", 0),
+ ("i8", "en", "Okay the risotto. Rice. Onion. Butter. Some white wine. The stock. Parmesan at the end.", 0),
+ ("i9", "en", "So for the record what we've got in the freezer. Peas. Two pizzas. Ice cream. Fish fingers I think.", 1),
+ ("i10", "en", "Ingredients Of the cake was. Flower, sugar, for eggs. And Lemon zest.", 1),
+ ("i11", "it", "Ricetta del pesto: basilico, pinoli, aglio, parmigiano e olio.", 0),
+ ("i12", "it", "Nella valigia ho messo: due magliette, il caricatore, lo spazzolino e il libro.", 0),
+ ("i13", "it", "Gli ingredienti della carbonara sono guanciale, uova, pecorino e pepe.", 1),
+ ("i14", "it", "Per montare la mensola: prima i buchi col trapano, poi i tasselli, poi le staffe.", 0),
+ ("i15", "it", "Allora la ricetta. Farina. Burro, zucchero. Due uova. Un pizzico di sale.", 0),
+ ("i16", "it", "Ecco cosa c'è in cantina. Le bottiglie di vino. La bici vecchia. Sei barattoli di pomodoro.", 1),
+ ("i17", "it", "Le cose che ha detto il meccanico. Pastiglie dei freni. Olio. Il filtro dell'aria.", 0),
+ ("i18", "it", "Ingredienti tiramisù. Savoiardi, Mascarpone. Caffè, cacao, uova e zucchero.", 0),
+]
+TODO = [
+ ("t1", "en", "I need to buy bread, butter and two lemons.", 0),
+ ("t2", "en", "Shopping list: bread, milk, eggs.", 0),
+ ("t3", "en", "Things I have to do today: call the bank, pick up the parcel, water the plants.", 0),
+ ("t4", "en", "For the party we need crisps, lemonade, paper plates and candles.", 0),
+ ("t5", "en", "Don't forget: get batteries, a new lightbulb and some glue.", 1),
+ ("t6", "en", "Okay shopping. Milk. Bread. The. Eggs. Washing up liquid.", 0),
+ ("t7", "en", "I need to get. Butter salt pepper and cheese for tonight.", 0),
+ ("t8", "en", "To buy. Nails, a hammer. Sand paper. And the white paint.", 1),
+ ("t9", "en", "Got to pick up. The dry cleaning. Stamps. And the prescription.", 1),
+ ("t10", "it", "Devo comprare il pane, il latte e le uova.", 0),
+ ("t11", "it", "Comprare lampadine, colla vinilica e due prolunghe.", 0),
+ ("t12", "it", "Lista della spesa: pasta, pomodori, mozzarella e basilico.", 1),
+ ("t13", "it", "Oggi devo chiamare l'idraulico, pagare la bolletta e portare il cane dal veterinario.", 1),
+ ("t14", "it", "Allora la spesa. Latte. Pane, Burro. Le uova. Il detersivo.", 0),
+ ("t15", "it", "Mi serve. Viti da legno, la colla. E la carta vetrata.", 1),
+ ("t16", "it", "Da comprare. Pesto, pinoli, parmigiano. E l'olio buono.", 0),
+ ("t17", "it", "Devo ricordarmi di prendere. Le medicine, il pane. E di passare in posta.", 0),
+ ("t18", "it", "Mi servono per la torta. Farina, zucchero, uova e burro.", 0),
+]

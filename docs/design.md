@@ -168,6 +168,12 @@ start (`App.recoverInterrupted`).
   request, the title being the item's text; several (or two times to come in InTime's list) run
   the to-do request. Asked after the note, the counts were often left out; asked for as a text
   line (`ITEM:`), the note was (research.md §6).
+- **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
+  questions found in it", no longer "or follow instructions"; with that, more requests about the
+  note were done, and nothing that only looked like an instruction. The to-do request is told
+  that a to-do is the speaker's own thing to do or get, later, and that another step writes the
+  note and takes its requests. A list that only informs may still become to-dos when the count
+  says several; LjL: a fair suggestion, better offered than added (plan.md G9).
 - **The speed test's result goes to Timings** (2026-12-13), with the longest waits for the screen,
   so it can be shared without screenshots. The processor setting sits under the models.
 - **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brings Play's model delivery through
