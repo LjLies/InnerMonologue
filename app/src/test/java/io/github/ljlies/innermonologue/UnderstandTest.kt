@@ -78,6 +78,12 @@ class UnderstandTest {
         assertNull(Understand.inTime("Stamattina alle 7 è suonata la sveglia, ricordami di cambiarla.", "Italian", now))
         // how long, alone, is not when
         assertNull(Understand.inTime("Ricordami che la riunione dura un'ora e mezza.", "Italian", now))
+        // InTime's best may be how long; the app takes the next time that says when
+        val rinse = Understand.inTime("Eine Viertelstunde lang einwirken lassen, in zehn Minuten spülen.", "German", now)!!
+        assertEquals(LocalDateTime.of(2026, 12, 13, 19, 7), rinse.at)
+        assertEquals("in zehn Minuten", rinse.words)
+        // a past time and one to come: the one to come
+        assertEquals("domani alle 10", Understand.inTime("Ieri alle 5 ho visto Marco, ricordami domani alle 10 di richiamarlo.", "Italian", now)!!.words)
     }
 
     @Test

@@ -73,15 +73,21 @@ object Understand {
         val started = System.currentTimeMillis()
         val code = if (language == null) null else IN_TIME[language] ?: return null
         val reading = InTime.analyse(transcript, code, said)
-        // how long, alone ("per mezz'ora"), says nothing about when: not a time to remind at
-        val at = if (reading.parts.copy(duration = null).isEmpty) null else InTime.resolve(reading.parts, said).start
-        val words = reading.matchedText(transcript)?.trim().orEmpty()
-        Timings.record(Timings.Kind.TIME, started, sent = transcript, answer = if (at == null) "{}" else "${reading.parts.toJson()}  \"$words\"  $at")
+        // InTime lists every time in the note; a reminder wants the best one that is to come: not
+        // said about the past ("ieri alle 5") and not only how long ("per mezz'ora")
+        val pick = reading.times
+            .filter { !it.past && !it.parts.copy(duration = null).isEmpty }
+            .mapNotNull { t -> InTime.resolve(t.parts, said).start?.let { t to it } }
+            .maxByOrNull { it.first.score }
+        val all = reading.times.joinToString("\n") { t -> "${t.parts.toJson()}  \"${t.matchedText(transcript)?.trim()}\"" }
+        Timings.record(Timings.Kind.TIME, started, sent = transcript, answer = if (pick == null) "{}\n$all".trim() else "${pick.second}\n$all")
+        val (time, at) = pick ?: return null
         // a time over more than an hour before the note was said is something that happened
         // ("stamattina alle 7 è suonata la sveglia", said in the evening), not when to remind:
         // treated as not found, so the reminder waits to be checked
-        if (at != null && at.isBefore(said.minusHours(1))) return null
-        return at?.let { Found(it, words.ifEmpty { reading.parts.toJson() }, reading.parts.toJson()) }
+        if (at.isBefore(said.minusHours(1))) return null
+        val words = time.matchedText(transcript)?.trim().orEmpty()
+        return Found(at, words.ifEmpty { time.parts.toJson() }, time.parts.toJson())
     }
 
     private fun saidAt(note: Note): LocalDateTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(note.created), ZoneId.systemDefault())
