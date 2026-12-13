@@ -114,6 +114,19 @@ briefly at the end.
      - "sette meno dieci" and the other "to" times;
      - asking "are you sure?" never changes an answer;
      - examples in the prompt don't fix what they show (research.md §6, F2).
+     When a library comes back, check:
+     - its score on phrases it never saw: LjL's own battery, and our 222 cases
+       (`docs/results/time/battery/battery.py` and `battery_wide.py`), against F's 185 of 210 /
+       75 of 82 / 123 of 140 (the latter with the When fixes);
+     - whether it was fitted to its own subagents' failed examples: compare its score on those
+       with its score on ours;
+     - "to" times ("sette meno dieci", "ten to six", "Viertel vor neun") and dropped minutes,
+       F's blind spots;
+     - that its JSON reads with When as it is (or what When needs), and that `resolve` follows
+       the same rules;
+     - its size, speed on a phone-class CPU, licence of every part, and how F-Droid would build
+       it;
+     - whether it finds the time in a whole note, or needs the phrase cut out first.
    - **Fine-tuning Gemma 4 E2B with LoRA** (Apache-2.0). LiteRT-LM 0.20.1 can load LoRA weights
      per conversation (`LoraConfig` in its Python API; Kotlin and the adapter's format to check),
      so a fine-tune could be a small extra file used only by the to-do request.
@@ -128,7 +141,8 @@ briefly at the end.
    format that survives a crash. Playback, following the recording, export/import and
    re-transcribing have to read the new format (re-transcribing decodes first).
 3. **~~The Done button glows~~ — built (alpha6).** Once something was said and then nothing more
-   for 3.5 s, Done breathes: a soft glow swelling every 2.8 s with a faint wave going out. Next
+   for 2.5 s, Done breathes: a glow swelling every 2 s with a wave going out, and the first time
+   a short buzz (made stronger and earlier on 2026-12-13: the first version was too subtle). Next
    (LjL): in Ask, when the words look like a question (a "?" from the engine, or a question word
    first), Done presses itself. Notes only glow.
 4. **Adding to a note** (LjL). Not just a button: a text box with a microphone, like the
@@ -173,8 +187,9 @@ briefly at the end.
 
 ## Later (parked)
 
-- **The speed test with and without loading** (including reading the instructions, as the
-  Timings show), so CPU vs GPU is judged on what notes really cost. It feeds H6.
+- ~~**The speed test with and without loading**~~ — built (alpha6): load, an answer, then
+  the same answer again already loaded; judged on all three. Each answer still reads its
+  instructions, which the app's own cache would spare the second. It feeds H6.
 - A slow debug mode running each request on both CPU and GPU, flagging answers that differ.
 - A translation model for time phrases (Bergamot/Marian). Probably superseded by H1.
 - More downloadable models (Ministral 3 3B, Phi-4-mini): per-model entries and checksums, and
