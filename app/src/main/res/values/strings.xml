@@ -282,6 +282,8 @@
     <string name="timings_keywords">Words to search for</string>
     <string name="timings_transcribe">Transcribing a recording</string>
     <string name="timings_index">Indexing a note for search</string>
+    <string name="timings_time">Reading a reminder\'s time</string>
+    <string name="timings_bench">Speed test</string>
     <string name="timings_other">Other</string>
     <string name="timings_reused">instructions already read</string>
     <string name="timings_fresh">instructions read now</string>

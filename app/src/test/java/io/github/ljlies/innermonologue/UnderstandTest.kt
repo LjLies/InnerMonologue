@@ -51,6 +51,34 @@ class UnderstandTest {
     }
 
     @Test
+    fun inTimeReadsTheTimeAndSaysWhichWords() {
+        val now = LocalDateTime.of(2026, 12, 13, 15, 3)
+        // From LjL's log, 13 December: the model gave 19:00
+        val f = Understand.inTime("Ricordami che fallire alle 7 meno 10.", "Italian", now)!!
+        assertEquals(LocalDateTime.of(2026, 12, 13, 18, 50), f.at)
+        assertEquals("alle 7 meno 10", f.words)
+        // Language not known: InTime tries its own; one it doesn't read: the model's reading is kept
+        assertEquals(LocalDateTime.of(2026, 12, 14, 18, 0), Understand.inTime("domani alle sei di sera", null, now)!!.at)
+        assertNull(Understand.inTime("amanhã às seis", "Portuguese", now))
+        assertNull(Understand.inTime("Ho fatto un'altra prova.", "Italian", now))
+    }
+
+    @Test
+    fun inTimesReadingWinsOverTheModels() {
+        val n = note("Ricordami la vigilia di Natale di preparare il pranzo")
+        val remind = Action.Remind("{\"day\": \"christmas\", \"part_of_day\": \"evening\"}", "preparare il pranzo", sure = false)
+        val f = Understand.Found(LocalDateTime.of(2026, 12, 24, 9, 0), "la vigilia di Natale", "{\"day\": \"24/12\"}")
+        Understand.apply(
+            context, store, n, listOf(remind), emptyList(),
+            mapOf(remind to When.fields(remind.whenText)), mapOf(remind to f),
+        )
+        val r = store.reminders.value.single()
+        assertEquals(LocalDateTime.of(2026, 12, 24, 9, 0), LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(r.at), zone))
+        assertEquals("la vigilia di Natale", r.said)
+        assertEquals(Reminder.State.PENDING, r.state)
+    }
+
+    @Test
     fun anUnsureTimeWaitsToBeChecked() {
         val n = note("remind me sometime tomorrow evening-ish to call Bea, and around noon about the bins")
         Understand.apply(

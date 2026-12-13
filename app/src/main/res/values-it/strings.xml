@@ -285,6 +285,8 @@
     <string name="timings_keywords">Parole da cercare</string>
     <string name="timings_transcribe">Trascrizione di una registrazione</string>
     <string name="timings_index">Indicizzazione di una nota</string>
+    <string name="timings_time">Lettura dell\'ora di un promemoria</string>
+    <string name="timings_bench">Test di velocità</string>
     <string name="timings_other">Altro</string>
     <string name="timings_reused">istruzioni già lette</string>
     <string name="timings_fresh">istruzioni lette ora</string>
