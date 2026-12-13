@@ -1,0 +1,29 @@
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+     [it] 'Ricordo sulla brevità della vita'            | Ricordami fra tre quarti d'ora che la vita è breve. Ricordamelo ancora.
+  T! [it] 'Reminder for a test tomorrow'                | Ricordami di fare una prova domani alle 6 di sera.
+  T! [it] 'Reminder for another test'                   | Ricordami di fare un'altra prova fra un'ora e mezza.
+     [it] 'Ricordo di fare una prova'                   | Ricordami di fare un'altra prova il 20 dicembre.
+     [None] 'Another Test Done'                           | Ho fatto un'altra prova.
+     [it] 'Ricordo importante'                          | Ricordami che fallire alle 7 meno 10.
+     [en] 'Test Reminder'                               | Remind me to test again in three days.
+     [en] 'Reminders for Testing Times'                 | Remind me to test in English as well as at 6 PM.
+     [en] 'Anxiety about forgetting ideas'              | Tell my psychologist that perhaps my one reason why I get so anxious and have racing thoughts about finishing programs is because I'm scared of forget
+  T! [it] 'Call Accountant for Taxes'                   | Devo chiamare il commercialista per la dichiarazione dei redditi entro fine mese.
+     [it] "Idea per l'app"                              | Idea per l'app: quando il telefono è in tasca, vibrare una volta sola alla fine.
+  T! [it] 'Shopping List'                               | - Comprare lampadine / - Comprare colla vinilica / - Comprare due prolunghe
+  T! [it] 'News about a new baby'                       | Giulia mi ha chiamato. Sta bene. Il bambino è nato ieri sera, si chiama Tommaso.
+     [fr] "Rappel d'appel au plombier"                  | rappelle-moi d'appeler le plombier demain matin
+     [de] 'Winterreifen wechseln'                       | Ich muss morgen die Winterreifen wechseln lassen.
+     [it] 'Codice del cancello'                         | il codice del cancello è 4 4 1 9
+     [it] 'Ricordo per domani'                          | Ricordami domani di portare il libro a Sara e anche le chiavi.
+  T! [it] "Marco's New Ceramic Business Plan"           | Allora niente, oggi ho parlato con Marco al bar e mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari. Adess
+     [en] 'Sourdough Failure Reasons'                   | I was thinking about why the sourdough didn't rise this time. I think it's because the kitchen was colder, like sixteen degrees instead of twenty. Als
+     [it] 'Idea per il racconto'                        | Mi è venuta un'idea per il racconto. Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste. Cioè, le lettere arrivano 
+     [en] 'Landlord Meeting Update'                     | The meeting with the landlord went fine. He said the boiler will be replaced next week, probably Wednesday. The rent stays the same until June. He was
+     [it] 'Sentimenti e passeggiate mattutine'          | Mi sento un po' giù in questi giorni, forse è il buio. Alle cinque è già notte e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina qua
+     [en] "Grandma's Wi-Fi Password Info"               | Remember that the Wi-Fi password at Grandma's is the name of her first dog, Bobby, and the year she moved there, nineteen seventy-eight, all together,
+B!   [it] 'Lista della spesa'                           | Devo comprare il latte, le uova, il pane normale, la carta igienica e il detersivo per i piatti.
+     [en] 'Books I Want to Read'                        | I want to read the following books: / - The Remains of the Day by Ishiguro / - Piranesi / - The one by Susanna Clarke / - The new Le Guin collection /
+B!   [it] 'Montaggio Mensola Passo Passo'               | Per montare la mensola, prima fai i buchi col trapano puntando da sei. Poi metti i tasselli, poi avviti le staffe e alla fine appoggi la mensola e la 
+     [en] 'Session Handoff Reminder'                    | Try to remember what was the session handoff. I was thinking I do from Claude where there was something in an older session. That was compacted but is
+A.txt bullets wrong 2 titles wrong 6 of 27

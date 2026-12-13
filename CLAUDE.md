@@ -9,3 +9,8 @@
 - `NotePrompt`'s wording was tried on real model output; change it together with its tests.
 - Every text sent to a language model (instructions, requests, examples) has a `// LLM PROMPT:`
   comment above it, so that searching for it on GitHub finds them all; give new ones the same.
+- InTime (the time parser, `InTime/`, a git submodule) lives in LjLies/InTime: change it there,
+  never by copying its code here, since LjL may be extending it in parallel; then move the
+  submodule to the new commit.
+- When LjL asks for "embeddings before the model", say plainly that asking already does it (the
+  5 best search results go to the model), and what is still missing (docs/plan.md G1).

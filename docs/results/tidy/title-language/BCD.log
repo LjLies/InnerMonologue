@@ -1,0 +1,85 @@
+WARNING: [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+     [it] 'Ricordo sulla brevità della vita'            | Ricordami fra tre quarti d'ora che la vita è breve. Ricordamelo ancora.
+B!   [it] 'Ricordo di una prova domani'                 | - Ricordami di fare una prova domani alle 6 di sera.
+     [it] 'Ricordo di fare una prova'                   | Ricordami di fare un'altra prova tra un'ora e mezza.
+B!   [it] 'Ricordo di fare una prova'                   | - Ricordami di fare un'altra prova il 20 dicembre.
+  T! [it?] 'Another Test Done'                           | Ho fatto un'altra prova.
+     [it] 'Ricordo un appuntamento importante'          | Ricordami che fallire alle 7 meno 10.
+B!   [en] 'Test Reminder'                               | - Remind me to test again in three days.
+     [en] 'Test English and 6 PM Reminder'              | Remind me to test in English as well as 6 PM.
+     [en] 'Anxiety about forgetting ideas'              | Tell my psychologist that perhaps my one reason why I get so anxious and have racing thoughts about finishing programs is because I'm scared of forget
+     [it] 'Chiamare commercialista per dichiarazione'   | Devo chiamare il commercialista per la dichiarazione dei redditi entro fine mese.
+     [it] "Idea per l'app"                              | L'idea per l'app è vibrare una volta sola alla fine quando il telefono è in tasca.
+     [it] 'Acquisti Necessari'                          | - Comprare lampadine / - Comprare colla vinilica / - Comprare due prolunghe
+     [it] 'Nascita di Tommaso'                          | Giulia mi ha chiamato. Sta bene. Il bambino è nato ieri sera, si chiama Tommaso.
+     [fr] "Rappel d'appel au plombier"                  | Rappelle-moi d'appeler le plombier demain matin.
+B!   [de] 'Winterreifen wechseln'                       | - Ich muss morgen die Winterreifen wechseln lassen.
+     [it] 'Codice del cancello'                         | il codice del cancello è 4 4 1 9
+     [it] 'Ricordati di portare cose'                   | Ricordami domani di portare il libro a Sara e anche le chiavi.
+     [it] 'Conversazione su Marco e il suo progetto'    | Ho parlato con Marco al bar oggi. Mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari. Adesso vuole aprire u
+     [en] 'Sourdough Failure Reasons and Fixes'         | I was thinking about why the sourdough didn't rise this time. I think it's because the kitchen was colder, like sixteen degrees instead of twenty. The
+     [it] 'Idea per il racconto'                        | Mi è venuta un'idea per il racconto. Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste. Cioè, le lettere arrivano 
+     [en] 'Landlord Meeting Update'                     | The meeting with the landlord went fine. He said the boiler will be replaced next week, probably Wednesday. The rent stays the same until June. He was
+     [it] 'Sentimenti e passeggiate mattutine'          | Mi sento un po' giù in questi giorni, forse è il buio. Alle cinque è già notte e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina qua
+     [en] "Grandma's Wi-Fi Password Info"               | remember that the wifi password at grandma's is the name of her first dog, Bobby, then the year she moved there, nineteen seventy-eight, all together,
+B!   [it] 'Lista della spesa'                           | Devo comprare il latte, le uova, il pane normale, la carta igienica e il detersivo per i piatti.
+     [en] 'Books to Read List'                          | - Books I want to read: / - The Remains of the Day by Ishiguro / - Piranesi / - The one by Susanna Clarke / - The new Le Guin collection / - Maybe Mid
+B!   [it] 'Montaggio mensola'                           | Per montare la mensola, prima fai i buchi col trapano puntando da sei. Poi metti i tasselli, poi avviti le staffe e alla fine appoggia la mensola e la
+     [en] 'Session Handoff Idea'                        | I want to remember what was the session handoff. I was thinking I do something from Claude where there was something in an older session. That was com
+B.txt bullets wrong 6 titles wrong 1 of 27
+     [it] 'Ricordo la brevità della vita'               | Ricordami fra tre quarti d'ora che la vita è breve. Ricordamelo ancora.
+     [it] 'Ricordo di una prova'                        | Ricordami di fare una prova domani alle 6 di sera.
+     [it] 'Ricordo di fare una prova'                   | Ricordami di fare un'altra prova tra un'ora e mezza.
+     [it] "Ricordo di fare un'altra prova"              | Ricordami di fare un'altra prova il 20 dicembre.
+     [it?] "Un'altra prova fatta"                        | Ho fatto un'altra prova.
+     [it] 'Ricordo di fallire alle 7:10'                | Ricordami che fallire alle 7:10.
+     [en] 'Test Reminder'                               | Remind me to test again in three days.
+B!   [en] 'Test English and 6 PM Reminder'              | - Remind me to test in English as well as 6 PM.
+     [en] 'Anxiety about forgetting ideas'              | Tell my psychologist that perhaps my one reason for getting so anxious and having racing thoughts about finishing programs is because I am scared of f
+     [it] 'Chiamare il commercialista per le tasse'     | Devo chiamare il commercialista per la dichiarazione dei redditi entro fine mese.
+     [it] "Idea per l'app"                              | Idea per l'app: quando il telefono è in tasca, vibrare una volta sola alla fine.
+     [it] 'Cose da comprare'                            | - Comprare lampadine / - Comprare colla vinilica / - Comprare due prolunghe
+     [it] 'Nascita di Tommaso'                          | Mi ha chiamato Giulia. Sta bene. Il bambino è nato ieri sera, si chiama Tommaso.
+     [fr] "Rappel d'appel au plombier"                  | Rappelle-moi d'appeler le plombier demain matin.
+     [de] 'Winterreifen wechseln'                       | Ich muss morgen die Winterreifen wechseln lassen.
+     [it] 'Codice del cancello'                         | il codice del cancello è 4 4 1 9
+     [it] 'Ricordati di portare cose'                   | Ricordati domani di portare il libro a Sara e anche le chiavi.
+     [it] 'Conversazione su Marco e il laboratorio'     | Ho parlato con Marco al bar. / Mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari. / Adesso vuole aprire un
+     [en] 'Sourdough Failure Reasons'                   | I was thinking about why the sourdough didn't rise this time. I think it's because the kitchen was colder, like sixteen degrees instead of twenty. The
+     [it] 'Idea per il racconto'                        | Mi è venuta un'idea per il racconto. Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste. Cioè, le lettere arrivano 
+     [en] 'Landlord Meeting Update'                     | The meeting with the landlord went fine. / He said the boiler will be replaced next week, probably Wednesday. / The rent stays the same until June. / 
+     [it] 'Sentimenti e passeggiate mattutine'          | Mi sento un po' giù in questi giorni, forse è il buio, alle cinque è già notte, e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina qu
+     [en] "Grandma's Wi-Fi Password Details"            | Remember that the Wi-Fi password at Grandma's is the name of her first dog, Bobby, plus the year she moved there, nineteen seventy-eight, all together
+B!   [it] 'Spesa settimanale'                           | Devo comprare il latte, le uova, il pane normale, la carta igienica e il detersivo per i piatti.
+     [en] 'Books to Read List'                          | - Books I want to read: / - The Remains of the Day by Ishiguro / - Piranesi / - The one by Susanna Clarke / - The new Le Guin collection / - Maybe Mid
+B!   [it] 'Montaggio mensola'                           | Per montare la mensola, prima fai i buchi col trapano puntando da sei, poi metti i tasselli, poi avviti le staffe e alla fine appoggi la mensola e la 
+     [en] 'Session Handoff from Claude'                 | Try to remember what was the session handoff. I was thinking I do from Claude where there was something in an older session. That was compacted but is
+C.txt bullets wrong 3 titles wrong 0 of 27
+     [it] 'Ricordo sulla brevità della vita'            | Ricordami fra tre quarti d'ora che la vita è breve. Ricordamelo ancora.
+B!   [it] 'Ricordo di una prova'                        | - Ricordami di fare una prova domani alle 6 di sera.
+     [it] 'Ricorda una prova'                           | Ricordami di fare un'altra prova tra un'ora e mezza.
+     [it] 'Ricordati di fare una prova'                 | Ricordami di fare un'altra prova il 20 dicembre.
+  T! [it?] 'Another Test Done'                           | Ho fatto un'altra prova.
+     [it] 'Ricordo di fallire alle 7:10'                | Ricordami che fallire alle 7:10.
+B!   [en] 'Test Reminder'                               | - Remind me to test again in three days.
+     [en] 'Test English and 6 PM Reminder'              | TITLE: Test English and 6 PM Reminder / CATEGORY: Personal Planning / TAGS: reminder, test, time
+     [en] 'Anxiety about forgetting ideas'              | Tell my psychologist that perhaps my one reason why I get so anxious and have racing thoughts about finishing programs is because I'm scared of forget
+     [it] 'Chiamata Commercialista per Redditi'         | Devo chiamare il commercialista per la dichiarazione dei redditi entro fine mese.
+     [it] "Idea per l'app"                              | L'idea per l'app è questa: quando il telefono è in tasca, vibrare una volta sola alla fine.
+     [it] 'Acquisti Necessari'                          | - Comprare lampadine / - Comprare colla vinilica / - Comprare due prolunghe
+     [it] 'Nascita di Tommaso'                          | Mi ha chiamato Giulia. Sta bene. Il bambino è nato ieri sera, si chiama Tommaso.
+B!   [fr] 'Rappel appel plombier'                       | - Rappelle-moi d'appeler le plombier demain matin.
+     [de] 'Winterreifen wechseln'                       | Ich muss morgen die Winterreifen wechseln lassen.
+     [it] 'Codice del cancello'                         | Il codice del cancello è 4 4 1 9.
+     [it] 'Ricordo domani di portare cose'              | Ricordami domani di portare il libro a Sara e anche le chiavi.
+     [it] 'Conversazione su Marco e il suo progetto'    | Allora niente, oggi ho parlato con Marco al bar e mi ha raccontato che ha lasciato il lavoro in banca perché non ce la faceva più con gli orari. Adess
+     [en] 'Sourdough Failure Reasons'                   | I was thinking about why the sourdough didn't rise this time. I think it's because the kitchen was colder, like sixteen degrees instead of twenty. Als
+     [it] 'Idea per il racconto'                        | Mi è venuta un'idea per il racconto. Il protagonista è un guardiano del faro che riceve lettere da qualcuno che non esiste. Cioè, le lettere arrivano 
+     [en] 'Landlord Meeting Update'                     | The meeting with the landlord went fine. He said the boiler will be replaced next week, probably Wednesday. The rent stays the same until June. He was
+     [it] 'Sentimenti e passeggiate mattutine'          | Mi sento un po' giù in questi giorni, forse è il buio. Alle cinque è già notte e non sto uscendo quasi mai. Dovrei fare più passeggiate la mattina qua
+     [en] "Grandma's Wi-Fi Password Info"               | Remember that the Wi-Fi password at Grandma's is the name of her first dog, Bobby, then the year she moved there, nineteen seventy-eight, all together
+B!   [it] 'Spesa Necessaria'                            | Devo comprare il latte, le uova, il pane normale, la carta igienica e il detersivo per i piatti.
+     [en] 'Books I Want to Read'                        | I want to read the following books: / - The Remains of the Day by Ishiguro / - Piranesi / - The one by Susanna Clarke / - The new Le Guin collection /
+B!   [it] 'Montaggio Mensola'                           | Per montare la mensola, prima fai i buchi col trapano puntando da sei. Poi metti i tasselli, poi avviti le staffe e alla fine appoggi la mensola e la 
+     [en] 'Session Handoff Reminder'                    | I need to remember what was the session handoff. I was thinking I should do something from Claude where there was something in an older session. It wa
+D.txt bullets wrong 5 titles wrong 1 of 27
