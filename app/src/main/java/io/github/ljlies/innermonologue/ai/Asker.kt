@@ -7,12 +7,10 @@ import android.content.Context
 import android.util.Log
 import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.store
-import io.github.ljlies.innermonologue.work.ProcessingService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,12 +21,11 @@ import java.time.LocalDate
 
 /**
  * Answers questions from the notes with the language model ([AskPrompt]). One question at a
- * time; a new one replaces the one before. The model stays loaded a minute for the next
- * question, and is let go at once if the notes' processing needs it.
+ * time; a new one replaces the one before. The model is the one the notes' processing uses
+ * ([LoadedModel]): a question waits for the note being processed, not for all of them.
  */
 object Asker {
     private const val TAG = "Asker"
-    private const val IDLE_MS = 60_000L
 
     sealed interface State {
         val question: String
@@ -49,13 +46,6 @@ object Asker {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val lock = Mutex()
     private var job: Job? = null
-    private var model: NoteModel? = null
-    private var idle: Job? = null
-
-    /** Whether the model is loaded or answering (the processing waits for it). */
-    @Volatile
-    var busy = false
-        private set
 
     fun ask(context: Context, question: String, results: Search.Results?) {
         val app = context.applicationContext
@@ -79,13 +69,7 @@ object Asker {
     }
 
     private suspend fun answer(context: Context, question: String, results: Search.Results?) = lock.withLock {
-        // Not two copies of the model: the notes' processing or the speed test go first
-        while (ProcessingService.work.value != null || Bench.running(context)) delay(1000)
-        ProcessingService.release()
-        busy = true
-        idle?.cancel()
-        try {
-            val m = model ?: NoteModel.load(context, Bench.useGpu(context)).also { model = it }
+        LoadedModel.use(context) { m ->
             val store = context.store
             var ids = results?.all.orEmpty()
             if (results == null || results.related.isEmpty() && ids.size < AskPrompt.MAX_NOTES) {
@@ -97,7 +81,7 @@ object Asker {
             val notes = ids.mapNotNull { byId[it] }.take(AskPrompt.MAX_NOTES)
             if (notes.isEmpty()) {
                 _state.value = State.NotFound(question)
-                return@withLock
+                return@use
             }
             _state.value = State.Answering(question, "")
             val out = m.generate(AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK) { text ->
@@ -107,25 +91,6 @@ object Asker {
             }
             val a = AskPrompt.parse(out, notes.size)
             _state.value = if (a.found) State.Answered(question, a.text, a.cited.map { notes[it].id }) else State.NotFound(question)
-        } finally {
-            busy = false
-            idle = scope.launch {
-                delay(IDLE_MS)
-                release()
-            }
         }
-    }
-
-    /** Lets the model go, unless it's answering. */
-    fun release() {
-        if (busy) return
-        model?.close()
-        model = null
-    }
-
-    /** For the processing: frees the model if it's idle, or waits for the answer to finish. */
-    suspend fun yieldModel() {
-        while (busy) delay(500)
-        release()
     }
 }

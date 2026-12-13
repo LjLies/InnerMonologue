@@ -6,9 +6,10 @@ Tries the to-do and reminder prompt (ai/ActionPrompt.kt) on Gemma 4 E2B with the
 Python package (pip install litert-lm), on invented English and Italian voice notes; the answers
 are checked by eye (docs/research.md section 6).
 
-    python tools/action_test.py MODEL.litertlm PROMPT.txt [--empty] [case numbers...]
+    python tools/action_test.py MODEL.litertlm PROMPT.txt [--list | --empty] [case numbers...]
 
-PROMPT.txt is ActionPrompt.SYSTEM; --empty gives the model no open to-dos.
+PROMPT.txt is ActionPrompt.SYSTEM. The app sends the voice note alone (since 2026-12-12); --list
+sends the open to-dos before it as the app used to, --empty the old way with "(none)".
 """
 import re
 import sys
@@ -47,6 +48,7 @@ def main():
     model, prompt = sys.argv[1], sys.argv[2]
     rest = sys.argv[3:]
     empty = "--empty" in rest
+    listed = "--list" in rest or empty
     only = [int(x) for x in rest if x.isdigit()]
     system = open(prompt).read()
     engine = litert_lm.Engine(model, backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
@@ -61,7 +63,8 @@ def main():
             max_output_tokens=300,
         )
         start = time.time()
-        answer = conv.send_message(f"Open to-dos:\n{todos}\n\nVoice note:\n{note}")
+        sent = f"Open to-dos:\n{todos}\n\nVoice note:\n{note}" if listed else f"Voice note:\n{note}"
+        answer = conv.send_message(sent)
         text = "".join(c.get("text", "") for c in answer["content"])
         text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
         print(f"--- [{i}] {note}\n    expected: {expected}  ({time.time() - start:.1f} s)")

@@ -118,13 +118,13 @@
     <string name="processor_auto_untested">Automatic: the processor until the speed test has run. Tap to test.</string>
     <string name="processor_auto_gpu">Automatic: graphics processor, %1$s× as fast</string>
     <string name="processor_auto_cpu">Automatic: processor (%1$s)</string>
-    <string name="bench_explain">The speed test writes a piece of a note on the processor, then on the graphics processor (about a minute each), and picks the graphics processor only if it works, keeps the screen moving and is clearly faster.</string>
+    <string name="bench_explain">The speed test loads the model on the processor and writes a piece of a note twice, once just loaded and once already loaded, then does the same on the graphics processor. It takes several minutes, up to five. It picks the graphics processor only if it works, keeps the screen moving and is clearly faster, loading included.</string>
     <string name="bench_start">Test speed</string>
     <string name="bench_again">Test again</string>
     <string name="bench_running_cpu">Testing the processor…</string>
     <string name="bench_running_gpu">Testing the graphics processor…</string>
-    <string name="bench_keep_open">Keep this screen open: it checks that the screen doesn\'t freeze.</string>
-    <string name="bench_run">%1$s s (first word after %2$s s, then %3$s a second)</string>
+    <string name="bench_keep_open">This takes several minutes. Keep this screen open: it checks that the screen doesn\'t freeze.</string>
+    <string name="bench_run">loading %1$s s, then %2$s s (first word after %3$s s, then %4$s a second); again, already loaded, %5$s s</string>
     <string name="bench_cpu_line">Processor: %1$s</string>
     <string name="bench_gpu_line">Graphics processor: %1$s</string>
     <string name="bench_gpu_failed">the graphics processor didn\'t start</string>
@@ -231,7 +231,7 @@
     <string name="cross_off">Cross off</string>
     <string name="none_of_these">None of these</string>
     <string name="settings_actions">To-dos and reminders</string>
-    <string name="settings_actions_desc">The writing assistant picks out things to do, reminders, and what you say you\'ve done</string>
+    <string name="settings_actions_desc">The writing assistant picks out things to do and reminders</string>
     <!-- Backup -->
     <string name="settings_backup">Your notes</string>
     <string name="settings_export">Export notes</string>

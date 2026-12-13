@@ -31,8 +31,8 @@ android {
         applicationId = "io.github.ljlies.innermonologue"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "0.1.0-alpha5"
+        versionCode = 6
+        versionName = "0.1.0-alpha6"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/InnerMonologue\"")
         buildConfigField("String", "LITERTLM_VERSION", "\"$litertlm\"")
         // LiteRT-LM, the language model runtime, ships only these two
@@ -121,7 +121,13 @@ dependencies {
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     // On-device language model runtime (Google AI Edge LiteRT-LM, Apache-2.0); see docs/research.md
-    implementation("com.google.ai.edge.litertlm:litertlm-android:$litertlm")
+    // LiteRT's API library pulls in Google Play's model delivery (ai-delivery, asset-delivery,
+    // play-services-basement/tasks, and WorkManager with them), used only by its
+    // AiPackModelProvider, which this app never touches: non-free, and not needed
+    implementation("com.google.ai.edge.litertlm:litertlm-android:$litertlm") {
+        exclude(group = "com.google.android.play")
+        exclude(group = "com.google.android.gms")
+    }
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")

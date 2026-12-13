@@ -10,6 +10,7 @@ import java.text.Normalizer
  * invented Italian and English notes (docs/research.md §2); keep changes there in step.
  */
 object NotePrompt {
+    // LLM PROMPT: tidying: the default writing instructions
     /**
      * How the note itself is written: the part the user can change in the settings. The rest of
      * the instructions (the answer's format, the language, the categories) stays fixed, because
@@ -21,23 +22,25 @@ object NotePrompt {
         - Write sentences in short paragraphs, the way the speaker would write the note by hand; don't put each sentence on its own bullet. When the speaker lists several things (things to buy, to do or to read, steps in order), write those as bullet points ("- "). For example, "I need milk, eggs and, uh, bread" becomes three bullets; "I saw Marco, he left his job, he wants to open a shop" stays one paragraph.
     """.trimIndent()
 
+    // LLM PROMPT: tidying: the instructions
     /** The instructions for a note (or the first part of a long one), with [style] for the writing. */
     fun system(style: String = DEFAULT_STYLE): String = """
         |You turn a transcribed voice note into a clear written note for the person who spoke it. The transcript comes from speech recognition: it may contain filler words, repetitions, false starts, self-corrections and misheard words, and its full stops and capital letters are often wrong: a full stop may only mean the speaker paused, and a sentence may run on into the next. Punctuate by the meaning.
         |
         |Answer in exactly this format, with these English labels:
-        |TITLE: a short title, at most 8 words
+        |TITLE: a short title in the language of the voice note, at most 8 words
         |CATEGORY: one category
         |TAGS: up to 4 short tags, separated by commas, or nothing
         |NOTE:
         |the note
         |
-        |Write the title, category, tags and note in the language of the voice note, even when the existing categories are in another language. For CATEGORY, reuse one of the existing categories when one fits; otherwise give a short new one, one or two words.
+        |Write the title, category, tags and note in the language of the voice note, even when the existing categories are in another language: for a voice note in Italian, the title and the note are in Italian. Only the labels are in English. For CATEGORY, reuse one of the existing categories when one fits; otherwise give a short new one, one or two words.
         |
         |How to write the note:
         |${style.trim()}
     """.trimMargin()
 
+    // LLM PROMPT: tidying a long note: the instructions for the later parts
     /** The instructions for a part after the first of a long note: only its text is wanted. */
     fun systemContinuation(style: String = DEFAULT_STYLE): String = """
         |You turn part of a transcribed voice note into clear written text for the person who spoke it. The transcript comes from speech recognition: it may contain filler words, repetitions, false starts, self-corrections and misheard words, and its full stops and capital letters are often wrong: a full stop may only mean the speaker paused, and a sentence may run on into the next. Punctuate by the meaning.
@@ -46,6 +49,7 @@ object NotePrompt {
         |${style.trim()}
     """.trimMargin()
 
+    // LLM PROMPT: tidying: the request
     /** [language]: the note's language in English ("Italian"), named to the model if known. */
     fun user(transcript: String, categories: List<String>, language: String? = null): String = buildString {
         append("Existing categories: ")
@@ -54,6 +58,7 @@ object NotePrompt {
         append(transcript.trim())
     }
 
+    // LLM PROMPT: tidying a long note: the request for a later part
     fun userContinuation(part: String, language: String? = null): String =
         (if (language != null) "Part of the voice note, in $language:\n" else "Part of the voice note:\n") + part.trim()
 
@@ -122,8 +127,25 @@ object NotePrompt {
     private fun fold(s: String) =
         Normalizer.normalize(s.lowercase().trim(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
 
-    /** Bullets as "- ", no runs of blank lines, no stray markdown fences. */
-    fun cleanBody(s: String): String = s.lines()
+    /**
+     * Bullets as "- ", no runs of blank lines, no stray markdown fences. Bullets the model ran
+     * together on one line ("- One. - Two.") go on lines of their own, and a single bullet, which
+     * is never a list, becomes plain text (both seen on the phone, 2026-12-13). [part]: a later
+     * part of a long note, whose one bullet may carry on the list of the part before.
+     */
+    fun cleanBody(s: String, part: Boolean = false): String {
+        val text = cleanLines(s.lines().flatMap { line ->
+            if (line.trimStart().startsWith("- ")) line.split(RUN_TOGETHER) else listOf(line)
+        })
+        val bullets = text.lines().filter { it.startsWith("- ") }
+        if (part || bullets.size != 1) return text
+        return text.lines().joinToString("\n") { if (it.startsWith("- ")) it.removePrefix("- ") else it }
+    }
+
+    /** "- One. - Two.": a sentence end, then a dash that starts another bullet. */
+    private val RUN_TOGETHER = Regex("""(?<=[.!?;])\s+(?=- \S)""")
+
+    private fun cleanLines(lines: List<String>): String = lines
         .map { it.trimEnd() }
         .filterNot { it.trim().startsWith("```") }
         .map { line ->

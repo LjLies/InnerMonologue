@@ -141,4 +141,64 @@ class ActionsTest {
         // A short note that is a to-do isn't taken for an echo
         assertEquals(listOf(Action.Todo("comprare il latte")), ActionPrompt.check(listOf(Action.Todo("comprare il latte")), "devo comprare il latte", open))
     }
+
+    /** The note goes alone: open to-dos made the model copy them back (docs/research.md §6). */
+    @Test
+    fun theNoteGoesAlone() {
+        assertEquals("Voice note, in Italian:\nricordami domani", ActionPrompt.user("ricordami domani ", "Italian"))
+        for (m in ActionPrompt.TimeMethod.entries) {
+            val system = ActionPrompt.system(m)
+            assertTrue("Open to-dos" !in system && "DONE" !in system)
+        }
+    }
+
+    /** Method F's fields, as Gemma wrote them on the desktop (docs/results/time/in-or-day.log). */
+    @Test
+    fun inOrDay() {
+        assertEquals(t(11, 18), at("""{"day": "tomorrow", "clock": "6", "part_of_day": "evening"}"""))
+        assertEquals(t(10, 16, 5), at("""{"in": {"minutes": 45}}"""))
+        assertEquals(t(10, 16, 50), at("""{"in": {"hours": 1, "minutes": 30}}"""))
+        assertEquals(t(12, 10), at("""{"day": "the day after tomorrow", "clock": "10"}"""))
+        assertEquals(t(17, 9), at("""{"day": "next week"}"""))
+        assertEquals(t(13, 9), at("""{"day": "in 3 days"}"""))
+        assertEquals(t(15, 9), at("""{"day": "15/12"}"""))
+        assertEquals(t(11, 12), at("""{"day": "today", "clock": "12", "part_of_day": "noon"}"""))
+        // Left untranslated, or "tonight" as a part of the day
+        assertEquals(t(11, 17), at("""{"day": "venerdì", "clock": "5"}"""))
+        assertEquals(t(11, 17), at("""{"day": "vendredi", "clock": "17"}"""))
+        assertEquals(t(10, 20), at("""{"clock": "8", "part_of_day": "tonight"}"""))
+        assertEquals(t(14, 9), at("""{"weekday": "montag"}"""))
+        // Days and weeks put in "in" (2026-12-12, desktop: "in 3 days" either way)
+        assertEquals(t(13, 9), at("""{"in": {"days": 3}}"""))
+        assertEquals(t(24, 9), at("""{"in": {"weeks": 2}}"""))
+        assertEquals(t(17, 9), at("""{"in": {"week": 1}}"""))
+        assertEquals(t(20, 17), at("""{"in": {"days": 10}, "clock": "5", "part_of_day": "afternoon"}"""))
+        assertEquals(t(14, 9), at("""{"day": "in 4 days", "clock": "9", "part_of_day": "morning"}"""))
+        // Midnight, however written (the battery, 2026-12-12): "0" was taken as an afternoon hour
+        assertEquals(t(11, 0), at("""{"clock": "0"}"""))
+        assertEquals(t(11, 0), at("""{"clock": "00"}"""))
+        assertEquals(t(11, 0), at("""{"clock": "0", "part_of_day": "midnight"}"""))
+        assertEquals(t(11, 0), at("""{"clock": "12", "part_of_day": "midnight"}"""))
+        assertEquals(t(11, 0), at("""{"clock": "midnight", "part_of_day": "night"}"""))
+        assertEquals(t(11, 12), at("""{"clock": "noon"}"""))
+        // Dates in words, holidays and a day of the month alone (the wide battery, 2026-12-13)
+        assertEquals(t(20, 10), at("""{"day": "december 20th", "clock": "10", "part_of_day": "morning"}"""))
+        assertEquals(t(20, 9), at("""{"day": "20 dicembre"}"""))
+        assertEquals(t(20, 10), at("""{"day": "20 décembre", "clock": "10", "part_of_day": "morning"}"""))
+        assertEquals(t(20, 9), at("""{"day": "am 20. Dezember"}"""))
+        assertEquals(t(24, 9), at("""{"day": "christmas eve"}"""))
+        assertEquals(t(24, 9), at("""{"day": "vigilia di Natale"}"""))
+        assertEquals(t(25, 9), at("""{"day": "christmas"}"""))
+        assertEquals(t(15, 9), at("""{"day": "the 15th"}"""))
+        assertEquals(LocalDateTime.of(2027, 1, 5, 9, 0), at("""{"day": "5"}"""))
+        assertEquals(t(15, 9), at("""{"day": "martedì"}"""))
+        assertEquals(t(12, 17), at("""{"day": "sabato 12", "clock": "5"}"""))
+        // "This time tomorrow": written as the clock, or only in what was said
+        assertEquals(t(11, 15, 20), at("""{"day": "tomorrow", "clock": "quest'ora", "part_of_day": "noon"}"""))
+        assertEquals(t(11, 15, 20), at("""{"day": "tomorrow", "clock": "this time"}"""))
+        val f = When.withSameTime(When.fields("""{"day": "tomorrow"}""")!!, "Remind me this time tomorrow to call")
+        assertEquals(t(11, 15, 20), When.at(f, now))
+        val g = When.withSameTime(When.fields("""{"in": {"hours": 2}}""")!!, "same time as usual, in two hours")
+        assertEquals(t(10, 17, 20), When.at(g, now))
+    }
 }

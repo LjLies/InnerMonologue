@@ -27,10 +27,9 @@ Italian).
    fillers and false starts gone, self-corrections applied, bullets for lists. The transcript and
    the recording stay with the note: tap a word to play from it, and see the words being said
    as it plays.
-4. **To-dos and reminders.** The same model picks out things to do, reminders ("remind me
-   tomorrow at eleven…", rung with exact alarms; the app works out the date from the words) and
-   things said to be done ("I've bought the books, cross it off"). What it understood shows on
-   the note, with Undo.
+4. **To-dos and reminders.** The same model picks out things to do and reminders ("remind me
+   tomorrow at eleven…", rung with exact alarms; the app works out the date from the words).
+   What it understood shows on the note, with Undo. To-dos are crossed off by tapping them.
 5. **Found again.** By words (full-text, accents ignored) and by meaning (EmbeddingGemma 2 on
    the phone: "pet injections" finds the note about the cat's vaccination, across Italian and
    English too), typed or spoken; filters by category. A question ("when is the dentist?") is

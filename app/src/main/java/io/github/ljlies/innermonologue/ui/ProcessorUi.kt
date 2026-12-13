@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -50,8 +51,8 @@ fun processorSummary(choice: String, result: Bench.Result?): String = when (choi
 }
 
 private fun ratio(r: Bench.Result, locale: Locale): String {
-    val cpu = r.cpu?.totalMs ?: return "—"
-    val gpu = r.gpu?.totalMs?.coerceAtLeast(1) ?: return "—"
+    val cpu = r.cpu?.costMs ?: return "—"
+    val gpu = r.gpu?.costMs?.coerceAtLeast(1) ?: return "—"
     return String.format(locale, "%.1f", cpu.toDouble() / gpu)
 }
 
@@ -70,8 +71,9 @@ private fun runText(run: Bench.Run?, error: String?): String {
     val locale = LocalConfiguration.current.locales[0]
     return when {
         run != null -> stringResource(
-            R.string.bench_run, String.format(locale, "%.1f", run.totalMs / 1000.0),
+            R.string.bench_run, String.format(locale, "%.1f", run.loadMs / 1000.0), String.format(locale, "%.1f", run.totalMs / 1000.0),
             String.format(locale, "%.1f", run.firstMs / 1000.0), String.format(locale, "%.0f", run.perSecond),
+            String.format(locale, "%.1f", run.againMs / 1000.0),
         )
         else -> error ?: "—"
     }
@@ -97,6 +99,12 @@ fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () ->
         }
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { runner.notWatched() }
+    // The screen stays on while the test runs: one that turns off can't be watched for freezes
+    val view = androidx.compose.ui.platform.LocalView.current
+    DisposableEffect(running) {
+        view.keepScreenOn = running
+        onDispose { view.keepScreenOn = false }
+    }
 
     AlertDialog(
         onDismissRequest = { if (!running) onDismiss() },

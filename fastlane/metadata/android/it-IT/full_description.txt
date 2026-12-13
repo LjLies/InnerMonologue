@@ -2,7 +2,7 @@ Detta una nota da una scorciatoia nella schermata Home o da un riquadro delle im
 
 Poi un modello linguistico che funziona sul telefono dà alla nota un titolo e una categoria e trasforma quello che hai detto in un testo in ordine: spariscono intercalari e false partenze, le correzioni vengono applicate, gli elenchi diventano punti elenco. Quello che hai detto davvero resta con la nota, e così la registrazione: tocca una parola per ascoltare da lì, e mentre la riascolti vedi le parole che vengono dette.
 
-Lo stesso modello trova cosa chiede una nota: cose da fare, che finiscono in un elenco; promemoria («ricordami domani alle undici di chiamare il dentista»), che suonano a quell'ora; e cose che dici di aver fatto («ho comprato i libri, spuntalo»), che vengono spuntate dall'elenco. Quello che ha capito appare sulla nota, con il modo di cambiarlo o annullarlo.
+Lo stesso modello trova cosa chiede una nota: cose da fare, che finiscono in un elenco; e promemoria («ricordami domani alle undici di chiamare il dentista»), che suonano a quell'ora. Quello che ha capito appare sulla nota, con il modo di cambiarlo o annullarlo.
 
 Le note si possono cercare per le parole che contengono o per l'argomento («medicina di mia madre» trova la nota sulla pastiglia della mamma), scrivendo o parlando, e filtrare per categoria. A una domanda («quando è il dentista?») risponde con le note trovate, mostrando da quali note viene la risposta. Le note si possono esportare in un file e importare di nuovo.
 

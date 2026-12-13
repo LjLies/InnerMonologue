@@ -19,7 +19,7 @@ import io.github.ljlies.innermonologue.App
 import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
-import io.github.ljlies.innermonologue.ai.Asker
+import io.github.ljlies.innermonologue.ai.LoadedModel
 import io.github.ljlies.innermonologue.ai.Bench
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.ai.SearchModel
@@ -63,15 +63,9 @@ data class Work(val noteId: Long, val step: Step, val text: String = "") {
 class ProcessingService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var job: Job? = null
-    @Volatile
-    private var model: NoteModel? = null
 
     @Volatile
     private var again = false
-
-    /** Set by [release]: unload now instead of waiting. */
-    @Volatile
-    private var stopNow = false
 
     /** Told when there's a new note while the model waits, loaded. */
     private val wake = Channel<Unit>(Channel.CONFLATED)
@@ -82,7 +76,6 @@ class ProcessingService : Service() {
         val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
         ServiceCompat.startForeground(this, App.NOTIFY_WORK, notification(), type)
         again = true
-        stopNow = false
         wake.trySend(Unit)
         running = this
         if (job?.isActive != true) job = scope.launch {
@@ -99,16 +92,13 @@ class ProcessingService : Service() {
                     // The wake-up that started this run is still queued: without this the wait
                     // ended at once and the model was unloaded after every note
                     wake.tryReceive()
-                    if (stopNow || again) {
-                        if (stopNow) break else continue
-                    }
-                    val woken = withTimeoutOrNull(KEEP_LOADED_MS) { wake.receive() }
-                    if (woken == null || stopNow || !again) break
+                    if (again) continue
+                    // The model itself is kept by LoadedModel; this keeps the app running as long
+                    val woken = withTimeoutOrNull(LoadedModel.KEEP_LOADED_MS) { wake.receive() }
+                    if (woken == null || !again) break
                     notify(R.string.notify_working)
                 }
             } finally {
-                model?.close()
-                model = null
                 _work.value = null
                 ServiceCompat.stopForeground(this@ProcessingService, ServiceCompat.STOP_FOREGROUND_REMOVE)
                 stopSelf()
@@ -197,56 +187,51 @@ class ProcessingService : Service() {
             return true
         }
         return try {
-            val model = model ?: run {
-                _work.value = Work(note.id, Work.Step.LOADING_MODEL)
-                // Not two copies of the model at once: the speed test's ends within minutes
-                while (Bench.running(this)) kotlinx.coroutines.delay(2000)
-                Asker.yieldModel()
-                NoteModel.load(this, Bench.useGpu(this)).also { model = it }
-            }
-            if (understand) {
-                _work.value = Work(note.id, Work.Step.UNDERSTANDING)
-                val command = try {
-                    Understand.run(this, store, model, note) {}
-                } catch (e: kotlinx.coroutines.CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Log.e(TAG, "Looking for to-dos failed", e)
-                    store.update(note.id) { it.copy(understood = true) }
-                    false
+            LoadedModel.use(this, onLoading = { _work.value = Work(note.id, Work.Step.LOADING_MODEL) }) { model ->
+                if (understand) {
+                    _work.value = Work(note.id, Work.Step.UNDERSTANDING)
+                    val command = try {
+                        Understand.run(this, store, model, note) {}
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Looking for to-dos failed", e)
+                        store.update(note.id) { it.copy(understood = true) }
+                        false
+                    }
+                    if (command || !write) {
+                        store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
+                        return@use true
+                    }
                 }
-                if (command || !write) {
-                    store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
-                    return true
-                }
-            }
-            _work.value = Work(note.id, Work.Step.TIDYING)
-            val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
-            val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
-            val parts = NotePrompt.chunks(note.transcript)
-            val language = Language.of(note.transcript, settings.noteLanguage)
-            val first = NotePrompt.parse(
-                model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
-                    _work.value = Work(note.id, Work.Step.TIDYING, text)
-                },
-                categories,
-            )
-            val body = StringBuilder(first.body)
-            for (part in parts.drop(1)) {
-                val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
-                    _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
-                }
-                body.append("\n\n").append(NotePrompt.cleanBody(text))
-            }
-            if (body.isBlank()) throw IllegalStateException(getString(R.string.problem_empty_answer))
-            store.update(note.id) {
-                it.copy(
-                    title = first.title, body = body.toString().trim(),
-                    category = first.category.ifBlank { it.category }, tags = first.tags,
-                    stage = Stage.DONE, tidied = true, problem = null,
+                _work.value = Work(note.id, Work.Step.TIDYING)
+                val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
+                val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
+                val parts = NotePrompt.chunks(note.transcript)
+                val language = Language.of(note.transcript, settings.noteLanguage)
+                val first = NotePrompt.parse(
+                    model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
+                        _work.value = Work(note.id, Work.Step.TIDYING, text)
+                    },
+                    categories,
                 )
+                val body = StringBuilder(first.body)
+                for (part in parts.drop(1)) {
+                    val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
+                        _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
+                    }
+                    body.append("\n\n").append(NotePrompt.cleanBody(text, part = true))
+                }
+                if (body.isBlank()) throw IllegalStateException(getString(R.string.problem_empty_answer))
+                store.update(note.id) {
+                    it.copy(
+                        title = first.title, body = body.toString().trim(),
+                        category = first.category.ifBlank { it.category }, tags = first.tags,
+                        stage = Stage.DONE, tidied = true, problem = null,
+                    )
+                }
+                true
             }
-            true
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Throwable) {
@@ -277,23 +262,12 @@ class ProcessingService : Service() {
     override fun onDestroy() {
         running = null
         scope.cancel()
-        model?.close()
-        model = null
         _work.value = null
         super.onDestroy()
     }
 
     companion object {
-        private const val KEEP_LOADED_MS = 10 * 60_000L
-
         private var running: ProcessingService? = null
-
-        /** Unloads the model kept waiting for a note (so a question doesn't load a second copy). */
-        suspend fun release() {
-            running?.stopNow = true
-            running?.wake?.trySend(Unit)
-            while (running?.model != null && _work.value == null) delay(100)
-        }
 
         private const val TAG = "Processing"
         private val _work = MutableStateFlow<Work?>(null)

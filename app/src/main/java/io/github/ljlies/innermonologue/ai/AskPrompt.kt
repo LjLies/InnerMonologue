@@ -16,11 +16,13 @@ import java.util.Locale
  * Gemma 4 E2B (docs/research.md §7).
  */
 object AskPrompt {
+    // LLM PROMPT: asking the notes: the instructions
     val SYSTEM = """
         You answer a person's question from their own voice notes, given below with the day each was recorded. Use only what the notes say; don't add advice or anything else. Answer in one or two short sentences, in the language of the question. End with the numbers of the notes you used, in square brackets: [2] or [1, 3].
         If the notes don't answer the question, answer only: NOT FOUND
     """.trimIndent()
 
+    // LLM PROMPT: asking the notes: words to search for
     /**
      * Words to look for, when there's no search model to search by meaning: they find twice as
      * many notes by word as the question's own words (research.md §7).
@@ -35,6 +37,7 @@ object AskPrompt {
 
     private val day = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", Locale.ENGLISH)
 
+    // LLM PROMPT: asking the notes: the question and the notes found
     fun user(question: String, notes: List<Note>, today: LocalDate, zone: ZoneId = ZoneId.systemDefault()): String = buildString {
         append("Today: ").append(day.format(today)).append("\n\nNotes:\n")
         notes.forEachIndexed { i, n ->
