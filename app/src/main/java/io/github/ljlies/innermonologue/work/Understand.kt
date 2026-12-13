@@ -73,7 +73,8 @@ object Understand {
         val started = System.currentTimeMillis()
         val code = if (language == null) null else IN_TIME[language] ?: return null
         val reading = InTime.analyse(transcript, code, said)
-        val at = if (reading.parts.isEmpty) null else InTime.resolve(reading.parts, said).start
+        // how long, alone ("per mezz'ora"), says nothing about when: not a time to remind at
+        val at = if (reading.parts.copy(duration = null).isEmpty) null else InTime.resolve(reading.parts, said).start
         val words = reading.matchedText(transcript)?.trim().orEmpty()
         Timings.record(Timings.Kind.TIME, started, sent = transcript, answer = if (at == null) "{}" else "${reading.parts.toJson()}  \"$words\"  $at")
         // a time over more than an hour before the note was said is something that happened

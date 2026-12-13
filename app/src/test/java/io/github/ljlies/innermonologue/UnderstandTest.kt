@@ -76,6 +76,8 @@ class UnderstandTest {
         assertNull(Understand.inTime("Ieri alle 5 ho visto Marco, ricordami di richiamarlo.", "Italian", now))
         // said as today but over hours ago: not found, so the reminder waits to be checked
         assertNull(Understand.inTime("Stamattina alle 7 è suonata la sveglia, ricordami di cambiarla.", "Italian", now))
+        // how long, alone, is not when
+        assertNull(Understand.inTime("Ricordami che la riunione dura un'ora e mezza.", "Italian", now))
     }
 
     @Test
