@@ -14,6 +14,7 @@ import io.github.ljlies.innermonologue.ai.WhenPrompt
 import io.github.ljlies.innermonologue.data.Doable
 import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Language
+import io.github.ljlies.innermonologue.data.Night
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Reminder
@@ -47,7 +48,7 @@ object Understand {
         // always waits for the person to check it (LjL, 2026-12-13)
         val language = Language.of(note.transcript, Settings(context).noteLanguage)
         val one = actions.filterIsInstance<Action.Remind>().singleOrNull()
-        val found = one?.let { inTime(note.transcript, language, saidAt(note)) }
+        val found = one?.let { inTime(note.transcript, language, saidAt(note), Settings(context).night) }
         val missed = one != null && found == null && readsLanguage(language)
         return apply(
             context, store, note, actions, items, times,
@@ -57,7 +58,7 @@ object Understand {
     }
 
     /** A reminder's time as InTime read it: the moment, the words it came from, and its parts. */
-    data class Found(val at: LocalDateTime, val words: String, val parts: String)
+    data class Found(val at: LocalDateTime, val words: String, val parts: String, val how: Night.Said = Night.Said.OTHER)
 
     /** The languages InTime reads, by the names [Language] gives them. */
     private val IN_TIME = mapOf("English" to "en", "Italian" to "it", "German" to "de", "French" to "fr", "Spanish" to "es", "Chinese" to "zh")
@@ -69,7 +70,7 @@ object Understand {
     /** Whether InTime reads [language] (null: not known, so it tries all of its own). */
     fun readsLanguage(language: String?): Boolean = language == null || language in IN_TIME
 
-    fun inTime(transcript: String, language: String?, said: LocalDateTime): Found? {
+    fun inTime(transcript: String, language: String?, said: LocalDateTime, night: Night.Window = Night.Window.DEFAULT): Found? {
         val started = System.currentTimeMillis()
         val code = if (language == null) null else IN_TIME[language] ?: return null
         val reading = InTime.analyse(transcript, code, said)
@@ -77,7 +78,7 @@ object Understand {
         // said about the past ("ieri alle 5") and not only how long ("per mezz'ora")
         val pick = reading.times
             .filter { !it.past && !it.parts.copy(duration = null).isEmpty }
-            .mapNotNull { t -> InTime.resolve(t.parts, said).start?.let { t to it } }
+            .mapNotNull { t -> InTime.resolve(asSlept(t.parts, said, night), said).start?.let { t to it } }
             .maxByOrNull { it.first.score }
         val all = reading.times.joinToString("\n") { t -> "${t.parts.toJson()}  \"${t.matchedText(transcript)?.trim()}\"" }
         Timings.record(Timings.Kind.TIME, started, sent = transcript, answer = if (pick == null) "{}\n$all".trim() else "${pick.second}\n$all")
@@ -87,8 +88,20 @@ object Understand {
         // treated as not found, so the reminder waits to be checked
         if (at.isBefore(said.minusHours(1))) return null
         val words = time.matchedText(transcript)?.trim().orEmpty()
-        return Found(at, words.ifEmpty { time.parts.toJson() }, time.parts.toJson())
+        val p = time.parts
+        val how = Night.saidOf(p.inSpan != null, p.day ?: p.anchor?.day, p.clock, p.partOfDay, p.sameTime)
+        return Found(at, words.ifEmpty { p.toJson() }, p.toJson(), how)
     }
+
+    /**
+     * "Tomorrow" said in the night, before it ends: the day that starts after sleeping, which is
+     * already today's date (docs/plan.md G3; LjL's log, 12 December).
+     */
+    private fun asSlept(p: intime.Parts, said: LocalDateTime, night: Night.Window): intime.Parts =
+        if (p.day == "tomorrow" && night.notSleptYet(said)) p.copy(day = "today") else p
+
+    private fun asSlept(f: When.Fields, said: LocalDateTime, night: Night.Window): When.Fields =
+        if (f.daysLater == 1 && f.weeksLater == 0 && night.notSleptYet(said)) f.copy(daysLater = 0) else f
 
     private fun saidAt(note: Note): LocalDateTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(note.created), ZoneId.systemDefault())
 
@@ -106,9 +119,11 @@ object Understand {
     ): Boolean {
         val zone = ZoneId.systemDefault()
         val said = LocalDateTime.ofInstant(Instant.ofEpochMilli(note.created), zone)
+        val night = Settings(context).night
         val told = mutableListOf<String>()
         var choices = emptyList<String>()
         var reminded = false
+        val checks = mutableListOf<Long>()
         var crossed = false
         val transcript = note.transcript
         for (a in actions) when (a) {
@@ -119,11 +134,15 @@ object Understand {
                 // InTime's reading, with the words it came from; else the model's
                 val f = found[a]
                 val whenText = f?.words ?: When.withSameTime(a.whenText, transcript)
-                val parsed = f?.at ?: times[a]?.let { When.at(it, said) }
-                val at = parsed ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
+                val fields = times[a]?.let { asSlept(it, said, night) }
+                val parsed = f?.at ?: fields?.let { When.at(it, said) }
+                // At night: a bare hour moves to the day, anything meant waits to be checked (G3)
+                val placed = parsed?.let { Night.place(it, f?.how ?: fields?.let(Night::saidOf) ?: Night.Said.OTHER, night) }
+                val at = placed?.at ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
                 val millis = at.atZone(zone).toInstant().toEpochMilli()
-                val check = (f == null && (!a.sure || a in unsure)) || parsed == null
-                store.addReminder(note.id, a.what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
+                val check = (f == null && (!a.sure || a in unsure)) || parsed == null || placed?.check == true
+                val id = store.addReminder(note.id, a.what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
+                if (check) checks += id
                 told += context.getString(
                     if (check) R.string.understood_reminder_check_line else R.string.understood_reminder_line,
                     Reminders.format(context, millis), a.what.capitalized(),
@@ -155,7 +174,7 @@ object Understand {
                 crossed -> R.string.understood_crossed
                 else -> R.string.understood_which_title
             }
-            Reminders.understood(context, note.id, context.getString(title), told.joinToString("\n"))
+            Reminders.understood(context, note.id, context.getString(title), told.joinToString("\n"), checks)
         }
         return command
     }

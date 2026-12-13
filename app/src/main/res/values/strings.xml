@@ -292,4 +292,9 @@
     <string name="understood_reminder_check_line">%1$s (check the time): %2$s</string>
     <string name="model_large_note">Larger and slower than E2B, and needs more memory; in tests it was much better at working out reminder times. Download it to try it.</string>
     <string name="settings_writer">Writing model</string>
+    <string name="settings_night">Night</string>
+    <string name="settings_night_desc">From %1$s to %2$s. A reminder for an hour that could be either is set in the day; a time meant for the night waits for you to check it.</string>
+    <string name="settings_night_start">Night starts at</string>
+    <string name="settings_night_end">Night ends at</string>
+    <string name="reminder_confirm_at">Confirm %1$s</string>
 </resources>

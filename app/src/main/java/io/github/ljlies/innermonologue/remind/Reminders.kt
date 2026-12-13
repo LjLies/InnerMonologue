@@ -39,6 +39,7 @@ object Reminders {
     private const val ACTION_DONE = "io.github.ljlies.innermonologue.REMINDER_DONE"
     private const val ACTION_SNOOZE = "io.github.ljlies.innermonologue.SNOOZE"
     private const val ACTION_UNDO = "io.github.ljlies.innermonologue.UNDO"
+    private const val ACTION_CONFIRM = "io.github.ljlies.innermonologue.CONFIRM"
     private const val EXTRA_ID = "id"
     private const val TAG_RING = "reminder"
     private const val TAG_UNDERSTOOD = "understood"
@@ -122,8 +123,13 @@ object Reminders {
      * Tells what was understood from a voice note (a reminder set, something crossed off), with
      * Undo: it should never happen silently.
      */
-    fun understood(context: Context, noteId: Long, title: String, text: String) {
-        val n = NotificationCompat.Builder(context, App.CHANNEL_UNDERSTOOD)
+    /**
+     * What was understood from voice note [noteId]. Each reminder in [checks] waits to be checked
+     * (its time was a guess, or at night: docs/plan.md G3), and gets a button to confirm its time
+     * from here, so it isn't missed; tapping the notification opens the note to change it.
+     */
+    fun understood(context: Context, noteId: Long, title: String, text: String, checks: List<Long> = emptyList()) {
+        val b = NotificationCompat.Builder(context, App.CHANNEL_UNDERSTOOD)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(text)
@@ -131,8 +137,13 @@ object Reminders {
             .setContentIntent(openNote(context, noteId))
             .setAutoCancel(true)
             .addAction(0, context.getString(R.string.undo), button(context, ACTION_UNDO, noteId, -noteId.toInt() - 1))
-            .build()
-        notify(context, TAG_UNDERSTOOD, noteId.toInt(), n)
+        // Notifications show three buttons at most: Undo and up to two times to confirm
+        for (id in checks.take(2)) {
+            val r = context.store.reminder(id) ?: continue
+            val clock = DateUtils.formatDateTime(context, r.at, DateUtils.FORMAT_SHOW_TIME)
+            b.addAction(0, context.getString(R.string.reminder_confirm_at, clock), button(context, ACTION_CONFIRM, id, id.toInt() * 4 + 3))
+        }
+        notify(context, TAG_UNDERSTOOD, noteId.toInt(), b.build())
     }
 
     fun clearUnderstood(context: Context, noteId: Long) =
@@ -166,6 +177,13 @@ object Reminders {
             ACTION_DONE -> store.setReminderState(id, Reminder.State.DONE)
             ACTION_SNOOZE -> store.setReminderTime(id, System.currentTimeMillis() + SNOOZE_MS)
             ACTION_UNDO -> undo(context, id)
+            ACTION_CONFIRM -> store.reminder(id)?.let { r ->
+                store.setReminderTime(id, r.at)
+                // Nothing left to check in that note: the notification has done its job
+                if (store.reminders.value.none { it.noteId == r.noteId && it.id != id && it.state == Reminder.State.CHECK }) {
+                    clearUnderstood(context, r.noteId)
+                }
+            }
         }
     }
 
