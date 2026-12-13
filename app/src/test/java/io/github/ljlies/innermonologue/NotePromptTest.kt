@@ -63,6 +63,18 @@ class NotePromptTest {
     }
 
     @Test
+    fun bulletsRunTogetherOrAloneAreMended() {
+        // Both from the phone's log, 13 December
+        val p = NotePrompt.parse("TITLE: Brevità della vita\nNOTE: - Ricordami fra tre quarti d'ora che la vita è breve. - Ricordamelo ancora.", emptyList())
+        assertEquals("- Ricordami fra tre quarti d'ora che la vita è breve.\n- Ricordamelo ancora.", p.body)
+        assertEquals("Remind me to test again in three days.", NotePrompt.parse("TITLE: Test\nNOTE: - Remind me to test again in three days.", emptyList()).body)
+        assertEquals("Intro.\n\nOnly this.", NotePrompt.cleanBody("Intro.\n\n- Only this."))
+        // A later part of a long note may carry on a list; a dash inside a sentence stays
+        assertEquals("- The last one.", NotePrompt.cleanBody("- The last one.", part = true))
+        assertEquals("- Milk\n- Eggs - the brown ones", NotePrompt.cleanBody("- Milk\n- Eggs - the brown ones"))
+    }
+
+    @Test
     fun cutsRepeatedLines() {
         // The loop Qwen3.5-2B fell into in our test (docs/research.md)
         val looping = "- Consiglio Rossi: basilico.\n" + "- **Dov'è il basilico**: vicino ai pomodori.\n".repeat(4)

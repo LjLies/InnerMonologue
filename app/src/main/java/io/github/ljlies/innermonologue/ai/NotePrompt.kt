@@ -127,8 +127,25 @@ object NotePrompt {
     private fun fold(s: String) =
         Normalizer.normalize(s.lowercase().trim(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
 
-    /** Bullets as "- ", no runs of blank lines, no stray markdown fences. */
-    fun cleanBody(s: String): String = s.lines()
+    /**
+     * Bullets as "- ", no runs of blank lines, no stray markdown fences. Bullets the model ran
+     * together on one line ("- One. - Two.") go on lines of their own, and a single bullet, which
+     * is never a list, becomes plain text (both seen on the phone, 2026-12-13). [part]: a later
+     * part of a long note, whose one bullet may carry on the list of the part before.
+     */
+    fun cleanBody(s: String, part: Boolean = false): String {
+        val text = cleanLines(s.lines().flatMap { line ->
+            if (line.trimStart().startsWith("- ")) line.split(RUN_TOGETHER) else listOf(line)
+        })
+        val bullets = text.lines().filter { it.startsWith("- ") }
+        if (part || bullets.size != 1) return text
+        return text.lines().joinToString("\n") { if (it.startsWith("- ")) it.removePrefix("- ") else it }
+    }
+
+    /** "- One. - Two.": a sentence end, then a dash that starts another bullet. */
+    private val RUN_TOGETHER = Regex("""(?<=[.!?;])\s+(?=- \S)""")
+
+    private fun cleanLines(lines: List<String>): String = lines
         .map { it.trimEnd() }
         .filterNot { it.trim().startsWith("```") }
         .map { line ->

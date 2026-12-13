@@ -220,7 +220,7 @@ class ProcessingService : Service() {
                     val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
                         _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
                     }
-                    body.append("\n\n").append(NotePrompt.cleanBody(text))
+                    body.append("\n\n").append(NotePrompt.cleanBody(text, part = true))
                 }
                 if (body.isBlank()) throw IllegalStateException(getString(R.string.problem_empty_answer))
                 store.update(note.id) {
