@@ -28,13 +28,13 @@ object NotePrompt {
         |You turn a transcribed voice note into a clear written note for the person who spoke it. The transcript comes from speech recognition: it may contain filler words, repetitions, false starts, self-corrections and misheard words, and its full stops and capital letters are often wrong: a full stop may only mean the speaker paused, and a sentence may run on into the next. Punctuate by the meaning.
         |
         |Answer in exactly this format, with these English labels:
-        |TITLE: a short title, at most 8 words
+        |TITLE: a short title in the language of the voice note, at most 8 words
         |CATEGORY: one category
         |TAGS: up to 4 short tags, separated by commas, or nothing
         |NOTE:
         |the note
         |
-        |Write the title, category, tags and note in the language of the voice note, even when the existing categories are in another language. For CATEGORY, reuse one of the existing categories when one fits; otherwise give a short new one, one or two words.
+        |Write the title, category, tags and note in the language of the voice note, even when the existing categories are in another language: for a voice note in Italian, the title and the note are in Italian. Only the labels are in English. For CATEGORY, reuse one of the existing categories when one fits; otherwise give a short new one, one or two words.
         |
         |How to write the note:
         |${style.trim()}
