@@ -1,4 +1,4 @@
-# InnerMonologue
+# Inner Monologue
 
 Voice notes for a memory that needs help: summon the app, speak at once, and it keeps the
 recording, writes down what you said, gives it a title and a category, and tidies it into a
