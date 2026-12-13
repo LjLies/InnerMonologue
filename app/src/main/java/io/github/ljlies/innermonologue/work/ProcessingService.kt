@@ -230,6 +230,7 @@ class ProcessingService : Service() {
                         stage = Stage.DONE, tidied = true, problem = null,
                     )
                 }
+                Understand.titleVagueReminders(store, note.id, first.title)
                 true
             }
         } catch (e: kotlinx.coroutines.CancellationException) {

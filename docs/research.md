@@ -766,6 +766,31 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     the model marked as a reminder.
   - Its own held-out first run, on its subagents' final batteries, was 95.1%. Our 99.2%
     suggests our batteries are easier than its batteries, not that it fitted ours.
+- **The speed test with and without loading, on LjL's phones** (alpha6, 2026-12-13; screenshots):
+
+  | | Loading | Answer just after loading (first word) | Again, loaded |
+  |---|---|---|---|
+  | OnePlus 8T, CPU | 0.6 s | 9.4 s (5.4 s) | 8.4 s |
+  | OnePlus 8T, GPU | 5.4 s | 4.1 s (2.1 s) | 3.5 s |
+  | Pixel 7a, CPU | 0.6 s | 13.6 s (8.0 s) | 12.9 s |
+  | Pixel 7a, GPU | 4.0 s | 5.9 s (2.1 s) | 5.4 s |
+
+  - On the CPU, loading takes 0.6 s: the file is already in memory from the app's own use.
+  - The second answer is barely faster than the first: loading costs little beyond its own time.
+  - On the OnePlus the GPU would win by 1.4×, but the screen froze. LjL saw it stutter, perhaps
+    more than once. Automatic chose the CPU, though several notes in a row would favour the GPU.
+    On the Pixel the GPU won clearly.
+  - The whole test took about 40 s.
+- **The Pixel 7a log, 13 December** (alpha6, GPU):
+  - The model wrote Christmas Eve as "Christmas Eve", "christmas" (wrong) and "vigilia di
+    Natale", each with "evening" added. InTime reads all three phrasings right.
+  - In "devo preparare il pranzo grosso. Ricordamelo la vigilia di Natale, poi dopo bisognerà
+    pulire", the reminder went to "Pulire" and the lunch became a to-do: the reminder's
+    "what" is still the model's job.
+  - Tidying dropped "La vigilia di Natale," from "La vigilia di Natale, ricordami di preparare il
+    pranzo di Natale": a lost fact (G6, "never drop what was said").
+  - Categories came out in English ("Reminder", "Task") for Italian notes, on a phone without
+    the title-language fix.
 - **Requests about the note inside the note** (`requests-*.log`; 10 made-up notes and 3 of
   LjL's, plus the 10 notes of `tools/note_test.py`):
   - Followed without any change: "correggi: non Rossi, Russo", "put it as a numbered list",

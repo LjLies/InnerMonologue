@@ -240,6 +240,10 @@ class NoteStore(context: Context, name: String? = "notes.db") {
         }, "id = ?", arrayOf(id.toString()))
     }
 
+    fun setReminderText(id: Long, text: String) = write {
+        update("reminders", ContentValues().apply { put("text", text) }, "id = ?", arrayOf(id.toString()))
+    }
+
     fun setReminderState(id: Long, state: Reminder.State, by: Long? = null) = write {
         update("reminders", ContentValues().apply {
             put("state", state.name)

@@ -46,7 +46,8 @@ briefly at the end.
      is the day that starts after you've slept, i.e. today's date. Confirmed by LjL: the log's
      "tomorrow" notes after midnight all meant that, and came out right only because the model
      dropped "tomorrow".
-4. **Reminder text that makes no sense when it rings:**
+4. **~~Reminder text that makes no sense when it rings~~ — built (alpha7):** "remind me that…"
+   is cut; "this" takes the note's title once the note has one.
    - "Remind me about this in 30 minutes" should say what the note is about. When the "what" is
      just "this"/"questo", use the note's title instead.
    - "Remind me that…" and "Ricordami che…" are left at the start; cut them in code.
@@ -93,10 +94,32 @@ briefly at the end.
      across loads (H6), would only widen the gap.
      Merging to-dos and tidying into one request would read the note once and answer once:
      worth a test later, against quality.
+9. **One request per note instead of two** (LjL, 2026-12-13). Today the to-do request finds the
+   to-dos and reminders, with what each is about ("REMIND: … | what") and a time. The tidy
+   request writes the title, category, tags and note. With InTime reading the times, the to-do
+   request only has to say what is a to-do or a reminder, and what it's about. The tidy answer
+   could carry those lines too ("TODO: …", "REMIND: what").
+   - Saves a request per note, about 3–5 s on the GPU and the reading of a second set of
+     instructions.
+   - To test on the desktop first: the tidy cases (`note_test.py`, the title-language cases) and
+     the to-do cases (`action_test.py`) with one merged prompt, against today's two. Gemma 4 E2B
+     may do worse at two tasks at once. The writing instructions can also be changed by the
+     user, and must not break the to-do lines.
+   - The model's time JSON stays for languages InTime doesn't read, so the merged prompt would
+     still ask for it.
 
 ## H. Next
 
-1. **A model made for times** (ChatGPT's survey, LjL 2026-12-12; research.md §6):
+1. **~~A model made for times~~ — InTime adopted (alpha7).** A rule-based library written by a
+   separate session (LjLies/InTime, a git submodule) read 242 of our 244 cases (research.md §6).
+   - A note's one reminder takes InTime's time, and "You said" shows the words it came from.
+   - The model's JSON is still used for a note with several reminders, and for languages
+     InTime doesn't read (it reads Italian, English, German, French, Spanish and Chinese).
+     InTime's languages can grow; LjL wants as many as possible.
+   - Each reading is in Timings (TIME).
+   - Next: the model's time fields could leave the prompt for InTime's languages (see G9).
+
+   The survey that led here, kept for reference:
    - *Semplifica T5 temporal normaliser* (ByT5-small, 300 MB as int8 ONNX, six languages
      including Italian): it reads one time phrase, not a whole note. Its training data has no
      "in N minutes/hours" and no spoken idioms. The Hugging Face copy declares no licence; ask
@@ -187,7 +210,8 @@ briefly at the end.
 
 ## Later (parked)
 
-- ~~**The speed test with and without loading**~~ — built (alpha6): load, an answer, then
+- ~~**The speed test with and without loading**~~ — built (alpha6); its result also goes to
+  Timings (alpha7), and the setting sits under the models: load, an answer, then
   the same answer again already loaded; judged on all three. Each answer still reads its
   instructions, which the app's own cache would spare the second. It feeds H6.
 - A slow debug mode running each request on both CPU and GPU, flagging answers that differ.

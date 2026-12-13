@@ -79,6 +79,21 @@ class UnderstandTest {
     }
 
     @Test
+    fun reminderTextsReadWellWhenTheyRing() {
+        // docs/plan.md G4, from the 12 December log
+        assertEquals("la vita è breve", io.github.ljlies.innermonologue.remind.Reminders.cleanText("Ricordami che la vita è breve"))
+        assertEquals("call the plumber", io.github.ljlies.innermonologue.remind.Reminders.cleanText("remind me to call the plumber"))
+        assertEquals("remind me", io.github.ljlies.innermonologue.remind.Reminders.cleanText("remind me"))
+        val n = note("Remind me about this in 30 minutes")
+        val remind = Action.Remind("{\"in\": {\"minutes\": 30}}", "this")
+        Understand.apply(context, store, n, listOf(remind), emptyList(), mapOf(remind to When.fields(remind.whenText)))
+        assertEquals("This", store.reminders.value.single().text)
+        // Once the note has a title, the reminder says it
+        Understand.titleVagueReminders(store, n.id, "Voice note processing and reminders")
+        assertEquals("Voice note processing and reminders", store.reminders.value.single().text)
+    }
+
+    @Test
     fun anUnsureTimeWaitsToBeChecked() {
         val n = note("remind me sometime tomorrow evening-ish to call Bea, and around noon about the bins")
         Understand.apply(

@@ -170,6 +170,26 @@ object Reminders {
     }
 
     /** "Today, 11:00", "Tomorrow, 11:00", "Fri 12 Dec, 11:00". */
+    /**
+     * What a reminder says, as the model wrote it but without "remind me that…" ("ricordami
+     * che…"), which reads oddly when it rings (docs/plan.md G4).
+     */
+    fun cleanText(what: String): String =
+        what.trim().replace(REMIND_ME, "").trim().ifEmpty { what.trim() }
+
+    /** Whether [what] says nothing by itself ("this", "questo"): the note's title says it better. */
+    fun vague(what: String): Boolean = what.trim().trimEnd('.', '!').lowercase() in VAGUE
+
+    private val REMIND_ME = Regex(
+        """^(?:remind me|ricordami|ricordarmi|erinnere mich|rappelle-moi|recuérdame|recuerdame)(?:\s+(?:that|to|about|of|che|di|daran|dass|que|de))?\s+""",
+        RegexOption.IGNORE_CASE,
+    )
+    private val VAGUE = setOf(
+        "this", "that", "it", "about this", "about that", "about it", "this note", "the note",
+        "questo", "questa", "questa cosa", "di questo", "ciò", "la nota", "questa nota",
+        "das", "dies", "daran", "ceci", "cela", "ça", "esto", "eso",
+    )
+
     fun format(context: Context, at: Long): String {
         val zone = ZoneId.systemDefault()
         val day = Instant.ofEpochMilli(at).atZone(zone).toLocalDate()

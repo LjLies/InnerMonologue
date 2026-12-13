@@ -102,10 +102,12 @@ object Understand {
                 val at = parsed ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
                 val millis = at.atZone(zone).toInstant().toEpochMilli()
                 val check = (f == null && !a.sure) || parsed == null
-                store.addReminder(note.id, a.what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
+                // "Remind me about this": the note's title, once it has one (titleVagueReminders)
+                val what = Reminders.cleanText(a.what).let { if (Reminders.vague(it) && note.title.isNotBlank()) note.title else it }
+                store.addReminder(note.id, what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
                 told += context.getString(
                     if (check) R.string.understood_reminder_check_line else R.string.understood_reminder_line,
-                    Reminders.format(context, millis), a.what.capitalized(),
+                    Reminders.format(context, millis), what.capitalized(),
                 )
                 reminded = true
             }
@@ -147,6 +149,12 @@ object Understand {
             else store.setReminderState(id, Reminder.State.DONE, by = note.id)
         }
         store.update(note.id) { it.copy(choices = emptyList()) }
+    }
+
+    /** A note's reminders that say only "this" take its title, now that it has one. */
+    fun titleVagueReminders(store: NoteStore, noteId: Long, title: String) {
+        if (title.isBlank()) return
+        for (r in store.reminders.value) if (r.noteId == noteId && Reminders.vague(r.text)) store.setReminderText(r.id, title)
     }
 
     private fun String.capitalized() = replaceFirstChar { it.titlecase() }

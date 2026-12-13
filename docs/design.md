@@ -146,6 +146,17 @@ start (`App.recoverInterrupted`).
   phone not being looked at. Only once, so that pausing to think isn't nagged.
   - 2026-12-13: the first version (3.5 s, a breath every 2.8 s as WakeBridge's, fainter) was
     too subtle (LjL).
+- **Reminder times from InTime** (2026-12-13): a note's one reminder takes the time InTime
+  (LjLies/InTime, a git submodule built with the app) reads in the transcript, resolved by its own
+  `resolve`, and "You said" shows the words it read. The model's time JSON is the fallback: for
+  notes with several reminders (InTime gives one time per note) and for languages InTime doesn't
+  read. An InTime time is taken as sure; the model's "?" no longer makes it wait for checking.
+  Reminders also show how long until they're due, worded by Android
+  (`DateUtils.getRelativeTimeSpanString`).
+- **Reminder texts** (2026-12-13): "remind me that…" is cut (`Reminders.cleanText`). A reminder
+  that says only "this" takes the note's title once tidying has written one.
+- **The speed test's result goes to Timings** (2026-12-13), with the longest waits for the screen,
+  so it can be shared without screenshots. The processor setting sits under the models.
 - **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brings Play's model delivery through
   LiteRT 2.4.1, used only by a class the app never touches; `app/build.gradle.kts` excludes the
   `com.google.android.play` and `com.google.android.gms` groups (research.md §6).
