@@ -52,7 +52,9 @@ start (`App.recoverInterrupted`).
 - **CPU or GPU, decided by a test** (`Bench`, `BenchService`): the same piece of a note (308
   tokens, 64 of answer) on each, in a `:bench` process, so a GPU driver crash or hang kills only
   that (the screen notices the process dying, or a 4-minute timeout). While the GPU runs, the
-  dialog showing the test times its frames: a gap over 0.5 s is a freeze, and a GPU that froze
+  dialog showing the test times its frames: a gap over 0.5 s while it writes is a freeze (over 1 s
+  while it loads the model: a stutter once is bearable; LjL, 2026-12-13), and the screen is kept
+  on while it runs. A GPU that froze
   the screen isn't chosen; if the dialog was left, a freeze can't be ruled out and the GPU isn't
   chosen either. GPU only if ≥ 1.3× faster in total time. The result is kept per model revision
   and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
