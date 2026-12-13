@@ -174,8 +174,9 @@ briefly at the end.
 
 ## Later (parked)
 
-- **The speed test with and without loading** (including reading the instructions, as the
-  Timings show), so CPU vs GPU is judged on what notes really cost. It feeds H6.
+- ~~**The speed test with and without loading**~~ — built (alpha6): load, an answer, then
+  the same answer again already loaded; judged on all three. Each answer still reads its
+  instructions, which the app's own cache would spare the second. It feeds H6.
 - A slow debug mode running each request on both CPU and GPU, flagging answers that differ.
 - A translation model for time phrases (Bergamot/Marian). Probably superseded by H1.
 - More downloadable models (Ministral 3 3B, Phi-4-mini): per-model entries and checksums, and

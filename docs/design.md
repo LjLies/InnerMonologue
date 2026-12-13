@@ -56,7 +56,10 @@ start (`App.recoverInterrupted`).
   while it loads the model: a stutter once is bearable; LjL, 2026-12-13), and the screen is kept
   on while it runs. A GPU that froze
   the screen isn't chosen; if the dialog was left, a freeze can't be ruled out and the GPU isn't
-  chosen either. GPU only if ≥ 1.3× faster in total time. The result is kept per model revision
+  chosen either. Each backend loads the model, writes the sample just loaded, then writes it again
+  already loaded (2026-12-13), and is judged on all three together: the model stays loaded for the
+  next note, but a slow load still counts. GPU only if ≥ 1.3× faster by that measure. A result
+  from before the second answer was timed counts as untested. The result is kept per model revision
   and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
   GPU. The processing waits while a test runs, so two copies of the model are never loaded.
 - **Questions get an answer** (`AskPrompt`, `Asker`): a search that looks like a question (ends
