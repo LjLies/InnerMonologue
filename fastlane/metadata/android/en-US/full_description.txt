@@ -6,10 +6,13 @@ The same model picks out what a note asks for: things to do, which go on a to-do
 
 Notes can be searched by their words or by what they're about ("pet injections" finds the note about the cat's vaccination), typing or speaking, and filtered by category. A question ("when is the dentist?") is answered from the notes found, showing which notes the answer came from. Notes can be exported to a file and imported back.
 
+The app can also be the phone's assistant, opened by holding the home or power button: it listens at once, takes a note, or answers a question about your notes and reads the answer aloud. On the lock screen it takes notes, and asks you to unlock before showing an answer.
+
 <b>What it needs</b>
 • A speech app on the phone to write the notes down, working offline: an app offering the Open Transcribe interface (such as Scrib, or Anti-Vocale with that option turned on), or, on Android 13 and later, a speech recognition service that accepts recordings (such as Marmalade STT). The app lists them with a link to their F-Droid pages, and a test in Settings checks that the chosen one works. Without one, notes are recorded and written down later, once one is set up.
 • For titles, categories, tidy text, to-dos, reminders and answers: the Gemma 4 E2B language model (2.6 GB), downloaded on request from Hugging Face. While it works it uses about 1.6 GB of memory, so a phone with 6 GB or more is recommended. A speed test in Settings decides whether it runs on the processor or the graphics processor.
 • For search by meaning: the EmbeddingGemma 2 model (165 MB), downloaded the same way.
+• For answers read aloud: a text-to-speech voice on the phone (on F-Droid, for example SherpaTTS, RHVoice or eSpeak NG).
 • A 64-bit phone with Android 8 or later.
 
 <b>Privacy</b>
