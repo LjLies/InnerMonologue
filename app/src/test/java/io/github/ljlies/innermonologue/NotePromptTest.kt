@@ -63,6 +63,20 @@ class NotePromptTest {
     }
 
     @Test
+    fun draftShowsTheAnswerAsItGrows() {
+        assertEquals("" to "", NotePrompt.draft("TIT"))
+        assertEquals("Spesa" to "", NotePrompt.draft("TITLE: Spesa"))
+        // A label still being written isn't taken for the start of the text
+        assertEquals("Spesa per" to "", NotePrompt.draft("TITLE: Spesa per\nCATEG"))
+        assertEquals("Spesa per sabato" to "", NotePrompt.draft("TITLE: Spesa per sabato\nCATEGORY: Casa\nTAGS: spesa\nNO"))
+        assertEquals("Spesa per sabato" to "Devo comprare", NotePrompt.draft("TITLE: Spesa per sabato\nCATEGORY: Casa\nTAGS: spesa\nNOTE:\nDevo comprare"))
+        // A first bullet stays one: the next is probably coming
+        assertEquals("X" to "- Latte", NotePrompt.draft("TITLE: X\nNOTE:\n- Latte"))
+        // Once in the text, a line that starts like a label is text
+        assertEquals("X" to "Nota bene\nTa", NotePrompt.draft("TITLE: X\nNOTE:\nNota bene\nTa"))
+    }
+
+    @Test
     fun bulletsRunTogetherOrAloneAreMended() {
         // Both from the phone's log, 13 December
         val p = NotePrompt.parse("TITLE: Brevità della vita\nNOTE: - Ricordami fra tre quarti d'ora che la vita è breve. - Ricordamelo ancora.", emptyList())

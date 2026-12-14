@@ -83,8 +83,8 @@ object NotePrompt {
         RegexOption.IGNORE_CASE,
     )
 
-    /** Reads the model's answer; anything missing comes back empty. */
-    fun parse(output: String, categories: List<String>): Parsed {
+    /** Reads the model's answer; anything missing comes back empty. [partial]: see [cleanBody]. */
+    fun parse(output: String, categories: List<String>, partial: Boolean = false): Parsed {
         val lines = output.trim().removeSurrounding("```").lines().dropWhile { it.isBlank() }
         var title = ""
         var category = ""
@@ -121,11 +121,31 @@ object NotePrompt {
             tags = tags.split(',', ';').map { it.trim().trim('#', '*', '"', '\'', '.').trim() }
                 .filter { it.isNotEmpty() && !it.equals("none", true) && !it.equals("nessuno", true) }
                 .distinctBy { it.lowercase() }.take(MAX_TAGS),
-            body = cleanBody(body.toString()),
+            body = cleanBody(body.toString(), part = partial),
             reminders = reminders,
             todos = todos,
         )
     }
+
+    /**
+     * The title and text so far of an answer still being written, to show it as it grows. A last
+     * line that could still become a label ("CATEG") is left out until it's whole, so it doesn't
+     * show up as the start of the text; a lone bullet stays a bullet, since more may follow.
+     */
+    fun draft(output: String): Pair<String, String> {
+        val lines = output.lines()
+        val last = lines.last().trimStart(' ', '*', '#', '_', '>', '-').uppercase()
+        val unfinishedLabel = ':' !in last && last.isNotEmpty() && LABELS.any { it.startsWith(last) }
+        if (unfinishedLabel) {
+            val before = parse(lines.dropLast(1).joinToString("\n"), emptyList(), partial = true)
+            // Once the text has begun, a line is text however it starts
+            if (before.body.isEmpty()) return before.title to ""
+        }
+        val p = parse(output, emptyList(), partial = true)
+        return p.title to p.body
+    }
+
+    private val LABELS = listOf("TITLE", "TITOLO", "CATEGORY", "CATEGORIA", "TAGS", "ETICHETTE", "REMINDERS", "TODOS", "NOTE", "NOTA", "TESTO")
 
     private fun cleanTitle(s: String): String {
         val marks = charArrayOf('*', '#', '"', '\'', '“', '”', '«', '»', ' ')
