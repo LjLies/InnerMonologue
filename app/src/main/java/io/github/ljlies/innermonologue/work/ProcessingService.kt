@@ -49,8 +49,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** What the processing is doing, for the screens. */
-data class Work(val noteId: Long, val step: Step, val text: String = "") {
+/**
+ * What the processing is doing, for the screens. [title] and [body]: the note so far, while it's
+ * being transcribed or written, shown in its place as it grows; empty until there's some.
+ */
+data class Work(val noteId: Long, val step: Step, val title: String = "", val body: String = "") {
     enum class Step { TRANSCRIBING, LOADING_MODEL, UNDERSTANDING, TIDYING }
 }
 
@@ -153,7 +156,7 @@ class ProcessingService : Service() {
         return try {
             val startedAt = System.currentTimeMillis()
             val result = Engines.open(this, engine).transcribeFile(file, settings.noteLanguage.ifBlank { null }) { text ->
-                _work.value = Work(note.id, Work.Step.TRANSCRIBING, text)
+                _work.value = Work(note.id, Work.Step.TRANSCRIBING, body = text)
             }
             Timings.record(Timings.Kind.TRANSCRIBE, startedAt, chars = result.text.length)
             store.update(note.id) {
@@ -211,14 +214,15 @@ class ProcessingService : Service() {
                 val language = Language.of(note.transcript, settings.noteLanguage)
                 val first = NotePrompt.parse(
                     model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
-                        _work.value = Work(note.id, Work.Step.TIDYING, text)
+                        val (title, body) = NotePrompt.draft(text)
+                        _work.value = Work(note.id, Work.Step.TIDYING, title, body)
                     },
                     categories,
                 )
                 val body = StringBuilder(first.body)
                 for (part in parts.drop(1)) {
                     val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
-                        _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
+                        _work.value = Work(note.id, Work.Step.TIDYING, first.title, body.toString() + "\n\n" + NotePrompt.cleanBody(text, part = true))
                     }
                     body.append("\n\n").append(NotePrompt.cleanBody(text, part = true))
                 }
