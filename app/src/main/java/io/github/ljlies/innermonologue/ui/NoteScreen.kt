@@ -131,10 +131,12 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // While the model writes the note, its title and text appear in place as they grow
+            val live = LiveNote(note, work?.takeIf { it.noteId == note.id })
             Text(
-                note.displayTitle.ifBlank { stringResource(R.string.untitled) },
+                live.title.ifBlank { stringResource(R.string.untitled) },
                 style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.fillMaxWidth().clickable { dialog = "title" },
+                modifier = Modifier.fillMaxWidth().fadeInWhen(live.liveTitle).clickable { dialog = "title" },
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -160,6 +162,8 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                 },
                 choices = note.choices.mapNotNull { items[it] }.filter { (it as? Todo)?.done == null && (it as? Reminder)?.open != false },
                 actions = remember { StoreTodoActions(context) {} },
+                // While the next step writes the reminders and to-dos the tidy answer counted
+                expected = expected(note, work),
             )
             val playback = audio?.let { rememberPlayback(it) }
             val pieces = remember(note.transcript, note.segments, note.durationMs, playback?.durationMs) {
@@ -169,7 +173,9 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
             // Playing shows what's being said
             LaunchedEffect(playback?.playing) { if (playback?.playing == true) transcriptOpen = true }
             if (playback != null) Player(playback)
-            if (!note.tidied && playback != null && note.transcript.isNotBlank()) {
+            if (live.liveBody) {
+                NoteText(live.body, Modifier.padding(vertical = 4.dp).fadeInWhen(true))
+            } else if (!note.tidied && playback != null && note.transcript.isNotBlank()) {
                 // The note is still what was said: it follows the recording itself
                 TimedText(note.transcript, pieces, playback, MaterialTheme.typography.bodyLarge, MaterialTheme.colorScheme.onSurface)
             } else if (note.displayBody.isNotBlank()) {
@@ -209,13 +215,8 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
 @Composable
 private fun NoteStatus(note: Note, work: Work?, onSettings: () -> Unit) {
     when {
-        work != null -> SoftCard(container = MaterialTheme.colorScheme.primaryContainer) {
-            StatusLine(note, work)
-            if (work.text.isNotBlank()) Text(
-                work.text, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer, maxLines = 12,
-            )
-        }
+        // What's being written shows in place of the note's title and text: here only what's happening
+        work != null -> StatusLine(note, work)
         note.problem == RecordingService.NO_ENGINE -> SoftCard(container = MaterialTheme.colorScheme.tertiaryContainer) {
             Text(stringResource(R.string.status_no_engine_long), color = MaterialTheme.colorScheme.onTertiaryContainer)
             TextButton(onClick = onSettings) { Text(stringResource(R.string.setup_open_settings)) }

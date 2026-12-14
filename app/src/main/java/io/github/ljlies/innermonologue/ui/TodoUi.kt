@@ -76,9 +76,12 @@ interface TodoActions {
  * what it crossed off, and the question when it couldn't tell which.
  */
 @Composable
-fun UnderstoodCard(note: Note, todos: List<Todo>, reminders: List<Reminder>, crossed: List<Doable>, choices: List<Doable>, actions: TodoActions) {
-    if (todos.isEmpty() && reminders.isEmpty() && crossed.isEmpty() && choices.isEmpty()) return
-    SoftCard(container = MaterialTheme.colorScheme.secondaryContainer) {
+fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
+    note: Note, todos: List<Todo>, reminders: List<Reminder>, crossed: List<Doable>, choices: List<Doable>, actions: TodoActions,
+    expected: Pair<Int, Int>? = null,
+) {
+    val hasItems = todos.isNotEmpty() || reminders.isNotEmpty() || crossed.isNotEmpty() || choices.isNotEmpty()
+    TodoCardHost(expected, hasItems) {
         val onCard = MaterialTheme.colorScheme.onSecondaryContainer
         for (r in reminders) ReminderRow(r, actions, showNote = null)
         if (todos.isNotEmpty()) {
@@ -162,8 +165,13 @@ fun ReminderRow(r: Reminder, actions: TodoActions, showNote: String?) {
                 r.text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium,
                 textDecoration = if (done) TextDecoration.LineThrough else null,
             )
+            // When, and how long until then ("Tomorrow at 18:00 · In 26 hours"), as Android words it
+            val until = if (!done && r.at > System.currentTimeMillis()) " · " + android.text.format.DateUtils.getRelativeTimeSpanString(
+                r.at, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS,
+            ) else ""
+            val time = Reminders.format(context, r.at) + until
             Text(
-                if (check) stringResource(R.string.reminder_check, Reminders.format(context, r.at)) else Reminders.format(context, r.at),
+                if (check) stringResource(R.string.reminder_check, time) else time,
                 style = MaterialTheme.typography.labelLarge,
                 color = if (urgent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
             )

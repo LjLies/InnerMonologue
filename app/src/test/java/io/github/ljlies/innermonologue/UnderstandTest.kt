@@ -10,6 +10,7 @@ import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Reminder
 import io.github.ljlies.innermonologue.data.When
 import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.data.Night
 import io.github.ljlies.innermonologue.work.Understand
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -48,6 +49,65 @@ class UnderstandTest {
         assertEquals("tomorrow 11:00", r.said)
         assertEquals("Buy stamps", store.todos.value.single().text)
         assertTrue(store.get(n.id)!!.understood)
+    }
+
+    @Test
+    fun inTimeReadsTheTimeAndSaysWhichWords() {
+        val now = LocalDateTime.of(2026, 12, 13, 15, 3)
+        // From LjL's log, 13 December: the model gave 19:00
+        val f = Understand.inTime("Ricordami che fallire alle 7 meno 10.", "Italian", now)!!
+        assertEquals(LocalDateTime.of(2026, 12, 13, 18, 50), f.at)
+        assertEquals("alle 7 meno 10", f.words)
+        // Language not known: InTime tries its own; one it doesn't read: the model's reading is kept
+        assertEquals(LocalDateTime.of(2026, 12, 14, 18, 0), Understand.inTime("domani alle sei di sera", null, now)!!.at)
+        assertNull(Understand.inTime("amanhã às seis", "Portuguese", now))
+        assertNull(Understand.inTime("Ho fatto un'altra prova.", "Italian", now))
+    }
+
+    @Test
+    fun inTimeKeepsToTheTimeAndLeavesTheRestOfTheNote() {
+        val now = LocalDateTime.of(2026, 12, 13, 18, 57)
+        // From LjL's log, 13 December: "un" was read as one o'clock and the words ran on
+        val lunch = Understand.inTime("Ricordami che il 25 dicembre facciamo un pranzo.", "Italian", now)!!
+        assertEquals(LocalDateTime.of(2026, 12, 25, 9, 0), lunch.at)
+        assertEquals("il 25 dicembre", lunch.words)
+        assertEquals("il 25 dicembre", Understand.inTime("Ricordami che il 25 dicembre è Natale.", "Italian", now)!!.words)
+        // amounts and things that happened are not when to remind
+        assertNull(Understand.inTime("Ricordami di pagare l'IMU, sono 300 euro.", "Italian", now))
+        assertNull(Understand.inTime("Ieri alle 5 ho visto Marco, ricordami di richiamarlo.", "Italian", now))
+        // said as today but over hours ago: not found, so the reminder waits to be checked
+        assertNull(Understand.inTime("Stamattina alle 7 è suonata la sveglia, ricordami di cambiarla.", "Italian", now))
+        // how long, alone, is not when
+        assertNull(Understand.inTime("Ricordami che la riunione dura un'ora e mezza.", "Italian", now))
+        // InTime's best may be how long; the app takes the next time that says when
+        val rinse = Understand.inTime("Eine Viertelstunde lang einwirken lassen, in zehn Minuten spülen.", "German", now)!!
+        assertEquals(LocalDateTime.of(2026, 12, 13, 19, 7), rinse.at)
+        assertEquals("in zehn Minuten", rinse.words)
+        // a past time and one to come: the one to come
+        assertEquals("domani alle 10", Understand.inTime("Ieri alle 5 ho visto Marco, ricordami domani alle 10 di richiamarlo.", "Italian", now)!!.words)
+    }
+
+    @Test
+    fun inTimesReadingWinsOverTheModels() {
+        val n = note("Ricordami la vigilia di Natale di preparare il pranzo")
+        val remind = Action.Remind("{\"day\": \"christmas\", \"part_of_day\": \"evening\"}", "preparare il pranzo", sure = false)
+        val f = Understand.Found(LocalDateTime.of(2026, 12, 24, 9, 0), "la vigilia di Natale", "{\"day\": \"24/12\"}")
+        Understand.apply(
+            context, store, n, listOf(remind), emptyList(),
+            mapOf(remind to When.fields(remind.whenText)), mapOf(remind to f),
+        )
+        val r = store.reminders.value.single()
+        assertEquals(LocalDateTime.of(2026, 12, 24, 9, 0), LocalDateTime.ofInstant(java.time.Instant.ofEpochMilli(r.at), zone))
+        assertEquals("la vigilia di Natale", r.said)
+        assertEquals(Reminder.State.PENDING, r.state)
+    }
+
+    @Test
+    fun noTimeForInTimeMeansTheModelsWaitsToBeChecked() {
+        val n = note("Ricordami quando torna Marco di restituirgli il libro")
+        val remind = Action.Remind("{\"day\": \"tomorrow\"}", "restituire il libro a Marco")
+        Understand.apply(context, store, n, listOf(remind), emptyList(), mapOf(remind to When.fields(remind.whenText)), unsure = setOf(remind))
+        assertEquals(Reminder.State.CHECK, store.reminders.value.single().state)
     }
 
     @Test
@@ -121,5 +181,39 @@ class UnderstandTest {
         store.undoCrossings(cmd.id)
         // Its time (in 2026) has passed: it's ringing again rather than waiting
         assertEquals(Reminder.State.RINGING, store.reminders.value.single { it.id == r.id }.state)
+    }
+
+    @Test
+    fun nightHoursThroughInTime() {
+        // "domani alle 9" at 01:30, not slept yet: 9:00 the same date
+        val f = Understand.inTime("Ricordami domani alle 9 di chiamare il dentista.", "Italian", LocalDateTime.of(2026, 12, 16, 1, 30), Night.Window.DEFAULT)!!
+        assertEquals(LocalDateTime.of(2026, 12, 16, 9, 0), f.at)
+        assertEquals(Night.Said.BARE_HOUR, f.how)
+        // "alle 2 di notte" is meant
+        assertEquals(Night.Said.EXPLICIT, Understand.inTime("Ricordami alle 2 di notte di controllare il pane.", "Italian", LocalDateTime.of(2026, 12, 15, 20, 0), Night.Window.DEFAULT)!!.how)
+        assertEquals(Night.Said.FROM_NOW, Understand.inTime("Ricordami tra 30 minuti di spegnere il forno.", "Italian", LocalDateTime.of(2026, 12, 15, 23, 40), Night.Window.DEFAULT)!!.how)
+    }
+
+    @Test
+    fun whatTheCountsCallFor() {
+        assertEquals(Understand.Plan.NOTHING, Understand.plan(0, 0, 0))
+        assertEquals(Understand.Plan.NOTHING, Understand.plan(0, 0, 2)) // times mentioned, nothing asked
+        assertEquals(Understand.Plan.ONE_REMINDER, Understand.plan(1, 0, 1))
+        assertEquals(Understand.Plan.ONE_REMINDER, Understand.plan(1, 0, 0)) // to be checked
+        assertEquals(Understand.Plan.ONE_TODO, Understand.plan(0, 1, 0))
+        assertEquals(Understand.Plan.ASK, Understand.plan(2, 0, 2))
+        assertEquals(Understand.Plan.ASK, Understand.plan(1, 1, 1))
+        assertEquals(Understand.Plan.ASK, Understand.plan(0, 3, 0))
+        // counted 1, but InTime finds two times to come: probably two reminders
+        assertEquals(Understand.Plan.ASK, Understand.plan(1, 0, 2))
+    }
+
+    @Test
+    fun timesToCome() {
+        val said = LocalDateTime.of(2026, 12, 13, 15, 0)
+        assertEquals(2, Understand.futureTimes("Ricordami alle 5 di chiamare Anna, e alle 7 di prendere le medicine.", "Italian", said))
+        assertEquals(1, Understand.futureTimes("Ieri alle 5 ho visto Marco, ricordami domani alle 10 di richiamarlo.", "Italian", said))
+        assertEquals(0, Understand.futureTimes("La riunione dura un'ora e mezza.", "Italian", said))
+        assertEquals(0, Understand.futureTimes("Lembra-me amanhã às seis.", "Portuguese", said))
     }
 }

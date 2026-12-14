@@ -116,12 +116,12 @@
     <string name="processor_auto_untested">Automatico: il processore finché non si fa il test di velocità. Tocca per provare.</string>
     <string name="processor_auto_gpu">Automatico: processore grafico, %1$s volte più veloce</string>
     <string name="processor_auto_cpu">Automatico: processore (%1$s)</string>
-    <string name="bench_explain">Il test di velocità carica il modello sul processore e scrive due volte un pezzo di nota, appena caricato e già caricato, poi fa lo stesso sul processore grafico. Richiede diversi minuti, fino a cinque. Sceglie il processore grafico solo se funziona, non blocca lo schermo ed è chiaramente più veloce, caricamento compreso.</string>
+    <string name="bench_explain">Il test di velocità carica il modello sul processore e scrive due volte un pezzo di nota, appena caricato e già caricato, poi fa lo stesso sul processore grafico. Richiede un minuto o due. Sceglie il processore grafico solo se funziona, non blocca lo schermo ed è chiaramente più veloce, caricamento compreso.</string>
     <string name="bench_start">Prova la velocità</string>
     <string name="bench_again">Prova di nuovo</string>
     <string name="bench_running_cpu">Provo il processore…</string>
     <string name="bench_running_gpu">Provo il processore grafico…</string>
-    <string name="bench_keep_open">Richiede diversi minuti. Tieni aperta questa schermata: serve a controllare che lo schermo non si blocchi.</string>
+    <string name="bench_keep_open">Richiede un minuto o due. Tieni aperta questa schermata: serve a controllare che lo schermo non si blocchi.</string>
     <string name="bench_run">caricamento %1$s s, poi %2$s s (prima parola dopo %3$s s, poi %4$s al secondo); di nuovo, già caricato, %5$s s</string>
     <string name="bench_cpu_line">Processore: %1$s</string>
     <string name="bench_gpu_line">Processore grafico: %1$s</string>
@@ -196,7 +196,7 @@
     <string name="about_privacy">Registrazioni e note sono conservate solo sul telefono. Il testo lo scrive l\'app vocale che scegli, lo riordina un modello linguistico che funziona sul telefono, e la ricerca usa un altro piccolo modello sul telefono. Inner Monologue va online solo per scaricare quei modelli, quando lo chiedi, da Hugging Face.</string>
     <string name="about_how_title">Come funziona</string>
     <string name="about_how">Mentre parli, la registrazione viene salvata e l\'app vocale la trascrive. Quando hai finito, il modello linguistico (Gemma 4 E2B) dà alla nota un titolo e una categoria e riordina il testo. Se l\'app vocale o il modello non sono pronti, la registrazione aspetta e viene elaborata dopo.</string>
-    <string name="about_license">Inner Monologue è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e i modelli Gemma 4 E2B ed EmbeddingGemma 2, tutti con la Apache License 2.0.</string>
+    <string name="about_license">Inner Monologue è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e i modelli Gemma 4 E2B ed EmbeddingGemma 2, tutti con la Apache License 2.0, e InTime, con la GPL come Inner Monologue, per leggere gli orari dei promemoria.</string>
     <string name="about_source">Codice sorgente</string>
     <!-- To-dos and reminders -->
     <string name="tomorrow_at">Domani, %1$s</string>
@@ -291,6 +291,8 @@
     <string name="timings_keywords">Parole da cercare</string>
     <string name="timings_transcribe">Trascrizione di una registrazione</string>
     <string name="timings_index">Indicizzazione di una nota</string>
+    <string name="timings_time">Lettura dell\'ora di un promemoria</string>
+    <string name="timings_bench">Test di velocità</string>
     <string name="timings_other">Altro</string>
     <string name="timings_reused">istruzioni già lette</string>
     <string name="timings_fresh">istruzioni lette ora</string>
@@ -299,6 +301,11 @@
     <string name="understood_reminder_check_line">%1$s (controlla l’ora): %2$s</string>
     <string name="model_large_note">Più grande e lento di E2B, e richiede più memoria; nelle prove capiva molto meglio gli orari dei promemoria. Scaricalo per provarlo.</string>
     <string name="settings_writer">Modello di scrittura</string>
+    <string name="settings_night">Notte</string>
+    <string name="settings_night_desc">Dalle %1$s alle %2$s. Un promemoria per un’ora che può essere l’una o l’altra viene messo di giorno; un orario voluto di notte aspetta che lo controlli.</string>
+    <string name="settings_night_start">La notte comincia alle</string>
+    <string name="settings_night_end">La notte finisce alle</string>
+    <string name="reminder_confirm_at">Conferma le %1$s</string>
     <!-- The phone's assistant (docs/design.md, "The assistant") -->
     <string name="assist_label">Assistente Inner Monologue</string>
     <string name="assist_kind_note">Nota</string>

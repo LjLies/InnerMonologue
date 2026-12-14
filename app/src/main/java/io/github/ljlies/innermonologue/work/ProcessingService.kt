@@ -49,8 +49,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** What the processing is doing, for the screens. */
-data class Work(val noteId: Long, val step: Step, val text: String = "") {
+/**
+ * What the processing is doing, for the screens. [title] and [body]: the note so far, while it's
+ * being transcribed or written, shown in its place as it grows; empty until there's some.
+ * [reminders] and [todos]: how many the tidy answer counted, shown as placeholders until the
+ * next step has written them.
+ */
+data class Work(
+    val noteId: Long, val step: Step, val title: String = "", val body: String = "",
+    val reminders: Int = 0, val todos: Int = 0,
+) {
     enum class Step { TRANSCRIBING, LOADING_MODEL, UNDERSTANDING, TIDYING }
 }
 
@@ -153,7 +161,7 @@ class ProcessingService : Service() {
         return try {
             val startedAt = System.currentTimeMillis()
             val result = Engines.open(this, engine).transcribeFile(file, settings.noteLanguage.ifBlank { null }) { text ->
-                _work.value = Work(note.id, Work.Step.TRANSCRIBING, text)
+                _work.value = Work(note.id, Work.Step.TRANSCRIBING, body = text)
             }
             Timings.record(Timings.Kind.TRANSCRIBE, startedAt, chars = result.text.length)
             store.update(note.id) {
@@ -188,7 +196,12 @@ class ProcessingService : Service() {
         }
         return try {
             LoadedModel.use(this, onLoading = { _work.value = Work(note.id, Work.Step.LOADING_MODEL) }) { model ->
-                if (understand) {
+                val parts = NotePrompt.chunks(note.transcript)
+                val language = Language.of(note.transcript, settings.noteLanguage)
+                // One request for both (G8): the tidy request also counts reminders and to-dos, in
+                // a note of one part in a language InTime reads (others need the model's times)
+                val counting = understand && write && parts.size == 1 && Understand.readsLanguage(language)
+                if (understand && !counting) {
                     _work.value = Work(note.id, Work.Step.UNDERSTANDING)
                     val command = try {
                         Understand.run(this, store, model, note) {}
@@ -207,18 +220,20 @@ class ProcessingService : Service() {
                 _work.value = Work(note.id, Work.Step.TIDYING)
                 val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
                 val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
-                val parts = NotePrompt.chunks(note.transcript)
-                val language = Language.of(note.transcript, settings.noteLanguage)
                 val first = NotePrompt.parse(
-                    model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
-                        _work.value = Work(note.id, Work.Step.TIDYING, text)
+                    model.generate(NotePrompt.system(style, counts = counting), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
+                        val d = NotePrompt.draft(text)
+                        _work.value = Work(note.id, Work.Step.TIDYING, d.title, d.body, d.reminders ?: 0, d.todos ?: 0)
                     },
                     categories,
                 )
                 val body = StringBuilder(first.body)
                 for (part in parts.drop(1)) {
                     val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
-                        _work.value = Work(note.id, Work.Step.TIDYING, body.toString() + "\n\n" + text)
+                        _work.value = Work(
+                            note.id, Work.Step.TIDYING, first.title, body.toString() + "\n\n" + NotePrompt.cleanBody(text, part = true),
+                            first.reminders ?: 0, first.todos ?: 0,
+                        )
                     }
                     body.append("\n\n").append(NotePrompt.cleanBody(text, part = true))
                 }
@@ -227,8 +242,20 @@ class ProcessingService : Service() {
                     it.copy(
                         title = first.title, body = body.toString().trim(),
                         category = first.category.ifBlank { it.category }, tags = first.tags,
-                        stage = Stage.DONE, tidied = true, problem = null,
+                        stage = if (counting) it.stage else Stage.DONE, tidied = true, problem = null,
                     )
+                }
+                if (counting) {
+                    _work.value = Work(note.id, Work.Step.UNDERSTANDING, reminders = first.reminders ?: 0, todos = first.todos ?: 0)
+                    try {
+                        Understand.afterTidy(this, store, model, note, first.title, first)
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Looking for to-dos failed", e)
+                        store.update(note.id) { it.copy(understood = true) }
+                    }
+                    store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
                 }
                 true
             }

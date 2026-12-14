@@ -18,3 +18,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "InnerMonologue"
 include(":app")
+// The time parser (LjLies/InTime, a git submodule: git submodule update --init)
+include(":intime")
+project(":intime").projectDir = file("InTime/intime")
