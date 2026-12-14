@@ -297,7 +297,8 @@ Then the things that need a design first:
 
 InnerMonologue as the phone's optional assistant app: invoked, it takes a spoken note or a
 spoken request (search or question) and answers requests aloud. The design is in design.md
-("The assistant"), the findings in research.md §8. In order, each a PR LjL tests on the phone:
+("The assistant"), the findings in research.md §8. In order, each a PR LjL tests on the phone
+(opened 2026-12-14: #26, #27, #28, to merge in that order):
 
 1. **Spoken answers** (G5): `Speaker` over Android's `TextToSpeech`, the "Read answers aloud"
    setting, answers read in the search bar too.
