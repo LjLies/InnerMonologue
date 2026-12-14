@@ -76,9 +76,12 @@ interface TodoActions {
  * what it crossed off, and the question when it couldn't tell which.
  */
 @Composable
-fun UnderstoodCard(note: Note, todos: List<Todo>, reminders: List<Reminder>, crossed: List<Doable>, choices: List<Doable>, actions: TodoActions) {
-    if (todos.isEmpty() && reminders.isEmpty() && crossed.isEmpty() && choices.isEmpty()) return
-    SoftCard(container = MaterialTheme.colorScheme.secondaryContainer) {
+fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
+    note: Note, todos: List<Todo>, reminders: List<Reminder>, crossed: List<Doable>, choices: List<Doable>, actions: TodoActions,
+    expected: Pair<Int, Int>? = null,
+) {
+    val hasItems = todos.isNotEmpty() || reminders.isNotEmpty() || crossed.isNotEmpty() || choices.isNotEmpty()
+    TodoCardHost(expected, hasItems) {
         val onCard = MaterialTheme.colorScheme.onSecondaryContainer
         for (r in reminders) ReminderRow(r, actions, showNote = null)
         if (todos.isNotEmpty()) {
