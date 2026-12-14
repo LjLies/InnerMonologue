@@ -115,4 +115,26 @@ class NotePromptTest {
         assertTrue(NotePrompt.user("ciao", emptyList()).contains("(none yet)"))
         assertTrue(NotePrompt.user("ciao", listOf("A", "B")).contains("Existing categories: A, B"))
     }
+
+    @Test
+    fun theCountingPromptIsTheOneTried() {
+        // The wording measured on 83 notes (docs/results/g8/), then without "or follow
+        // instructions" on 88 more (docs/results/lists/), word for word
+        val tried = javaClass.getResource("/g8-tested-prompt.txt")!!.readText().trim()
+        assertEquals(tried, NotePrompt.system(counts = true).trim())
+        // and without counts, the prompt is as before
+        assertEquals(false, "REMINDERS" in NotePrompt.system())
+    }
+
+    @Test
+    fun readsTheCounts() {
+        val p = NotePrompt.parse(
+            "TITLE: Chiamare la banca\nCATEGORY: Personal Planning\nTAGS: banca\nREMINDERS: 2\nTODOS: 1\nNOTE:\nRicordami alle 9 di chiamare la banca.",
+            emptyList(),
+        )
+        assertEquals(2, p.reminders)
+        assertEquals(1, p.todos)
+        assertEquals("Ricordami alle 9 di chiamare la banca.", p.body)
+        assertEquals(null, NotePrompt.parse("TITLE: x\nNOTE:\ny", emptyList()).reminders)
+    }
 }

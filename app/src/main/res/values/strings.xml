@@ -118,12 +118,12 @@
     <string name="processor_auto_untested">Automatic: the processor until the speed test has run. Tap to test.</string>
     <string name="processor_auto_gpu">Automatic: graphics processor, %1$s× as fast</string>
     <string name="processor_auto_cpu">Automatic: processor (%1$s)</string>
-    <string name="bench_explain">The speed test loads the model on the processor and writes a piece of a note twice, once just loaded and once already loaded, then does the same on the graphics processor. It takes several minutes, up to five. It picks the graphics processor only if it works, keeps the screen moving and is clearly faster, loading included.</string>
+    <string name="bench_explain">The speed test loads the model on the processor and writes a piece of a note twice, once just loaded and once already loaded, then does the same on the graphics processor. It takes a minute or two. It picks the graphics processor only if it works, keeps the screen moving and is clearly faster, loading included.</string>
     <string name="bench_start">Test speed</string>
     <string name="bench_again">Test again</string>
     <string name="bench_running_cpu">Testing the processor…</string>
     <string name="bench_running_gpu">Testing the graphics processor…</string>
-    <string name="bench_keep_open">This takes several minutes. Keep this screen open: it checks that the screen doesn\'t freeze.</string>
+    <string name="bench_keep_open">This takes a minute or two. Keep this screen open: it checks that the screen doesn\'t freeze.</string>
     <string name="bench_run">loading %1$s s, then %2$s s (first word after %3$s s, then %4$s a second); again, already loaded, %5$s s</string>
     <string name="bench_cpu_line">Processor: %1$s</string>
     <string name="bench_gpu_line">Graphics processor: %1$s</string>
@@ -197,7 +197,7 @@
     <string name="about_privacy">Recordings and notes are kept on the phone only. The text is written by the speech app you choose, tidied by a language model that runs on the phone, and searched with another small model on the phone. Inner Monologue goes online only to download those models, when you ask, from Hugging Face.</string>
     <string name="about_how_title">How it works</string>
     <string name="about_how">While you speak, the recording is saved and the speech app writes it down. When you\'re done, the language model (Gemma 4 E2B) gives the note a title and a category, and tidies the text. If the speech app or the model isn\'t ready, the recording waits and is processed later.</string>
-    <string name="about_license">Inner Monologue is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B and EmbeddingGemma 2 models, all under the Apache License 2.0.</string>
+    <string name="about_license">Inner Monologue is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B and EmbeddingGemma 2 models, all under the Apache License 2.0, and InTime, under the GPL like Inner Monologue, to read reminder times.</string>
     <string name="about_source">Source code</string>
     <!-- To-dos and reminders -->
     <string name="tomorrow_at">Tomorrow, %1$s</string>
@@ -282,6 +282,8 @@
     <string name="timings_keywords">Words to search for</string>
     <string name="timings_transcribe">Transcribing a recording</string>
     <string name="timings_index">Indexing a note for search</string>
+    <string name="timings_time">Reading a reminder\'s time</string>
+    <string name="timings_bench">Speed test</string>
     <string name="timings_other">Other</string>
     <string name="timings_reused">instructions already read</string>
     <string name="timings_fresh">instructions read now</string>
@@ -290,4 +292,9 @@
     <string name="understood_reminder_check_line">%1$s (check the time): %2$s</string>
     <string name="model_large_note">Larger and slower than E2B, and needs more memory; in tests it was much better at working out reminder times. Download it to try it.</string>
     <string name="settings_writer">Writing model</string>
+    <string name="settings_night">Night</string>
+    <string name="settings_night_desc">From %1$s to %2$s. A reminder for an hour that could be either is set in the day; a time meant for the night waits for you to check it.</string>
+    <string name="settings_night_start">Night starts at</string>
+    <string name="settings_night_end">Night ends at</string>
+    <string name="reminder_confirm_at">Confirm %1$s</string>
 </resources>

@@ -5,4 +5,6 @@ plugins {
     id("com.android.application") version "9.5.3" apply false
     // Compose compiler; also pins the Kotlin version AGP's built-in Kotlin support uses
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
+    // For InTime, a plain Kotlin library
+    id("org.jetbrains.kotlin.jvm") version "2.4.21" apply false
 }

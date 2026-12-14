@@ -168,6 +168,7 @@ object Bench {
         private var finished = false
         private var worstGap = 0L
         private var worstLoadingGap = 0L
+        private var startedAt = 0L
         private var gpuLoaded = false
 
         private val replies = Messenger(Handler(Looper.getMainLooper()) { msg -> onReply(msg); true })
@@ -197,6 +198,7 @@ object Bench {
         fun start() {
             if (_state.value is State.Running) return
             cpu = null; cpuError = null; gpu = null; problem = null; finished = false; worstGap = 0; worstLoadingGap = 0; gpuLoaded = false
+            startedAt = System.currentTimeMillis()
             _state.value = State.Running(gpu = false)
             // The app's own copy of the model goes first: not two copies at once
             LoadedModel.releaseThen {
@@ -248,7 +250,26 @@ object Bench {
             bound = false
             val result = Result(key(context), cpu, gpu, problem, cpuError)
             if (cpu != null || gpu != null) save(context, result)
+            Timings.record(Timings.Kind.BENCH, startedAt, answer = summary(result))
             _state.value = State.Done(result)
+        }
+
+        /** The result in words, for Timings: so it needn't be copied from the screen. */
+        private fun summary(r: Result): String {
+            fun s(ms: Long) = String.format(java.util.Locale.ROOT, "%.1f s", ms / 1000.0)
+            fun line(name: String, run: Run?, error: String?) = "$name: " + (
+                run?.let {
+                    "loading ${s(it.loadMs)}, answer ${s(it.totalMs)} (first word ${s(it.firstMs)}, " +
+                        String.format(java.util.Locale.ROOT, "%.0f", it.perSecond) + " a second), again ${s(it.againMs)}; in all ${s(it.costMs)}"
+                } ?: (error ?: "no result")
+                )
+            return listOf(
+                line("CPU", r.cpu, r.cpuError),
+                line("GPU", r.gpu, r.gpuProblem?.name),
+                "Longest wait for the screen on the GPU: ${worstLoadingGap} ms while loading, ${worstGap} ms while writing" +
+                    " (limits $FREEZE_LOADING_MS and $FREEZE_MS ms)",
+                "Problem: ${r.gpuProblem?.name ?: "none"}. Automatic uses the ${if (r.gpuBetter) "GPU" else "CPU"}.",
+            ).joinToString("\n")
         }
 
         fun cancel() {
