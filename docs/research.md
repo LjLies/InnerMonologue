@@ -1079,3 +1079,85 @@ digital assistant for the rest of us, part 3" (dev.to).*
   RHVoice, eSpeak NG (many languages, robotic). Which have Italian voices: to check on a phone.
   Source: F-Droid's "Hearing your device speak" (TWIF, 2025-02-06).
 
+
+## 9. Understanding the screen ("remind me about what's on the screen")
+
+*2026-12-14, feasibility only. Sources: the `.litertlm` file's header (first 64 KB of
+`gemma-4-E2B-it.litertlm` at the revision `Model.WRITER` pins, read by range request); the
+`litertlm-android` 0.20.1 AAR's classes (`javap`); the model card of
+litert-community/gemma-4-E2B-it-litert-lm; Google's Gemma "Vision understanding" page; AOSP
+`frameworks/base` main (`AssistManager`, `SearchManager.getAssistIntent`,
+`ActivityTaskManagerService`, `VoiceInteractionSessionConnection`, `AssistDataRequester`);
+LiteRT-LM issues #2056, #2094, #4211; ggml-org/gemma-4-E2B-it-GGUF; llama.cpp
+`docs/multimodal.md`.*
+
+**The model can see.** Gemma 4 E2B takes images, and the file the app already downloads holds
+the vision encoder: its sections are the text model (818 MB), the per-layer embedder (1.28 GB,
+memory-mapped), the embedder (104 MB), the MTP drafter (44 MB), **a vision encoder (224 MB) and
+adapter (4.7 MB)**, and an audio encoder (94 MB) and adapter. The model card says the vision and
+audio parts are loaded only when used, so text-only use costs nothing extra. No second download.
+
+**LiteRT-LM on Android takes images.** 0.20.1 has `EngineConfig(visionBackend = …, maxNumImages
+= …)` and `Content.ImageBytes(bytes)` / `Content.ImageFile(path)` in a `Conversation` message
+(`InputData.Image` for `Session`). `NoteModel` builds `EngineConfig` without `visionBackend`
+today, so the engine would need loading with it (a second engine config, or always set it).
+Known trouble: with `visionBackend = CPU`, Gemma 4 E4B crashed on the second image turn in 0.10.x
+(#2056); a maintainer could not reproduce it on 0.19.1. A screen question is one image in a
+fresh conversation, which worked even then.
+
+**Cost (estimate, to measure).** Gemma 4 sizes an image by a token budget of 70, 140, 280, 560
+or 1120 tokens (9 patches of 16×16 px per token): 280 tokens is about 540×1190 px for a phone
+screen, 1120 about full resolution. Small text likely needs 560 or more. No published phone
+figure for the encoder alone was found (#4211 says it is "a large part of the response time" on
+a weak GPU; #2094 measured 243 tokens/s for image+text prefill of E4B on a Snapdragon 8 Elite
+GPU). Our guess for LjL's OnePlus 8T on CPU: the encoder some seconds, plus the image tokens at
+the ~100–250 tokens/s prefill we see, so roughly **5–15 s before the answer starts**, and about
+0.25 GB more memory while the encoder is loaded. Has to be measured on a phone before promising
+anything.
+
+**Getting the screen: the assistant must become a `VoiceInteractionService`.**
+- Today the app is the assistant through an `ACTION_ASSIST` activity (§8). SystemUI starts it
+  with `SearchManager.getAssistIntent(structureEnabled)`, which adds only
+  `ASSIST_CONTEXT_BASIC` extras: the foreground package and uid, and the bundle the app fills in
+  `onProvideAssistData` (rarely anything). **No screenshot and no screen text.**
+- Both come only to a `VoiceInteractionSession`: `onHandleAssist(AssistState)` with the
+  foreground activity's `AssistStructure` (its view tree with texts) and `AssistContent` (e.g.
+  the web page's URL), and `onHandleScreenshot(Bitmap)`, when the session is shown with
+  `SHOW_WITH_ASSIST` / `SHOW_WITH_SCREENSHOT`. The system gates them by the two switches under
+  Settings › Digital assistant app, "Use text from screen" (`ASSIST_STRUCTURE_ENABLED`) and "Use
+  screenshot" (`ASSIST_SCREENSHOT_ENABLED`), both on by default, and by
+  `isAssistDataAllowed()` (no data over the lock screen or when a device policy forbids screen
+  capture). Secure windows (`FLAG_SECURE`, e.g. banking apps) give no usable screenshot. No
+  runtime permission is needed: holding the assistant role is the permission.
+- To be a `VoiceInteractionService` assistant the app declares the service (with
+  `BIND_VOICE_INTERACTION`), a `VoiceInteractionSessionService`, and in its metadata
+  `supportsAssist="true"` and a `recognitionService` (a `RecognitionService` of its own:
+  `AssistantRoleBehavior` requires one). The session's UI is a system window, not an activity;
+  it can start our existing assistant activity with `startAssistantActivity()` and hand it the
+  text and the bitmap. This replaces the `ACTION_ASSIST` activity as the way in, so it is a
+  rework of PR #28's entry point, not of the listening screen.
+- Alternatives, worse: `MediaProjection` (asks consent every time, shows a cast icon), or an
+  `AccessibilityService` with `takeScreenshot` (Android 11+; broad access that F-Droid flags and
+  users rightly distrust).
+
+**Is the screen text enough without vision?** Often, and it is far cheaper: the
+`AssistStructure` text goes through the text path we already have (no encoder, no extra memory)
+and reads small print exactly, where a downscaled screenshot may not. It covers ordinary
+View-based apps and web pages (Chrome and WebView fill it with the page's text). It gives little
+or nothing for images, maps, video, games, canvas-drawn apps, and some Compose or Flutter
+screens (whether these fill the structure: to check on a phone). Plan: use the text first, and
+the screenshot when the text is thin or the question is about what something looks like. The
+text can be long; it needs trimming to what is visible (the structure has each view's position
+and visibility) to fit `MAX_TOKENS`.
+
+**F-Droid.** No new dependency: images go through the same `litertlm-android` AAR, and the
+screen comes from platform APIs. No Play services.
+
+**llama.cpp (mtmd) for comparison.** llama.cpp lists Gemma 4 E2B among its multimodal models
+(`docs/multimodal.md`), and ggml-org publishes `mmproj-gemma-4-E2B-it-Q8_0.gguf` (557 MB, vision
+and audio projector) beside the Q4_0 model (2.84 GB): a separate, larger download than the
+LiteRT file's built-in encoder. On Android it would be built from source with the NDK, image
+input through `libmtmd` on CPU (its GPU backends help little on older Adreno, see §2). It could
+save the image's tokens with the rest of the context state, but nothing suggests it would be
+faster than LiteRT-LM here. Nothing in this feature needs llama.cpp; the design above (screen
+text first, screenshot as an image part of the request) works with either engine.
