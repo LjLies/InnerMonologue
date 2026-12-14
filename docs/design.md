@@ -216,6 +216,10 @@ answers a request aloud. Off until the user turns it on in Settings. The steps a
   - *unsure* behaves as a note: never cut off.
   Word lists for English and Italian first (the app's languages), others as found; the
   engine's "?" works in any language. Tested on JVM with made-up and real openings.
+- **Ending as a request** reads the label when Done is pressed or the silence is reached. The
+  first version used a function from an earlier composition (Compose keeps lambdas and function
+  references), which still saw the label before anything was said, and saved questions as
+  notes (LjL's ci211, 2026-12-14).
 - **When a request ends.** Once a request's words stop for ~1.5 s (quiet room, as Done's glow
   measures it), it ends by itself; a ring fills round Done during that time, and speaking again
   resets it. A note isn't ended: Done glows as now. (This is also plan.md H3's "Done presses
@@ -233,8 +237,8 @@ answers a request aloud. Off until the user turns it on in Settings. The steps a
   engine and voice (an F-Droid one works), nothing bundled. The answer's text only, not the
   notes it cites. Language: the note language if set, else the phone's. Audio focus is taken
   for the speech (`USAGE_ASSISTANT`, ducking others) and given back. A tap anywhere, or Back,
-  stops it. Setting "Read answers aloud": every answer (default, as plan.md G5 says), only when asked
-  by voice, never.
+  stops it. Setting "Read answers aloud": only when asked
+  by voice (default; LjL, 2026-12-14: a typed question isn't read aloud), every answer, never.
 
 ## Next
 
