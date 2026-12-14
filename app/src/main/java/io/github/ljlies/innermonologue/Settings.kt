@@ -71,6 +71,23 @@ class Settings(context: Context) {
         get() = prefs.getString("writing_style", null)?.takeIf { it.isNotBlank() }
         set(v) = prefs.edit { putString("writing_style", v?.takeIf { it.isNotBlank() }) }
 
+    /**
+     * When night is (docs/plan.md G3), as minutes from midnight: a reminder that would ring then
+     * is moved to the day or waits to be checked ([io.github.ljlies.innermonologue.data.Night]).
+     */
+    var nightStart: Int
+        get() = prefs.getInt("night_start", 23 * 60)
+        set(v) = prefs.edit { putInt("night_start", v) }
+
+    var nightEnd: Int
+        get() = prefs.getInt("night_end", 7 * 60)
+        set(v) = prefs.edit { putInt("night_end", v) }
+
+    val night: io.github.ljlies.innermonologue.data.Night.Window
+        get() = io.github.ljlies.innermonologue.data.Night.Window(
+            java.time.LocalTime.of(nightStart / 60, nightStart % 60), java.time.LocalTime.of(nightEnd / 60, nightEnd % 60),
+        )
+
     companion object {
         const val PROCESSOR_AUTO = "auto"
         const val PROCESSOR_CPU = "cpu"

@@ -191,7 +191,12 @@ class ProcessingService : Service() {
         }
         return try {
             LoadedModel.use(this, onLoading = { _work.value = Work(note.id, Work.Step.LOADING_MODEL) }) { model ->
-                if (understand) {
+                val parts = NotePrompt.chunks(note.transcript)
+                val language = Language.of(note.transcript, settings.noteLanguage)
+                // One request for both (G8): the tidy request also counts reminders and to-dos, in
+                // a note of one part in a language InTime reads (others need the model's times)
+                val counting = understand && write && parts.size == 1 && Understand.readsLanguage(language)
+                if (understand && !counting) {
                     _work.value = Work(note.id, Work.Step.UNDERSTANDING)
                     val command = try {
                         Understand.run(this, store, model, note) {}
@@ -210,10 +215,8 @@ class ProcessingService : Service() {
                 _work.value = Work(note.id, Work.Step.TIDYING)
                 val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
                 val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
-                val parts = NotePrompt.chunks(note.transcript)
-                val language = Language.of(note.transcript, settings.noteLanguage)
                 val first = NotePrompt.parse(
-                    model.generate(NotePrompt.system(style), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
+                    model.generate(NotePrompt.system(style, counts = counting), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
                         val (title, body) = NotePrompt.draft(text)
                         _work.value = Work(note.id, Work.Step.TIDYING, title, body)
                     },
@@ -231,8 +234,20 @@ class ProcessingService : Service() {
                     it.copy(
                         title = first.title, body = body.toString().trim(),
                         category = first.category.ifBlank { it.category }, tags = first.tags,
-                        stage = Stage.DONE, tidied = true, problem = null,
+                        stage = if (counting) it.stage else Stage.DONE, tidied = true, problem = null,
                     )
+                }
+                if (counting) {
+                    _work.value = Work(note.id, Work.Step.UNDERSTANDING)
+                    try {
+                        Understand.afterTidy(this, store, model, note, first.title, first)
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Looking for to-dos failed", e)
+                        store.update(note.id) { it.copy(understood = true) }
+                    }
+                    store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
                 }
                 true
             }

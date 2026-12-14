@@ -73,6 +73,8 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
     var recordOnOpen by remember { mutableStateOf(s.recordOnOpen) }
     var tidy by remember { mutableStateOf(s.tidy) }
     var actions by remember { mutableStateOf(s.actions) }
+    var nightStart by remember { mutableStateOf(s.nightStart) }
+    var nightEnd by remember { mutableStateOf(s.nightEnd) }
     var processor by remember { mutableStateOf(s.processor) }
     val benchState by Bench.runner(context).state.collectAsState()
     var smartSearch by remember { mutableStateOf(s.smartSearch) }
@@ -161,6 +163,11 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
             if (smallState is Model.State.Installed && largeState is Model.State.Installed) Row2(
                 stringResource(R.string.settings_writer), active.title,
             ) { dialog = "writer" }
+            // Where the model runs: next to the models, where it's looked for (LjL, 2026-12-13)
+            if (writer is Model.State.Installed) Row2(
+                stringResource(R.string.settings_processor),
+                processorSummary(processor, (benchState as? Bench.State.Done)?.result ?: remember(benchState) { Bench.saved(context) }),
+            ) { dialog = "processor" }
             // For LjL's testing, not translated (docs/plan.md F)
             Row2("Reminder times (test)", ActionPrompt.TimeMethod.valueOf(timeMethod).label) { dialog = "time_method" }
             SwitchRow(stringResource(R.string.settings_tidy), stringResource(R.string.settings_tidy_desc), tidy) {
@@ -171,10 +178,10 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 actions = it
                 s.actions = it
             }
-            if (writer is Model.State.Installed) Row2(
-                stringResource(R.string.settings_processor),
-                processorSummary(processor, (benchState as? Bench.State.Done)?.result ?: remember(benchState) { Bench.saved(context) }),
-            ) { dialog = "processor" }
+            // When night is: reminders that would ring then move to the day or wait to be checked (G3)
+            Row2(stringResource(R.string.settings_night), stringResource(R.string.settings_night_desc, clockText(context, nightStart), clockText(context, nightEnd))) {
+                dialog = "night_start"
+            }
             Row2(
                 stringResource(R.string.settings_instructions),
                 stringResource(if (s.writingStyle == null) R.string.settings_instructions_default else R.string.settings_instructions_custom),
@@ -220,6 +227,14 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
     }
 
     when (dialog) {
+        "night_start" -> TimeDialog(stringResource(R.string.settings_night_start), nightStart) {
+            if (it != null) { nightStart = it; s.nightStart = it }
+            dialog = if (it != null) "night_end" else null
+        }
+        "night_end" -> TimeDialog(stringResource(R.string.settings_night_end), nightEnd) {
+            if (it != null) { nightEnd = it; s.nightEnd = it }
+            dialog = null
+        }
         "engine" -> EngineDialog(engines, engineId) { picked ->
             dialog = null
             if (picked != null) {
@@ -430,3 +445,24 @@ private fun appLanguageName(tag: String): String = when (tag) {
 
 @Composable
 private fun languageLabel(): String = appLanguageName(AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2))
+
+/** A time of day, given as minutes from midnight, as the phone writes times ("23:00", "11:00 PM"). */
+private fun clockText(context: android.content.Context, minutes: Int): String =
+    android.text.format.DateFormat.getTimeFormat(context).format(
+        java.util.Date.from(java.time.LocalDate.now().atTime(minutes / 60, minutes % 60).atZone(java.time.ZoneId.systemDefault()).toInstant()),
+    )
+
+/** Asks for a time of day; [onDone] gets it as minutes from midnight, or null if cancelled. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun TimeDialog(title: String, minutes: Int, onDone: (Int?) -> Unit) {
+    val context = LocalContext.current
+    val time = androidx.compose.material3.rememberTimePickerState(minutes / 60, minutes % 60, android.text.format.DateFormat.is24HourFormat(context))
+    AlertDialog(
+        onDismissRequest = { onDone(null) },
+        title = { Text(title) },
+        text = { androidx.compose.material3.TimePicker(time) },
+        confirmButton = { TextButton(onClick = { onDone(time.hour * 60 + time.minute) }) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { TextButton(onClick = { onDone(null) }) { Text(stringResource(R.string.cancel)) } },
+    )
+}

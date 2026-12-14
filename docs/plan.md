@@ -22,7 +22,8 @@ Then the things that need a design first:
 - adding to a note (H4, a mockup first);
 - asking about times (G5);
 - tags or several categories (H5);
-- the engine (H6).
+- the engine (H6);
+- **the assistant** (I, LjL 2026-12-14): designed, being built.
 
 ## G. Now: from the 12 December log
 
@@ -291,6 +292,28 @@ Then the things that need a design first:
      `AiPackModelProvider` uses it, never LiteRT-LM's own code, so the app excludes them. To
      watch: a later LiteRT-LM that calls them would force a choice between staying on an older
      version and switching engine.
+
+## I. The assistant (LjL, 2026-12-14)
+
+InnerMonologue as the phone's optional assistant app: invoked, it takes a spoken note or a
+spoken request (search or question) and answers requests aloud. The design is in design.md
+("The assistant"), the findings in research.md §8. In order, each a PR LjL tests on the phone
+(opened 2026-12-14: #26, #27, #28, to merge in that order):
+
+1. **Spoken answers** (G5): `Speaker` over Android's `TextToSpeech`, the "Read answers aloud"
+   setting, answers read in the search bar too.
+2. **Note or request** (`RequestDetector`): plain Kotlin rules on the live text, with JVM tests
+   of English and Italian openings.
+3. **The assistant itself**: `AssistActivity` (disabled until turned on), the guided screen in
+   Settings, the listening screen that decides, ends a request on silence, answers it, and
+   offers "Save as a note".
+
+Decided (LjL, 2026-12-14): on the lock screen it takes notes; a request asks to unlock before
+anything from the notes is shown or read aloud.
+
+Open:
+- Follow-up questions without invoking it again: not in the first version.
+- Languages beyond English and Italian for the detector's word lists.
 
 ## Later (parked)
 
