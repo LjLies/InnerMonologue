@@ -72,6 +72,80 @@ thread). Android route: a pipe as `EXTRA_AUDIO_SOURCE` with a segmented session.
 route: `openStream`/`write`. Because the audio is kept, a note can be transcribed again later from
 the file (another engine, or after a live session that ended early).
 
+### Which speech model the engine should run
+
+*2026-12-14. Rechecked monthly; later checks are added below with their date.*
+
+InnerMonologue ships no speech model: the engine app picks it. Criteria: open weights under a
+licence compatible with GPL-3.0, English and Italian, runs on a phone through a runtime an
+Android engine can use. Licence confidence: Apache-2.0 and MIT, certain; CC-BY-4.0, high (the FSF
+lists CC BY 4.0 as GPLv3-compatible, and the weights are a separate download in the engine app
+anyway); OpenMDW-1.1, permissive but less settled. Non-commercial or NVIDIA evaluation licences
+are out.
+
+What the engines run (their READMEs and F-Droid pages, 2026-12-14):
+
+- **Anti-Vocale** 1.18.2: Parakeet TDT 0.6B **v3**, int8, on sherpa-onnx (~640 MB, 25 European
+  languages; a SmoothQuant variant ~862 MB). Also Nemotron 3.5 streaming, Qwen3-ASR 0.6B (its
+  own README: "poor Italian accuracy"), Whisper.
+- **Marmalade STT** 1.2.3: default **Parakeet Ultra** (Moondream's post-training of v3, 671 MB),
+  ONNX Runtime; Whisper Large v3 Turbo and Qwen3-ASR for other languages.
+- **Scrib** 0.38: Parakeet, Canary, Moonshine, Qwen3-ASR, Nemotron, Voxtral, Whisper… through
+  transcribe.cpp (ggml); the variant isn't named.
+
+Candidates, Italian WER (lower is better). "Leaderboard" is the Open ASR Leaderboard's Italian
+column as mirrored by paperswithcode.co on 2026-12-14 (the leaderboard's own data is not public);
+FLEURS figures are from the model cards (self-reported).
+
+| Model | Params, licence | Leaderboard IT | FLEURS IT / EN | Phone runtimes |
+|---|---|---|---|---|
+| Parakeet TDT 0.6B v3 (NVIDIA) | 0.6B, CC-BY-4.0 | 4.61 | 2.61 / 4.25 | sherpa-onnx int8, transcribe.cpp |
+| Parakeet Ultra (Moondream, Sep 2026) | 0.6B, CC-BY-4.0 | not listed | 2.00 / 3.55 | ONNX (Marmalade), GGUF |
+| Fluid Speech Pro (FluidVoice, Nov 2026) | 0.6B, CC-BY-4.0 | 4.16 | not given | ONNX full/int8 (sherpa-onnx), GGUF |
+| **Cohere Transcribe 2 Nano** (Dec 2026) | 0.45B, Apache-2.0 | not listed yet | **1.73 / 3.95** | GGUF q8 504 MB (transcribe.cpp), community ONNX |
+| Cohere Transcribe 2 | 2B, Apache-2.0 | **2.56** (1st) | | too big for a phone |
+| Canary 1B v2 (NVIDIA) | 1B, CC-BY-4.0 | 4.80 | | sherpa-onnx |
+| TranscribePsy-250M-EU-sub (Tether, Oct 2026) | 0.25B, Apache-2.0 | 5.14 | 3.76 | GGUF (qvac speech.cpp) |
+| Rumble-2-Flash (Reson8, Nov 2026) | 0.5B, Apache-2.0 | 5.09 | | none for Android yet |
+| Whisper Large v3 Turbo | 0.8B, MIT | 5.43 | | whisper.cpp; slow on phones |
+| Qwen3-ASR 0.6B | 0.6B, Apache-2.0 | 9.10 | | sherpa-onnx |
+| Nemotron 3.5 streaming 0.6B | 0.6B, OpenMDW-1.1 | 8.78 | 4.25–5.23 | sherpa-onnx (Anti-Vocale), GGUF |
+
+Bigger models above Parakeet on the Italian leaderboard (Voxtral Small 24B, omniASR LLM 7B,
+Nemotron 3.5 Transcribe 30B, Whisper Large v3) don't fit a phone.
+
+Conclusion:
+
+- Parakeet v3 itself is **no longer the best choice**: two drop-in post-trainings of it (same
+  size, architecture, runtimes and licence) are more accurate: Parakeet Ultra (FLEURS Italian
+  2.61 → 2.00, English 4.25 → 3.55) and Fluid Speech Pro (leaderboard Italian 4.61 → 4.16; ~20%
+  fewer errors than v3 in the non-English languages, by its makers). Using either in the engine
+  is a free improvement; Marmalade's default already is Parakeet Ultra.
+- **Cohere Transcribe 2 Nano** is the strongest candidate on paper: smaller (0.45B), Apache-2.0,
+  FLEURS Italian 1.73 and English 3.95, near-zero output on silence (0.61% of HushBench clips).
+  Not yet proven for this use: its Italian figure is self-reported (not on the leaderboard yet,
+  a week after release); it is offline only (no native streaming: live text needs chunking at
+  pauses, as Parakeet engines already do); language detection is unreliable on clips under ~4 s
+  (pass the language); and no F-Droid engine offers it yet. On a OnePlus 10T, int8 through a
+  stripped transcribe.cpp did 49 s of speech in 4.1 s with ~1 GB of RAM (icemunk/cohere-nano-android);
+  that page measured Parakeet v2 on sherpa-onnx at 6.5 s for 47.7 s, conditions not stated.
+- Recommendation: Parakeet Ultra or Fluid Speech Pro in the engine now; switch to Cohere
+  Transcribe 2 Nano once an engine app offers it and it does better on our own Italian notes
+  (re-transcribing saved recordings with both engines compares them directly).
+
+Sources: [Open ASR Leaderboard, Italian (mirror)](https://paperswithcode.co/benchmark/open-asr-leaderboard-italian),
+[Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra),
+[Fluid Speech Pro](https://fluidvoice.com/fluid/blog/fluidspeech-pro),
+[Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano),
+[Cohere docs](https://docs.cohere.com/docs/transcribe),
+[cohere-nano-android](https://github.com/icemunk/cohere-nano-android),
+[transcribe.cpp](https://github.com/handy-computer/transcribe.cpp),
+[TranscribePsy paper](https://arxiv.org/html/2612.01891),
+[Nemotron 3.5 streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b),
+[Rumble-2-Flash](https://www.reson8.dev/blog/rumble-2-flash),
+engine READMEs: [Anti-Vocale](https://github.com/RisorseArtificiali/anti-vocale),
+[Marmalade](https://github.com/maxwhipw/marmalade-stt-android), [Scrib](https://github.com/23rd/Scrib).
+
 ## 2. Tidying, titling and classifying: the language model
 
 Task: turn a stream-of-consciousness transcript into a written note (fillers and false starts
