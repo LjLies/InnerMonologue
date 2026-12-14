@@ -62,18 +62,32 @@ class NotePromptTest {
         assertEquals("Note: this line belongs to the note", p.body)
     }
 
+    private fun draft(output: String) = NotePrompt.draft(output).let { it.title to it.body }
+
+    @Test
+    fun draftCountsOnceTheirLineHasEnded() {
+        val head = "TITLE: Spesa\nCATEGORY: Casa\nTAGS: spesa\n"
+        assertEquals(null, NotePrompt.draft(head + "REMINDERS: 1").reminders)
+        NotePrompt.draft(head + "REMINDERS: 1\nTODOS: 3").let { assertEquals(1, it.reminders); assertEquals(null, it.todos) }
+        NotePrompt.draft(head + "REMINDERS: 1\nTODOS: 3\nNOTE:\nDevo").let {
+            assertEquals(1, it.reminders); assertEquals(3, it.todos); assertEquals("Devo", it.body)
+        }
+        // A count label still being written isn't text either
+        assertEquals("Spesa" to "", draft(head + "REMINDERS: 1\nTOD"))
+    }
+
     @Test
     fun draftShowsTheAnswerAsItGrows() {
-        assertEquals("" to "", NotePrompt.draft("TIT"))
-        assertEquals("Spesa" to "", NotePrompt.draft("TITLE: Spesa"))
+        assertEquals("" to "", draft("TIT"))
+        assertEquals("Spesa" to "", draft("TITLE: Spesa"))
         // A label still being written isn't taken for the start of the text
-        assertEquals("Spesa per" to "", NotePrompt.draft("TITLE: Spesa per\nCATEG"))
-        assertEquals("Spesa per sabato" to "", NotePrompt.draft("TITLE: Spesa per sabato\nCATEGORY: Casa\nTAGS: spesa\nNO"))
-        assertEquals("Spesa per sabato" to "Devo comprare", NotePrompt.draft("TITLE: Spesa per sabato\nCATEGORY: Casa\nTAGS: spesa\nNOTE:\nDevo comprare"))
+        assertEquals("Spesa per" to "", draft("TITLE: Spesa per\nCATEG"))
+        assertEquals("Spesa per sabato" to "", draft("TITLE: Spesa per sabato\nCATEGORY: Casa\nTAGS: spesa\nNO"))
+        assertEquals("Spesa per sabato" to "Devo comprare", draft("TITLE: Spesa per sabato\nCATEGORY: Casa\nTAGS: spesa\nNOTE:\nDevo comprare"))
         // A first bullet stays one: the next is probably coming
-        assertEquals("X" to "- Latte", NotePrompt.draft("TITLE: X\nNOTE:\n- Latte"))
+        assertEquals("X" to "- Latte", draft("TITLE: X\nNOTE:\n- Latte"))
         // Once in the text, a line that starts like a label is text
-        assertEquals("X" to "Nota bene\nTa", NotePrompt.draft("TITLE: X\nNOTE:\nNota bene\nTa"))
+        assertEquals("X" to "Nota bene\nTa", draft("TITLE: X\nNOTE:\nNota bene\nTa"))
     }
 
     @Test

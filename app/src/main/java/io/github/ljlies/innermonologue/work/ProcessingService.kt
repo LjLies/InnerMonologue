@@ -52,8 +52,13 @@ import kotlinx.coroutines.withTimeoutOrNull
 /**
  * What the processing is doing, for the screens. [title] and [body]: the note so far, while it's
  * being transcribed or written, shown in its place as it grows; empty until there's some.
+ * [reminders] and [todos]: how many the tidy answer counted, shown as placeholders until the
+ * next step has written them.
  */
-data class Work(val noteId: Long, val step: Step, val title: String = "", val body: String = "") {
+data class Work(
+    val noteId: Long, val step: Step, val title: String = "", val body: String = "",
+    val reminders: Int = 0, val todos: Int = 0,
+) {
     enum class Step { TRANSCRIBING, LOADING_MODEL, UNDERSTANDING, TIDYING }
 }
 
@@ -217,15 +222,18 @@ class ProcessingService : Service() {
                 val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
                 val first = NotePrompt.parse(
                     model.generate(NotePrompt.system(style, counts = counting), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
-                        val (title, body) = NotePrompt.draft(text)
-                        _work.value = Work(note.id, Work.Step.TIDYING, title, body)
+                        val d = NotePrompt.draft(text)
+                        _work.value = Work(note.id, Work.Step.TIDYING, d.title, d.body, d.reminders ?: 0, d.todos ?: 0)
                     },
                     categories,
                 )
                 val body = StringBuilder(first.body)
                 for (part in parts.drop(1)) {
                     val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
-                        _work.value = Work(note.id, Work.Step.TIDYING, first.title, body.toString() + "\n\n" + NotePrompt.cleanBody(text, part = true))
+                        _work.value = Work(
+                            note.id, Work.Step.TIDYING, first.title, body.toString() + "\n\n" + NotePrompt.cleanBody(text, part = true),
+                            first.reminders ?: 0, first.todos ?: 0,
+                        )
                     }
                     body.append("\n\n").append(NotePrompt.cleanBody(text, part = true))
                 }
@@ -238,7 +246,7 @@ class ProcessingService : Service() {
                     )
                 }
                 if (counting) {
-                    _work.value = Work(note.id, Work.Step.UNDERSTANDING)
+                    _work.value = Work(note.id, Work.Step.UNDERSTANDING, reminders = first.reminders ?: 0, todos = first.todos ?: 0)
                     try {
                         Understand.afterTidy(this, store, model, note, first.title, first)
                     } catch (e: kotlinx.coroutines.CancellationException) {

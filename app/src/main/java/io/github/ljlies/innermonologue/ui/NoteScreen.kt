@@ -162,6 +162,8 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                 },
                 choices = note.choices.mapNotNull { items[it] }.filter { (it as? Todo)?.done == null && (it as? Reminder)?.open != false },
                 actions = remember { StoreTodoActions(context) {} },
+                // While the next step writes the reminders and to-dos the tidy answer counted
+                expected = expected(note, work),
             )
             val playback = audio?.let { rememberPlayback(it) }
             val pieces = remember(note.transcript, note.segments, note.durationMs, playback?.durationMs) {
