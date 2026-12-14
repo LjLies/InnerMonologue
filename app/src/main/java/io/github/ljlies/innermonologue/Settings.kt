@@ -88,7 +88,17 @@ class Settings(context: Context) {
             java.time.LocalTime.of(nightStart / 60, nightStart % 60), java.time.LocalTime.of(nightEnd / 60, nightEnd % 60),
         )
 
+    /** Which answers are read aloud: [SPEAK_ALWAYS], [SPEAK_VOICE] (asked by voice) or [SPEAK_NEVER]. */
+    var speakAnswers: String
+        get() = prefs.getString("speak_answers", null) ?: SPEAK_ALWAYS
+        set(v) = prefs.edit { putString("speak_answers", v) }
+
     companion object {
+        const val SPEAK_ALWAYS = "always"
+        const val SPEAK_VOICE = "voice"
+        const val SPEAK_NEVER = "never"
+        val SPEAK_CHOICES = listOf(SPEAK_ALWAYS, SPEAK_VOICE, SPEAK_NEVER)
+
         const val PROCESSOR_AUTO = "auto"
         const val PROCESSOR_CPU = "cpu"
         const val PROCESSOR_GPU = "gpu"

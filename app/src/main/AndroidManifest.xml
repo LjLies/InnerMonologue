@@ -87,6 +87,27 @@
                 android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- The phone's assistant (docs/design.md): disabled until turned on in Settings, so
+             that the app isn't offered as one before -->
+        <activity
+            android:name=".assist.AssistActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/assist_label"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.assist"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- A headset's button held down -->
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <service
             android:name=".record.RecordingService"
             android:exported="false"

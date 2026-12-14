@@ -264,6 +264,12 @@
     <string name="ask_caution">From these notes; the assistant can misread them.</string>
     <string name="ask_not_found">The notes found don\'t seem to say.</string>
     <string name="ask_failed">Couldn\'t answer: %1$s</string>
+    <string name="speak_answer">Read aloud</string>
+    <string name="speak_stop">Stop reading</string>
+    <string name="settings_speak_answers">Read answers aloud</string>
+    <string name="settings_speak_always">Every answer</string>
+    <string name="settings_speak_voice">Only when asked by voice</string>
+    <string name="settings_speak_never">Never</string>
     <string name="timings_title">Timings</string>
     <string name="settings_timings_desc">How long each step took on this phone</string>
     <string name="timings_clear">Clear</string>
@@ -297,4 +303,46 @@
     <string name="settings_night_start">Night starts at</string>
     <string name="settings_night_end">Night ends at</string>
     <string name="reminder_confirm_at">Confirm %1$s</string>
+    <!-- The phone's assistant (docs/design.md, "The assistant") -->
+    <string name="assist_label">Inner Monologue assistant</string>
+    <string name="assist_kind_note">Note</string>
+    <string name="assist_kind_question">Question</string>
+    <string name="assist_kind_search">Search</string>
+    <string name="assist_kind_hint">Tap to change</string>
+    <string name="assist_saved">Note saved</string>
+    <string name="assist_save_note">Save as a note</string>
+    <string name="assist_close">Close</string>
+    <string name="assist_nothing_heard">Nothing was heard.</string>
+    <string name="assist_unlock">Unlock the phone to see the answer.</string>
+    <string name="assist_unlock_button">Unlock</string>
+    <string name="assist_found_none">No notes found.</string>
+    <plurals name="assist_found">
+        <item quantity="one">%d note found</item>
+        <item quantity="other">%d notes found</item>
+    </plurals>
+    <plurals name="assist_found_spoken">
+        <item quantity="one">%1$d note found: %2$s</item>
+        <item quantity="other">%1$d notes found: %2$s</item>
+    </plurals>
+    <string name="settings_phone_assistant">Phone assistant</string>
+    <string name="settings_phone_assistant_off">Off</string>
+    <string name="settings_phone_assistant_on">On</string>
+    <string name="settings_phone_assistant_not_chosen">On, but not chosen in the system settings yet</string>
+    <string name="assistant_intro">Inner Monologue can be the app your phone opens when you hold the home or power button, or swipe up from a bottom corner. It listens at once: say a note, or ask your notes something (“when is the dentist?”, “find the plumber’s number”). A question ends by itself when you stop talking, and the answer is read aloud; a note goes on until you press Done. The label at the top shows which it thinks you’re saying: tap it to change.</string>
+    <string name="assistant_switch">Use as the phone’s assistant</string>
+    <string name="assistant_step_mic">Microphone</string>
+    <string name="assistant_step_mic_ok">Allowed</string>
+    <string name="assistant_step_mic_no">Needed to listen</string>
+    <string name="assistant_step_mic_button">Allow</string>
+    <string name="assistant_step_role">Chosen as the assistant app</string>
+    <string name="assistant_step_role_ok">Yes</string>
+    <string name="assistant_step_role_no">Not yet: choose Inner Monologue under “Digital assistant app”.</string>
+    <string name="assistant_step_role_button">Open settings</string>
+    <string name="assistant_step_voice">A voice for answers</string>
+    <string name="assistant_step_voice_desc">Answers are read with the phone’s text-to-speech. If you hear nothing, install a voice (on F-Droid: SherpaTTS, RHVoice or eSpeak NG) and choose it in the text-to-speech settings.</string>
+    <string name="assistant_step_voice_try">Try it</string>
+    <string name="assistant_step_voice_settings">Text-to-speech settings</string>
+    <string name="assistant_voice_sample">This is how answers will sound.</string>
+    <string name="assistant_lock_note">On the lock screen it takes notes; a question or a search asks you to unlock first.</string>
+    <string name="assistant_off_note">Turning this off removes Inner Monologue from the system’s list; the system then goes back to its default assistant, or none.</string>
 </resources>

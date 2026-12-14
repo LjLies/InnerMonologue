@@ -58,12 +58,19 @@ import io.github.ljlies.innermonologue.transcribe.EngineInfo
 import io.github.ljlies.innermonologue.transcribe.EngineTest
 import io.github.ljlies.innermonologue.transcribe.Engines
 import io.github.ljlies.innermonologue.transcribe.Suggestions
+import io.github.ljlies.innermonologue.assist.Assistant
 import io.github.ljlies.innermonologue.work.ProcessingService
 import kotlinx.coroutines.launch
 import java.util.Locale
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -> Unit = {}, onTimings: () -> Unit = {}) {
+fun SettingsScreen(
+    onBack: () -> Unit,
+    onAbout: () -> Unit,
+    onInstructions: () -> Unit = {},
+    onTimings: () -> Unit = {},
+    onAssistant: () -> Unit = {},
+) {
     val context = LocalContext.current
     val s = remember { Settings(context) }
     val scope = rememberCoroutineScope()
@@ -78,6 +85,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
     var processor by remember { mutableStateOf(s.processor) }
     val benchState by Bench.runner(context).state.collectAsState()
     var smartSearch by remember { mutableStateOf(s.smartSearch) }
+    var speakAnswers by remember { mutableStateOf(s.speakAnswers) }
     var asked by remember { mutableStateOf<Model?>(null) }
     var dialog by remember { mutableStateOf<String?>(null) }
     var testResult by remember { mutableStateOf<EngineTest.Outcome?>(null) }
@@ -191,6 +199,21 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 stringResource(R.string.settings_tidy_all), pluralStringResource(R.plurals.settings_tidy_all_desc, untidied, untidied),
             ) { ProcessingService.tidyAll(context) }
 
+            SectionTitle(stringResource(R.string.settings_phone_assistant))
+            val assistantOn = remember(engines) { Assistant.isOn(context) }
+            val assistantChosen = remember(engines) { Assistant.isDefault(context) }
+            Row2(
+                stringResource(R.string.assistant_switch),
+                stringResource(
+                    when {
+                        !assistantOn -> R.string.settings_phone_assistant_off
+                        assistantChosen -> R.string.settings_phone_assistant_on
+                        else -> R.string.settings_phone_assistant_not_chosen
+                    },
+                ),
+                onClick = onAssistant,
+            )
+
             SectionTitle(stringResource(R.string.settings_search))
             Text(
                 stringResource(R.string.settings_search_desc), style = MaterialTheme.typography.bodySmall,
@@ -205,6 +228,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 s.smartSearch = it
                 if (it) ProcessingService.start(context) // index what isn't yet
             }
+            Row2(stringResource(R.string.settings_speak_answers), speakLabel(speakAnswers)) { dialog = "speak_answers" }
 
             SectionTitle(stringResource(R.string.settings_backup))
             Row2(stringResource(R.string.settings_export), stringResource(R.string.settings_export_desc)) {
@@ -248,6 +272,11 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
         "language" -> ChoiceDialog(stringResource(R.string.settings_note_language), Settings.NOTE_LANGUAGES, language, { noteLanguageName(it) }) {
             language = it
             s.noteLanguage = it
+            dialog = null
+        }
+        "speak_answers" -> ChoiceDialog(stringResource(R.string.settings_speak_answers), Settings.SPEAK_CHOICES, speakAnswers, { speakLabel(it) }) {
+            speakAnswers = it
+            s.speakAnswers = it
             dialog = null
         }
         "app_language" -> {
@@ -430,6 +459,15 @@ private fun EngineDialog(engines: List<EngineInfo>, selected: String?, onPick: (
 @Composable
 private fun engineLabel(e: EngineInfo): String =
     if (e.kind == EngineInfo.Kind.RECOGNIZER && e.component == null) stringResource(R.string.engine_default) else e.label
+
+@Composable
+private fun speakLabel(choice: String): String = stringResource(
+    when (choice) {
+        Settings.SPEAK_VOICE -> R.string.settings_speak_voice
+        Settings.SPEAK_NEVER -> R.string.settings_speak_never
+        else -> R.string.settings_speak_always
+    },
+)
 
 @Composable
 private fun noteLanguageName(tag: String): String =
