@@ -109,9 +109,13 @@ fun AssistScreen(
         }
     }
 
-    fun done() {
-        ended = kind
-        if (kind.isRequest) RecordingService.request(context) else RecordingService.stop(context)
+    // Reads what it is now, when called: a function made in an earlier composition (Compose
+    // keeps lambdas and function references across recompositions) would see an old "kind"
+    // and end a question as a note
+    val done: () -> Unit = {
+        val now = chosen ?: detected
+        ended = now
+        if (now.isRequest) RecordingService.request(context) else RecordingService.stop(context)
     }
 
     val request = rec.request
@@ -120,7 +124,7 @@ fun AssistScreen(
             BackHandler { if (rec.phase == RecordingState.Phase.RECORDING) done() }
             RecordScreen(
                 rec,
-                onDone = ::done,
+                onDone = done,
                 onDiscard = { RecordingService.discard(context) },
                 top = {
                     KindChip(kind) {
