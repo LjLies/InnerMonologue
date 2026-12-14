@@ -174,6 +174,72 @@ start (`App.recoverInterrupted`).
 - **Editable writing rules, fixed format**: the user can change how notes are written
   (Settings → How notes are written), not the labelled answer format the app parses.
 
+## The assistant (planned, 2026-12-14)
+
+LjL: InnerMonologue can optionally be the phone's assistant app. Invoked (long press on home or
+power, the corner swipe, a headset button), it listens at once and takes either a note or a
+request of the kind the search bar takes (words to find, or a question for the notes), and
+answers a request aloud. Off until the user turns it on in Settings. The steps are in plan.md
+(I); what was checked is in research.md §8.
+
+- **Invoked as an activity, not a voice interaction service.** Android's "Digital assistant app"
+  list takes an app with an activity for `android.intent.action.ASSIST`, or one with a
+  `VoiceInteractionService`. The service also needs a `RecognitionService` and a session service
+  of our own: much more code, for things we don't need (hotwords, reading the screen). So an
+  `AssistActivity` for `ACTION_ASSIST` (and `ACTION_VOICE_COMMAND`, a headset's long press).
+  It is a disabled component until the user turns the assistant on, so the app isn't even in
+  the system's list before that.
+- **Turning it on** (Settings → Assistant, a short guided screen):
+  1. what it does, and that it's optional;
+  2. the microphone (already asked for notes);
+  3. "Choose Inner Monologue": the app can't ask for the assistant role itself (the role is
+     not requestable), so this opens the system's page (`Settings.ACTION_VOICE_INPUT_SETTINGS`,
+     else the default apps page) and checks `RoleManager.isRoleHeld` on return;
+  4. a voice for answers: the system's text-to-speech, with a sample sentence in the note
+     language; if no engine or voice is there, the TTS settings and F-Droid engines (SherpaTTS,
+     RHVoice, eSpeak NG) to install.
+  Each step shows done or not, and the screen can be left and resumed. Turning it off disables
+  the activity again.
+- **One screen that listens, then decides.** The assistant records exactly as a note does
+  (`RecordingService`, the WAV, the live engine), so nothing said is lost while it is still
+  unsure what was meant. A small label shows what it thinks it is ("Note" / "Question" /
+  "Search"), and tapping it switches.
+- **Note or request, decided as the words come** (`RequestDetector`, plain Kotlin, no model:
+  a model can't be asked every half second, and this keeps it independent of the runtime). It
+  reads the live text and says *note*, *request* (question or search) or *unsure*:
+  - a request starts like one: a question word first (`AskPrompt.isQuestion`'s list), "?" from
+    the engine, or a search opening ("find", "search", "show me", "cerca", "trova",
+    "mostrami"…);
+  - a note starts like one ("remind me", "ricordami", "I have to", "devo", "note that"…), or
+    becomes one: more than one sentence without a "?", or more than ~30 words, or ~15 s of
+    speech. A request that keeps going turns into a note; a note never turns back;
+  - *unsure* behaves as a note: never cut off.
+  Word lists for English and Italian first (the app's languages), others as found; the
+  engine's "?" works in any language. Tested on JVM with made-up and real openings.
+- **Ending as a request** reads the label when Done is pressed or the silence is reached. The
+  first version used a function from an earlier composition (Compose keeps lambdas and function
+  references), which still saw the label before anything was said, and saved questions as
+  notes (LjL's ci211, 2026-12-14).
+- **When a request ends.** Once a request's words stop for ~1.5 s (quiet room, as Done's glow
+  measures it), it ends by itself; a ring fills round Done during that time, and speaking again
+  resets it. A note isn't ended: Done glows as now. (This is also plan.md H3's "Done presses
+  itself in Ask".) As soon as the words look like a request, the language model starts loading,
+  so the answer comes sooner.
+- **What a request gets.** The text goes to search as if typed. A question is answered by
+  `Asker` as in the search bar, shown with the notes it cites, and read aloud; a search shows
+  the notes found and says how many, with the first titles. The recording of a request is
+  thrown away when the assistant closes; until then "Save as a note" keeps it as an ordinary
+  note.
+- **On the lock screen** (LjL, 2026-12-14): it shows over it (`showWhenLocked`), so notes can
+  be taken; a request asks to unlock (`requestDismissKeyguard`) before anything from the notes
+  is shown or read aloud. Opening a note asks to unlock too.
+- **Spoken answers** (`Speaker`, also plan.md G5): Android's `TextToSpeech`, so the user's own
+  engine and voice (an F-Droid one works), nothing bundled. The answer's text only, not the
+  notes it cites. Language: the note language if set, else the phone's. Audio focus is taken
+  for the speech (`USAGE_ASSISTANT`, ducking others) and given back. A tap anywhere, or Back,
+  stops it. Setting "Read answers aloud": only when asked
+  by voice (default; LjL, 2026-12-14: a typed question isn't read aloud), every answer, never.
+
 ## Next
 
 The detailed plan for the next parts (asking your notes, to-dos and reminders, CPU/GPU

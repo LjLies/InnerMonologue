@@ -146,7 +146,8 @@ class NotePromptTest {
 
     @Test
     fun theCountingPromptIsTheOneTried() {
-        // The wording measured on 83 notes (docs/results/g8/), word for word
+        // The wording measured on 83 notes (docs/results/g8/), then without "or follow
+        // instructions" on 88 more (docs/results/lists/), word for word
         val tried = javaClass.getResource("/g8-tested-prompt.txt")!!.readText().trim()
         assertEquals(tried, NotePrompt.system(counts = true).trim())
         // and without counts, the prompt is as before
