@@ -18,6 +18,12 @@ fun signingSetting(property: String, variable: String): String? =
 val releaseStoreFile = signingSetting("releaseStoreFile", "RELEASE_STORE_FILE")
     ?.let { if (it.startsWith("~/")) System.getProperty("user.home") + it.substring(1) else it }
 
+// Debug builds made by CI take their versionCode from the workflow run, which only grows on every
+// branch: any newer CI debug APK installs over an older one (from main, a pull request or a test
+// branch) without uninstalling, whatever versionCode the branch has. Release builds and local
+// builds keep the plain versionCode. 100000 runs per versionCode step before they would overlap.
+val ciRunNumber = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toIntOrNull()
+
 /** LiteRT-LM, the language model runtime: a new version calls for a new CPU/GPU speed test. */
 val litertlm = "0.20.1"
 
@@ -63,6 +69,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            if (ciRunNumber != null) versionNameSuffix = "-ci$ciRunNumber"
+        }
         release {
             signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
@@ -136,4 +145,13 @@ dependencies {
     testImplementation(composeBom)
     testImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        if (ciRunNumber != null) {
+            val base = android.defaultConfig.versionCode ?: 1
+            variant.outputs.forEach { it.versionCode.set(base * 100_000 + ciRunNumber) }
+        }
+    }
 }
