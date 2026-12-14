@@ -54,8 +54,34 @@ data class RecordingState(
     val finishedNoteId: Long? = null,
     /** Why recording couldn't start or stopped, if it did. */
     val error: String? = null,
+    /** The recording just finished as a request to the assistant, not a note; cleared by it. */
+    val request: HeldRequest? = null,
+    /** The recording is being finished as a request ([RecordingService.request]). */
+    val asRequest: Boolean = false,
 ) {
     enum class Phase { IDLE, RECORDING, FINISHING }
+}
+
+/**
+ * What was said to the assistant as a request: its text, and the recording, kept aside (not a
+ * note) until the assistant closes, in case it's saved as a note after all ([keep]).
+ */
+data class HeldRequest(val text: String, val created: Long, val durationMs: Long, val file: File) {
+    /** Makes it an ordinary note, transcribed again from its recording; returns its id. */
+    fun keep(context: Context): Long {
+        val store = context.store
+        val audio = File(store.audioDir, "note-$created.wav")
+        if (!file.renameTo(audio)) file.copyTo(audio, overwrite = true).also { file.delete() }
+        val id = store.add(
+            Note(id = 0, created = created, durationMs = durationMs, audio = audio.name, transcript = text, stage = Stage.TRANSCRIBING),
+        )
+        ProcessingService.start(context)
+        return id
+    }
+
+    fun drop() {
+        file.delete()
+    }
 }
 
 /**
@@ -79,6 +105,10 @@ class RecordingService : Service(), LiveListener {
         when (intent?.action) {
             ACTION_START -> start()
             ACTION_STOP -> stop()
+            ACTION_REQUEST -> {
+                if (_state.value.phase == RecordingState.Phase.RECORDING) _state.value = _state.value.copy(asRequest = true)
+                stop()
+            }
             ACTION_DISCARD -> discard()
         }
         return START_NOT_STICKY
@@ -173,8 +203,9 @@ class RecordingService : Service(), LiveListener {
             save(null, complete = false, problem = if (Engines.find(this, Settings(this).engine) == null) NO_ENGINE else null)
         } else {
             session.finish()
-            // Engines keep up while recording; give the slower ones time for the last stretch
-            main.postDelayed(timeout, maxOf(FINISH_TIMEOUT_MS, durationMs / 2))
+            // Engines keep up while recording; give the slower ones time for the last stretch. A
+            // request is waited for less: the live text so far is most of it.
+            main.postDelayed(timeout, if (_state.value.asRequest) REQUEST_TIMEOUT_MS else maxOf(FINISH_TIMEOUT_MS, durationMs / 2))
         }
     }
 
@@ -227,6 +258,17 @@ class RecordingService : Service(), LiveListener {
         main.removeCallbacks(timeout)
         if (_state.value.phase != RecordingState.Phase.FINISHING) return
         val heard = result?.text?.ifBlank { null } ?: _state.value.text
+        if (_state.value.asRequest) {
+            // Not a note: the recording is put aside for the assistant, the note row removed
+            val note = store.get(noteId)
+            val audio = note?.audio?.let { File(store.audioDir, it) }
+            val held = File(cacheDir, "request-${note?.created ?: 0}.wav")
+            if (audio != null && !audio.renameTo(held)) runCatching { audio.copyTo(held, overwrite = true); audio.delete() }
+            store.delete(noteId)
+            val request = HeldRequest(heard, note?.created ?: System.currentTimeMillis(), _state.value.durationMs, held)
+            finishService(null, request)
+            return
+        }
         val whole = result != null && complete
         store.update(noteId) {
             it.copy(
@@ -240,8 +282,8 @@ class RecordingService : Service(), LiveListener {
         finishService(noteId)
     }
 
-    private fun finishService(finishedNote: Long?) {
-        _state.value = RecordingState(finishedNoteId = finishedNote, error = _state.value.error)
+    private fun finishService(finishedNote: Long?, request: HeldRequest? = null) {
+        _state.value = RecordingState(finishedNoteId = finishedNote, error = _state.value.error, request = request)
         noteId = 0
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
@@ -292,6 +334,8 @@ class RecordingService : Service(), LiveListener {
         private const val ACTION_START = "start"
         private const val ACTION_STOP = "stop"
         private const val ACTION_DISCARD = "discard"
+        private const val ACTION_REQUEST = "request"
+        private const val REQUEST_TIMEOUT_MS = 5_000L
         private const val MIN_DURATION_MS = 400L
         private const val FINISH_TIMEOUT_MS = 30_000L
 
@@ -311,7 +355,14 @@ class RecordingService : Service(), LiveListener {
             return true
         }
         fun stop(context: Context) = send(context, ACTION_STOP)
+
+        /** Done, as a request to the assistant: the recording ends as [RecordingState.request]. */
+        fun request(context: Context) = send(context, ACTION_REQUEST)
         fun discard(context: Context) = send(context, ACTION_DISCARD)
+
+        fun clearRequest() {
+            _state.value = _state.value.copy(request = null)
+        }
 
         fun clearFinished() {
             _state.value = _state.value.copy(finishedNoteId = null)

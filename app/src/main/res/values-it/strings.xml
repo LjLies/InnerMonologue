@@ -34,7 +34,7 @@
     <!-- Notes list -->
     <string name="speak">Parla</string>
     <string name="all_notes">Tutte</string>
-    <string name="search_hint">Cerca nelle note</string>
+    <string name="search_hint">Interroga le note</string>
     <string name="search_clear">Cancella la ricerca</string>
     <string name="search_voice">Cerca a voce</string>
     <string name="search_voice_prompt">Cosa stai cercando?</string>
@@ -306,4 +306,48 @@
     <string name="settings_night_start">La notte comincia alle</string>
     <string name="settings_night_end">La notte finisce alle</string>
     <string name="reminder_confirm_at">Conferma le %1$s</string>
+    <!-- The phone's assistant (docs/design.md, "The assistant") -->
+    <string name="assist_label">Assistente Inner Monologue</string>
+    <string name="assist_kind_note">Nota</string>
+    <string name="assist_kind_question">Domanda</string>
+    <string name="assist_kind_search">Ricerca</string>
+    <string name="assist_kind_hint">Tocca per cambiare</string>
+    <string name="assist_saved">Nota salvata</string>
+    <string name="assist_save_note">Salva come nota</string>
+    <string name="assist_close">Chiudi</string>
+    <string name="assist_nothing_heard">Non ho sentito niente.</string>
+    <string name="assist_unlock">Sblocca il telefono per vedere la risposta.</string>
+    <string name="assist_unlock_button">Sblocca</string>
+    <string name="assist_found_none">Nessuna nota trovata.</string>
+    <plurals name="assist_found">
+        <item quantity="one">%d nota trovata</item>
+        <item quantity="many">%d note trovate</item>
+        <item quantity="other">%d note trovate</item>
+    </plurals>
+    <plurals name="assist_found_spoken">
+        <item quantity="one">%1$d nota trovata: %2$s</item>
+        <item quantity="many">%1$d note trovate: %2$s</item>
+        <item quantity="other">%1$d note trovate: %2$s</item>
+    </plurals>
+    <string name="settings_phone_assistant">Assistente del telefono</string>
+    <string name="settings_phone_assistant_off">Disattivato</string>
+    <string name="settings_phone_assistant_on">Attivo</string>
+    <string name="settings_phone_assistant_not_chosen">Attivo, ma non ancora scelto nelle impostazioni di sistema</string>
+    <string name="assistant_intro">Inner Monologue può essere l’app che il telefono apre quando tieni premuto il tasto home o di accensione, o scorri in su da un angolo in basso. Ascolta subito: detta una nota, o chiedi qualcosa alle tue note («quando è il dentista?», «trova il numero dell’idraulico»). Una domanda finisce da sola quando smetti di parlare, e la risposta viene letta ad alta voce; una nota continua finché non premi Fatto. L’etichetta in alto mostra cosa pensa che tu stia dicendo: toccala per cambiare.</string>
+    <string name="assistant_switch">Usa come assistente del telefono</string>
+    <string name="assistant_step_mic">Microfono</string>
+    <string name="assistant_step_mic_ok">Consentito</string>
+    <string name="assistant_step_mic_no">Serve per ascoltare</string>
+    <string name="assistant_step_mic_button">Consenti</string>
+    <string name="assistant_step_role">Scelta come app assistente</string>
+    <string name="assistant_step_role_ok">Sì</string>
+    <string name="assistant_step_role_no">Non ancora: scegli Inner Monologue in «App assistente digitale».</string>
+    <string name="assistant_step_role_button">Apri le impostazioni</string>
+    <string name="assistant_step_voice">Una voce per le risposte</string>
+    <string name="assistant_step_voice_desc">Le risposte vengono lette con la sintesi vocale del telefono. Se non senti niente, installa una voce (su F-Droid: SherpaTTS, RHVoice o eSpeak NG) e sceglila nelle impostazioni della sintesi vocale.</string>
+    <string name="assistant_step_voice_try">Prova</string>
+    <string name="assistant_step_voice_settings">Impostazioni della sintesi vocale</string>
+    <string name="assistant_voice_sample">Le risposte suoneranno così.</string>
+    <string name="assistant_lock_note">Sulla schermata di blocco prende note; per una domanda o una ricerca chiede prima di sbloccare.</string>
+    <string name="assistant_off_note">Disattivandolo, Inner Monologue sparisce dall’elenco del sistema, che torna al suo assistente predefinito, o a nessuno.</string>
 </resources>

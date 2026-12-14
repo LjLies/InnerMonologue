@@ -55,6 +55,16 @@ object LoadedModel {
         }
     }
 
+    /**
+     * Loads the model in the background, if it's installed and not loaded, so that a question
+     * about to come is answered sooner (the assistant, once the words look like one).
+     */
+    fun warm(context: Context) {
+        val app = context.applicationContext
+        if (model != null || lock.isLocked || !Model.writer(app).installed(app)) return
+        scope.launch { runCatching { use(app) { } } }
+    }
+
     /** Unloads the model now, once its current user is done with it. */
     suspend fun release() = lock.withLock {
         unload?.cancel()
