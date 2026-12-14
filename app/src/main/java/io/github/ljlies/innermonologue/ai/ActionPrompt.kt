@@ -18,7 +18,7 @@ import java.text.Normalizer
 object ActionPrompt {
     // LLM PROMPT: to-dos and reminders: the instructions
     val SYSTEM = """
-        |You read a transcribed voice note and find what the speaker asks for. The app can keep a to-do list and set reminders that ring at a time.
+        |You read a transcribed voice note and find the things the speaker has to do or get themselves, later, and the reminders the speaker asks the app for. The app keeps a to-do list and sets reminders that ring at a time. The note itself is written by another step, which also takes care of any request about how to write it (as a list, in another language, a name corrected, a shorter title): such a request is not a TODO.
         |
         |Answer with one line per action and nothing else, in these forms:
         |TODO: a thing to do
