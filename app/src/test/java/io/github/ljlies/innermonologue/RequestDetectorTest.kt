@@ -116,4 +116,12 @@ class RequestDetectorTest {
         // The recogniser's full stops can be pauses (design.md): a few words after one are allowed
         assertEquals(Kind.QUESTION, RequestDetector.read("What did Anna say. About the party"))
     }
+
+    @Test
+    fun aSearchLosesItsOpening() {
+        assertEquals("the note about the plumber", RequestDetector.query("Find the note about the plumber."))
+        assertEquals("the books to buy", RequestDetector.query("search for the books to buy"))
+        assertEquals("la lista della spesa", RequestDetector.query("Fammi vedere la lista della spesa"))
+        assertEquals("When is the dentist", RequestDetector.query("When is the dentist?"))
+    }
 }
