@@ -171,6 +171,12 @@ start (`App.recoverInterrupted`).
 - **Export/import**: one zip, `notes.json` + `audio/`; import adds only notes not already there
   (same time and transcript), keeps to-dos, crossings and reminders, and never looks at imported
   notes for new reminders.
+- **The note fills in as it's written** (LjL, 2026-12-14): while the model tidies a note (or a
+  note is transcribed again), its title and text show in their places, in the notes list and on
+  the note, fading in as each starts and growing as the model writes them; only the status line
+  says what's happening. The card with the model's raw answer, which looked like debugging, is
+  gone. The answer is read as it grows by `NotePrompt.draft`, the same reading as the finished
+  one, so nothing here depends on the runtime: any backend that hands over text as it comes works.
 - **Editable writing rules, fixed format**: the user can change how notes are written
   (Settings → How notes are written), not the labelled answer format the app parses.
 
