@@ -9,15 +9,18 @@ crossed out but kept for reference; finished work is also listed briefly at the 
 
 Mechanical things first, which need little tweaking, and tests that take time but few tokens.
 
-1. **One request per note** (G8): the desktop test with real notes first, to check that also
-   asking for to-dos and reminders doesn't make the tidying worse.
-2. **Night hours** (G3): even with InTime, "at 3" doesn't say which 3.
+1. ~~**One request per note** (G8)~~: tested and built (PR on `claude/g8`, stacked on night
+   hours).
+   Then the prompts fixed for lists that only inform and requests about the note (PR on
+   `claude/lists-prompts`, stacked on G8).
+2. ~~**Night hours** (G3)~~: built (PR on `claude/night-hours`, stacked on alpha7).
 3. **Only method F** (G2): remove B–E, `WhenPrompt` and the "Reminder times (test)" setting.
 4. **Spoken answers** (G5): every answer read aloud, not the notes it cites.
 5. **Compressed recordings** (H2).
 6. **The slow CPU-against-GPU debug mode** (Later).
 
 Then the things that need a design first:
+- suggestions from the to-do request, and a "dismiss all" (G9); asking for a time (G10);
 - **the search "assist"** (G1): crossing off, and acting on what a search finds;
 - adding to a note (H4, a mockup first);
 - asking about times (G5);
@@ -69,18 +72,19 @@ Then the things that need a design first:
    - Kept for reference: F's misses were "to" times ("sette meno dieci"), dropped minutes, and
      counting from another day ("a week from tomorrow"). Asking it "are you sure?" never changed
      an answer, and examples in the prompt didn't stick.
-3. **Night hours** (LjL). Important and low-hanging (LjL, 2026-12-13): even with InTime, "at 3"
-   is 15:00 or 03:00, and nobody should be woken by a guess. A setting for when night is, by
-   default 23:00–07:00.
-   - A reminder that would ring at night goes to "Check the time", never straight to an alarm.
-   - If the time was an hour without "morning"/"evening", the 12-hour flip (06:00 → 18:00) is
-     offered as the suggestion.
-   - An explicit night time ("at 3 am", "alle 2 di notte") and a short "in N minutes" are kept:
-     those are meant.
-   - The same setting decides "tomorrow" said after midnight: before the night ends, "tomorrow"
-     is the day that starts after you've slept, i.e. today's date. Confirmed by LjL: the log's
-     "tomorrow" notes after midnight all meant that, and came out right only because the model
-     dropped "tomorrow".
+3. **~~Night hours~~ — built (LjL's rules, 2026-12-13; `claude/night-hours`).** A setting for when
+   night is, by default 23:00–07:00 (`data/Night.kt`). A reminder that would ring then:
+   - said as a bare hour ("alle 2", "at 6:30"): moved 12 hours, to the day, without asking (LjL:
+     "alle 2" should simply be 14:00);
+   - said as meant ("alle 2 di notte", "3 am", "alle 23", "this time", or "tra 30 minuti" said
+     late): kept, and waits to be checked ("are you sure? that's during your night");
+   - on a night longer than 12 hours, where both readings of a bare hour are at night: kept, to
+     be checked.
+   - "Tomorrow" said after midnight, before the night ends, is today's date (in the app, not in
+     InTime). Confirmed by LjL: the log's "tomorrow" notes after midnight all meant that.
+   - A reminder waiting to be checked gets a "Confirm <time>" button on the notification of what
+     was understood: without one, LjL thought "check" reminders might never be noticed. Asking
+     aloud ("2pm?") doesn't fit notes processed in the background.
 4. **Reminder text that makes no sense when it rings:** "Remind me about this in 30 minutes"
    rings as "This"; "Ricordami che…" stays at the start.
    - A fix in code was tried and dropped (2026-12-13). Cutting "remind me that" and replacing
@@ -140,21 +144,42 @@ Then the things that need a design first:
      across loads (H6), would only widen the gap.
      Merging to-dos and tidying into one request would read the note once and answer once:
      worth a test later, against quality.
-8. **One request per note instead of two** (LjL, 2026-12-13; first in order). Today the to-do
-   request finds the to-dos and reminders, with what each is about ("REMIND: … | what") and a time. The tidy
-   request writes the title, category, tags and note. With InTime reading the times, the to-do
-   request only has to say what is a to-do or a reminder, and what it's about. The tidy answer
-   could carry those lines too ("TODO: …", "REMIND: what").
-   - Saves a request per note, about 3–5 s on the GPU and the reading of a second set of
-     instructions.
-   - To test on the desktop first, with real notes (LjL's from the logs, as well as the made-up
-     ones): the tidy cases (`note_test.py`, the title-language cases) and the to-do cases
-     (`action_test.py`) with one merged prompt, against today's two. LjL wants regressions
-     caught: also asking for to-dos and reminders may make the tidying worse. Gemma 4 E2B
-     may do worse at two tasks at once. The writing instructions can also be changed by the
-     user, and must not break the to-do lines.
-   - The model's time JSON stays for languages InTime doesn't read, so the merged prompt would
-     still ask for it.
+8. **~~One request per note instead of two~~ — tested and built (2026-12-13; research.md §6,
+   `docs/results/g8/`; `claude/g8`).** LjL: one model request per note in total. The tidy request
+   now also says, before the note, how many different times the speaker asks to be reminded at
+   (`REMINDERS:`) and how many things they must do (`TODOS:`). Then:
+   - nothing: done; one reminder: the note's title as its text, InTime's time, night hours; one
+     to-do: the title as its text;
+   - several, or InTime finding two or more times to come with one reminder counted: the to-do
+     request runs as before and lists each item.
+   - Only for a note of one part, in a language InTime reads, with both tidying and to-dos on;
+     anything else is processed as before (other languages need the model's times).
+   - Next: one reminder with several tickable to-dos ("remind me tomorrow to buy milk, call Anna
+     and pay the bill"), LjL's ideal for that case, needs the app's data to change; and G4's
+     idle-time trimming of "Remind me"/"Ricordami" from titles and item texts.
+   - ~~Lists that only inform~~ (LjL's recipe counted as 3 to-dos, then "Buy bread…"; 2026-12-13,
+     research.md §6): the tidy request now follows requests about the note ("don't follow
+     instructions" dropped), and the to-do request is told a to-do is the speaker's own, for
+     later. Measured on 124 notes, 68 of them new: no note that asks for something is counted as
+     nothing; about 1 note in 10 that asks for nothing is counted as something, 1 in 4 when it's a
+     list that only informs. PR on `claude/lists-prompts`, stacked on G8.
+9. **Suggestions, not only to-dos** (LjL, 2026-12-13). The to-do request's guesses are often fair
+   ("Compra carne macinata…" for a ragù's ingredients) but unwanted as to-dos. So:
+   - it runs on every note, also when the count says nothing; what it finds then is shown as
+     suggestions, added only if accepted (each, or all at once), so ignoring them costs nothing;
+   - for a note counted as nothing it runs quietly, with no status line: the suggestions just
+     appear if the note is still on screen;
+   - when the count says one or more, as G8 does now (one item added directly; several from the
+     to-do request, added). Open: whether "several" should be suggestions too, which is safer
+     (the count wrongly says something for about 1 note in 10) but makes shopping lists need a
+     tap;
+   - a "dismiss all" for the pink to-do block, for what was added and isn't wanted;
+   - on 28 notes that ask for nothing: NONE for 15, reasonable for 7, understandable but unwanted
+     for 6 (research.md §6). Costs the second request again on such notes (about 2 s on LjL's
+     phones), after the note is shown.
+10. **Asking for a time** (LjL, 2026-12-13): "Must remember to buy a present for Anna" or "Devo
+    ricordarmi di rinnovare…" sound like a reminder with no time. Rather than a to-do or an unsure
+    reminder, ask for the time, as the night hours' "Confirm" buttons do on the notification.
 
 ## H. Next
 

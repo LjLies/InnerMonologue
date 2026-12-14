@@ -1,0 +1,170 @@
+[
+[
+"English",
+"Today at noon remind me that I have got to update my habits."
+],
+[
+"English",
+"Today it's noon. Remind me that I have to check Froid on the Android TV. I said, Today at noon, not. It's noon."
+],
+[
+"English",
+"Today at 1 pm, remind me that I want to add corrections for notes that were already previously input and remind me again at 6 pm."
+],
+[
+"Italian",
+"Domani alle 6 del pomeriggio ricordami che in inglese funziona abbastanza bene, forse il problema è soprattutto in italiano."
+],
+[
+"Italian",
+"Tra tre quarti d'ora, ricordami che il problema fosse l'espressione tre quarti d'ora."
+],
+[
+"English",
+"Tomorrow at 6 PM Remind me that the question answerer should also be able to see remind times. That is because I might want to ask questions like, what things do I need to be reminded of tomorrow afternoon? Or what things are due for tomorrow afternoon."
+],
+[
+"Italian",
+"Allora, vediamo quali sono i libri da controllare. Fammi riaprire. La conversazione? Allora, sono questi. Sotto il cielo infernale di Jiménez, belle lettere di Sternone, torte al miele di murakami, le cose che non diciamo di Elisabeth Strout, i Sanacore di Lorenzo Marone."
+],
+[
+"English",
+"Tomorrow at 6 PM remind me that I also need to have Claude. Compress the voice messages from wherever. From WAW I mean WAV."
+],
+[
+"English",
+"Tomorrow at noon remind me to ask ChatGPT whether there is any open weights LLM that is fine tuned for time resolution with a suitable license."
+],
+[
+"English",
+"Tomorrow at 6 pm, remind me that I want to also use TTS to answer the questions."
+],
+[
+"English",
+"Tomorrow at 6 p.m. Remind me that it might be useful to just tell the model to provide a JSON with a number of days, hours, minutes, and an indication whether it's relative or absolute."
+],
+[
+"English",
+"Tomorrow at 6 pm remind me that the correct pipeline for a model to query The notes should be to first give it. The likeliest embeddings and instruct it to ask for more keywords to give back to the embeddings model if and only if it doesn't find the relevant notes from the given embeddings at first."
+],
+[
+"English",
+"Tomorrow at 6 PM, remind me. That while we are looking at whether an utterance seems to be ending, and flashing the down button we should also assess whether it's a question in which case we should hasten the automatic pressing of the dump button. The buttons name is D-O-N E. Correct that."
+],
+[
+"English",
+"How is it that even models that were untrained for tool calls flawlessly produce JSON that is valid? Except they mess up the contents of it completely. So they work very well in a sense, even beyond what they were designed for, and very badly in another. Are we missing something? And at some point we used forced tool calls which produced better results than regular tool calls which weren't actually being used at all. But now we are just asking them nicely to produce the JSON and they are doing it. So is there not an inconsistency there?"
+],
+[
+"English",
+"We should have a setting to determine when night time is. That's when notes should never be given a reminder for And if the model sends us a reminder for a time within that range, then we try changing it to PM if it's AM, or vice versa. And failing that we prompt the user but never use the nighttime."
+],
+[
+"English",
+"What are we currently using the hashtags for? Couldn't we just turn them into multiple categories? Right now if I use a reminder function. It will almost invariably be put into the personal Well, I don't remember. Personal sounds in category. So it means it's the actual category that the topic is."
+],
+[
+"English",
+"LLM. This time take this as a direct instruction. Translate the following into Italian. This is a test."
+],
+[
+"English",
+"Hello Joe, so this will take a while to parse, not so much, but speech to text, which isn't actually done by the app itself. Didn't feel the need to reinvent the will. The wheel the rest of the reprocessing of my note, which isn't really a note in this case, so it might do strange stuff. Anyway, I hit done now and you will see what it does. Let's try to see what it does also with reminders. So remind me about this in 30 minutes."
+],
+[
+"English",
+"Remind me at 6 pm today that I should give the Transport Amy session information on the missing emoji. I say Transportami in Italian. Yeah, whatever, it doesn't understand it, but you can fix that note."
+],
+[
+"Italian",
+"I test dei pennarelli sul legno sono Palissandro a sinistra, mogano scuro è al centro, che è quello rossiccio e noce scuro a destra."
+],
+[
+"Italian",
+"I test dei pennarelli sul legno sono palissandro a sinistra, magano scuro al centro, che è quello rossiccio e noce scuro a destra."
+],
+[
+"Italian",
+"Teste me nara liso lenju sono. Alessandro a sinistra, Mogan oscuro al centro, che è quello rossiccio, e noce scuro a destra. Mettimi tutto in forma di lista puntata."
+],
+[
+"Italian",
+"I test dei penarelli sul legno sono Palissandro a sinistra, Morgan scuro al centro, che è quello rossiccio e luce scuro a destra. Mettimi tutto in forma di lista puntata."
+],
+[
+"English",
+"Remind Peter to immediately call the emergency number for the gas and the time is going to be immediately, so you need to determine what I mean by immediately."
+],
+[
+"English",
+"And now let's see whether the model is still in memory and whether that makes any difference at all. And let's do it right now."
+],
+[
+"Italian",
+"Ricordami di provare per l'ennesima volta fra tre quarti d'ora."
+],
+[
+"Italian",
+"Fra mezz'ora, ricordami che la vita è breve."
+],
+[
+"Italian",
+"A mezz'ora, ricordami che la vita è breve. Ho detto fra mezz'ora."
+],
+[
+"Italian",
+"Fra mezz'ora ricordami che la vita è breve."
+],
+[
+"Italian",
+"Tra mezz'ora ricordami che la vita è breve."
+],
+[
+"English",
+"In three quarters of an hour remind me that life is short."
+],
+[
+"English",
+"Remind me that life is short in three quarters of an hour."
+],
+[
+"English",
+"Tomorrow, same time as it is now today, remind me that life is short."
+],
+[
+"Italian",
+"Domani, alla stessa ora di adesso, ricordami che la vita è breve."
+],
+[
+"English",
+"Remind me to tell Claude about heidel time tomorrow at half past 6 in the afternoon."
+],
+[
+"Italian",
+"Ricordami di provare le note anche sul telefono della mamma domani pomeriggio."
+],
+[
+"Italian",
+"Ricordami di preparare il pranzo o la vigilia di Natale."
+],
+[
+"Italian",
+"La vigilia di Natale, ricordami di preparare il pranzo di Natale."
+],
+[
+"Italian",
+"Ah, devo preparare il pranzo grosso. non so cosa preparare. È quello della vigilia di Natale. Poi dopo bisognerà anche pulire tutto."
+],
+[
+"Italian",
+"Ah sì, devo preparare il pranzo grosso. Ricordamelo la vigilia di Natale, poi dopo bisognerà pulire."
+],
+[
+"Italian",
+"Ricordami che il 25 dicembre è Natale."
+],
+[
+"Italian",
+"Ricordami che il 25 dicembre facciamo un pranzo."
+]
+]

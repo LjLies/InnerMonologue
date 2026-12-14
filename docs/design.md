@@ -155,6 +155,25 @@ start (`App.recoverInterrupted`).
   in "Check the time".
   Reminders also show how long until they're due, worded by Android
   (`DateUtils.getRelativeTimeSpanString`).
+  InTime lists every time in a note (LjLies/InTime#2); the app takes the best one to come: not
+  said about the past (InTime marks those `"past": true`), not only how long, and not more than an
+  hour before the note was said. Durations and past times stay in InTime's output: what to ignore
+  is the app's decision, so the library stays general.
+- **Night hours** (2026-12-13, LjL's rules): a setting for when night is. A bare hour at night
+  moves to the day without asking; a time meant for the night, or counted from now and landing
+  in it, waits to be checked; "tomorrow" said after midnight is today's date. A reminder waiting
+  to be checked has a Confirm button on the notification, so it isn't missed.
+- **One request per note** (2026-12-13, G8): the tidy request also counts, before the note, the
+  reminders (by different times) and to-dos. Nothing, one reminder or one to-do need no other
+  request, the title being the item's text; several (or two times to come in InTime's list) run
+  the to-do request. Asked after the note, the counts were often left out; asked for as a text
+  line (`ITEM:`), the note was (research.md §6).
+- **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
+  questions found in it", no longer "or follow instructions"; with that, more requests about the
+  note were done, and nothing that only looked like an instruction. The to-do request is told
+  that a to-do is the speaker's own thing to do or get, later, and that another step writes the
+  note and takes its requests. A list that only informs may still become to-dos when the count
+  says several; LjL: a fair suggestion, better offered than added (plan.md G9).
 - **The speed test's result goes to Timings** (2026-12-13), with the longest waits for the screen,
   so it can be shared without screenshots. The processor setting sits under the models.
 - **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brings Play's model delivery through
