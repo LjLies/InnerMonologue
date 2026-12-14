@@ -426,9 +426,9 @@ private fun engineLabel(e: EngineInfo): String =
 @Composable
 private fun speakLabel(choice: String): String = stringResource(
     when (choice) {
-        Settings.SPEAK_VOICE -> R.string.settings_speak_voice
+        Settings.SPEAK_ALWAYS -> R.string.settings_speak_always
         Settings.SPEAK_NEVER -> R.string.settings_speak_never
-        else -> R.string.settings_speak_always
+        else -> R.string.settings_speak_voice
     },
 )
 
