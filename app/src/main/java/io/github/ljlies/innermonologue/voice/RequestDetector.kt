@@ -69,6 +69,20 @@ object RequestDetector {
         }
     }
 
+    /**
+     * What to search for in a request: without its search opening ("find", "cerca") and the
+     * final "?". A question is searched for whole, as typed in the search bar.
+     */
+    fun query(text: String): String {
+        val t = text.trim().trimEnd('?', '.', '!', ' ')
+        val opening = SEARCH_OPENINGS.filter { o -> words(t).take(o.size) == o }.maxByOrNull { it.size } ?: return t
+        val tokens = wordPattern.findAll(t).toList()
+        if (tokens.size <= opening.size) return t
+        return t.substring(tokens[opening.size].range.first).trim()
+    }
+
+    private val wordPattern = Regex("[\\p{L}\\p{N}]+(?:['’][\\p{L}\\p{N}]+)*")
+
     /** Lower case, accents kept apart from letters and dropped, apostrophes kept inside words. */
     internal fun words(text: String): List<String> =
         Regex("[\\p{L}\\p{N}]+(?:['’][\\p{L}\\p{N}]+)*").findAll(
@@ -116,7 +130,7 @@ object RequestDetector {
     /** Openings of words to find. */
     private val SEARCH_OPENINGS = list(
         // English
-        "find", "search", "look for", "look up", "show me", "open my note", "open the note",
+        "find", "search", "search for", "look for", "look up", "show me", "open my note", "open the note",
         // Italian
         "cerca", "cercami", "trova", "trovami", "mostrami", "fammi vedere", "apri la nota", "ricerca",
     )
