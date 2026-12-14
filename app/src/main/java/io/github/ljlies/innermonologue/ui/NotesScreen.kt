@@ -8,6 +8,7 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -375,15 +376,18 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch:
 
 @Composable
 fun NoteCard(note: Note, work: Work?, todos: Pair<List<Todo>, List<Reminder>> = emptyList<Todo>() to emptyList(), onClick: () -> Unit) {
-    SoftCard(onClick = onClick) {
+    // While the model writes the note, its title and text appear here as they grow
+    val live = LiveNote(note, work)
+    SoftCard(onClick = onClick, modifier = Modifier.animateContentSize()) {
         Text(
-            note.displayTitle.ifBlank { stringResource(R.string.untitled) },
+            live.title.ifBlank { stringResource(R.string.untitled) },
             style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.fadeInWhen(live.liveTitle),
         )
-        val snippet = remember(note.displayBody) { snippet(note.displayBody) }
+        val snippet = remember(live.body) { snippet(live.body) }
         if (snippet.isNotBlank()) Text(
             snippet, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 3, overflow = TextOverflow.Ellipsis,
+            maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.fadeInWhen(live.liveBody),
         )
         StatusLine(note, work)
         TodoSummary(todos.first, todos.second)
