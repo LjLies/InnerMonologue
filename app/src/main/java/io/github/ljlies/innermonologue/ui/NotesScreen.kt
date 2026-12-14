@@ -30,6 +30,8 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -67,6 +69,7 @@ import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.ai.AskPrompt
 import io.github.ljlies.innermonologue.ai.Asker
+import io.github.ljlies.innermonologue.voice.Speaker
 import androidx.compose.runtime.LaunchedEffect
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.Model
@@ -123,13 +126,15 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     }
     // A question asked by voice, or sent with the keyboard's search key, is answered at once
     var autoAsk by remember { mutableStateOf(false) }
+    // Spoken, so the answer may be read aloud ("Read answers aloud": only when asked by voice)
+    var askedByVoice by remember { mutableStateOf(false) }
     val canAsk = writer is Model.State.Installed
     val askState by Asker.state.collectAsState()
     LaunchedEffect(found) {
         val results = found
         if (autoAsk && results != null && canAsk && AskPrompt.isQuestion(query)) {
             autoAsk = false
-            Asker.ask(context, query, results)
+            Asker.ask(context, query, results, byVoice = askedByVoice)
         }
     }
     val voiceSearch = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -138,6 +143,7 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
                 query = it
                 todoView = false
                 autoAsk = true
+                askedByVoice = true
             }
         }
     }
@@ -176,7 +182,12 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         allNotes = notes,
         work = work,
         query = query,
-        onQuery = { query = it; if (it.isNotEmpty()) todoView = false },
+        onQuery = {
+            query = it
+            askedByVoice = false
+            Speaker.stop()
+            if (it.isNotEmpty()) todoView = false
+        },
         category = category,
         onCategory = { category = it },
         showEngineSetup = noEngine,
@@ -467,7 +478,18 @@ fun AnswerCard(state: Asker.State?, notes: List<Note>, onAsk: () -> Unit, onOpen
                 }
             }
             is Asker.State.Answered -> {
-                Text(state.text, style = MaterialTheme.typography.bodyLarge, color = on)
+                val context = LocalContext.current
+                val speaking by Speaker.speaking.collectAsState()
+                Row(verticalAlignment = Alignment.Top) {
+                    Text(state.text, style = MaterialTheme.typography.bodyLarge, color = on, modifier = Modifier.weight(1f))
+                    IconButton(onClick = { if (speaking) Speaker.stop() else Speaker.speak(context, state.text) }) {
+                        Icon(
+                            if (speaking) Icons.Filled.Stop else Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = stringResource(if (speaking) R.string.speak_stop else R.string.speak_answer),
+                            tint = on,
+                        )
+                    }
+                }
                 val byId = notes.associateBy { it.id }
                 for (id in state.notes) byId[id]?.let { n ->
                     Label(n.displayTitle + "  ·  " + formatWhen(n.created)) { onOpen(n.id) }

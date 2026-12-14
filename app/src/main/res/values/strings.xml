@@ -264,6 +264,12 @@
     <string name="ask_caution">From these notes; the assistant can misread them.</string>
     <string name="ask_not_found">The notes found don\'t seem to say.</string>
     <string name="ask_failed">Couldn\'t answer: %1$s</string>
+    <string name="speak_answer">Read aloud</string>
+    <string name="speak_stop">Stop reading</string>
+    <string name="settings_speak_answers">Read answers aloud</string>
+    <string name="settings_speak_always">Every answer</string>
+    <string name="settings_speak_voice">Only when asked by voice</string>
+    <string name="settings_speak_never">Never</string>
     <string name="timings_title">Timings</string>
     <string name="settings_timings_desc">How long each step took on this phone</string>
     <string name="timings_clear">Clear</string>

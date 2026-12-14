@@ -78,6 +78,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
     var processor by remember { mutableStateOf(s.processor) }
     val benchState by Bench.runner(context).state.collectAsState()
     var smartSearch by remember { mutableStateOf(s.smartSearch) }
+    var speakAnswers by remember { mutableStateOf(s.speakAnswers) }
     var asked by remember { mutableStateOf<Model?>(null) }
     var dialog by remember { mutableStateOf<String?>(null) }
     var testResult by remember { mutableStateOf<EngineTest.Outcome?>(null) }
@@ -205,6 +206,7 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
                 s.smartSearch = it
                 if (it) ProcessingService.start(context) // index what isn't yet
             }
+            Row2(stringResource(R.string.settings_speak_answers), speakLabel(speakAnswers)) { dialog = "speak_answers" }
 
             SectionTitle(stringResource(R.string.settings_backup))
             Row2(stringResource(R.string.settings_export), stringResource(R.string.settings_export_desc)) {
@@ -248,6 +250,11 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
         "language" -> ChoiceDialog(stringResource(R.string.settings_note_language), Settings.NOTE_LANGUAGES, language, { noteLanguageName(it) }) {
             language = it
             s.noteLanguage = it
+            dialog = null
+        }
+        "speak_answers" -> ChoiceDialog(stringResource(R.string.settings_speak_answers), Settings.SPEAK_CHOICES, speakAnswers, { speakLabel(it) }) {
+            speakAnswers = it
+            s.speakAnswers = it
             dialog = null
         }
         "app_language" -> {
@@ -430,6 +437,15 @@ private fun EngineDialog(engines: List<EngineInfo>, selected: String?, onPick: (
 @Composable
 private fun engineLabel(e: EngineInfo): String =
     if (e.kind == EngineInfo.Kind.RECOGNIZER && e.component == null) stringResource(R.string.engine_default) else e.label
+
+@Composable
+private fun speakLabel(choice: String): String = stringResource(
+    when (choice) {
+        Settings.SPEAK_ALWAYS -> R.string.settings_speak_always
+        Settings.SPEAK_NEVER -> R.string.settings_speak_never
+        else -> R.string.settings_speak_voice
+    },
+)
 
 @Composable
 private fun noteLanguageName(tag: String): String =
