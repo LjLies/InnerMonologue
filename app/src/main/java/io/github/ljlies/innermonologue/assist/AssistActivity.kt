@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.core.content.ContextCompat
 import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.record.RecordingState
 import io.github.ljlies.innermonologue.ui.InnerMonologueTheme
@@ -42,6 +43,9 @@ class AssistActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // The models' installed state: without it, a fresh process thinks there's no writing
+        // model, and a question is only searched for, not answered
+        Model.refreshAll(this)
         if (Build.VERSION.SDK_INT >= 27) {
             setShowWhenLocked(true)
         } else {
