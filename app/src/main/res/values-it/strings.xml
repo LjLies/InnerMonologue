@@ -267,6 +267,12 @@
     <string name="ask_caution">Da queste note; l\'assistente può fraintenderle.</string>
     <string name="ask_not_found">Le note trovate non sembrano dirlo.</string>
     <string name="ask_failed">Non sono riuscito a rispondere: %1$s</string>
+    <string name="speak_answer">Leggi ad alta voce</string>
+    <string name="speak_stop">Smetti di leggere</string>
+    <string name="settings_speak_answers">Leggi le risposte ad alta voce</string>
+    <string name="settings_speak_always">Ogni risposta</string>
+    <string name="settings_speak_voice">Solo se chiesto a voce</string>
+    <string name="settings_speak_never">Mai</string>
     <string name="timings_title">Tempi</string>
     <string name="settings_timings_desc">Quanto ha richiesto ogni passaggio su questo telefono</string>
     <string name="timings_clear">Cancella</string>

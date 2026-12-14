@@ -5,8 +5,10 @@ package io.github.ljlies.innermonologue.ai
 
 import android.content.Context
 import android.util.Log
+import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.store
+import io.github.ljlies.innermonologue.voice.Speaker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -22,7 +24,8 @@ import java.time.LocalDate
 /**
  * Answers questions from the notes with the language model ([AskPrompt]). One question at a
  * time; a new one replaces the one before. The model is the one the notes' processing uses
- * ([LoadedModel]): a question waits for the note being processed, not for all of them.
+ * ([LoadedModel]): a question waits for the note being processed, not for all of them. The
+ * answer is read aloud as the "Read answers aloud" setting says ([Speaker]).
  */
 object Asker {
     private const val TAG = "Asker"
@@ -47,13 +50,20 @@ object Asker {
     private val lock = Mutex()
     private var job: Job? = null
 
-    fun ask(context: Context, question: String, results: Search.Results?) {
+    /** [byVoice]: the question was spoken, which the "Read answers aloud" setting may ask for. */
+    fun ask(context: Context, question: String, results: Search.Results?, byVoice: Boolean = false) {
         val app = context.applicationContext
         job?.cancel()
+        Speaker.stop()
         _state.value = State.Preparing(question)
         job = scope.launch {
             try {
                 answer(app, question, results)
+                if (Speaker.wanted(app, byVoice)) when (val s = _state.value) {
+                    is State.Answered -> Speaker.speak(app, s.text)
+                    is State.NotFound -> Speaker.speak(app, app.getString(R.string.ask_not_found))
+                    else -> Unit
+                }
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Throwable) {
@@ -65,6 +75,7 @@ object Asker {
 
     fun clear() {
         job?.cancel()
+        Speaker.stop()
         _state.value = null
     }
 
