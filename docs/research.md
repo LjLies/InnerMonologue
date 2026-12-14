@@ -942,3 +942,24 @@ E2B and EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU.*
   the words put **before** the meaning results pushed the right note down (31 of 36); after them,
   no harm (34). So the app shows: every word, then meaning, then some of the words; and uses
   Gemma's keywords only to pick the notes to answer from when there's no search model.
+
+## 8. Being the phone's assistant
+
+*2026-12-14, AOSP source (`PermissionController` `roles.xml` and `AssistantRoleBehavior`,
+SystemUI `AssistManager`), Android's `RoleManager` reference, and T. Künneth's "On building a
+digital assistant for the rest of us, part 3" (dev.to).*
+
+- The assistant is the role `android.app.role.ASSISTANT` (Android 10+). An app qualifies with a
+  `VoiceInteractionService` (with `supportsAssist`, a session service and a recognition service
+  in its metadata), **or** with an activity handling `android.intent.action.ASSIST` in the
+  `DEFAULT` category (`AssistantRoleBehavior` queries both).
+- The role is `requestable="false"` in `roles.xml`: `RoleManager.createRequestRoleIntent`
+  shows nothing for it. The app sends the user to `Settings.ACTION_VOICE_INPUT_SETTINGS` (the
+  page holding "Digital assistant app") and checks `isRoleHeld` afterwards.
+- When the holder is an activity, SystemUI simply starts it with `FLAG_ACTIVITY_NEW_TASK`
+  (`AssistManager.startAssistActivity`). On the lock screen it shows over it only if it says
+  `showWhenLocked`; otherwise the phone asks to be unlocked first.
+- F-Droid text-to-speech engines: SherpaTTS (Next-gen Kaldi, voices downloaded after install),
+  RHVoice, eSpeak NG (many languages, robotic). Which have Italian voices: to check on a phone.
+  Source: F-Droid's "Hearing your device speak" (TWIF, 2025-02-06).
+

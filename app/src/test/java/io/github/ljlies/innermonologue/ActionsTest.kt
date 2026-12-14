@@ -23,6 +23,14 @@ class ActionsTest {
     private fun t(d: Int, h: Int, m: Int = 0, month: Int = 12, y: Int = 2026) = LocalDateTime.of(y, month, d, h, m)
 
     @Test
+    fun theToDoPromptIsTheOneTried() {
+        // Method F with the reframed first line, measured on 56 notes (docs/results/lists/), word
+        // for word
+        val tried = javaClass.getResource("/todo-tested-prompt.txt")!!.readText().trim()
+        assertEquals(tried, ActionPrompt.system(ActionPrompt.TimeMethod.F).trim())
+    }
+
+    @Test
     fun countsWhatTheModelRead() {
         // Fields as Gemma wrote them in the JSON test (docs/results/time/json.log), as
         // tools/time_test.py resolve() counts them
