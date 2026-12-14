@@ -34,7 +34,7 @@
     <!-- Notes list -->
     <string name="speak">Parla</string>
     <string name="all_notes">Tutte</string>
-    <string name="search_hint">Cerca nelle note</string>
+    <string name="search_hint">Interroga le note</string>
     <string name="search_clear">Cancella la ricerca</string>
     <string name="search_voice">Cerca a voce</string>
     <string name="search_voice_prompt">Cosa stai cercando?</string>

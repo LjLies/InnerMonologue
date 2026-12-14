@@ -182,8 +182,8 @@ private fun RequestView(
 ) {
     val context = LocalContext.current
     val notes by context.store.notes.collectAsState()
-    val writer by Model.writer(context).state.collectAsState()
-    val asQuestion = kind == Kind.QUESTION && writer is Model.State.Installed
+    // Read from the file, not the screens' state, which may not be filled in yet
+    val asQuestion = remember(kind) { kind == Kind.QUESTION && Model.writer(context).installed(context) }
     var unlocked by remember { mutableStateOf<Boolean?>(null) }
     var results by remember { mutableStateOf<Search.Results?>(null) }
     var searched by remember { mutableStateOf(false) }
