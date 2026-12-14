@@ -226,6 +226,9 @@ answers a request aloud. Off until the user turns it on in Settings. The steps a
   the notes found and says how many, with the first titles. The recording of a request is
   thrown away when the assistant closes; until then "Save as a note" keeps it as an ordinary
   note.
+- **On the lock screen** (LjL, 2026-12-14): it shows over it (`showWhenLocked`), so notes can
+  be taken; a request asks to unlock (`requestDismissKeyguard`) before anything from the notes
+  is shown or read aloud. Opening a note asks to unlock too.
 - **Spoken answers** (`Speaker`, also plan.md G5): Android's `TextToSpeech`, so the user's own
   engine and voice (an F-Droid one works), nothing bundled. The answer's text only, not the
   notes it cites. Language: the note language if set, else the phone's. Audio focus is taken

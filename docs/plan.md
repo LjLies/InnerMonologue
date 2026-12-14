@@ -308,8 +308,10 @@ spoken request (search or question) and answers requests aloud. The design is in
    Settings, the listening screen that decides, ends a request on silence, answers it, and
    offers "Save as a note".
 
+Decided (LjL, 2026-12-14): on the lock screen it takes notes; a request asks to unlock before
+anything from the notes is shown or read aloud.
+
 Open:
-- On the lock screen: what the assistant may do there (asked of LjL, 2026-12-14).
 - Follow-up questions without invoking it again: not in the first version.
 - Languages beyond English and Italian for the detector's word lists.
 
