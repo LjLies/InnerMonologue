@@ -31,8 +31,8 @@ android {
         applicationId = "io.github.ljlies.innermonologue"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.1.0-alpha6"
+        versionCode = 7
+        versionName = "0.1.0-alpha7"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/InnerMonologue\"")
         buildConfigField("String", "LITERTLM_VERSION", "\"$litertlm\"")
         // LiteRT-LM, the language model runtime, ships only these two
@@ -109,6 +109,8 @@ android {
 }
 
 dependencies {
+    // Reminder times: InTime (GPL-3.0-or-later, plain Kotlin, no dependencies)
+    implementation(project(":intime"))
     // All Apache-2.0. No Google Play Services anywhere.
     val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(composeBom)
