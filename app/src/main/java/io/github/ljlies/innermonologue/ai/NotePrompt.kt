@@ -127,22 +127,23 @@ object NotePrompt {
         )
     }
 
+    /** An answer still being written, as far as it goes: see [draft]. */
+    data class Draft(val title: String, val body: String, val reminders: Int? = null, val todos: Int? = null)
+
     /**
-     * The title and text so far of an answer still being written, to show it as it grows. A last
-     * line that could still become a label ("CATEG") is left out until it's whole, so it doesn't
-     * show up as the start of the text; a lone bullet stays a bullet, since more may follow.
+     * The title, text and counts so far of an answer still being written, to show it as it grows.
+     * A last line that could still become a label ("CATEG") is left out until it's whole, so it
+     * doesn't show up as the start of the text; a lone bullet stays a bullet, since more may
+     * follow. A count is taken once its line has ended, so "1" isn't shown before "12".
      */
-    fun draft(output: String): Pair<String, String> {
+    fun draft(output: String): Draft {
         val lines = output.lines()
+        val ended = parse(lines.dropLast(1).joinToString("\n"), emptyList(), partial = true)
         val last = lines.last().trimStart(' ', '*', '#', '_', '>', '-').uppercase()
         val unfinishedLabel = ':' !in last && last.isNotEmpty() && LABELS.any { it.startsWith(last) }
-        if (unfinishedLabel) {
-            val before = parse(lines.dropLast(1).joinToString("\n"), emptyList(), partial = true)
-            // Once the text has begun, a line is text however it starts
-            if (before.body.isEmpty()) return before.title to ""
-        }
-        val p = parse(output, emptyList(), partial = true)
-        return p.title to p.body
+        // Once the text has begun, a line is text however it starts
+        val p = if (unfinishedLabel && ended.body.isEmpty()) ended else parse(output, emptyList(), partial = true)
+        return Draft(p.title, p.body, ended.reminders, ended.todos)
     }
 
     private val LABELS = listOf("TITLE", "TITOLO", "CATEGORY", "CATEGORIA", "TAGS", "ETICHETTE", "REMINDERS", "TODOS", "NOTE", "NOTA", "TESTO")

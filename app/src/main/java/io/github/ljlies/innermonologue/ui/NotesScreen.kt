@@ -390,7 +390,8 @@ fun NoteCard(note: Note, work: Work?, todos: Pair<List<Todo>, List<Reminder>> = 
             maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.fadeInWhen(live.liveBody),
         )
         StatusLine(note, work)
-        TodoSummary(todos.first, todos.second)
+        val counted = expected(note, work)
+        if (counted != null) SkeletonSummary(counted.first, counted.second) else TodoSummary(todos.first, todos.second)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 formatWhen(note.created) + "  ·  " + formatDuration(note.durationMs),
