@@ -58,12 +58,19 @@ import io.github.ljlies.innermonologue.transcribe.EngineInfo
 import io.github.ljlies.innermonologue.transcribe.EngineTest
 import io.github.ljlies.innermonologue.transcribe.Engines
 import io.github.ljlies.innermonologue.transcribe.Suggestions
+import io.github.ljlies.innermonologue.assist.Assistant
 import io.github.ljlies.innermonologue.work.ProcessingService
 import kotlinx.coroutines.launch
 import java.util.Locale
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -> Unit = {}, onTimings: () -> Unit = {}) {
+fun SettingsScreen(
+    onBack: () -> Unit,
+    onAbout: () -> Unit,
+    onInstructions: () -> Unit = {},
+    onTimings: () -> Unit = {},
+    onAssistant: () -> Unit = {},
+) {
     val context = LocalContext.current
     val s = remember { Settings(context) }
     val scope = rememberCoroutineScope()
@@ -184,6 +191,21 @@ fun SettingsScreen(onBack: () -> Unit, onAbout: () -> Unit, onInstructions: () -
             if (writer is Model.State.Installed && tidy && untidied > 0) Row2(
                 stringResource(R.string.settings_tidy_all), pluralStringResource(R.plurals.settings_tidy_all_desc, untidied, untidied),
             ) { ProcessingService.tidyAll(context) }
+
+            SectionTitle(stringResource(R.string.settings_phone_assistant))
+            val assistantOn = remember(engines) { Assistant.isOn(context) }
+            val assistantChosen = remember(engines) { Assistant.isDefault(context) }
+            Row2(
+                stringResource(R.string.assistant_switch),
+                stringResource(
+                    when {
+                        !assistantOn -> R.string.settings_phone_assistant_off
+                        assistantChosen -> R.string.settings_phone_assistant_on
+                        else -> R.string.settings_phone_assistant_not_chosen
+                    },
+                ),
+                onClick = onAssistant,
+            )
 
             SectionTitle(stringResource(R.string.settings_search))
             Text(

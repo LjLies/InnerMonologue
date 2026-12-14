@@ -67,9 +67,19 @@ import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.record.RecordingState
 import kotlinx.coroutines.delay
 
-/** While recording: the time, the voice's level, what the engine heard so far, Done and Discard. */
+/**
+ * While recording: the time, the voice's level, what the engine heard so far, Done and Discard.
+ * [top] goes above the title (the assistant's "note or question"). With [autoDoneMs], Done
+ * presses itself once the words have stopped that long, a ring filling round it meanwhile.
+ */
 @Composable
-fun RecordScreen(state: RecordingState, onDone: () -> Unit, onDiscard: () -> Unit) {
+fun RecordScreen(
+    state: RecordingState,
+    onDone: () -> Unit,
+    onDiscard: () -> Unit,
+    top: (@Composable () -> Unit)? = null,
+    autoDoneMs: Long? = null,
+) {
     var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
     // When the voice was last heard, and the engine last wrote something: for Done's glow
     var lastVoice by remember { mutableLongStateOf(0L) }
@@ -103,6 +113,15 @@ fun RecordScreen(state: RecordingState, onDone: () -> Unit, onDiscard: () -> Uni
             )
         }
     }
+    // Ending by itself: from the last words (and the last loud sound, unless the room is noisy
+    // and no words have come for a while), [autoDoneMs] later
+    val currentDone by rememberUpdatedState(onDone)
+    val since = if (heard == 0L) 0L else if (now - heard > GLOW_NOISY_MS) heard else maxOf(heard, lastVoice)
+    val autoProgress = if (autoDoneMs != null && recording && since > 0) {
+        ((now - since - AUTO_START_MS).toFloat() / (autoDoneMs - AUTO_START_MS)).coerceIn(0f, 1f)
+    } else 0f
+    LaunchedEffect(autoProgress >= 1f) { if (autoProgress >= 1f) currentDone() }
+    val ring by animateFloatAsState(autoProgress, tween(200, easing = LinearEasing), label = "auto")
     val elapsed = if (recording) now - state.startedAt else state.durationMs
     var confirmDiscard by remember { mutableStateOf(false) }
     // -60 dBFS (quiet room) to -10 (loud voice) → 1.0 to 1.35
@@ -117,6 +136,7 @@ fun RecordScreen(state: RecordingState, onDone: () -> Unit, onDiscard: () -> Uni
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height(24.dp))
+            top?.invoke()
             Text(
                 stringResource(if (recording) R.string.listening else R.string.finishing),
                 style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary,
@@ -171,7 +191,9 @@ fun RecordScreen(state: RecordingState, onDone: () -> Unit, onDiscard: () -> Uni
                 }
                 Button(
                     onClick = onDone, enabled = recording,
-                    modifier = Modifier.weight(1.4f).height(64.dp).glow(glow, MaterialTheme.colorScheme.primary),
+                    modifier = Modifier.weight(1.4f).height(64.dp)
+                        .glow(glow && autoDoneMs == null, MaterialTheme.colorScheme.primary)
+                        .ring(ring, MaterialTheme.colorScheme.primary),
                     contentPadding = PaddingValues(horizontal = 12.dp),
                 ) {
                     Icon(Icons.Filled.Check, contentDescription = null)
@@ -195,6 +217,24 @@ private const val GLOW_QUIET_MS = 2500L
 
 /** No new words for this long glows even if the room isn't quiet. */
 private const val GLOW_NOISY_MS = 6000L
+
+/** Quiet this long before the ring starts filling. */
+private const val AUTO_START_MS = 300L
+
+/** A line drawn round a pill-shaped button, [fraction] of the way. */
+private fun Modifier.ring(fraction: Float, color: androidx.compose.ui.graphics.Color): Modifier =
+    if (fraction <= 0f) this else drawBehind {
+        val g = 5.dp.toPx()
+        val w = size.width + 2 * g
+        val h = size.height + 2 * g
+        val path = androidx.compose.ui.graphics.Path().apply {
+            addRoundRect(androidx.compose.ui.geometry.RoundRect(-g, -g, w - g, h - g, CornerRadius(h / 2)))
+        }
+        val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(path, false) }
+        val part = androidx.compose.ui.graphics.Path()
+        measure.getSegment(0f, measure.length * fraction, part, true)
+        drawPath(part, color, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+    }
 
 /** Pills drawn on top of each other: denser near the button, so the glow fades out softly. */
 private const val GLOW_LAYERS = 10

@@ -298,6 +298,23 @@ class ScreenshotTest {
 
     @Test fun settings() = shoot("6_settings") { SettingsScreen(onBack = {}, onAbout = {}) }
 
+    @Test fun assistantSetup() {
+        io.github.ljlies.innermonologue.assist.Assistant.setOn(RuntimeEnvironment.getApplication(), true)
+        shoot("9_assistant_setup") { io.github.ljlies.innermonologue.ui.AssistantScreen(onBack = {}) }
+    }
+
+    @Test fun assistantListening() = shoot("9_assistant_listening") {
+        RecordScreen(
+            RecordingState(
+                phase = RecordingState.Phase.RECORDING, noteId = 6, startedAt = SystemClock.elapsedRealtime() - 3_000,
+                levelDb = -24f, transcribing = true, text = "Quando devo andare dal dentista?",
+            ),
+            onDone = {}, onDiscard = {},
+            top = { io.github.ljlies.innermonologue.assist.KindChip(io.github.ljlies.innermonologue.voice.RequestDetector.Kind.QUESTION) {} },
+            autoDoneMs = 1500,
+        )
+    }
+
     @Test fun about() = shoot("7_about") { AboutScreen(onBack = {}) }
 
     /** The store icon: the adaptive icon's visible circle (the middle 72 of its 108 dp), 512 px. */
