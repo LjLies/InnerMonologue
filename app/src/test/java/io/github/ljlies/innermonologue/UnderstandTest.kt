@@ -12,6 +12,12 @@ import io.github.ljlies.innermonologue.data.When
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.data.Night
 import io.github.ljlies.innermonologue.work.Understand
+import io.github.ljlies.innermonologue.work.whilePending
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -195,25 +201,86 @@ class UnderstandTest {
     }
 
     @Test
-    fun whatTheCountsCallFor() {
-        assertEquals(Understand.Plan.NOTHING, Understand.plan(0, 0, 0))
-        assertEquals(Understand.Plan.NOTHING, Understand.plan(0, 0, 2)) // times mentioned, nothing asked
-        assertEquals(Understand.Plan.ONE_REMINDER, Understand.plan(1, 0, 1))
-        assertEquals(Understand.Plan.ONE_REMINDER, Understand.plan(1, 0, 0)) // to be checked
-        assertEquals(Understand.Plan.ONE_TODO, Understand.plan(0, 1, 0))
-        assertEquals(Understand.Plan.ASK, Understand.plan(2, 0, 2))
-        assertEquals(Understand.Plan.ASK, Understand.plan(1, 1, 1))
-        assertEquals(Understand.Plan.ASK, Understand.plan(0, 3, 0))
-        // counted 1, but InTime finds two times to come: probably two reminders
-        assertEquals(Understand.Plan.ASK, Understand.plan(1, 0, 2))
+    fun suggestionsStayOffTheAgendaUntilPinned() {
+        val n = note("Remind me tomorrow to buy milk. I need bread.")
+        store.update(n.id) { it.counted(0, 0) }
+        Understand.apply(context, store, n, listOf(Action.Remind("tomorrow", "Buy milk"), Action.Todo("Buy bread")), emptyList())
+        assertEquals(1, store.reminders.value.size)
+        assertEquals(1, store.todos.value.size)
+        assertTrue(store.activeReminders.value.isEmpty())
+        assertTrue(store.openItems().isEmpty())
+        store.update(n.id) { it.copy(pinned = true) }
+        assertEquals(2, store.openItems().size)
+        assertEquals(false, store.dismissCard(n.id))
+        store.update(n.id) { it.copy(pinned = false) }
+        assertTrue(store.dismissCard(n.id))
+        assertTrue(store.reminders.value.isEmpty())
+        assertTrue(store.todos.value.isEmpty())
+        assertTrue(store.get(n.id)!!.understood)
     }
 
     @Test
-    fun timesToCome() {
-        val said = LocalDateTime.of(2026, 12, 13, 15, 0)
-        assertEquals(2, Understand.futureTimes("Ricordami alle 5 di chiamare Anna, e alle 7 di prendere le medicine.", "Italian", said))
-        assertEquals(1, Understand.futureTimes("Ieri alle 5 ho visto Marco, ricordami domani alle 10 di richiamarlo.", "Italian", said))
-        assertEquals(0, Understand.futureTimes("La riunione dura un'ora e mezza.", "Italian", said))
-        assertEquals(0, Understand.futureTimes("Lembra-me amanhã às seis.", "Portuguese", said))
+    fun dismissingASkeletonCancelsOnlyItsRequest() = runBlocking {
+        val n = note("Buy milk")
+        store.update(n.id) { it.counted(0, 0) }
+        val started = CompletableDeferred<Unit>()
+        var aborted = false
+        withTimeout(5000) {
+            launch {
+                started.await()
+                assertTrue(store.dismissCard(n.id))
+            }
+            whilePending(store, n.id) {
+                started.complete(Unit)
+                try {
+                    awaitCancellation()
+                } finally {
+                    aborted = true
+                }
+            }
+        }
+        assertTrue(aborted)
+        val next = note("Call Anna")
+        assertTrue(whilePending(store, next.id) { true })
+    }
+
+    @Test
+    fun dismissalWinsOverALateModelAnswer() {
+        val n = note("Buy milk")
+        assertTrue(n.counted(0, 1).pinned)
+        assertTrue(n.counted(1, 0).pinned)
+        assertTrue(n.counted(null, null).pinned)
+        store.update(n.id) { it.counted(0, 0) }
+        assertTrue(store.dismissCard(n.id))
+        Understand.apply(context, store, n, listOf(Action.Todo("Milk")), emptyList())
+        assertTrue(store.todos.value.isEmpty())
+    }
+
+    @Test
+    fun expansionKeepsCompletedItemsAndChangedTimes() {
+        val n = note("Remind me tomorrow to call Anna. Buy milk and bread.")
+        val id = store.addReminder(n.id, "Call Anna", said + 12345, "tomorrow")
+        val milk = store.addTodo(n.id, "Buy milk")
+        store.setTodoDone(milk, true)
+        Understand.apply(context, store, n, listOf(Action.Remind("tomorrow", "call Anna"),
+            Action.Todo("Buy milk"), Action.Todo("Buy bread")), emptyList(), expand = true)
+        assertEquals(said + 12345, store.reminder(id)!!.at)
+        assertTrue(store.todos.value.single { it.id == milk }.done != null)
+        assertEquals(2, store.todos.value.size)
+    }
+
+    @Test
+    fun expansionKeepsTheOriginalUntilMoreItemsAreFound() {
+        val n = note("Buy milk, bread, butter")
+        store.update(n.id) { it.counted(0, 3) }
+        store.addTodo(n.id, n.transcript)
+        Understand.apply(context, store, n, emptyList(), emptyList(), expand = true)
+        assertEquals(n.transcript, store.activeTodos.value.single().text)
+        store.update(n.id) { it.copy(understood = false, pinned = false) }
+        val split = listOf("Buy milk", "Buy bread", "Buy butter")
+        Understand.apply(context, store, n, split.map { Action.Todo(it) }, emptyList(), expand = true)
+        assertEquals(split, store.todos.value.map { it.text }.reversed())
+        assertEquals(3, store.get(n.id)!!.expectedItems)
+        assertTrue(store.activeTodos.value.isEmpty())
     }
 }

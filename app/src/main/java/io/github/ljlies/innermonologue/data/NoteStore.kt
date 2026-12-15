@@ -36,6 +36,12 @@ class NoteStore(context: Context, name: String? = "notes.db") {
     /** Every reminder, soonest first. */
     val reminders: StateFlow<List<Reminder>> = _reminders.asStateFlow()
 
+    // Suggestions stay available on the note and in backups, never in the agenda or alarms.
+    private val _activeReminders = MutableStateFlow<List<Reminder>>(emptyList())
+    val activeReminders = _activeReminders.asStateFlow()
+    private val _activeTodos = MutableStateFlow<List<Todo>>(emptyList())
+    val activeTodos = _activeTodos.asStateFlow()
+
     /** Where the recordings are kept. */
     val audioDir: File = File(context.applicationContext.filesDir, "audio").apply { mkdirs() }
 
@@ -264,21 +270,39 @@ class NoteStore(context: Context, name: String? = "notes.db") {
      * Forgets everything the language model understood from note [noteId]: its to-dos and
      * reminders go, what it crossed off is open again, and it's a plain note again.
      */
-    fun clearActions(noteId: Long) {
+    fun clearActions(noteId: Long) = actionTransaction {
+        clearItems(noteId)
+        update(noteId) { it.copy(kind = Kind.NOTE, choices = emptyList(), understood = true).counted(null, null) }
+        Unit
+    }
+
+    fun dismissCard(noteId: Long): Boolean = synchronized(lock) {
+        if (get(noteId)?.pinned != false) return false
+        clearActions(noteId)
+        true
+    }
+
+    /** Serialize a swipe with the final model result. Never publish a partial replacement. */
+    fun <T> actionTransaction(block: () -> T): T = synchronized(lock) {
+        val result = helper.writableDatabase.transaction { block() }
+        reload()
+        result
+    }
+
+    private fun clearItems(noteId: Long) {
         undoCrossings(noteId)
         write {
             val arg = arrayOf(noteId.toString())
             delete("todos", "note_id = ?", arg)
             delete("reminders", "note_id = ?", arg)
         }
-        update(noteId) { it.copy(kind = Kind.NOTE, choices = emptyList()) }
     }
 
     /** Open to-dos and reminders not done, newest first: what a voice note can cross off. */
     fun openItems(): List<Doable> {
         val notes = notes.value.associateBy { it.id }
-        val items = todos.value.filter { it.done == null }.map { it to (notes[it.noteId]?.created ?: it.created) } +
-            reminders.value.filter { it.open }.map { it to (notes[it.noteId]?.created ?: 0L) }
+        val items = activeTodos.value.filter { it.done == null }.map { it to (notes[it.noteId]?.created ?: it.created) } +
+            activeReminders.value.filter { it.open }.map { it to (notes[it.noteId]?.created ?: 0L) }
         return items.sortedByDescending { it.second }.map { it.first }
     }
 
@@ -291,41 +315,39 @@ class NoteStore(context: Context, name: String? = "notes.db") {
     /** The categories in use, the most used first. */
     fun categories(): List<String> = categoriesOf(notes.value)
 
-    private fun reload() {
-        val list = synchronized(lock) {
-            helper.readableDatabase.query("notes", null, null, null, null, null, "created DESC, id DESC").use { c ->
-                buildList { while (c.moveToNext()) add(c.toNote()) }
+    private fun reload() = synchronized(lock) {
+        if (helper.readableDatabase.inTransaction()) return@synchronized
+        val list = helper.readableDatabase.query("notes", null, null, null, null, null, "created DESC, id DESC").use { c ->
+            buildList { while (c.moveToNext()) add(c.toNote()) }
+        }
+        val todos = helper.readableDatabase.query("todos", null, null, null, null, null, "created DESC, id DESC").use { c ->
+            buildList {
+                while (c.moveToNext()) add(
+                    Todo(
+                        id = c.getLong(0), noteId = c.getLong(1), text = c.getString(2), created = c.getLong(3),
+                        done = if (c.isNull(4)) null else c.getLong(4), doneBy = if (c.isNull(5)) null else c.getLong(5),
+                    ),
+                )
             }
         }
-        val todos = synchronized(lock) {
-            helper.readableDatabase.query("todos", null, null, null, null, null, "created DESC, id DESC").use { c ->
-                buildList {
-                    while (c.moveToNext()) add(
-                        Todo(
-                            id = c.getLong(0), noteId = c.getLong(1), text = c.getString(2), created = c.getLong(3),
-                            done = if (c.isNull(4)) null else c.getLong(4), doneBy = if (c.isNull(5)) null else c.getLong(5),
-                        ),
-                    )
-                }
-            }
-        }
-        val reminders = synchronized(lock) {
-            helper.readableDatabase.query("reminders", null, null, null, null, null, "at, id").use { c ->
-                buildList {
-                    while (c.moveToNext()) add(
-                        Reminder(
-                            id = c.getLong(0), noteId = c.getLong(1), text = c.getString(2), at = c.getLong(3),
-                            said = c.getString(4) ?: "",
-                            state = runCatching { Reminder.State.valueOf(c.getString(5)) }.getOrDefault(Reminder.State.PENDING),
-                            doneBy = if (c.isNull(6)) null else c.getLong(6),
-                        ),
-                    )
-                }
+        val reminders = helper.readableDatabase.query("reminders", null, null, null, null, null, "at, id").use { c ->
+            buildList {
+                while (c.moveToNext()) add(
+                    Reminder(
+                        id = c.getLong(0), noteId = c.getLong(1), text = c.getString(2), at = c.getLong(3),
+                        said = c.getString(4) ?: "",
+                        state = runCatching { Reminder.State.valueOf(c.getString(5)) }.getOrDefault(Reminder.State.PENDING),
+                        doneBy = if (c.isNull(6)) null else c.getLong(6),
+                    ),
+                )
             }
         }
         _notes.value = list
         _todos.value = todos
         _reminders.value = reminders
+        val pinned = list.filter { it.pinned }.mapTo(mutableSetOf()) { it.id }
+        _activeTodos.value = todos.filter { it.noteId in pinned }
+        _activeReminders.value = reminders.filter { it.noteId in pinned }
     }
 
     private fun index(db: SQLiteDatabase, note: Note) {
@@ -354,6 +376,9 @@ class NoteStore(context: Context, name: String? = "notes.db") {
         put("tidied", if (tidied) 1 else 0)
         put("problem", problem)
         put("kind", kind.name)
+        put("pinned", if (pinned) 1 else 0)
+        put("expected_reminders", expectedReminders)
+        put("expected_todos", expectedTodos)
         put("understood", if (understood) 1 else 0)
         put("choices", Note.tagsToJson(choices))
     }
@@ -376,12 +401,15 @@ class NoteStore(context: Context, name: String? = "notes.db") {
             tidied = l("tidied") != 0L,
             problem = s("problem"),
             kind = runCatching { Kind.valueOf(s("kind")) }.getOrDefault(Kind.NOTE),
+            pinned = l("pinned") != 0L,
+            expectedReminders = l("expected_reminders").toInt(),
+            expectedTodos = l("expected_todos").toInt(),
             understood = l("understood") != 0L,
             choices = Note.tagsFromJson(s("choices")),
         )
     }
 
-    private class Helper(context: Context, name: String?) : SQLiteOpenHelper(context, name, null, 3) {
+    private class Helper(context: Context, name: String?) : SQLiteOpenHelper(context, name, null, 4) {
         override fun onCreate(db: SQLiteDatabase) {
             db.execSQL(
                 """CREATE TABLE notes (
@@ -413,6 +441,13 @@ class NoteStore(context: Context, name: String? = "notes.db") {
             }
             createVectors(db)
             createActions(db)
+            addCardColumns(db)
+        }
+
+        private fun addCardColumns(db: SQLiteDatabase) {
+            db.execSQL("ALTER TABLE notes ADD COLUMN pinned INTEGER NOT NULL DEFAULT 1")
+            db.execSQL("ALTER TABLE notes ADD COLUMN expected_reminders INTEGER NOT NULL DEFAULT -1")
+            db.execSQL("ALTER TABLE notes ADD COLUMN expected_todos INTEGER NOT NULL DEFAULT -1")
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -425,6 +460,7 @@ class NoteStore(context: Context, name: String? = "notes.db") {
                 db.execSQL("UPDATE notes SET understood = 1")
                 createActions(db)
             }
+            if (oldVersion < 4) addCardColumns(db)
         }
 
         private fun createActions(db: SQLiteDatabase) {

@@ -110,8 +110,15 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
      * cross them off; with 14 or more the model copied them all back (docs/research.md §6), and
      * crossing off is an action better taken where it's meant (docs/plan.md G1).
      */
-    fun user(transcript: String, language: String? = null): String =
-        (if (language != null) "Voice note, in $language:\n" else "Voice note:\n") + transcript.trim()
+    fun user(transcript: String, language: String? = null, expected: Int = 0): String = buildString {
+        if (expected > 0) {
+            append("$expected items are expected. Split lists into separate lines, repeating the shared verb and any shared reminder time. ")
+            append("For example, 'Buy milk, bread, butter' gives 'TODO: Buy milk', 'TODO: Buy bread', 'TODO: Buy butter'. ")
+            append("Keep the speaker's language. Never invent items to reach the count.\n\n")
+        }
+        append(if (language != null) "Voice note, in $language:\n" else "Voice note:\n")
+        append(transcript.trim())
+    }
 
     sealed interface Action {
         data class Todo(val text: String) : Action

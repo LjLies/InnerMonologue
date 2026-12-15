@@ -173,13 +173,15 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
             // Playing shows what's being said
             LaunchedEffect(playback?.playing) { if (playback?.playing == true) transcriptOpen = true }
             if (playback != null) Player(playback)
-            if (live.liveBody) {
-                NoteText(live.body, Modifier.padding(vertical = 4.dp).fadeInWhen(true))
-            } else if (!note.tidied && playback != null && note.transcript.isNotBlank()) {
-                // The note is still what was said: it follows the recording itself
-                TimedText(note.transcript, pieces, playback, MaterialTheme.typography.bodyLarge, MaterialTheme.colorScheme.onSurface)
-            } else if (note.displayBody.isNotBlank()) {
-                NoteText(note.displayBody, Modifier.padding(vertical = 4.dp))
+            WritingText(live.writing) {
+                if (live.liveBody) {
+                    NoteText(live.body, Modifier.padding(vertical = 4.dp).fadeInWhen(true))
+                } else if (!note.tidied && playback != null && note.transcript.isNotBlank()) {
+                    // The note is still what was said: it follows the recording itself
+                    TimedText(note.transcript, pieces, playback, MaterialTheme.typography.bodyLarge, MaterialTheme.colorScheme.onSurface)
+                } else if (note.displayBody.isNotBlank()) {
+                    NoteText(note.displayBody, Modifier.padding(vertical = 4.dp))
+                }
             }
             if (note.tidied && note.transcript.isNotBlank()) Transcript(note.transcript, pieces, playback, transcriptOpen) { transcriptOpen = it }
             Spacer(Modifier.padding(bottom = 24.dp))

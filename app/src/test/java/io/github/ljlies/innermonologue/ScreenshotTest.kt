@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 import io.github.ljlies.innermonologue.data.Note
+import io.github.ljlies.innermonologue.data.Reminder
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.record.RecordingState
 import io.github.ljlies.innermonologue.ui.AboutScreen
@@ -223,6 +224,26 @@ class ScreenshotTest {
                 onVoiceSearch = {}, onRecord = {}, onOpen = {}, onSettings = {},
             )
         }
+    }
+
+    @Test
+    @Config(fontScale = 1.15f, qualifiers = "w360dp-h780dp-xhdpi")
+    fun longReminder() {
+        val store = RuntimeEnvironment.getApplication().store
+        val id = store.add(notes[3].copy(
+            title = "Ricordarsi cose per martedì", understood = true, expectedReminders = 2,
+            body = "Martedì prossimo portare alla dottoressa Ferry il cervello stampato e la crema per le mani.",
+        ))
+        store.addReminder(id, "Portare alla dottoressa Ferry il cervello stampato e la crema per le mani",
+            now + 7 * 24 * hour, "Martedì prossimo", Reminder.State.CHECK)
+        shoot("9_long_reminder", dark = true) { NoteScreen(id, onBack = {}, onSettings = {}) }
+    }
+
+    @Test fun suggestedReminder() {
+        val store = RuntimeEnvironment.getApplication().store
+        val id = store.add(notes[3].counted(0, 0).copy(understood = true))
+        store.addReminder(id, "Call the dentist", now + hour, "in an hour")
+        shoot("9_suggested", dark = true) { NoteScreen(id, onBack = {}, onSettings = {}) }
     }
 
     @Test fun noteWithReminder() {
