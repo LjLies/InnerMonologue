@@ -2,6 +2,27 @@
 
 This is an experiment plan. It does not change the app.
 
+## Agreed constraints for the first experiment
+
+- Use the existing TIDY and ACTIONS calls. Do not add WHEN, another model
+  call to verify pairings, or a retry for an invalid ID. Earlier experiments
+  with models cross-checking each other did not perform well.
+- For the InTime-first variant, ACTIONS returns a candidate ID or an
+  unresolved marker. Leave fallback JSON out of the first test. Revisit
+  it only if the IDs-only results justify testing more complexity.
+- ACTIONS may reword the action label to make it understandable on its
+  own. The app should validate the ID and the candidate time, without
+  trying to infer the association from similarity between the generated
+  label and the transcript or from how close words appear in the transcript.
+  Measure wrong-but-valid IDs in the test battery. Put unresolved or
+  unusable results into review, without guessing a pairing.
+- Inferred alarms appear as subdued rows with an X in place of the alarm
+  icon. Tap the row to review and confirm the time, in a time dialog if
+  needed. The X dismisses just that suggestion and leaves the other items
+  in place. Keep the row compact without separate Confirm or Dismiss
+  button rows. Give the X an accessible dismissal label. Swipe remains a
+  whole-card gesture. The card's pin alone does not arm an inferred alarm.
+
 ## Starting point
 
 When ACTIONS yields one accepted reminder, InnerMonologue can use InTime's
@@ -32,14 +53,12 @@ content of a reminder again as a to-do.
    tied to its source position. Keep InTime's parsed JSON in the app. The
    earlier illustrative handles such as “cat-eleven” were placeholders.
    The app has no way to generate those names without identifying the action.
-4. Ask ACTIONS to return each action with its candidate ID or an unresolved
-   marker. The previous proposal also allowed fallback time JSON in place
-   of the ID. Test that as a separate output format.
-5. The app can verify the ID exists, that the selected candidate has a
-   usable time, and whether an exact excerpt is unique or lies next to the
-   selected span. It cannot reliably verify the meaning of a paraphrased
-   action. A valid ID can still be wrong. Treat uncertain associations as
-   review cases. A second model judgment would require another call.
+4. Ask ACTIONS to return each action with its candidate ID or UNRESOLVED.
+   Use that output format in the first experiment.
+5. The app checks that the ID refers to a supplied candidate and that the
+   candidate has a usable time. A valid ID can still be assigned to the
+   wrong action. Evaluate that failure in testing, without adding app-side
+   proximity guesses or another model call.
 
 ### Worked example
 
@@ -57,24 +76,20 @@ InTime reliably carries the day over to “at eleven” needs to be tested.
     T3: “On Friday at ten” near “remind me to send the parcel”
     T4: “next Monday” near “The insurance renewal is due”
 
-The proposed instructions were to extract distinct actions, resolve labels
-using the note's context, copy candidate IDs, use a fallback time JSON object
-or {} when no candidate fits, and label inferred reminders separately.
-The intended response illustrated both format choices:
+An illustrative IDs-only response is below. SUGGEST remains one possible
+format to compare with a single REMIND label under a relaxed ACTIONS rule.
 
     REMIND: T1 | Call Anna
     REMIND: T2 | Feed the cat
     REMIND: T3 | Send the parcel
-    REMIND: {} | Check the boiler after lunch
+    REMIND: UNRESOLVED | Check the boiler after lunch
     TODO: Buy stamps
     SUGGEST: T4 | Renew the insurance
 
 An unresolved explicit reminder needs time review. A deadline alone does
-not establish that the speaker wanted an alarm. The proposal kept inferred
-reminders unarmed until the user chose Set reminder. A pinned card could
-display a subdued suggestion with a Review action that opens the picker.
-The card pin would not activate the suggestion. These are design choices,
-not behavior implemented in the app.
+not establish that the speaker wanted an alarm. The subdued suggestion
+row opens time confirmation when tapped and can be dismissed with its X.
+These are design choices, not behavior implemented in the app.
 
 ## User objections and experiments
 
@@ -91,15 +106,14 @@ not behavior implemented in the app.
   mixed, pinned card. Include dates merely mentioned, real deadlines,
   explicit alarm requests and notes with zero TIDY counts.
 - **Fallback JSON.** Could “ID or JSON” confuse Gemma, which has already
-  emitted JSON where the reminder label should go? Compare IDs plus an
-  unresolved marker, IDs plus a separate fallback field, and the original
-  JSON-only baseline. Validate the output format. A failed match can go to
-  review. A targeted model retry would add another call.
+  emitted JSON where the reminder label should go? Start with IDs plus
+  an unresolved marker against the original JSON-only baseline. Defer
+  testing a separate fallback field until the ID results are promising.
+  A failed match can go to review.
 - **Wrong but valid ID.** How can the app recognize this without a further
-  LLM call? Existence, quote uniqueness, and clause proximity are checks
-  the app can do, but none proves that the model attached the time to the
-  right action. Benchmark wrong action–time pairs separately from review
-  cases. Include adversarial cases with shared days, nearby distractors,
+  LLM call? ID existence and a usable time don't prove that the model
+  attached the time to the right action. Benchmark wrong action–time pairs
+  separately from review cases, without text or proximity matching. Include adversarial cases with shared days, nearby distractors,
   repeated clocks and actions expressed in different order.
 
 ## Prior phrase-copy probe
