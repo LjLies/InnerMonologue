@@ -285,6 +285,86 @@ class UnderstandTest {
     }
 
     @Test
+    fun advanceRemindersUseTheAppointmentDateAndOffsetInEnglishAndItalian() {
+        val now = LocalDateTime.of(2026, 12, 1, 10, 0)
+        data class Case(val language: String, val text: String, val expected: LocalDateTime, val check: Boolean = false)
+        val cases = listOf(
+            Case("Italian", "Devo andare dal dentista il 10 Dicember. Ricordamelo un'ora prima",
+                LocalDateTime.of(2026, 12, 10, 9, 0), check = true),
+            Case("English", "I have a dentist appointment on December 10. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 10, 9, 0), check = true),
+            Case("Italian", "Devo andare dal dentista domani alle 3 del pomeriggio, ricordamelo un'ora prima",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("English", "I have a dentist appointment tomorrow at 3 PM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("English", "Remind me an hour before my dentist appointment tomorrow at 3 PM.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Italian", "Devo andare dal dentista alle 15 di domani, ricordamelo mezz'ora prima.",
+                LocalDateTime.of(2026, 12, 2, 14, 30)),
+            Case("French", "Rendez-vous chez le dentiste demain à 15h. Rappelle-moi une heure avant.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("German", "Morgen um 15 Uhr ist mein Zahnarzttermin. Erinnere mich eine Stunde vorher.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Spanish", "Tengo cita con el dentista mañana a las 15:00. Recuérdame una hora antes.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Italian", "Tra una settimana devo andare dal parrucchiere, ricordamelo il giorno prima",
+                LocalDateTime.of(2026, 12, 7, 9, 0)),
+            Case("English", "In a week I have a haircut. Remind me the day before.",
+                LocalDateTime.of(2026, 12, 7, 9, 0)),
+            Case("English", "The appointment is on December 10 at 12:30 AM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 9, 23, 30)),
+            Case("Italian", "L'appuntamento è il 10 dicembre alle 00:30. Ricordamelo un'ora prima.",
+                LocalDateTime.of(2026, 12, 9, 23, 30)),
+            Case("English", "The appointment is today at 10:30 AM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 2, 9, 0), check = true),
+            Case("English", "The dentist is tomorrow at 9. The haircut is on Friday at 11. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 2, 9, 0), check = true),
+            Case("English", "Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 2, 9, 0), check = true),
+        )
+        for (case in cases) {
+            val found = Understand.inTime(case.text, case.language, now)
+            assertEquals(case.text, true, found?.advance)
+            assertEquals(case.text, case.expected, found?.at)
+            assertEquals(case.text, case.check, found?.check)
+        }
+    }
+
+    @Test
+    fun advanceReminderIsCreatedFromTheFirstPassWithNightAndReviewRules() {
+        val cases = listOf(
+            Triple("The dentist is on December 12. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 12, 9, 0), Reminder.State.CHECK),
+            Triple("The dentist is on December 12 at 12:30 AM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 11, 23, 30), Reminder.State.CHECK),
+            Triple("The dentist is on December 12 at 3 PM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 12, 14, 0), Reminder.State.PENDING),
+        )
+        for ((text, expected, state) in cases) {
+            val n = note(text)
+            val ready = store.update(n.id) { it.counted(1, 0).copy(title = "Dentist") }!!
+            val reminder = Understand.immediate(context, store, ready, "English") as Reminder
+            assertEquals(text, expected.atZone(zone).toInstant().toEpochMilli(), reminder.at)
+            assertEquals(text, state, reminder.state)
+            assertEquals("Dentist", reminder.text)
+            assertTrue(reminder.said.contains("an hour before"))
+            assertTrue(reminder.said.contains("December 12"))
+        }
+    }
+
+    @Test
+    fun advanceReminderResolutionWinsOverTheModelsAppointmentTime() {
+        val n = note("I have a dentist appointment tomorrow at 3 PM. Remind me an hour before.")
+        val extracted = Action.Remind("""{"day":"tomorrow","clock":"15","part_of_day":"afternoon"}""", "Dentist appointment")
+        val found = Understand.inTime(n.transcript, "English", LocalDateTime.of(2026, 12, 10, 15, 20))!!
+        Understand.apply(context, store, n, listOf(extracted), emptyList(),
+            times = mapOf(extracted to When.fields(extracted.whenText)), found = mapOf(extracted to found))
+        val r = store.reminders.value.single()
+        assertEquals(LocalDateTime.of(2026, 12, 11, 14, 0).atZone(zone).toInstant().toEpochMilli(), r.at)
+        assertEquals(Reminder.State.PENDING, r.state)
+    }
+
+    @Test
     fun immediateAlarmSurvivesRefinementAndEdits() {
         val n = note("Remind me tomorrow at eleven to call Anna.")
         val ready = store.update(n.id) { it.counted(1, 0).copy(title = "Phone call") }!!
