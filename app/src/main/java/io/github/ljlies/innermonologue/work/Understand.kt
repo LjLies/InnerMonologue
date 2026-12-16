@@ -194,7 +194,7 @@ object Understand {
                 val parsed = f?.at ?: fields?.let { When.at(it, said) }
                 // At night: a bare hour moves to the day, anything meant waits to be checked (G3)
                 val placed = parsed?.let { Night.place(it, f?.how ?: fields?.let(Night::saidOf) ?: Night.Said.OTHER, night) }
-                val at = placed?.at ?: said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
+                val at = placed?.at ?: said.toLocalDate().plusDays(1).atTime(night.end).plusMinutes(30)
                 val millis = at.atZone(zone).toInstant().toEpochMilli()
                 val check = (f == null && (!a.sure || a in unsure)) || parsed == null || placed?.check == true
                 val id = store.addReminder(note.id, a.what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
