@@ -42,6 +42,19 @@ class ActionsTest {
     }
 
     @Test
+    fun shortAnaphoricFollowUpsUseTheTestedSubjectRule() {
+        val method = ActionPrompt.TimeMethod.F
+        val base = ActionPrompt.system(method)
+        val rule = "Each item will be shown alone. Name the subject of each task explicitly, even when the speaker uses a pronoun or leaves it implicit. Repeat the relevant words from the note. Keep the action as vague or specific as the speaker made it."
+        val expected = base.replace("Rules:\n", "Rules:\n- $rule\n")
+        val note = "Tell the city council about the dangerous crossing. Do something about it."
+        assertEquals(expected, ActionPrompt.extractionSystem(method, note))
+        assertEquals(expected, ActionPrompt.extractionSystem(method, note.replace("Do something", "DO   something")))
+        assertEquals(base, ActionPrompt.extractionSystem(method, "Remind me tomorrow to do something about it."))
+        assertTrue(ActionPrompt.extractionSystem(method, "I need to buy a bathroom lightbulb.").contains("Replace pronouns"))
+    }
+
+    @Test
     fun theToDoPromptIsTheOneTried() {
         // Method F with the reframed first line, measured on 56 notes (docs/results/lists/), word
         // for word

@@ -108,14 +108,19 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
     private const val STANDALONE_RULE =
         "Make each TODO and REMIND understandable on its own. Replace pronouns like 'it' or 'them' with what they refer to in the voice note when clear. Never guess or invent a more specific action."
 
-    /** Use the tested wording only where [check] will discard any generated reminder. */
+    // LLM PROMPT: explicit subject for short follow-ups such as "do something about it"
+    private const val EXPLICIT_SUBJECT_RULE =
+        "Each item will be shown alone. Name the subject of each task explicitly, even when the speaker uses a pronoun or leaves it implicit. Repeat the relevant words from the note. Keep the action as vague or specific as the speaker made it."
+
+    private val DO_SOMETHING_ABOUT_IT = Regex("""\bdo\s+something\s+about\s+it\b""", RegexOption.IGNORE_CASE)
+
+    /** Use the wording variants only where [check] will discard any generated reminder. */
     fun extractionSystem(method: TimeMethod, transcript: String): String {
         val base = system(method)
-        return if (method == TimeMethod.F && !asksToRemind(transcript)) {
-            base.replace("Rules:\n", "Rules:\n- $STANDALONE_RULE\n")
-        } else {
-            base
-        }
+        if (method != TimeMethod.F || asksToRemind(transcript)) return base
+        // The explicit-subject variant keeps both tasks in short imperative notes of this form.
+        val rule = if (DO_SOMETHING_ABOUT_IT.containsMatchIn(transcript)) EXPLICIT_SUBJECT_RULE else STANDALONE_RULE
+        return base.replace("Rules:\n", "Rules:\n- $rule\n")
     }
 
     // LLM PROMPT: to-dos and reminders: the request

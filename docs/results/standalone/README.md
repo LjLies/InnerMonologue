@@ -60,3 +60,24 @@ directory, place the model at `gemma.litertlm` and run the absolute path to
 trial IDs. To regenerate the filtered report, run `./gradlew
 :app:compileDebugKotlin` from the repository root, then run `python3 score.py`
 from this directory with the Gradle cache and Java available in the environment.
+
+## Short English follow-ups
+
+A follow-up such as “Do something about it” can lose its referent or disappear
+as a separate task under the standalone rule. The app uses the previously
+tested explicit-subject wording (B) for this phrasing in ordinary method F
+to-do extraction. It retains the original reminder prompt and the existing
+expansion prompt. The other to-do notes still use the standalone rule (A).
+
+The [follow-up probes](followup-answers.jsonl) cover nine public notes under
+all four prompts. A left the dangerous-crossing item as “Do something about
+it.” B and C both named the crossing. B kept both tasks and named the subject
+in all five public English two-task follow-up notes. When the note gave no
+subject, B left “it” alone. The bilingual-examples wording (C) also passed the
+five two-task probes. B is shorter and scored better than C when each was
+applied across the broader battery.
+
+The 68 original cases use the same prompts they did before this change and
+still score 57/68 with the selected routing. The scoring script now queries the
+compiled app to determine the selected prompt. To repeat the follow-up probes,
+run `followups.py` from the scratch directory with the model.
