@@ -55,12 +55,16 @@ class Replay {
         return best == null || best.at.isBefore(NOW.minusHours(1)) ? null : best;
     }
 
-    static boolean uniqueVerbatim(String note, String phrase) {
-        if (phrase.isBlank()) return false;
+    record Span(int start, int end) {}
+
+    static Span uniqueVerbatim(String note, String phrase) {
+        if (phrase.isBlank()) return null;
         var pattern = Pattern.compile("(?<![\\p{L}\\p{N}])" + Pattern.quote(phrase) + "(?![\\p{L}\\p{N}])",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
         var matches = pattern.matcher(note);
-        return matches.find() && !matches.find();
+        if (!matches.find()) return null;
+        var span = new Span(matches.start(), matches.end());
+        return matches.find() ? null : span;
     }
 
     static JSONArray actions(JSONObject row, List<Candidate> found) {
@@ -92,13 +96,26 @@ class Replay {
                     }
                     check |= reminders == 1; // both test languages are supported by InTime
                     source = "model JSON";
-                } else if (route.equals("phrase")) {
-                    var phrase = uniqueVerbatim(note, time) ? best(find(time, lang)) : null;
-                    if (phrase != null) {
-                        at = phrase.at;
-                        how = phrase.how;
+                } else if (route.startsWith("phrase")) {
+                    Span span = uniqueVerbatim(note, time);
+                    Candidate picked = null;
+                    source = "phrase unresolved";
+                    if (span != null && route.equals("phrase-source")) {
+                        var matches = found.stream().filter(c -> c.at.isAfter(NOW)
+                            && c.found.getStart() <= span.start && span.end <= c.found.getEnd()).toList();
+                        if (matches.size() == 1) {
+                            picked = matches.getFirst();
+                            source = "InTime source " + picked.id;
+                        }
                     }
-                    source = phrase == null ? "phrase unresolved" : "InTime phrase";
+                    if (span != null && picked == null) {
+                        picked = best(find(time, lang));
+                        if (picked != null) source = "InTime phrase";
+                    }
+                    if (picked != null) {
+                        at = picked.at;
+                        how = picked.how;
+                    }
                 } else {
                     var id = ID.matcher(time).matches() ? time : "";
                     var picked = found.stream().filter(c -> c.id.equals(id) && c.at.isAfter(NOW)).findFirst().orElse(null);

@@ -1,8 +1,10 @@
 # Cloud trials for matching reminders and times
 
 Design and decisions are in [the saved design note](../../multi-reminder-design.md).
-This is an offline experiment. It does not change note processing or schedule
-real alarms.
+This offline experiment replays the app's timing decisions without changing
+note processing or scheduling real alarms. See the [per-note report](report.md),
+[exact system prompts](prompts.json), [requests and responses](results.jsonl),
+and [model configuration](run.json).
 
 ## Routes
 
@@ -10,14 +12,47 @@ real alarms.
 | --- | --- | --- |
 | json | Existing method F time fields | The app's current JSON parser and scheduling rules |
 | phrase | Exact time words and an action label | InTime parses the phrase alone, after verifying it occurs once in the note |
+| phrase-source | Reuses the phrase responses | If exactly one InTime candidate contains the unique copied source span, use its time. Otherwise parse the phrase alone. |
 | ids | Candidate ID or UNRESOLVED and an action label | InTime analyzes the full note before ACTIONS. The app looks up the returned ID. |
 | ids-shuffled | Same instructions and IDs as ids | Present the same candidates in reverse order to test whether Gemma follows the IDs |
+| ids-context | Candidate ID or UNRESOLVED, with surrounding words shown | Show five words of the original note on each side of the bracketed time span to help Gemma associate it with the action |
 
-No fallback JSON is available to the two ID routes. ACTIONS can reword labels.
-The replay does not guess an association from label similarity or proximity.
-There is one ACTIONS generation per note per route, with no model cross-check
-or retry. The proposal's suggestion UI is out of scope for this first timing
-experiment.
+The ID routes use IDs alone. ACTIONS can reword labels. The app looks up a
+returned ID directly. For the phrase-source replay it uses exact containment
+of the copied time words in an InTime source span. There is one ACTIONS
+generation per note per prompt route, with no model cross-check or retry.
+The proposal's suggestion UI is out of scope for this first timing experiment.
+
+## Findings
+
+The phrase prompt produced the fewest wrong or extra alarms, two versus nine
+for JSON. It also sent 14 otherwise schedulable reminders to review, versus
+one for JSON. Looking up exact copied phrases in the full-note InTime spans
+did not change any outcome. In both shared-day examples, Gemma combined
+“tomorrow” with a clock from another part of the note, so the resulting phrase
+had no exact source span to look up.
+
+The ID routes produced six to eight wrong or extra alarms. With the
+surrounding words shown, the ID route produced 62 correct alarms versus
+60 for JSON on all 46 notes. With the six ambiguous-time notes excluded,
+it produced 51 versus 52, with eight wrong or extra alarms versus seven.
+Neither ID wording improved on the baseline enough to justify rollout or
+a fallback JSON field in this round.
+
+- InTime supplied 64 of the 70 distinct expected timed alarms. It lost the
+  first alarm when two reminders used the same clock on different dates
+  (`e03`, `i03` and `p05e`). It also lost the corrected 09:00 time in
+  both bin examples (`e12`, `i12`). In the Christmas Eve note (`i10`),
+  it interpreted 10:00 as 22:00 even when Gemma repeated the time accurately.
+- A valid ID can still be wrong. In `e08`, Gemma gave the technician-dependent
+  boiler reminder the dog's 18:00 alarm. In `i11`, showing the candidates in
+  reverse order changed the evening pill from tonight to tomorrow. The
+  candidate IDs and their times were identical in both presentations.
+- InTime calculated 14:00 for the lead time in both dentist notes (`e09`,
+  `i09`). With surrounding words, Gemma paired the English time with the
+  dentist. In Italian it still emitted “Ricordami un'ora prima” by itself.
+  Correct time parsing and an understandable reminder label are separate
+  requirements.
 
 ## Scope and reproducibility
 

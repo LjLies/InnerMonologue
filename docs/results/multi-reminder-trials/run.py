@@ -12,7 +12,7 @@ import litert_lm
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-ROUTES = ("json", "phrase", "ids", "ids-shuffled")
+ROUTES = ("json", "phrase", "ids", "ids-shuffled", "ids-context")
 
 
 def read(path):
@@ -54,7 +54,22 @@ def get_prompts():
         "oh and I need stamps\nAnswer:", "oh and I need stamps\n\nTime candidates:\n"
         "T1: on Saturday at ten\n\nAnswer:",
     )
-    return dict(json=baseline, phrase=phrase, ids=ids, **{"ids-shuffled": ids})
+    context = ids.replace(
+        'Use the voice note to match each reminder to its time;',
+        'The words inside brackets are the time candidate, with words from the note around it. '
+        'Use the voice note to match each reminder to its time;',
+    ).replace("T1: on Saturday at ten", "T1: remind me [on Saturday at ten] to call the plumber")
+    return dict(json=baseline, phrase=phrase, ids=ids,
+                **{"ids-shuffled": ids, "ids-context": context, "phrase-source": phrase})
+
+
+def source_excerpt(note, candidate):
+    # InTime reports Java string offsets in UTF-16 code units.
+    encoded = note.encode("utf-16-le")
+    start, end = 2 * candidate["start"], 2 * candidate["end"]
+    before = encoded[:start].decode("utf-16-le").split()
+    after = encoded[end:].decode("utf-16-le").split()
+    return " ".join([*before[-5:], f"[{candidate['words']}]", *after[:5]])
 
 
 def user(case, route):
@@ -64,7 +79,10 @@ def user(case, route):
         candidates = case["candidates"]
         if route == "ids-shuffled":
             candidates = list(reversed(candidates))
-        entries = "\n".join(f"{c['id']}: {c['words']}" for c in candidates)
+        entries = "\n".join(
+            f"{c['id']}: " + (source_excerpt(case["note"], c) if route == "ids-context" else c["words"])
+            for c in candidates
+        )
         result += "\n\nTime candidates:\n" + (entries or "(none)")
     return result
 
@@ -140,8 +158,11 @@ def main():
                             print(case["id"], route, repr(answer), flush=True)
         finally:
             engine.close()
+    generations = [existing[k] for k in keys]
+    source_replays = [dict(record, route="phrase-source") for record in generations
+                      if record["route"] == "phrase"]
     with (args.out / "results.jsonl").open("w") as out:
-        for result in jvm([existing[k] for k in keys], args.json_jar):
+        for result in jvm(generations + source_replays, args.json_jar):
             result.pop("prompt")  # already archived by route
             print(json.dumps(result, ensure_ascii=False), file=out)
 
