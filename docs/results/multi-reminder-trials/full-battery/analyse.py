@@ -9,10 +9,11 @@ from pathlib import Path
 import random
 import re
 import sys
+import unicodedata
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from followup_score import HERE, OUTCOMES, summary, table, write_jsonl
-from run import jvm, read
+from run import jvm, read, user
 from score import alarm_is_armed, score_case
 
 ROUTES = ("json", "phrase", "phrase-join", "phrase-label", "ids-clean", "json-spoken")
@@ -77,6 +78,29 @@ def score_parser_references(scored, notes):
     return totals
 
 
+def historical_time_replay(records, known_ids, jar):
+    def key(text):
+        return " ".join(unicodedata.normalize("NFKC", text).casefold().replace("’", "'").split())
+
+    reference_file = HERE.parent / "time" / "intime" / "ours.jsonl"
+    reference = {key(r["text"]): r for r in read(reference_file)}
+    original = {
+        row["id"]: dict(id=row["id"], note=row["note"], lang=row["lang"],
+                        now=reference[key(row["note"])]["now"],
+                        parser_cases=[reference[key(row["note"])]])
+        for row in records if row["id"] not in known_ids and key(row["note"]) in reference
+    }
+    if not original:
+        return [], original
+    dated = {r["id"]: r for r in jvm(list(original.values()), jar)}
+    excluded = {
+        row["id"] for row in records if row["id"] in dated and row["sent"] != user(dated[row["id"]], row["route"])
+    }
+    eligible = [dict(row, **dated[row["id"]]) for row in records
+                if row["id"] in dated and row["id"] not in excluded]
+    return list(policies(eligible, jar)), original
+
+
 def diagnostics(scored):
     totals = defaultdict(Counter)
     for row in scored:
@@ -116,6 +140,12 @@ def uncertainty(gold, scored):
     return "\n".join(lines)
 
 
+TIME_REFERENCES = (
+    ("notes", "Notes"), ("reference_time_present", "Reference time present"),
+    ("other_times", "Other armed times"), ("no_alarm", "No alarm"),
+)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scratch", type=Path, required=True)
@@ -138,23 +168,28 @@ def main():
     ]
     args.out.mkdir(parents=True, exist_ok=True)
     if completed:
-        scored = list(policies([r for r in raw if r["id"] in completed], args.json_jar))
+        paired = [r for r in raw if r["id"] in completed]
+        scored = list(policies(paired, args.json_jar))
         gold = read(base / "gold-inner.jsonl")
         gold_by_id = {r["id"]: r for r in gold}
         cases = [r for r in scored if r["id"] in gold_by_id]
+        historical, time_cases = historical_time_replay(paired, gold_by_id.keys(), args.json_jar)
         blocks.extend([
             "## App notes with expected actions and times",
             table(summary(gold, cases), OUTCOMES),
+            "## App notes with expected actions, excluding ambiguous time wording",
+            table(summary(gold, [r for r in cases if not gold_by_id[r["id"]].get("ambiguous")]), OUTCOMES),
             "## Paired uncertainty on labelled app notes",
             "Resampling keeps every reminder from one note together. These intervals describe this "
             "benchmark. Related fixtures and a selected corpus limit generalization to real users.",
             uncertainty(gold_by_id, cases),
             "## InTime note fixtures with one explicit reminder request and reference readings",
             "Counts show whether the expected time appeared. These fixtures have no expected action labels.",
-            table(score_parser_references(scored, notes), (
-                ("notes", "Notes"), ("reference_time_present", "Reference time present"),
-                ("other_times", "Other armed times"), ("no_alarm", "No alarm"),
-            )),
+            table(score_parser_references(scored, notes), TIME_REFERENCES),
+            "## Additional app timing notes at their historical recording clock",
+            "These notes have reference times only. The replay uses the original clock and excludes "
+            "any note whose model input would change for any prompt, including its list of candidate IDs.",
+            table(score_parser_references(historical, time_cases), TIME_REFERENCES),
             "## All completed notes",
             "Raw counts describe output volume and field changes. Unlabelled notes do not contribute to accuracy.",
             table(diagnostics(scored), (

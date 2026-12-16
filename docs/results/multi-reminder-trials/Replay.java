@@ -398,12 +398,16 @@ class Replay {
         return results;
     }
 
+    record Fixture(String text, String lang, LocalDateTime now) {}
+
     public static void main(String[] args) throws Exception {
         var reader = new BufferedReader(new InputStreamReader(System.in));
+        var candidatesByFixture = new HashMap<Fixture, List<Candidate>>();
         for (String line; (line = reader.readLine()) != null;) {
             var row = new JSONObject(line);
             var now = row.has("now") ? LocalDateTime.parse(row.getString("now").replace(' ', 'T')) : NOW;
-            var found = find(row.getString("note"), row.getString("lang"), now);
+            var fixture = new Fixture(row.getString("note"), row.getString("lang"), now);
+            var found = candidatesByFixture.computeIfAbsent(fixture, f -> find(f.text, f.lang, f.now));
             if (row.has("answer")) row.put("actions", actions(row, found, now));
             else {
                 var candidates = new JSONArray();
