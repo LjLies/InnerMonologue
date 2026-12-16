@@ -146,10 +146,11 @@ when the two readings disagree or the time is underspecified.
 
 This proposal was raised after the first cloud trial. It has no candidate
 IDs and requires no third call or model decision about which time format
-to return. The three-field format remains untested. Compare it with both
-phrase-only and JSON-only responses on the same notes. Track both wrong
-alarms and additional reviews. Check whether Gemma copies the time
-accurately and keeps JSON out of the action label.
+to return. The [follow-up comparison](results/multi-reminder-trials/followup/README.md)
+tested both field orders. Carry forward the original phrase prompt with the
+two-piece transcript check. Both three-field orders had more missed items
+and unnecessary reviews, including when InTime's reading took priority
+over JSON on disagreement.
 
 ## Prior phrase-copy probe
 

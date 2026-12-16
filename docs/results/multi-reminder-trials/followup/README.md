@@ -12,8 +12,12 @@ The original answers produced 53 correct alarms, two wrong alarms, and
 14 unnecessary reviews with the strict check. The two-piece check recovered
 10 correct alarms without adding a wrong or extra one. This includes both
 Anna-and-cat notes. With no source requirements the same answers recovered
-four more correct alarms, but also turned the Italian standalone
-“Ricordami un'ora prima” label into an extra alarm.
+four more correct alarms and removed the four remaining unnecessary reviews.
+It also turned the Italian standalone “Ricordami un'ora prima” label into
+an extra alarm at 14:00 on December 10 (case `i09`). The time is the correct
+lead time for the dentist. The reminder text omits the dentist and fails
+the expected action label. The open check accepts the phrase's InTime
+reading without comparing it to the full-note times.
 
 The original wording with the two-piece check outscored the three new
 spoken-time instructions. The eight-note label probe found the same nine
@@ -39,6 +43,21 @@ alarms and four unnecessary reviews. Current JSON gave 60 correct alarms,
 nine wrong or extra alarms, and one unnecessary review. Removing the six
 ambiguous-time notes still favored the two-piece check on both correct and
 wrong alarms, with three additional unnecessary reviews.
+
+## Direction for further testing
+
+Carry forward the original phrase prompt with the two-piece transcript
+check. Exact unique phrases go straight to InTime. A composed phrase must
+contain two unique pieces of the transcript and resolve to exactly one
+full-note candidate time. Keep the open check as a comparison.
+
+The three-field format produced too many missed reminders, malformed rows,
+and reviews to carry forward. [Replaying the same responses](summary.md#three-field-timing-policy-replay)
+with InTime preferred even on disagreement recovered three to four correct
+alarms per format and added three wrong alarms per format. The original
+disagreement review used InTime's time as the prefill. Disagreement itself
+does not identify the right interpretation. Automatically arming the JSON
+fallback also produced more wrong or extra alarms than the phrase route.
 
 ## Spoken words and the transcript check
 

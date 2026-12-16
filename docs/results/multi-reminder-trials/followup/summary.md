@@ -48,6 +48,19 @@ Only reminders evaluated through the new timing path contribute independent fiel
 | `spoken-json` | 35 | 31 | 60 | 42 | 6 | 25 | 13 |
 | `json-spoken` | 48 | 43 | 60 | 49 | 7 | 12 | 8 |
 
+## Three-field timing policy replay
+
+The original routes send disagreements to review. The intime-first variants only remove that review trigger. The auto-json-backup variants also let a future JSON fallback arm when the phrase is unusable, subject to the remaining review rules.
+
+| Route | Notes | Correct alarms | Wrong alarms | Extra alarms | Expected reviews | Unnecessary reviews | Missed | Extra reviews | Correct review prefill | Wrong review prefill | Blank review |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `spoken-json` | 46 | 35 | 1 | 0 | 0 | 28 | 10 | 3 | 16 | 12 | 0 |
+| `json-spoken` | 46 | 44 | 2 | 0 | 1 | 17 | 10 | 1 | 12 | 6 | 0 |
+| `spoken-json-intime-first` | 46 | 38 | 4 | 0 | 0 | 22 | 10 | 3 | 13 | 9 | 0 |
+| `json-spoken-intime-first` | 46 | 48 | 5 | 0 | 1 | 10 | 10 | 1 | 8 | 3 | 0 |
+| `spoken-json-auto-json-backup` | 46 | 51 | 13 | 3 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
+| `json-spoken-auto-json-backup` | 46 | 56 | 8 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
+
 ## Standalone label probes
 
 | Route | Notes | Labels with expected action and referent |

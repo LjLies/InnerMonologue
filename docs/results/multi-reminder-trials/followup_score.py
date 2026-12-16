@@ -84,6 +84,19 @@ FIELDS = (
 )
 
 
+def compare_dual_policies(rows, jar):
+    dual = [row for row in rows if row["route"] in ("spoken-json", "json-spoken")]
+    policies = [
+        ("intime-first", dict(trust_in_time=True)),
+        ("auto-json-backup", dict(trust_in_time=True, arm_json_backup=True)),
+    ]
+    variants = []
+    for policy, flags in policies:
+        for row in jvm([dict(record, **flags) for record in dual], jar):
+            variants.append(dict(row, route=f"{row['route']}-{policy}"))
+    return dual + variants
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json-jar", type=Path, required=True)
@@ -94,6 +107,7 @@ def main():
     labels = list(read_jsonl(HERE / "followup" / "labels.jsonl"))
     controls = replay_controls(args.json_jar)
     rows = controls + list(read_jsonl(args.run / "results.jsonl"))
+    policy_rows = compare_dual_policies(rows, args.json_jar)
     labels_rows = list(read_jsonl(args.run / "labels" / "results.jsonl"))
     parts = [
         "# Second timing comparison",
@@ -103,11 +117,17 @@ def main():
         "## Independent fields and backups",
         "Only reminders evaluated through the new timing path contribute independent field counts.",
         table({k: v for k, v in summary(cases, rows).items() if k in ("spoken-json", "json-spoken", "ids-json")}, FIELDS),
+        "## Three-field timing policy replay",
+        "The original routes send disagreements to review. The intime-first variants only remove "
+        "that review trigger. The auto-json-backup variants also let a future JSON fallback arm "
+        "when the phrase is unusable, subject to the remaining review rules.",
+        table(summary(cases, policy_rows), OUTCOMES),
         "## Standalone label probes",
         table(summary(labels, labels_rows), (("notes", "Notes"), ("matched_label", "Labels with expected action and referent"))),
     ]
     args.out.mkdir(parents=True, exist_ok=True)
     write_jsonl(args.out / "results.jsonl", rows)
+    write_jsonl(args.out / "policy-results.jsonl", policy_rows)
     write_jsonl(args.out / "label-results.jsonl", labels_rows)
     (args.out / "summary.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 

@@ -154,9 +154,13 @@ class Replay {
             }
             if (reading == null && route.equals("ids-json")) backup = modelTime(note, time);
         }
-        boolean conflict = reading != null && backup != null
+        boolean conflict = !row.optBoolean("trust_in_time") && reading != null && backup != null
             && !reading.placed().getAt().equals(backup.placed().getAt());
-        if (reading == null) reading = backup;
+        if (reading == null && backup != null) {
+            reading = row.optBoolean("arm_json_backup") && !backup.at.isBefore(NOW)
+                && pair != null && !pair.json.contains("?")
+                ? new Reading(backup.at, backup.how, false, "model JSON (automatic backup)") : backup;
+        }
         var placed = reading == null ? null : reading.placed();
         return extra.put("kind", "REMIND").put("text", action.getWhat())
             .put("when", time).put("source", reading == null ? "unresolved" : reading.source)
