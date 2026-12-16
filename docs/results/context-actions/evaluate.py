@@ -50,7 +50,10 @@ def main():
     parser.add_argument("tags", nargs="+")
     parser.add_argument("--ids", nargs="+", help="Run only these cases")
     parser.add_argument("--out", type=Path, default=Path("context-answers.jsonl"))
+    parser.add_argument("--include-retired", action="store_true", help="Reproduce archived prompt experiments")
     args = parser.parse_args()
+    if "key_details" in args.tags and not args.include_retired:
+        parser.error("key_details is retired; use --include-retired only to reproduce the archived experiment")
     variants, suites = load_trials()
     cases = [(i, u) for i, u in suites[args.suite] if args.ids is None or i in args.ids]
     done = set()

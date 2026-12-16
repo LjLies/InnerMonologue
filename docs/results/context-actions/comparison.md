@@ -1414,7 +1414,7 @@ NONE
 
 ### Prompt K
 
-key_details
+key_details (retired scratchpad experiment)
 
 <details>
 <summary>Full system message</summary>

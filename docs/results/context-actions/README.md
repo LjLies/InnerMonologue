@@ -96,3 +96,14 @@ sugar” still brings back tea when given the expansion hint in either system.
 [Regression outputs](regression-answers.jsonl) ·
 [Holdout and forward-reference outputs](held-answers.jsonl) ·
 [Expansion comparison outputs](expansion-answers.jsonl)
+
+## Retired scratchpad experiment
+
+Prompt K (`key_details`) asked Gemma to emit a `CONTEXT:` line before the
+actions. The app discarded that line. In en5 the prompt resolved “the former”
+to the parking pass instead of the library books. Removing the scratchpad
+instruction and its matching lines in the examples recovered the correct
+referent in a replay. Five additional checks showed no clear advantage for
+keeping the scratchpad. K is retired from further evaluation. Its exact
+wording and original outputs remain in the comparison. The runner's
+`--include-retired` option allows reproducing the historical result.
