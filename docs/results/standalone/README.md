@@ -42,8 +42,8 @@ notes while the time changes can be tested independently.
 
 Every variant missed n6, n12, n14, n21, n22, n25, r6, t8, a2 and a17. In r6
 the app filter misses “Don't let me forget.” In t8, “Devo ricordarmi di
-rinnovare l'abbonamento della palestra” becomes a reminder rather than a
-to-do. All variants bundled the items in a2 (painting supplies) and a17
+rinnovare l'abbonamento della palestra” produces a to-do that repeats the note,
+so the app filter discards it. All variants bundled the items in a2 (painting supplies) and a17
 (hardware).
 
 Both count hints separated milk, bread and butter in Italian and English.
