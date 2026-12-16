@@ -348,6 +348,6 @@
     <string name="pin_items">Fissa per attivare</string>
     <string name="unpin_items">Non fissare più</string>
     <string name="suggested_items">Suggeriti · Scorri per eliminare</string>
-    <string name="expand_items">Dividi in %1$d</string>
+    <string name="expand_items">Prova a dividere gli elementi</string>
     <string name="confirm_time">Conferma ora</string>
 </resources>

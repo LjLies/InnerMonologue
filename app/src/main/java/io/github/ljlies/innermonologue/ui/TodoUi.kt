@@ -104,7 +104,7 @@ fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
                         Icon(Icons.AutoMirrored.Filled.FormatListBulleted, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(if (note.expectedItems == 1) stringResource(R.string.retry)
-                            else stringResource(R.string.expand_items, note.expectedItems))
+                            else stringResource(R.string.expand_items))
                     }
                 } else if (!note.pinned) {
                     Text(stringResource(R.string.suggested_items), style = MaterialTheme.typography.labelMedium)
