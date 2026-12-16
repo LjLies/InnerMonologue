@@ -2,6 +2,24 @@
 
 This is an experiment plan. It does not change the app.
 
+## Cloud testing before phone trials
+
+Every proposed route must run through an extensive test battery in the cloud
+environment before the user is asked to try it on a phone. Compare both
+workflows and the current JSON-based baseline on the same inputs. Apply this
+requirement to each proposed variant as well, including any later experiment
+with fallback JSON or inferred reminders. The six exploratory notes below
+are a starting point for the battery.
+
+Reuse the existing timing and action regression cases and add unseen,
+representative notes. Verify the app's final action-to-time pairs and whether
+it would arm an alarm or ask for review. Record the exact prompts, model,
+inputs, outputs, and failures for each route. Include wrong-but-valid IDs,
+missed or extra actions, and regressions on single reminders and ordinary
+to-dos. For routes that include suggested alarms, test that they stay
+unarmed and that confirming or dismissing one preserves the rest of the card.
+Review the cloud results before proposing a phone trial.
+
 ## Agreed constraints for the first experiment
 
 - Use the existing TIDY and ACTIONS calls. Do not add WHEN, another model
