@@ -43,14 +43,16 @@ def snapshot(path):
 
 
 def policies(records, jar):
+    replay = []
     for route, variants in POLICIES.items():
         subset = [r for r in records if r["route"] == route]
-        if not subset:
-            continue
         for suffix, flags in variants:
-            for row in jvm([dict(record, **flags) for record in subset], jar):
-                row.pop("prompt", None)
-                yield dict(row, route=route + suffix)
+            replay.extend(dict(record, evaluation_route=route + suffix, **flags) for record in subset)
+    if replay:
+        for row in jvm(replay, jar):
+            row.pop("prompt", None)
+            row["route"] = row.pop("evaluation_route")
+            yield row
 
 
 def score_parser_references(scored, notes):
