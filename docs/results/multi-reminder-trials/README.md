@@ -6,6 +6,10 @@ note processing or scheduling real alarms. See the [per-note report](report.md),
 [exact system prompts](prompts.json), [requests and responses](results.jsonl),
 and [model configuration](run.json).
 
+The [second comparison](followup/README.md) tests the two three-field orders,
+optional JSON after ID matching, simpler spoken-time instructions, and a
+transcript check that can accept two separate pieces of the original wording.
+
 ## Routes
 
 | Route | What ACTIONS returns | How a reminder time is selected |

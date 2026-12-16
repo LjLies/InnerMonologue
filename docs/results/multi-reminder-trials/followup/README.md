@@ -6,6 +6,40 @@ The [summary](summary.md) compares the original 46 notes, with an additional
 and timing results. The [system prompts](prompts.json), [model settings](run.json),
 and [full responses](results.jsonl) record the exact inputs and outputs used.
 
+## What changed when only the transcript check changed
+
+The original answers produced 53 correct alarms, two wrong alarms, and
+14 unnecessary reviews with the strict check. The two-piece check recovered
+10 correct alarms without adding a wrong or extra one. This includes both
+Anna-and-cat notes. With no source requirements the same answers recovered
+four more correct alarms, but also turned the Italian standalone
+“Ricordami un'ora prima” label into an extra alarm.
+
+The original wording with the two-piece check outscored the three new
+spoken-time instructions. The eight-note label probe found the same nine
+complete labels out of 16 for the original and revised label rule using
+the same time wording. Both retained some vague pronouns. In one Italian
+note the revised rule attached “send it” to the cracked glass instead of
+the photo of it.
+
+The shorter ID prompt improved on the original ID prompt. With the optional
+JSON fallback, Gemma never emitted JSON on the main battery. It sometimes
+chose a valid but unrelated ID, so the app had no fallback field to use.
+
+JSON first outperformed spoken time first on correct alarms, unnecessary
+reviews, and wrong review prefills. Both field orders missed 10 expected
+reminders. Gemma emitted five reminder lines without the required three
+fields with spoken time first, and eight with JSON first. In the filter
+notes the JSON-first prompt put the reminder text in a JSON object and
+omitted the other fields. The replay discarded those rows.
+
+The original phrase prompt and the two-piece check gave the strongest
+balance in this battery. It scheduled 63 correct alarms, with two wrong
+alarms and four unnecessary reviews. Current JSON gave 60 correct alarms,
+nine wrong or extra alarms, and one unnecessary review. Removing the six
+ambiguous-time notes still favored the two-piece check on both correct and
+wrong alarms, with three additional unnecessary reviews.
+
 ## Spoken words and the transcript check
 
 All three wording variants keep relative times as spoken and ask for enough
