@@ -283,4 +283,30 @@ class UnderstandTest {
         assertEquals(3, store.get(n.id)!!.expectedItems)
         assertTrue(store.activeTodos.value.isEmpty())
     }
+
+    @Test
+    fun immediateAlarmSurvivesRefinementAndEdits() {
+        val n = note("Remind me tomorrow at eleven to call Anna.")
+        val ready = store.update(n.id) { it.counted(1, 0).copy(title = "Phone call") }!!
+        val r = Understand.immediate(context, store, ready, "English") as Reminder
+        assertEquals(Reminder.State.PENDING, r.state)
+        assertEquals(r, store.activeReminders.value.single())
+        Understand.refine(store, r, emptyList())
+        assertEquals(r, store.reminder(r.id))
+        store.setReminderTime(r.id, r.at + 60000)
+        Understand.refine(store, r, listOf(Action.Remind("midnight", "Call Anna")))
+        assertEquals(r.copy(at = r.at + 60000, text = "Call Anna"), store.reminder(r.id))
+    }
+
+    @Test
+    fun immediateTodoKeepsEditsAndMultipleTimesStillNeedExtraction() {
+        val n = note("I need milk")
+        val ready = store.update(n.id) { it.counted(0, 1).copy(title = "Buy milk") }!!
+        val item = Understand.immediate(context, store, ready, "English")!!
+        store.setTodoText(item.id, "Buy oat milk")
+        Understand.refine(store, item, listOf(Action.Todo("Get milk")))
+        assertEquals("Buy oat milk", store.todos.value.single().text)
+        val two = note("Ricordami alle 5 di chiamare Anna, e alle 7 di prendere le medicine.")
+        assertNull(Understand.immediate(context, store, two.counted(1, 0), "Italian"))
+    }
 }

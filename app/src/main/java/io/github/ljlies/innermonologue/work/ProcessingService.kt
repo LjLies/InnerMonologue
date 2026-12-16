@@ -27,6 +27,7 @@ import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.ai.NoteModel
 import io.github.ljlies.innermonologue.ai.Timings
 import io.github.ljlies.innermonologue.ai.NotePrompt
+import io.github.ljlies.innermonologue.data.Doable
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Kind
@@ -62,13 +63,15 @@ data class Work(
 }
 
 /** A swipe finishes the card in the store. Cancel just the child doing inference, not the queue. */
-internal suspend fun whilePending(store: NoteStore, id: Long, generate: suspend () -> Boolean): Boolean = coroutineScope {
+internal suspend fun whilePending(
+    store: NoteStore, id: Long, pending: (Note) -> Boolean = { !it.understood }, generate: suspend () -> Boolean,
+): Boolean = coroutineScope {
     var command = false
     val request = launch {
-        if (store.get(id)?.understood == false) command = generate()
+        if (store.get(id)?.let(pending) == true) command = generate()
     }
     val watcher = launch {
-        store.notes.first { notes -> notes.none { it.id == id && !it.understood } }
+        store.notes.first { notes -> notes.none { it.id == id && pending(it) } }
         request.cancel()
     }
     request.join()
@@ -196,11 +199,14 @@ class ProcessingService : Service() {
         }
     }
 
-    private suspend fun extract(store: NoteStore, model: NoteModel, note: Note, expand: Boolean = false): Boolean {
+    private suspend fun extract(store: NoteStore, model: NoteModel, note: Note, expand: Boolean = false, initial: Doable? = null): Boolean {
         _work.value = Work(note.id, Work.Step.UNDERSTANDING)
-        val command = whilePending(store, note.id) {
+        val command = whilePending(store, note.id, pending = {
+            if (initial != null) it.stage == Stage.DONE && it.expectedItems == 1 && it.understood
+            else !it.understood && it.stage == note.stage
+        }) {
             try {
-                Understand.run(this, store, model, note, expand)
+                Understand.run(this, store, model, note, expand, initial)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -209,7 +215,9 @@ class ProcessingService : Service() {
             }
         }
         // A failed request (including a generation timeout) mustn't hold up the queue.
-        if (store.get(note.id)?.understood == false) store.update(note.id) { it.copy(understood = true) }
+        if (initial == null && store.get(note.id)?.understood == false) store.update(note.id) {
+            if (it.stage == note.stage) it.copy(understood = true) else it
+        }
         return command
     }
 
@@ -273,8 +281,16 @@ class ProcessingService : Service() {
                     )
                 }
                 if (counting && written != null) {
-                    if (!written.understood) extract(store, model, written)
-                    store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
+                    val initial = if (written.understood) null else Understand.immediate(this, store, written, language)
+                    if (initial != null || written.expectedItems == 0) {
+                        val ready = store.update(note.id) { it.copy(stage = Stage.DONE) }
+                        if (ready != null && (initial != null || !ready.understood)) {
+                            extract(store, model, ready, initial = initial)
+                        }
+                    } else {
+                        if (!written.understood) extract(store, model, written)
+                        store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
+                    }
                 }
                 true
             }

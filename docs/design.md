@@ -165,8 +165,10 @@ start (`App.recoverInterrupted`).
   to be checked has a Confirm button on the notification, so it isn't missed.
 - **Action cards** (2026-12-15, G9). With both options enabled, tidying a single chunk
   counts reminders and to-dos before the body. The next request extracts the items even for
-  zero or one, replacing G8's shortcut of using the title for a single item. Two explicit
-  zeroes make a suggestion. Positive counts and older notes stay pinned by default. Long
+  zero or one. Two explicit zeroes finish the note and show a muted suggestion while
+  extraction runs. A single item uses the G8 shortcut immediately, including InTime for
+  reminders. Background extraction can refine the item's wording while preserving its
+  time and state. Positive counts and older notes stay pinned by default. Long
   notes and actions without tidying still use direct extraction.
   The pin applies to the whole card. Unpinned rows stay on the note and in backups, outside
   the agenda, summary and alarms. Checking a guessed time is separate from activating a card.

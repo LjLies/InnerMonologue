@@ -28,8 +28,44 @@ import java.time.ZoneId
 
 /** Finds what a voice note asks for (to-dos, reminders, things done) and does it. */
 object Understand {
+    /** How many times to come InTime finds in [transcript]: not said about the past, not only how long. */
+    fun futureTimes(transcript: String, language: String?, said: LocalDateTime): Int {
+        val code = if (language == null) null else IN_TIME[language] ?: return 0
+        return InTime.analyse(transcript, code, said).times.count { t ->
+            !t.past && !t.parts.copy(duration = null).isEmpty &&
+                InTime.resolve(t.parts, said).start?.let { !it.isBefore(said.minusHours(1)) } == true
+        }
+    }
+
+    /** Restore G8's immediate item. The optional second pass may only rename this row. */
+    fun immediate(context: Context, store: NoteStore, note: Note, language: String?): Doable? {
+        if (note.expectedItems != 1 || note.expectedTodos < 0 || note.expectedReminders < 0) return null
+        val text = note.title.ifBlank { note.transcript.take(80) }
+        if (note.expectedTodos == 1) {
+            apply(context, store, note, listOf(Action.Todo(text)), emptyList())
+            return store.todos.value.singleOrNull { it.noteId == note.id }
+        }
+        val said = saidAt(note)
+        if (!readsLanguage(language) || futureTimes(note.transcript, language, said) > 1) return null
+        val reminder = Action.Remind("", text)
+        val time = inTime(note.transcript, language, said, Settings(context).night)
+        apply(context, store, note, listOf(reminder), emptyList(),
+            found = if (time == null) emptyMap() else mapOf(reminder to time))
+        return store.reminders.value.singleOrNull { it.noteId == note.id }
+    }
+
+    fun refine(store: NoteStore, item: Doable, actions: List<Action>) {
+        val action = actions.singleOrNull()
+        val text = when {
+            item is Todo && action is Action.Todo -> action.text
+            item is Reminder && action is Action.Remind -> action.what
+            else -> return
+        }
+        if (text.isNotBlank()) store.refineText(item, text.capitalized())
+    }
+
     /** Asks the model; returns whether the note was only a command (nothing to tidy). */
-    suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, expand: Boolean): Boolean {
+    suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, expand: Boolean, initial: Doable? = null): Boolean {
         // No open to-dos go with the note: a note doesn't cross them off (docs/plan.md G1)
         val items = emptyList<Doable>()
         val method = runCatching { ActionPrompt.TimeMethod.valueOf(Settings(context).timeMethod) }.getOrDefault(ActionPrompt.TimeMethod.F)
@@ -37,6 +73,10 @@ object Understand {
         val prompt = ActionPrompt.user(note.transcript, language, if (expand) note.expectedItems else 0)
         val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
+        if (initial != null) {
+            refine(store, initial, actions)
+            return false
+        }
         // The parts of each reminder's time: in the answer itself (E), or from a second, narrow
         // request that sees the first one's time (B, D) or only the note (C)
         val times = actions.filterIsInstance<Action.Remind>().associateWith { a ->

@@ -226,6 +226,13 @@ class NoteStore(context: Context, name: String? = "notes.db") {
         }, "id = ?", arrayOf(id.toString()))
     }
 
+    /** Compare the original text so a late answer cannot overwrite an edit or restore a swipe. */
+    fun refineText(item: Doable, text: String) = write {
+        val table = if (item is Todo) "todos" else "reminders"
+        update(table, ContentValues().apply { put("text", text) }, "id = ? AND text = ?",
+            arrayOf(item.id.toString(), item.text))
+    }
+
     fun setTodoText(id: Long, text: String) = write {
         update("todos", ContentValues().apply { put("text", text) }, "id = ?", arrayOf(id.toString()))
     }
