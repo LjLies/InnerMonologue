@@ -7,7 +7,7 @@ SPOKEN = {
     "phrase-details": "Use the speaker's time words with all the available details needed to tell when the reminder should ring. Keep relative times as spoken.",
     "phrase-standalone": "Use the speaker's own time words to describe when the reminder should ring on its own. Keep relative times as spoken.",
 }
-ROUTES = (*SPOKEN, "phrase-label", "ids-clean", "ids-json", "spoken-json", "json-spoken")
+ROUTES = (*SPOKEN, "phrase-join", "phrase-label", "ids-clean", "ids-json", "spoken-json", "json-spoken")
 
 
 def build(baseline, phrase, ids):
@@ -31,6 +31,11 @@ def build(baseline, phrase, ids):
         for name, rule in SPOKEN.items()
     }
     result["phrase-label"] = result["phrase-standalone"].replace(old_label, new_label)
+    result["phrase-join"] = time_rule(
+        phrase,
+        'For "when", copy the speaker’s time words. You can join time words from separate parts of the note. '
+        'Keep relative times in the speaker’s words. Write UNRESOLVED for time words the note does not supply.',
+    )
     clean = 'For "when", write the matching candidate ID, or UNRESOLVED for a reminder without a clear match.'
     result["ids-clean"] = time_rule(ids, clean)
     result["ids-json"] = time_rule(

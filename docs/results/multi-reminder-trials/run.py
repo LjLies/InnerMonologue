@@ -162,7 +162,7 @@ def main():
         finally:
             engine.close()
     generations = [existing[k] for k in keys]
-    generations = [dict(record, gate="pieces") if record["route"] in (*followup_prompts.SPOKEN, "phrase-label")
+    generations = [dict(record, gate="pieces") if record["route"] in (*followup_prompts.SPOKEN, "phrase-label", "phrase-join")
                    else record for record in generations]
     source_replays = [dict(record, route="phrase-source") for record in generations
                       if record["route"] == "phrase"]
