@@ -6,6 +6,27 @@ phrase prompts use the same Gemma responses for both the two-piece check
 and the open check. The replay preserves the existing whole-note InTime
 override when exactly one reminder survives filtering.
 
+## Result
+
+The [score tables](summary.md) and [older per-note replies](older-report.md)
+show a tradeoff on the 119 notes. Current JSON gave 61 correct alarms,
+four wrong or extra alarms, and nine unnecessary reviews. The original
+phrase prompt with the open check gave 65 correct, nine wrong or extra, and
+zero unnecessary reviews. The phrase prompt that asks for understandable
+reminder text gave 67 correct, eight wrong or extra, and zero unnecessary
+reviews with the open check. It also improved correct to-dos from 55 to
+61, with 28 extra to-dos versus 26 for current JSON.
+
+The phrase prompts did not consistently preserve shared days or implied
+units. In “Ricordami domani alle 9 di chiamare la banca, alle 11 di andare
+dal dentista e la sera di comprare il pane,” the copied “la sera” could
+schedule tonight. In “Ricordami fra dieci minuti di girare l'arrosto, fra
+venti di toglierlo, e stasera alle nove di chiamare Luca,” the new wording
+could return just “fra venti,” which scheduled 20:00 for taking out the
+roast instead of 15:40. Both fragments occur in the notes, so the two-piece
+check also admits them. Keep current JSON in production while testing
+how to preserve the context needed to interpret copied phrases.
+
 ## Source notes and what counts as success
 
 The 119 English and Italian notes include the 68 list and routing cases,

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Prepare the older ACTIONS and list cases for a fixed recording clock."""
 import json
 from datetime import datetime, timedelta
@@ -13,7 +15,7 @@ def labels(text):
 
 def record(key, lang, note, todos="", reminders=(), ambiguous=False):
     row = dict(id=key, lang=lang, note=note, todos=labels(todos), reminders=[
-        dict(contains=labels(label), at=f"2026-12-{when}" if when else None)
+        dict(contains=labels(label)[0], at=f"2026-12-{when}" if when else None)
         for label, when in reminders
     ])
     if ambiguous:
@@ -37,11 +39,11 @@ MIXED = [
     ("cat food", (("vet", "10T10:00"),)),
     ("plumber;landlord;kids/children", ()),
     ("apples;coffee;toilet paper;dish soap", ()),
-    ("", (("rent", "14T09:00"), ("insurance", "09T09:00"))),
+    ("", (("rent", "14T09:00"), ("insurance", "16T09:00"))),
     ("finish+report;send+report+Clara", ()),
     ("screws;drill bit;wood glue", ()),
     ("hotel;train", (("pack", "09T19:00"),)),
-    ("", (("Marta", "09T15:00"), ("posta", "09T17:00"))),
+    ("", (("Marta", "10T15:00"), ("posta", "09T17:00"))),
     ("detersivo;carta da forno;caffè", ()),
     ("banca;meccanico", ()),
     ("terriccio", (("piant", "09T19:00"),)),
@@ -96,7 +98,7 @@ G8 = {
     "multi2-2": ("", (("camicia", "09T19:00"), ("meccanico", "11T09:00")), False),
     "multi2-4": ("", (("forno", "09T15:50"), ("bucato", "09T16:20")), False),
     "multi2-6": ("", (("pill", "09T19:00"), ("mum/mom/mother", "10T12:00"), ("kids/children", "09T18:00")), True),
-    "multi2-8": ("", (("invoice", "14T09:00"), ("payment", "09T09:00")), True),
+    "multi2-8": ("", (("invoice", "14T09:00"), ("payment", "16T09:00")), True),
     "multi2-11": ("", (("car+service", "11T10:00"), ("market", "12T09:00"), ("sister", "13T12:00")), True),
     "multi2-18": ("", (("gir+arrosto", "09T15:30"), ("togli+arrosto", "09T15:40"), ("Luca", "09T21:00")), False),
 }

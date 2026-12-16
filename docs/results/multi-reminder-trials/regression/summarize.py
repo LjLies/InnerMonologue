@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Replay saved replies with both phrase checks and summarize the older notes."""
 import argparse
 from collections import Counter
@@ -55,13 +57,17 @@ def main():
     base = args.scratch
     dest = HERE / "regression"
     cases = read(dest / "cases.jsonl")
-    older = [r for name in ("older", "extra", "g8") for r in read(base / name / "results.jsonl")]
+    by_id = {r["id"]: r for r in cases}
+    older = [dict(r, **by_id[r["id"]])
+             for name in ("older", "extra", "g8") for r in read(base / name / "results.jsonl")
+             if r["route"] != "phrase-source"]
     assert len({(r["id"], r["route"]) for r in older}) == 5 * len(cases) == len(older)
     older = replay(older, args.json_jar)
     original = replay(read(base / "original/results.jsonl"), args.json_jar)
     previous = read(HERE / "followup/results.jsonl")
+    original.extend(replay([r for r in previous if r["route"] == "phrase-label"], args.json_jar))
     original.extend(r for r in previous if r["route"] in (
-        "json", "old-phrase-pieces", "old-phrase-open", "phrase-label", "ids-clean"
+        "json", "old-phrase-pieces", "old-phrase-open", "ids-clean"
     ))
     dual = replay_three_fields(previous, args.json_jar)
     dentist = replay(read(base / "dentist/results.jsonl"), args.json_jar)
@@ -78,6 +84,13 @@ def main():
     todos = (("matched_todos", "Correct to-dos"), ("missed_todos", "Missed to-dos"), ("extra_todos", "Extra to-dos"))
     multi = {r["id"] for r in cases if len(r["reminders"]) >= 2}
     explicit = {r["id"] for r in cases if not r.get("ambiguous")}
+    none = {r["id"] for r in cases if not r["reminders"] and not r["todos"]}
+    no_action = {}
+    for row in older:
+        if row["id"] in none:
+            route = no_action.setdefault(row["route"], Counter())
+            route["notes"] += 1
+            route["kept_empty"] += not row["actions"]
     blocks = [
         "# Wider reminder regression results",
         "An extra alarm can have the correct time and still fail the action-text match. "
@@ -89,6 +102,8 @@ def main():
         table(scores(cases, [r for r in older if r["id"] in explicit]), timed_columns + todos),
         "## Older notes with two or more expected reminders",
         table(scores(cases, [r for r in older if r["id"] in multi]), timed_columns),
+        "## Older notes that should produce no actions",
+        table(no_action, (("notes", "Notes"), ("kept_empty", "Notes with no actions added"))),
         "## The original 46 notes, including the new wording",
         table(scores(original_cases, original), timed_columns + todos),
         "## Three-field replies without the transcript check",

@@ -152,6 +152,11 @@ two-piece transcript check. Both three-field orders had more missed items
 and unnecessary reviews, including when InTime's reading took priority
 over JSON on disagreement.
 
+The [wider regression run](results/multi-reminder-trials/regression/README.md)
+found more wrong or extra alarms for the phrase routes than for the current
+JSON behavior. Keep the current behavior in production while using the phrase
+routes for further research.
+
 ## Prior phrase-copy probe
 
 ACTIONS returned separate rows on five of these six notes. The shared-day
