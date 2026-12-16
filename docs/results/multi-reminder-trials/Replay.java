@@ -124,13 +124,17 @@ class Replay {
 
     record Dual(String spoken, String json) {}
 
-    static Parts modelParts(String text) {
+    static Parts modelParts(String text, String lang, LocalDateTime now) {
         try {
             var raw = new JSONObject(text.replace("?", "").trim());
             if (!raw.has("day") && raw.has("weekday")) raw.put("day", raw.opt("weekday"));
             if (!raw.has("day") && raw.has("date")) raw.put("day", raw.opt("date"));
             for (String key : List.of("day", "part_of_day")) {
                 if (raw.opt(key) instanceof String value) raw.put(key, value.toLowerCase(Locale.ROOT).trim());
+            }
+            if (raw.opt("day") instanceof String day && !day.isBlank()) {
+                var canonical = InTime.analyse(day, lang, now).getParts().getDay();
+                if (canonical != null) raw.put("day", canonical);
             }
             if (raw.opt("in") instanceof JSONObject offset) {
                 for (String unit : List.of("weeks", "days", "hours", "minutes")) {
@@ -150,6 +154,19 @@ class Replay {
         return m.matches() ? Integer.parseInt(m.group(1)) + ":" + (m.group(2) == null ? "00" : m.group(2)) : null;
     }
 
+    static String explicitClock(Parts value) {
+        String clock = clockKey(value.getClock());
+        if (clock == null) return null;
+        int split = clock.indexOf(':');
+        int hour = Integer.parseInt(clock.substring(0, split));
+        String part = value.getPartOfDay();
+        if (hour >= 1 && hour <= 11) {
+            if (part != null && List.of("evening", "afternoon", "night").contains(part)) hour += 12;
+            else if (!"morning".equals(part)) return null;
+        } else if (hour == 12 && "midnight".equals(part)) hour = 0;
+        return hour + clock.substring(split);
+    }
+
     static boolean same(String a, String b) { return a != null && a.equals(b); }
     static boolean conflicts(String a, String b) { return a != null && b != null && !a.equals(b); }
     static <T> T first(T a, T b) { return a == null ? b : a; }
@@ -160,18 +177,19 @@ class Replay {
         if (model.getInSpan() != null || found.getInSpan() != null)
             return model.getInSpan() != null && model.getInSpan().equals(found.getInSpan()) ? 2 : 0;
         String aClock = clockKey(model.getClock()), bClock = clockKey(found.getClock());
-        if (conflicts(model.getDay(), found.getDay()) || conflicts(aClock, bClock)) return 0;
+        boolean clockMatch = same(aClock, bClock) || same(explicitClock(model), explicitClock(found));
+        if (conflicts(model.getDay(), found.getDay()) || conflicts(aClock, bClock) && !clockMatch) return 0;
         int day = same(model.getDay(), found.getDay()) ? 1 : 0;
-        int clock = same(aClock, bClock) ? 1 : 0;
+        int clock = clockMatch ? 1 : 0;
         // A part of day adds evidence only alongside an actual day or clock.
         return day + clock == 0 ? 0
             : 2 * (day + clock) + (same(model.getPartOfDay(), found.getPartOfDay()) ? 1 : 0);
     }
 
     static Map<ActionPrompt.Action.Remind, Candidate> pairJson(
-            List<ActionPrompt.Action.Remind> reminders, List<Candidate> candidates, LocalDateTime now) {
+            List<ActionPrompt.Action.Remind> reminders, List<Candidate> candidates, String lang, LocalDateTime now) {
         var upcoming = candidates.stream().filter(c -> c.at.isAfter(now)).toList();
-        var fields = reminders.stream().map(a -> modelParts(a.getWhenText())).toList();
+        var fields = reminders.stream().map(a -> modelParts(a.getWhenText(), lang, now)).toList();
         int[][] scores = new int[reminders.size()][upcoming.size()];
         for (int i = 0; i < reminders.size(); i++)
             for (int j = 0; j < upcoming.size(); j++)
@@ -259,7 +277,8 @@ class Replay {
                     .put("json_at", backup == null ? JSONObject.NULL : backup.placed().getAt().toString());
                 time = pair.spoken + " | " + pair.json;
                 if (row.optBoolean("merge_fields")) {
-                    var merged = merged(candidate, modelParts(pair.json), words.contains("?"), now, extra);
+                    var merged = merged(candidate, modelParts(pair.json, row.getString("lang"), now),
+                        words.contains("?"), now, extra);
                     if (merged != null) {
                         reading = merged;
                         backup = null;
@@ -302,7 +321,7 @@ class Replay {
         Candidate single = reminders == 1 && !row.optBoolean("ignore_single_override") ? best(found, now) : null;
         boolean merge = row.optBoolean("merge_fields");
         var pairs = merge && route.equals("json") && single == null
-            ? pairJson(reminderRows, found, now) : Map.<ActionPrompt.Action.Remind, Candidate>of();
+            ? pairJson(reminderRows, found, lang, now) : Map.<ActionPrompt.Action.Remind, Candidate>of();
         var results = new JSONArray();
         for (var a : parsed) {
             if (a instanceof ActionPrompt.Action.Todo todo) {
@@ -327,7 +346,8 @@ class Replay {
                     var candidate = single != null ? single : pairs.get(remind);
                     String rawJson = dual ? dualFields.get(time).json : time;
                     var audit = new JSONObject();
-                    var merged = merged(candidate, modelParts(rawJson), !remind.getSure() || rawJson.contains("?"), now, audit);
+                    var merged = merged(candidate, modelParts(rawJson, lang, now),
+                        !remind.getSure() || rawJson.contains("?"), now, audit);
                     if (merged != null) {
                         var placement = merged.placed();
                         results.put(audit.put("kind", "REMIND").put("text", remind.getWhat())

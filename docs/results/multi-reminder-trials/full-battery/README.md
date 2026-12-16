@@ -44,7 +44,9 @@ for languages its reminder filter misses also reflect that limitation.
   part of day adds evidence alongside a common day or clock. Reject pairs
   that disagree on a stated day or clock. Require a unique best match from
   both the Gemma action and the InTime candidate. Leave unpaired actions
-  to the existing JSON behavior.
+  to the existing JSON behavior. Normalize a day such as `venerdì` to
+  `friday` before comparing. Compare explicit clock equivalents such as
+  7 PM and 19:00 as the same clock, without assuming AM or PM to make a match.
 - The three-field format supplies a time phrase and JSON on the same row.
   Both can be read even when the phrase and JSON yield different times.
   The replay still records missing or malformed rows.
