@@ -4,6 +4,7 @@
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime
+import hashlib
 import json
 from pathlib import Path
 import random
@@ -78,17 +79,18 @@ def score_parser_references(scored, notes):
     return totals
 
 
-def historical_time_replay(records, known_ids, jar):
-    def key(text):
-        return " ".join(unicodedata.normalize("NFKC", text).casefold().replace("’", "'").split())
+def note_key(text):
+    return " ".join(unicodedata.normalize("NFKC", text).casefold().replace("’", "'").split())
 
+
+def historical_time_replay(records, known_ids, jar):
     reference_file = HERE.parent / "time" / "intime" / "ours.jsonl"
-    reference = {key(r["text"]): r for r in read(reference_file)}
+    reference = {note_key(r["text"]): r for r in read(reference_file)}
     original = {
         row["id"]: dict(id=row["id"], note=row["note"], lang=row["lang"],
-                        now=reference[key(row["note"])]["now"],
-                        parser_cases=[reference[key(row["note"])]])
-        for row in records if row["id"] not in known_ids and key(row["note"]) in reference
+                        now=reference[note_key(row["note"])]["now"],
+                        parser_cases=[reference[note_key(row["note"])]])
+        for row in records if row["id"] not in known_ids and note_key(row["note"]) in reference
     }
     if not original:
         return [], original
@@ -117,6 +119,29 @@ def diagnostics(scored):
     return totals
 
 
+def added_fields(scored):
+    totals = defaultdict(Counter)
+    for row in scored:
+        if not row["route"].endswith("-field-merge"):
+            continue
+        count = totals[row["route"]]
+        for action in row["actions"]:
+            before, after = action.get("in_time_parts"), action.get("merged_parts")
+            if before is None or after is None:
+                continue
+            for key in after.keys() - before.keys():
+                count[key] += 1
+                if action["at"] != action["in_time_at"]:
+                    count[key + "_moved"] += 1
+                    if action["check"]:
+                        count[key + "_review"] += 1
+    columns = []
+    for key, title in (("day", "Day"), ("clock", "Clock"), ("part_of_day", "Part of day")):
+        columns.extend(((key, title + " added"), (key + "_moved", title + " changed time"),
+                        (key + "_review", title + " changed time and needs review")))
+    return table(totals, columns)
+
+
 def uncertainty(gold, scored):
     def failures(row):
         counts = score_case(gold[row["id"]], row)["counts"]
@@ -140,9 +165,42 @@ def uncertainty(gold, scored):
     return "\n".join(lines)
 
 
+def merge_transitions(gold, scored):
+    results = defaultdict(dict)
+    for row in scored:
+        results[row["route"]][row["id"]] = score_case(gold[row["id"]], row)["reminders"]
+    totals = {}
+    for base, merged in (("json", "json-field-merge"), ("json-spoken-open", "json-spoken-field-merge")):
+        count = totals[merged] = Counter()
+        for key in results[base].keys() & results[merged].keys():
+            for before, after in zip(results[base][key], results[merged][key], strict=True):
+                old, new = before["actual"], after["actual"]
+                if old is None or new is None:
+                    continue
+                if (old.get("at"), old.get("check")) == (new.get("at"), new.get("check")):
+                    continue
+                count["changed"] += 1
+                a, b = before["outcome"], after["outcome"]
+                if a == "correct_alarm" and b != a:
+                    count["lost_correct"] += 1
+                if b == "correct_alarm" and a != b:
+                    count["gained_correct"] += 1
+                if b in ("expected_review", "unnecessary_review", "extra_review") and alarm_is_armed(old):
+                    count["alarm_to_review"] += 1
+        totals[merged] = count
+    return table(totals, (
+        ("changed", "Reminder times or review decisions changed"),
+        ("lost_correct", "Correct alarms lost"), ("gained_correct", "Correct alarms gained"),
+        ("alarm_to_review", "Armed alarms moved into review"),
+    ))
+
+
 TIME_REFERENCES = (
     ("notes", "Notes"), ("reference_time_present", "Reference time present"),
     ("other_times", "Other armed times"), ("no_alarm", "No alarm"),
+)
+APP_OUTCOMES = OUTCOMES + (
+    ("matched_todos", "Correct to-dos"), ("missed_todos", "Missed to-dos"), ("extra_todos", "Extra to-dos"),
 )
 
 
@@ -173,16 +231,27 @@ def main():
         gold = read(base / "gold-inner.jsonl")
         gold_by_id = {r["id"]: r for r in gold}
         cases = [r for r in scored if r["id"] in gold_by_id]
+        original_ids = {hashlib.sha256(note_key(r["note"]).encode()).hexdigest()[:20]
+                        for r in read(HERE / "cases.jsonl")}
+        outside_original = [r for r in cases if r["id"] not in original_ids]
         historical, time_cases = historical_time_replay(paired, gold_by_id.keys(), args.json_jar)
         blocks.extend([
             "## App notes with expected actions and times",
-            table(summary(gold, cases), OUTCOMES),
+            table(summary(gold, cases), APP_OUTCOMES),
+            "## App notes outside the original 46",
+            table(summary(gold, outside_original), APP_OUTCOMES),
             "## App notes with expected actions, excluding ambiguous time wording",
-            table(summary(gold, [r for r in cases if not gold_by_id[r["id"]].get("ambiguous")]), OUTCOMES),
+            table(summary(gold, [r for r in cases if not gold_by_id[r["id"]].get("ambiguous")]), APP_OUTCOMES),
+            "## App notes with multiple expected reminders",
+            table(summary(gold, [r for r in cases if len(gold_by_id[r["id"]]["reminders"]) > 1]), OUTCOMES),
             "## Paired uncertainty on labelled app notes",
             "Resampling keeps every reminder from one note together. These intervals describe this "
             "benchmark. Related fixtures and a selected corpus limit generalization to real users.",
             uncertainty(gold_by_id, cases),
+            "## Paired uncertainty outside the original 46",
+            uncertainty(gold_by_id, outside_original),
+            "## Effect of field merging on the same Gemma replies",
+            merge_transitions(gold_by_id, cases),
             "## InTime note fixtures with one explicit reminder request and reference readings",
             "Counts show whether the expected time appeared. These fixtures have no expected action labels.",
             table(score_parser_references(scored, notes), TIME_REFERENCES),
@@ -197,6 +266,9 @@ def main():
                 ("review", "Review reminders"), ("paired", "Merged"),
                 ("added", "Fields added"), ("moved", "Times changed from InTime"),
             )),
+            "## Fields filled from Gemma",
+            "A reminder can count under more than one field when several missing fields are filled together.",
+            added_fields(scored),
         ])
         write_jsonl(args.out / "replay.jsonl", scored)
     (args.out / "progress.md").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
