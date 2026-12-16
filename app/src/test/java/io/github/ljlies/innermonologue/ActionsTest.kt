@@ -23,6 +23,22 @@ class ActionsTest {
     private fun t(d: Int, h: Int, m: Int = 0, month: Int = 12, y: Int = 2026) = LocalDateTime.of(y, month, d, h, m)
 
     @Test
+    fun rejectsMalformedRemindersAndJsonLabelsWhileKeepingOtherActions() {
+        val output = """
+            REMIND: {"what to remind":"ask about GitLab"}
+            REMIND: {"what to remind":"a | b"}
+            REMIND: {} | {"text":"Call Anna"}
+            TODO: {"text":"Buy milk"}
+            REMIND: {} | Collect the parcel
+            TODO: Buy stamps
+        """.trimIndent()
+        assertEquals(
+            listOf(Action.Remind("{}", "Collect the parcel"), Action.Todo("Buy stamps")),
+            ActionPrompt.parse(output, 0),
+        )
+    }
+
+    @Test
     fun theToDoPromptIsTheOneTried() {
         // Method F with the reframed first line, measured on 56 notes (docs/results/lists/), word
         // for word

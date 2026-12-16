@@ -131,17 +131,19 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             val m = line.find(raw.trim()) ?: continue
             val value = m.groupValues[2].trim().trim('"', '*', '`').trim()
             when (m.groupValues[1].uppercase()) {
-                "TODO", "TO-DO" -> if (value.isNotEmpty() && fold(value) !in NOTHING) actions += Action.Todo(value.removeSuffix("."))
-                "REMIND", "REMINDER" -> {
-                    if (value.isEmpty() || fold(value) in NOTHING) continue
-                    val parts = value.split('|').map { it.trim() }.filter { it.isNotEmpty() }
-                    val whenText = (if (parts.size >= 2) parts[0] else value)
-                    val sure = '?' !in whenText
-                    val clean = whenText.replace("?", "").trim()
-                    actions += when {
-                        parts.size >= 2 -> Action.Remind(clean, parts.drop(1).joinToString(" | ").removeSuffix("."), sure)
-                        else -> Action.Remind(clean, clean, sure)
+                "TODO", "TO-DO" -> {
+                    if (value.isNotEmpty() && fold(value) !in NOTHING && !looksLikeJson(value)) {
+                        actions += Action.Todo(value.removeSuffix("."))
                     }
+                }
+                "REMIND", "REMINDER" -> {
+                    val separator = reminderSeparator(value)
+                    if (separator < 0) continue
+                    val whenText = value.substring(0, separator).trim()
+                    val label = value.substring(separator + 1).trim().removeSuffix(".")
+                    if (label.isBlank() || looksLikeJson(label)) continue
+                    val sure = '?' !in whenText
+                    actions += Action.Remind(whenText.replace("?", "").trim(), label, sure)
                 }
                 "DONE" -> {
                     val numbers = Regex("\\d+").findAll(value).map { it.value.toInt() }.filter { it in 1..openCount }.distinct().toList()
@@ -158,6 +160,26 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             }
         }
         return actions
+    }
+
+    /** A pipe inside the JSON time is part of the field value. */
+    private fun reminderSeparator(value: String): Int {
+        if (!value.startsWith('{')) return value.indexOf('|')
+        var depth = 0
+        var quoted = false
+        var escaped = false
+        for ((i, c) in value.withIndex()) {
+            when {
+                escaped -> escaped = false
+                quoted && c == '\\' -> escaped = true
+                c == '"' -> quoted = !quoted
+                quoted -> Unit
+                c == '{' -> depth++
+                c == '}' -> depth--
+                c == '|' && depth == 0 -> return i
+            }
+        }
+        return -1
     }
 
     /**
