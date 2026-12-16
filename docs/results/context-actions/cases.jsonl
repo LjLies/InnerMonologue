@@ -1,0 +1,24 @@
+{"id":"en1","lang":"en","note":"Tell the building manager about the cracked front step. Deal with it before guests arrive.","actions":["Tell the building manager about the cracked front step","Deal with the cracked front step before guests arrive"]}
+{"id":"en2","lang":"en","note":"I need to finish the budget spreadsheet and email it to Noor.","actions":["Finish the budget spreadsheet","Email the budget spreadsheet to Noor"]}
+{"id":"en3","lang":"en","note":"Pick up the frames and prints. Hang them in the hallway.","actions":["Pick up the frames and prints","Hang the frames and prints in the hallway"]}
+{"id":"en4","lang":"en","note":"I need to ask Maya about the broken lock. Then get that sorted.","actions":["Ask Maya about the broken lock","Get the broken lock sorted"]}
+{"id":"en5","lang":"en","note":"I have to pick up the library books and renew the parking pass. Drop the former off at Sam’s.","actions":["Pick up the library books","Renew the parking pass","Drop the library books off at Sam’s"]}
+{"id":"en6","lang":"en","note":"My passport expires in June. I need to renew it and take new photos.","actions":["Renew my passport","Take new passport photos"]}
+{"id":"en7","lang":"en","note":"Buy butter, bread and salt.","actions":["Buy butter","Buy bread","Buy salt"]}
+{"id":"en8","lang":"en","note":"I need to deal with it before Friday.","actions":["Deal with it before Friday"]}
+{"id":"en9","lang":"en","note":"My bike has a flat tyre. Remind me tomorrow at ten to fix it and at eleven to take it to the shop.","actions":["Tomorrow 10:00 | Fix the flat tyre","Tomorrow 11:00 | Take the bike to the shop"]}
+{"id":"en10","lang":"en","note":"The contract needs signing. Remind me at two tomorrow to scan it. I need to send it to Priya as well.","actions":["Tomorrow 14:00 | Scan the contract","Send the contract to Priya"]}
+{"id":"en11","lang":"en","note":"I need two spare keys made. Give one to Chris.","actions":["Get two spare keys made","Give one spare key to Chris"]}
+{"id":"en12","lang":"en","note":"A note for later. The printer is out of toner. It has been like that for days.","actions":[]}
+{"id":"it1","lang":"it","note":"Avvertire l’amministratore del gradino rotto. Poi occuparsene prima che arrivino gli ospiti.","actions":["Avvertire l’amministratore del gradino rotto","Occuparsi del gradino rotto prima che arrivino gli ospiti"]}
+{"id":"it2","lang":"it","note":"Devo finire il bilancio e mandarlo a Chiara.","actions":["Finire il bilancio","Mandare il bilancio a Chiara"]}
+{"id":"it3","lang":"it","note":"Devo ritirare le foto e le cornici. Appenderle in corridoio.","actions":["Ritirare le foto e le cornici","Appendere le foto e le cornici in corridoio"]}
+{"id":"it4","lang":"it","note":"Devo chiedere a Marta della serratura rotta e sistemare la cosa.","actions":["Chiedere a Marta della serratura rotta","Sistemare la serratura rotta"]}
+{"id":"it5","lang":"it","note":"Mi servono due copie della chiave. Una la devo lasciare a Luca.","actions":["Fare due copie della chiave","Lasciare una copia della chiave a Luca"]}
+{"id":"it6","lang":"it","note":"A giugno scade il passaporto. Devo rinnovarlo e fare nuove foto.","actions":["Rinnovare il passaporto","Fare nuove foto per il passaporto"]}
+{"id":"it7","lang":"it","note":"Comprare burro, pane, sale.","actions":["Comprare burro","Comprare pane","Comprare sale"]}
+{"id":"it8","lang":"it","note":"Devo occuparmene prima di venerdì.","actions":["Occuparmene prima di venerdì"]}
+{"id":"it9","lang":"it","note":"La bici ha una gomma a terra. Ricordami domani alle dieci di ripararla e alle undici di portarla dal meccanico.","actions":["Domani 10:00 | Riparare la gomma della bici","Domani 11:00 | Portare la bici dal meccanico"]}
+{"id":"it10","lang":"it","note":"Va firmato il contratto. Ricordami domani alle due di scansionarlo. Poi devo anche mandarlo a Giulia.","actions":["Domani 14:00 | Scansionare il contratto","Mandare il contratto a Giulia"]}
+{"id":"it11","lang":"it","note":"Finire la relazione. Chiedere a Luca di rileggerla, poi mandarla a Sara.","actions":["Finire la relazione","Chiedere a Luca di rileggere la relazione","Mandare la relazione a Sara"]}
+{"id":"it12","lang":"it","note":"La stampante è senza toner. È così da giorni.","actions":[]}

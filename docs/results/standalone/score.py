@@ -20,7 +20,8 @@ lines = subprocess.check_output(['java', '-cp', os.pathsep.join(map(str, [classe
 results = {(r['id'], r['tag']): line.split('\t', 2) for r, line in zip(records, lines, strict=True)}
 tags = ['app', 'standalone', 'subject', 'example', 'routed']
 for i, lang, transcript, target in cases:
-    results[i, 'routed'] = results[i, results[i, 'app'][0]]
+    original_routing = 'app' if results[i, 'app'][0] == 'true' else 'standalone'
+    results[i, 'routed'] = results[i, original_routing]
 for tag in tags:
     good = {i for i, lang, transcript, target in cases if results[i,tag][1] == target}
     if tag == 'app':

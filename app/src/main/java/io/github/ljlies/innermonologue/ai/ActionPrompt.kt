@@ -104,23 +104,35 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"day": "saturday", "clock": "10"} | Take the bike in""")
     }
 
-    // LLM PROMPT: standalone wording for to-do extraction
-    private const val STANDALONE_RULE =
-        "Make each TODO and REMIND understandable on its own. Replace pronouns like 'it' or 'them' with what they refer to in the voice note when clear. Never guess or invent a more specific action."
+    // LLM PROMPT: reusable wording instructions for the default extraction method
+    private const val ACTION_CONTEXT_RULE =
+        "Read the whole note before writing the actions. For each distinct action, write a separate line with its verb and object. An object can be named elsewhere in the note, even in a different action. Repeat its name instead of a pronoun or an implied object whenever the note makes the reference clear. If several objects share one shopping verb, repeat the verb for each object. Every explicit request to be reminded must still be a REMIND. Keep the time fields as said; these wording rules only apply to the text after |. Do not copy a reminder into the to-do list."
 
-    // LLM PROMPT: explicit subject for short follow-ups such as "do something about it"
-    private const val EXPLICIT_SUBJECT_RULE =
-        "Each item will be shown alone. Name the subject of each task explicitly, even when the speaker uses a pronoun or leaves it implicit. Repeat the relevant words from the note. Keep the action as vague or specific as the speaker made it."
+    // LLM PROMPT: examples of separate actions that share context
+    private val CONTEXT_EXAMPLES = """
+        |Example 4
+        |Voice note:
+        |I have to collect the repaired laptop and give it to Kim. I need stamps and paper, too.
+        |Answer:
+        |TODO: Collect the repaired laptop
+        |TODO: Give the repaired laptop to Kim
+        |TODO: Get stamps
+        |TODO: Get paper
+        |
+        |Example 5
+        |Voice note:
+        |Parlare con il vicino della perdita in cucina. Bisogna occuparsene. Ricordami domani alle cinque di fotografarla.
+        |Answer:
+        |TODO: Parlare con il vicino della perdita in cucina
+        |TODO: Occuparsi della perdita in cucina
+        |REMIND: {"day": "tomorrow", "clock": "5"} | Fotografare la perdita in cucina
+    """.trimMargin()
 
-    private val DO_SOMETHING_ABOUT_IT = Regex("""\bdo\s+something\s+about\s+it\b""", RegexOption.IGNORE_CASE)
-
-    /** Use the wording variants only where [check] will discard any generated reminder. */
-    fun extractionSystem(method: TimeMethod, transcript: String): String {
+    /** The ordinary extraction wording is the same for every transcript. */
+    fun extractionSystem(method: TimeMethod): String {
         val base = system(method)
-        if (method != TimeMethod.F || asksToRemind(transcript)) return base
-        // The explicit-subject variant keeps both tasks in short imperative notes of this form.
-        val rule = if (DO_SOMETHING_ABOUT_IT.containsMatchIn(transcript)) EXPLICIT_SUBJECT_RULE else STANDALONE_RULE
-        return base.replace("Rules:\n", "Rules:\n- $rule\n")
+        if (method != TimeMethod.F) return base
+        return base.replace("Rules:\n", "Rules:\n- $ACTION_CONTEXT_RULE\n") + "\n\n" + CONTEXT_EXAMPLES
     }
 
     // LLM PROMPT: to-dos and reminders: the request

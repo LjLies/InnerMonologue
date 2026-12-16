@@ -23,35 +23,13 @@ class ActionsTest {
     private fun t(d: Int, h: Int, m: Int = 0, month: Int = 12, y: Int = 2026) = LocalDateTime.of(y, month, d, h, m)
 
     @Test
-    fun standaloneWordingKeepsReminderPromptsByteForByte() {
+    fun defaultExtractionUsesTheEvaluatedContextPrompt() {
+        val expected = javaClass.getResource("/action-context-prompt.txt")!!.readText().trim()
         val method = ActionPrompt.TimeMethod.F
-        val baseline = ActionPrompt.system(method)
-        for (transcript in listOf(
-            "Remind me on Monday to pay the rent, and on Wednesday to renew the insurance.",
-            "Ricordami alle tre di chiamare Marta e alle cinque di andare in posta.",
-            "Ricordami giovedì di portare la macchina dal gommista e venerdì di ritirarla.",
-        )) {
-            assertEquals(baseline, ActionPrompt.extractionSystem(method, transcript))
+        assertEquals(expected, ActionPrompt.extractionSystem(method))
+        for (alternate in ActionPrompt.TimeMethod.entries.filter { it != method }) {
+            assertEquals(ActionPrompt.system(alternate), ActionPrompt.extractionSystem(alternate))
         }
-        val todo = "I have to finish the report and then send it to Clara."
-        val modified = ActionPrompt.extractionSystem(method, todo)
-        assertTrue(modified.contains("Replace pronouns like 'it' or 'them'"))
-        for (other in ActionPrompt.TimeMethod.entries.filter { it != method }) {
-            assertEquals(ActionPrompt.system(other), ActionPrompt.extractionSystem(other, todo))
-        }
-    }
-
-    @Test
-    fun shortAnaphoricFollowUpsUseTheTestedSubjectRule() {
-        val method = ActionPrompt.TimeMethod.F
-        val base = ActionPrompt.system(method)
-        val rule = "Each item will be shown alone. Name the subject of each task explicitly, even when the speaker uses a pronoun or leaves it implicit. Repeat the relevant words from the note. Keep the action as vague or specific as the speaker made it."
-        val expected = base.replace("Rules:\n", "Rules:\n- $rule\n")
-        val note = "Tell the city council about the dangerous crossing. Do something about it."
-        assertEquals(expected, ActionPrompt.extractionSystem(method, note))
-        assertEquals(expected, ActionPrompt.extractionSystem(method, note.replace("Do something", "DO   something")))
-        assertEquals(base, ActionPrompt.extractionSystem(method, "Remind me tomorrow to do something about it."))
-        assertTrue(ActionPrompt.extractionSystem(method, "I need to buy a bathroom lightbulb.").contains("Replace pronouns"))
     }
 
     @Test

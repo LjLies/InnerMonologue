@@ -1170,3 +1170,10 @@ standalone wording improved the number of group matches from 55 to 57 out of 68
 when applied to notes outside the app's reminder-language check. The report
 includes changes in reminder time fields, examples that still failed, raw
 responses and the scripts to reproduce the comparison.
+
+### Context shared by several actions
+
+The [context-action evaluation](results/context-actions/README.md) follows
+up on notes whose items are ambiguous without another part of the note.
+It compares general extraction prompts, including references clarified
+later in the note, and audits model-derived reminder times separately.
