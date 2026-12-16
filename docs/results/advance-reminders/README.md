@@ -40,8 +40,9 @@ reminder-language check drops. Neither prompt changed.
 | Haircut in a week, il giorno prima | Day after tomorrow, morning | Six days after recording at 09:00 |
 | Dentist on December 10 at 00:30, an hour before | Appointment time and a separate one-hour delay | December 9 at 23:30, check time during default night hours |
 
-The app tests cover English and Italian, examples in French, German and
-Spanish, an offset that crosses midnight, missing and ambiguous anchors,
+The app tests cover all six InTime languages (Italian, English, French,
+German, Spanish and Chinese), an offset that crosses midnight, missing and
+ambiguous anchors,
 elapsed offsets, night behavior, and immediate reminder creation. This draft
 handles an offset mentioned separately from the event's time, with an explicit
 reminder request. Linking different appointments and lead times in a single

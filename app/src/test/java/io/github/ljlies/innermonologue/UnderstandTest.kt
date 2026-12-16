@@ -3,6 +3,7 @@
 
 package io.github.ljlies.innermonologue
 
+import io.github.ljlies.innermonologue.ai.ActionPrompt
 import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
 import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Note
@@ -307,6 +308,14 @@ class UnderstandTest {
                 LocalDateTime.of(2026, 12, 2, 14, 0)),
             Case("Spanish", "Tengo cita con el dentista mañana a las 15:00. Recuérdame una hora antes.",
                 LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Chinese", "明天下午三点看牙医。提前一小时提醒我。",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Chinese", "明天下午三點看牙醫，提醒我提早一小時。",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Chinese", "一个星期后去理发，提前一天提醒我。",
+                LocalDateTime.of(2026, 12, 7, 9, 0)),
+            Case("Chinese", "12月10日看牙医，提前一小时提醒我。",
+                LocalDateTime.of(2026, 12, 10, 9, 0), check = true),
             Case("Italian", "Tra una settimana devo andare dal parrucchiere, ricordamelo il giorno prima",
                 LocalDateTime.of(2026, 12, 7, 9, 0)),
             Case("English", "In a week I have a haircut. Remind me the day before.",
@@ -350,6 +359,21 @@ class UnderstandTest {
             assertTrue(reminder.said.contains("an hour before"))
             assertTrue(reminder.said.contains("December 12"))
         }
+    }
+
+    @Test
+    fun explicitChineseReminderSurvivesExtractionAndUsesTheAdvanceTime() {
+        val n = note("明天下午三点看牙医。提前一小时提醒我。")
+        val response = """REMIND: {"day":"tomorrow","clock":"15"} | 看牙医"""
+        val actions = ActionPrompt.check(ActionPrompt.parse(response, 0), n.transcript, emptyList())
+        val action = actions.single() as Action.Remind
+        val found = Understand.inTime(n.transcript, "Chinese", LocalDateTime.of(2026, 12, 10, 15, 20))!!
+        Understand.apply(context, store, n, actions, emptyList(),
+            times = mapOf(action to When.fields(action.whenText)), found = mapOf(action to found))
+        val r = store.reminders.value.single()
+        assertEquals(LocalDateTime.of(2026, 12, 11, 14, 0).atZone(zone).toInstant().toEpochMilli(), r.at)
+        assertEquals(Reminder.State.PENDING, r.state)
+        assertTrue(ActionPrompt.check(actions, "明天下午三点看牙医。", emptyList()).isEmpty())
     }
 
     @Test
