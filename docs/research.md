@@ -1161,3 +1161,12 @@ input through `libmtmd` on CPU (its GPU backends help little on older Adreno, se
 save the image's tokens with the rest of the context state, but nothing suggests it would be
 faster than LiteRT-LM here. Nothing in this feature needs llama.cpp; the design above (screen
 text first, screenshot as an image part of the request) works with either engine.
+
+### Standalone action wording and count hints
+
+The [English and Italian action evaluation](results/standalone/README.md)
+compares four system prompts and two count hints using Gemma 4 E2B. The
+standalone wording improved the number of group matches from 55 to 57 out of 68
+when applied to notes outside the app's reminder-language check. The report
+includes changes in reminder time fields, examples that still failed, raw
+responses and the scripts to reproduce the comparison.

@@ -104,6 +104,20 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"day": "saturday", "clock": "10"} | Take the bike in""")
     }
 
+    // LLM PROMPT: standalone wording for to-do extraction
+    private const val STANDALONE_RULE =
+        "Make each TODO and REMIND understandable on its own. Replace pronouns like 'it' or 'them' with what they refer to in the voice note when clear. Never guess or invent a more specific action."
+
+    /** Use the tested wording only where [check] will discard any generated reminder. */
+    fun extractionSystem(method: TimeMethod, transcript: String): String {
+        val base = system(method)
+        return if (method == TimeMethod.F && !asksToRemind(transcript)) {
+            base.replace("Rules:\n", "Rules:\n- $STANDALONE_RULE\n")
+        } else {
+            base
+        }
+    }
+
     // LLM PROMPT: to-dos and reminders: the request
     /**
      * The request: the voice note alone. Open to-dos used to come with it, so that a note could

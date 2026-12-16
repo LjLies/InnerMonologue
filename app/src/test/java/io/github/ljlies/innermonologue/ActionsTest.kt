@@ -23,6 +23,25 @@ class ActionsTest {
     private fun t(d: Int, h: Int, m: Int = 0, month: Int = 12, y: Int = 2026) = LocalDateTime.of(y, month, d, h, m)
 
     @Test
+    fun standaloneWordingKeepsReminderPromptsByteForByte() {
+        val method = ActionPrompt.TimeMethod.F
+        val baseline = ActionPrompt.system(method)
+        for (transcript in listOf(
+            "Remind me on Monday to pay the rent, and on Wednesday to renew the insurance.",
+            "Ricordami alle tre di chiamare Marta e alle cinque di andare in posta.",
+            "Ricordami giovedì di portare la macchina dal gommista e venerdì di ritirarla.",
+        )) {
+            assertEquals(baseline, ActionPrompt.extractionSystem(method, transcript))
+        }
+        val todo = "I have to finish the report and then send it to Clara."
+        val modified = ActionPrompt.extractionSystem(method, todo)
+        assertTrue(modified.contains("Replace pronouns like 'it' or 'them'"))
+        for (other in ActionPrompt.TimeMethod.entries.filter { it != method }) {
+            assertEquals(ActionPrompt.system(other), ActionPrompt.extractionSystem(other, todo))
+        }
+    }
+
+    @Test
     fun theToDoPromptIsTheOneTried() {
         // Method F with the reframed first line, measured on 56 notes (docs/results/lists/), word
         // for word

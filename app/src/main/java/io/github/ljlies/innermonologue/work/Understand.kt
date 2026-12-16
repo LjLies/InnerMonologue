@@ -71,7 +71,8 @@ object Understand {
         val method = runCatching { ActionPrompt.TimeMethod.valueOf(Settings(context).timeMethod) }.getOrDefault(ActionPrompt.TimeMethod.F)
         val language = Language.of(note.transcript, Settings(context).noteLanguage)
         val prompt = ActionPrompt.user(note.transcript, language, if (expand) note.expectedItems else 0)
-        val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
+        val system = if (expand) ActionPrompt.system(method) else ActionPrompt.extractionSystem(method, note.transcript)
+        val output = model.generate(system, prompt, Timings.Kind.ACTIONS)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
         if (initial != null) {
             refine(store, initial, actions)
