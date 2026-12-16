@@ -44,6 +44,10 @@ a fallback JSON field in this round.
   (`e03`, `i03` and `p05e`). It also lost the corrected 09:00 time in
   both bin examples (`e12`, `i12`). In the Christmas Eve note (`i10`),
   it interpreted 10:00 as 22:00 even when Gemma repeated the time accurately.
+  InTime marks December 24 as a holiday eve. For a clock between 1 and 11
+  with no stated part of day, the holiday-eve rule supplies “evening,” and
+  the resolver adds 12 hours. The rule also applies to the explicitly
+  written `10:00` in this case.
 - A valid ID can still be wrong. In `e08`, Gemma gave the technician-dependent
   boiler reminder the dog's 18:00 alarm. In `i11`, showing the candidates in
   reverse order changed the evening pill from tonight to tomorrow. The

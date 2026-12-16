@@ -134,6 +134,23 @@ These are design choices, not behavior implemented in the app.
   separately from review cases, without text or proximity matching. Include adversarial cases with shared days, nearby distractors,
   repeated clocks and actions expressed in different order.
 
+## Follow-up idea for the phrase-first route
+
+Ask ACTIONS to return three fields in a fixed order on every reminder row,
+for example `REMIND: <verbatim time phrase> | <time JSON> | <reminder text>`.
+Gemma copies the time words, writes its structured interpretation, and
+labels the action in one response. The app tries InTime on the phrase and
+keeps Gemma's interpretation as a tentative backup if InTime cannot use
+the phrase. A tentative backup can populate time review, particularly
+when the two readings disagree or the time is underspecified.
+
+This proposal was raised after the first cloud trial. It has no candidate
+IDs and requires no third call or model decision about which time format
+to return. The three-field format remains untested. Compare it with both
+phrase-only and JSON-only responses on the same notes. Track both wrong
+alarms and additional reviews. Check whether Gemma copies the time
+accurately and keeps JSON out of the action label.
+
 ## Prior phrase-copy probe
 
 ACTIONS returned separate rows on five of these six notes. The shared-day
