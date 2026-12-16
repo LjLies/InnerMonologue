@@ -104,6 +104,37 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"day": "saturday", "clock": "10"} | Take the bike in""")
     }
 
+    // LLM PROMPT: reusable wording instructions for the default extraction method
+    private const val ACTION_CONTEXT_RULE =
+        "Read the whole note before writing the actions. For each distinct action, write a separate line with its verb and object. An object can be named elsewhere in the note, even in a different action. Repeat its name instead of a pronoun or an implied object whenever the note makes the reference clear. If several objects share one shopping verb, repeat the verb for each object. Every explicit request to be reminded must still be a REMIND. Keep the time fields as said; these wording rules only apply to the text after |. Do not copy a reminder into the to-do list."
+
+    // LLM PROMPT: examples of separate actions that share context
+    private val CONTEXT_EXAMPLES = """
+        |Example 4
+        |Voice note:
+        |I have to collect the repaired laptop and give it to Kim. I need stamps and paper, too.
+        |Answer:
+        |TODO: Collect the repaired laptop
+        |TODO: Give the repaired laptop to Kim
+        |TODO: Get stamps
+        |TODO: Get paper
+        |
+        |Example 5
+        |Voice note:
+        |Parlare con il vicino della perdita in cucina. Bisogna occuparsene. Ricordami domani alle cinque di fotografarla.
+        |Answer:
+        |TODO: Parlare con il vicino della perdita in cucina
+        |TODO: Occuparsi della perdita in cucina
+        |REMIND: {"day": "tomorrow", "clock": "5"} | Fotografare la perdita in cucina
+    """.trimMargin()
+
+    /** The ordinary extraction wording is the same for every transcript. */
+    fun extractionSystem(method: TimeMethod): String {
+        val base = system(method)
+        if (method != TimeMethod.F) return base
+        return base.replace("Rules:\n", "Rules:\n- $ACTION_CONTEXT_RULE\n") + "\n\n" + CONTEXT_EXAMPLES
+    }
+
     // LLM PROMPT: to-dos and reminders: the request
     /**
      * The request: the voice note alone. Open to-dos used to come with it, so that a note could

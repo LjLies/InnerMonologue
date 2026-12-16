@@ -23,6 +23,16 @@ class ActionsTest {
     private fun t(d: Int, h: Int, m: Int = 0, month: Int = 12, y: Int = 2026) = LocalDateTime.of(y, month, d, h, m)
 
     @Test
+    fun defaultExtractionUsesTheEvaluatedContextPrompt() {
+        val expected = javaClass.getResource("/action-context-prompt.txt")!!.readText().trim()
+        val method = ActionPrompt.TimeMethod.F
+        assertEquals(expected, ActionPrompt.extractionSystem(method))
+        for (alternate in ActionPrompt.TimeMethod.entries.filter { it != method }) {
+            assertEquals(ActionPrompt.system(alternate), ActionPrompt.extractionSystem(alternate))
+        }
+    }
+
+    @Test
     fun theToDoPromptIsTheOneTried() {
         // Method F with the reframed first line, measured on 56 notes (docs/results/lists/), word
         // for word
