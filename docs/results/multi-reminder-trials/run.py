@@ -9,10 +9,12 @@ from pathlib import Path
 import subprocess
 
 import litert_lm
+import followup_prompts
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-ROUTES = ("json", "phrase", "ids", "ids-shuffled", "ids-context")
+FIRST_ROUTES = ("json", "phrase", "ids", "ids-shuffled", "ids-context")
+ROUTES = (*FIRST_ROUTES, *followup_prompts.ROUTES)
 
 
 def read(path):
@@ -60,7 +62,8 @@ def get_prompts():
         'Use the voice note to match each reminder to its time;',
     ).replace("T1: on Saturday at ten", "T1: remind me [on Saturday at ten] to call the plumber")
     return dict(json=baseline, phrase=phrase, ids=ids,
-                **{"ids-shuffled": ids, "ids-context": context, "phrase-source": phrase})
+                **{"ids-shuffled": ids, "ids-context": context, "phrase-source": phrase},
+                **followup_prompts.build(baseline, phrase, ids))
 
 
 def source_excerpt(note, candidate):
@@ -94,7 +97,7 @@ def main():
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--cases", type=Path, default=HERE / "cases.jsonl")
-    parser.add_argument("--routes", nargs="+", choices=ROUTES, default=ROUTES)
+    parser.add_argument("--routes", nargs="+", choices=ROUTES, default=FIRST_ROUTES)
     parser.add_argument("--ids", nargs="+")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -159,6 +162,8 @@ def main():
         finally:
             engine.close()
     generations = [existing[k] for k in keys]
+    generations = [dict(record, gate="pieces") if record["route"] in (*followup_prompts.SPOKEN, "phrase-label")
+                   else record for record in generations]
     source_replays = [dict(record, route="phrase-source") for record in generations
                       if record["route"] == "phrase"]
     with (args.out / "results.jsonl").open("w") as out:
