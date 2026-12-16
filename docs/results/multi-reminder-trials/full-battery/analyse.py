@@ -1,0 +1,169 @@
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Replay completed replies and report separately on the available references."""
+import argparse
+from collections import Counter, defaultdict
+from datetime import datetime
+import json
+from pathlib import Path
+import random
+import re
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from followup_score import HERE, OUTCOMES, summary, table, write_jsonl
+from run import jvm, read
+from score import alarm_is_armed, score_case
+
+ROUTES = ("json", "phrase", "phrase-join", "phrase-label", "ids-clean", "json-spoken")
+POLICIES = {
+    "json": (("", {}), ("-field-merge", {"merge_fields": True})),
+    **{route: (("-pieces", {"gate": "pieces"}), ("-open", {"gate": "open"}))
+       for route in ("phrase", "phrase-join", "phrase-label")},
+    "ids-clean": (("", {}),),
+    "json-spoken": (
+        ("-open", {"gate": "open", "trust_in_time": True}),
+        ("-field-merge", {"gate": "open", "trust_in_time": True, "merge_fields": True}),
+    ),
+}
+EXPLICIT = {
+    "en": r"\b(remind(?: me)?|alert me|notify me|wake me)\b",
+    "it": r"\b(ricordami|ricordamelo|avvisami|avvertimi|svegliami)\b",
+    "de": r"\b(erinnere mich|erinner mich|weck mich|wecker)\b",
+    "fr": r"\b(rappelle[- ]moi|préviens[- ]moi|réveille[- ]moi)\b",
+    "es": r"\b(recu[eé]rdame|av[ií]same|despi[eé]rtame)\b",
+    "zh": r"提醒我|叫我",
+}
+
+
+def snapshot(path):
+    # The generation process can be writing its final line while the snapshot is read.
+    text = path.read_text(encoding="utf-8")
+    return [json.loads(line) for line in text.split("\n")[:-1] if line]
+
+
+def policies(records, jar):
+    for route, variants in POLICIES.items():
+        subset = [r for r in records if r["route"] == route]
+        if not subset:
+            continue
+        for suffix, flags in variants:
+            for row in jvm([dict(record, **flags) for record in subset], jar):
+                row.pop("prompt", None)
+                yield dict(row, route=route + suffix)
+
+
+def score_parser_references(scored, notes):
+    totals = defaultdict(Counter)
+    for record in scored:
+        fixture = notes[record["id"]]
+        pattern = EXPLICIT.get(fixture["lang"])
+        if not pattern or not re.search(pattern, fixture["note"], re.I):
+            continue
+        matches = [r for r in fixture.get("parser_cases", ())
+                   if r["now"] == fixture["now"] and r.get("readings")]
+        # InTime's fixtures describe a single reference moment. They do not label action text.
+        if not matches or len(re.findall(pattern, fixture["note"], re.I)) != 1:
+            continue
+        wanted = {datetime.fromisoformat(t) for r in matches for t in r["readings"]}
+        alarms = [a for a in record["actions"] if a["kind"] == "REMIND" and alarm_is_armed(a)]
+        count = totals[record["route"]]
+        count["notes"] += 1
+        count["reference_time_present"] += any(datetime.fromisoformat(a["at"]) in wanted for a in alarms)
+        count["other_times"] += sum(datetime.fromisoformat(a["at"]) not in wanted for a in alarms)
+        count["no_alarm"] += not alarms
+    return totals
+
+
+def diagnostics(scored):
+    totals = defaultdict(Counter)
+    for row in scored:
+        count = totals[row["route"]]
+        count["notes"] += 1
+        for action in row["actions"]:
+            count[action["kind"]] += 1
+            if action["kind"] == "REMIND":
+                count["armed"] += alarm_is_armed(action)
+                count["review"] += not alarm_is_armed(action)
+                count["paired"] += "merged_parts" in action
+                count["added"] += "merged_parts" in action and action["merged_parts"] != action["in_time_parts"]
+                count["moved"] += "in_time_at" in action and action["at"] != action["in_time_at"]
+    return totals
+
+
+def uncertainty(gold, scored):
+    def failures(row):
+        counts = score_case(gold[row["id"]], row)["counts"]
+        return counts.get("wrong_alarm", 0) + counts.get("extra_alarm", 0)
+
+    by_route = defaultdict(dict)
+    for row in scored:
+        by_route[row["route"]][row["id"]] = failures(row)
+    baseline = by_route["json"]
+    lines = ["| Route | Paired notes | Additional wrong or extra alarms | 95% resampling interval |",
+             "| --- | --- | --- | --- |"]
+    for route, results in by_route.items():
+        if route == "json":
+            continue
+        delta = [results[key] - baseline[key] for key in sorted(results.keys() & baseline.keys())]
+        if not delta:
+            continue
+        rng = random.Random(42)
+        draws = sorted(sum(rng.choices(delta, k=len(delta))) for _ in range(20_000))
+        lines.append(f"| `{route}` | {len(delta)} | {sum(delta)} | {draws[500]} to {draws[19_499]} |")
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scratch", type=Path, required=True)
+    parser.add_argument("--json-jar", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args()
+    base = args.scratch
+    notes = {row["id"]: row for name in ("inner", "intime-battery") for row in read(base / (name + ".jsonl"))}
+    raw = [r for source in ("inner", "intime") for r in snapshot(base / source / "raw.jsonl")]
+    seen = defaultdict(set)
+    for row in raw:
+        seen[row["id"]].add(row["route"])
+    all_routes = set(ROUTES)
+    completed = {key for key, routes in seen.items() if routes == all_routes}
+    progress = Counter(r["route"] for r in raw)
+    blocks = [
+        "# Full reminder battery",
+        f"Frozen inputs: {len(notes)}. Complete across all prompts: {len(completed)}.",
+        table({route: {"notes": progress[route]} for route in ROUTES}, (("notes", "Gemma replies"),)),
+    ]
+    args.out.mkdir(parents=True, exist_ok=True)
+    if completed:
+        scored = list(policies([r for r in raw if r["id"] in completed], args.json_jar))
+        gold = read(base / "gold-inner.jsonl")
+        gold_by_id = {r["id"]: r for r in gold}
+        cases = [r for r in scored if r["id"] in gold_by_id]
+        blocks.extend([
+            "## App notes with expected actions and times",
+            table(summary(gold, cases), OUTCOMES),
+            "## Paired uncertainty on labelled app notes",
+            "Resampling keeps every reminder from one note together. These intervals describe this "
+            "benchmark. Related fixtures and a selected corpus limit generalization to real users.",
+            uncertainty(gold_by_id, cases),
+            "## InTime note fixtures with one explicit reminder request and reference readings",
+            "Counts show whether the expected time appeared. These fixtures have no expected action labels.",
+            table(score_parser_references(scored, notes), (
+                ("notes", "Notes"), ("reference_time_present", "Reference time present"),
+                ("other_times", "Other armed times"), ("no_alarm", "No alarm"),
+            )),
+            "## All completed notes",
+            "Raw counts describe output volume and field changes. Unlabelled notes do not contribute to accuracy.",
+            table(diagnostics(scored), (
+                ("notes", "Notes"), ("TODO", "To-dos"), ("armed", "Armed reminders"),
+                ("review", "Review reminders"), ("paired", "Merged"),
+                ("added", "Fields added"), ("moved", "Times changed from InTime"),
+            )),
+        ])
+        write_jsonl(args.out / "replay.jsonl", scored)
+    (args.out / "progress.md").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

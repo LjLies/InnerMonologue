@@ -76,8 +76,10 @@ def source_excerpt(note, candidate):
 
 
 def user(case, route):
-    language = {"en": "English", "it": "Italian"}[case["lang"]]
-    result = f"Voice note, in {language}:\n{case['note']}"
+    language = {"en": "English", "it": "Italian", "de": "German", "fr": "French",
+                "es": "Spanish", "zh": "Chinese"}.get(case["lang"])
+    heading = f"Voice note, in {language}:" if language else "Voice note:"
+    result = f"{heading}\n{case['note']}"
     if route.startswith("ids"):
         candidates = case["candidates"]
         if route == "ids-shuffled":
@@ -99,6 +101,7 @@ def main():
     parser.add_argument("--cases", type=Path, default=HERE / "cases.jsonl")
     parser.add_argument("--routes", nargs="+", choices=ROUTES, default=FIRST_ROUTES)
     parser.add_argument("--ids", nargs="+")
+    parser.add_argument("--cycle-size", type=int, help="Run every prompt on this many notes before moving on.")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     raw = args.out / "raw.jsonl"
@@ -134,8 +137,14 @@ def main():
         )
         sampler = litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0)
         try:
-            for route in args.routes:
-                if all((c["id"], route) in existing for c in cases):
+            batch_size = args.cycle_size or max(1, len(cases))
+            batches = (
+                (route, cases[start:start + batch_size])
+                for start in range(0, len(cases), batch_size)
+                for route in args.routes
+            )
+            for route, batch in batches:
+                if all((c["id"], route) in existing for c in batch):
                     continue
                 with engine.create_conversation(system_message=prompts[route], sampler_config=sampler) as conversation:
                     def render(content):
@@ -144,7 +153,7 @@ def main():
                     prefix = os.path.commonprefix([render("A"), render("B")])
                     with engine.create_session(sampler_config=sampler, max_output_tokens=300) as cached:
                         cached.run_prefill([prefix])
-                        for case in cases:
+                        for case in batch:
                             key = (case["id"], route)
                             if key in existing:
                                 continue
