@@ -36,6 +36,7 @@ import io.github.ljlies.innermonologue.remind.Reminders
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.Engines
+import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -220,8 +221,10 @@ class ProcessingService : Service() {
                 _work.value = Work(note.id, Work.Step.TIDYING)
                 val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
                 val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
+                val starterLanguage = language ?: resources.configuration.locales[0].getDisplayLanguage(Locale.ENGLISH)
+                val request = NotePrompt.user(parts.first(), categories, language, starterLanguage)
                 val first = NotePrompt.parse(
-                    model.generate(NotePrompt.system(style, counts = counting), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
+                    model.generate(NotePrompt.system(style, counts = counting), request, Timings.Kind.TIDY) { text ->
                         val d = NotePrompt.draft(text)
                         _work.value = Work(note.id, Work.Step.TIDYING, d.title, d.body, d.reminders ?: 0, d.todos ?: 0)
                     },

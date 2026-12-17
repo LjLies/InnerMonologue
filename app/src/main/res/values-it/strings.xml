@@ -187,7 +187,7 @@
     <string name="delete_search_model_confirm">Eliminare il modello di ricerca? Le note verranno trovate solo in base alle parole.</string>
     <string name="instructions_reset">Ripristina</string>
     <string name="instructions_desc">Quello che viene detto al modello linguistico su come scrivere una nota da quello che hai detto. Le modifiche valgono per le note riordinate da ora in poi; una nota si può riordinare di nuovo dal suo menu.</string>
-    <string name="instructions_fixed">Al modello vengono sempre chiesti anche un titolo, una categoria e dei tag, nella lingua della nota: all\'app servono in quella forma.</string>
+    <string name="instructions_fixed">Il modello scrive anche un titolo e dei tag nella lingua della nota e sceglie una categoria per il suo argomento.</string>
 
     <!-- About -->
     <string name="about_title">Informazioni</string>
