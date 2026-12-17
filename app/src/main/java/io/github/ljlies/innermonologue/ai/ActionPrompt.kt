@@ -206,6 +206,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
         "remind", "reminder", "remember", "don't forget", "don’t forget", "dont forget", "alert me", "alarm", "wake me", "tell me", "let me know", "notify",
         "ricord", "promemoria", "non dimenticar", "non scordar", "avvis", "svegli", "dimmi", "allarme",
         "recuerd", "avisa", "rappelle", "rappel", "previens", "erinner", "wecke", "lembr", "avise",
+        "提醒", "通知我", "叫醒我",
     )
 
     private const val ECHO_MIN_WORDS = 5
