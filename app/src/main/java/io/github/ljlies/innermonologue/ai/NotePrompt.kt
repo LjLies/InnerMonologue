@@ -116,7 +116,7 @@ object NotePrompt {
             }
         }
         return Parsed(
-            title = cleanTitle(title),
+            title = if (looksLikeJson(title)) "" else cleanTitle(title),
             category = matchCategory(cleanCategory(category), categories),
             tags = tags.split(',', ';').map { it.trim().trim('#', '*', '"', '\'', '.').trim() }
                 .filter { it.isNotEmpty() && !it.equals("none", true) && !it.equals("nessuno", true) }
@@ -178,6 +178,7 @@ object NotePrompt {
         val text = cleanLines(s.lines().flatMap { line ->
             if (line.trimStart().startsWith("- ")) line.split(RUN_TOGETHER) else listOf(line)
         })
+        if (looksLikeJson(text)) return ""
         val bullets = text.lines().filter { it.startsWith("- ") }
         if (part || bullets.size != 1) return text
         return text.lines().joinToString("\n") { if (it.startsWith("- ")) it.removePrefix("- ") else it }
