@@ -77,6 +77,22 @@ existing JSON route can also import a wrong value. In the Italian vehicle
 tax example, the two readings agreed on Saturday and 8:30. Gemma added
 `"part_of_day": "evening"`, moving InTime's 08:30 to 20:30.
 
+On completing all 731 app notes, the JSON-route merge changed five alarms
+among the 174 labelled app notes. Manually checking those five outputs:
+
+- “At six” for purchasing groceries and “alle cinque” for calling mum
+  acquired an unsupported morning qualifier. Both went into night-hours
+  review instead of arming at 18:00 and 17:00 respectively.
+- In “at ten to six” for finishing meeting notes, Gemma read the clock
+  as 10 and supplied “morning.” Keeping InTime's correct 5:50 clock but
+  borrowing the qualifier still turned 17:50 into a 05:50 review.
+- In the bank, dentist and bread note, the whole-note InTime reading
+  attached “evening” to 11. That overrode Gemma's correct morning
+  qualification and turned the dentist's 11:00 into a 23:00 review.
+- A bill reminder specified December 15 without a clock. Importing
+  “afternoon” changed the app's default from 09:00 to 15:00. The benchmark
+  expects the default. There is no literal 09:00 in the note.
+
 On the first 46 notes, looking only at the two JSON formats, the three
 additional wrong or extra alarms were on three distinct notes. A paired
 resampling interval spans 0 to 7 additional alarms per 46 notes and an
