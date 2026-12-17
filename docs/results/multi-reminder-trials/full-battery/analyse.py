@@ -79,6 +79,14 @@ def score_parser_references(scored, notes):
     return totals
 
 
+def date_only_fixture(note):
+    refs = [r["expected"] for r in note.get("parser_cases", ())
+            if r["now"] == note["now"] and r.get("readings") and r.get("expected")]
+    if not refs:
+        return False
+    return all(set(fields) == {"day"} for fields in refs)
+
+
 def note_key(text):
     return " ".join(unicodedata.normalize("NFKC", text).casefold().replace("’", "'").split())
 
@@ -204,6 +212,16 @@ APP_OUTCOMES = OUTCOMES + (
 )
 
 
+def timing_by_language(scored, notes):
+    totals = {}
+    for lang in sorted(EXPLICIT):
+        subset = [row for row in scored if notes[row["id"]]["lang"] == lang]
+        for route, count in score_parser_references(subset, notes).items():
+            if route in ("json", "json-field-merge", "phrase-open"):
+                totals[f"{lang} · {route}"] = count
+    return table(totals, TIME_REFERENCES)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scratch", type=Path, required=True)
@@ -255,6 +273,15 @@ def main():
             "## InTime note fixtures with one explicit reminder request and reference readings",
             "Counts show whether the expected time appeared. These fixtures have no expected action labels.",
             table(score_parser_references(scored, notes), TIME_REFERENCES),
+            "### InTime fixtures with a date but no stated time of day",
+            "Their reference readings use a default time. A different hour can be an unjustified "
+            "addition even when the day is right.",
+            table(score_parser_references([r for r in scored if date_only_fixture(notes[r["id"]])], notes),
+                  TIME_REFERENCES),
+            "### Reference timing by language",
+            "The app's existing reminder filter still applies. A language with few or no armed reminders "
+            "can reflect action detection rather than date parsing.",
+            timing_by_language(scored, notes),
             "## Additional app timing notes at their historical recording clock",
             "These notes have reference times only. The replay uses the original clock and excludes "
             "any note whose model input would change for any prompt, including its list of candidate IDs.",

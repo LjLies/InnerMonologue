@@ -1,5 +1,12 @@
 # Full reminder battery and field merge
 
+The [completed report](results.md) covers all 2,063 inputs across six
+prompts. We verified 12,378 unique replies and 22,693 timing-policy replay
+rows. Keep the current app timing behavior. The whole-note field merge
+was feasible without an additional model call, but it reduced correct
+alarms in the labelled app notes from 131 to 126 and reference-time hits
+in the InTime note fixtures from 116 to 101.
+
 ## Inputs
 
 The frozen inventory contains 2,063 note-like texts. It includes all 731
