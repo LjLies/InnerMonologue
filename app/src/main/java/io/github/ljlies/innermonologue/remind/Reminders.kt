@@ -50,7 +50,7 @@ object Reminders {
         scope.launch {
             var scheduled = emptySet<Long>()
             var ringing = emptySet<Long>()
-            app.store.reminders.collect { list ->
+            app.store.activeReminders.collect { list ->
                 val waiting = list.filter { it.state == Reminder.State.PENDING }
                 for (r in waiting) schedule(app, r)
                 val waitingIds = waiting.map { it.id }.toSet()
@@ -101,7 +101,7 @@ object Reminders {
     internal fun ring(context: Context, id: Long) {
         val store = context.store
         val r = store.reminder(id) ?: return
-        if (r.state != Reminder.State.PENDING) return
+        if (r.state != Reminder.State.PENDING || store.get(r.noteId)?.pinned != true) return
         store.setReminderState(id, Reminder.State.RINGING)
         val note = store.get(r.noteId)
         val n = NotificationCompat.Builder(context, App.CHANNEL_REMINDERS)
@@ -128,7 +128,7 @@ object Reminders {
      * (its time was a guess, or at night: docs/plan.md G3), and gets a button to confirm its time
      * from here, so it isn't missed; tapping the notification opens the note to change it.
      */
-    fun understood(context: Context, noteId: Long, title: String, text: String, checks: List<Long> = emptyList()) {
+    fun understood(context: Context, noteId: Long, title: String, text: String, checks: List<Pair<Long, Long>> = emptyList()) {
         val b = NotificationCompat.Builder(context, App.CHANNEL_UNDERSTOOD)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
@@ -138,9 +138,8 @@ object Reminders {
             .setAutoCancel(true)
             .addAction(0, context.getString(R.string.undo), button(context, ACTION_UNDO, noteId, -noteId.toInt() - 1))
         // Notifications show three buttons at most: Undo and up to two times to confirm
-        for (id in checks.take(2)) {
-            val r = context.store.reminder(id) ?: continue
-            val clock = DateUtils.formatDateTime(context, r.at, DateUtils.FORMAT_SHOW_TIME)
+        for ((id, at) in checks.take(2)) {
+            val clock = DateUtils.formatDateTime(context, at, DateUtils.FORMAT_SHOW_TIME)
             b.addAction(0, context.getString(R.string.reminder_confirm_at, clock), button(context, ACTION_CONFIRM, id, id.toInt() * 4 + 3))
         }
         notify(context, TAG_UNDERSTOOD, noteId.toInt(), b.build())

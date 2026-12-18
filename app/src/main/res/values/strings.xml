@@ -53,10 +53,8 @@
     <!-- Note status -->
     <string name="status_recording">Recording</string>
     <string name="status_transcribing">Writing down what you said…</string>
-    <string name="status_loading_model">Getting the writing assistant ready…</string>
     <string name="status_tidying">Tidying the note…</string>
     <string name="status_waiting_transcription">Waiting to be written down</string>
-    <string name="status_waiting_tidy">Waiting to be tidied</string>
     <string name="status_no_engine">Waiting for a speech engine</string>
     <string name="status_no_engine_long">The recording is saved. Choose a speech engine in Settings and it will be written down.</string>
     <string name="status_nothing_heard">Nothing was heard</string>
@@ -212,7 +210,6 @@
     <string name="reminders_title">Reminders</string>
     <string name="todo_done_title">Done lately</string>
     <string name="todo_empty">Nothing to do. Say things like “I need to buy bread” or “remind me tomorrow at nine to call Anna”, and later “I\'ve bought the bread”.</string>
-    <string name="todo_remove">Not a to-do</string>
     <plurals name="todo_count">
         <item quantity="one">%1$d to do</item>
         <item quantity="other">%1$d to do</item>
@@ -220,7 +217,6 @@
     <string name="reminder_said">You said: “%1$s”</string>
     <string name="reminder_change">Change</string>
     <string name="reminder_done">Done</string>
-    <string name="reminder_remove">Remove</string>
     <string name="reminder_snooze">In 15 minutes</string>
     <string name="understood_reminder">Reminder set</string>
     <string name="understood_reminder_line">%1$s: %2$s</string>
@@ -294,7 +290,6 @@
     <string name="timings_reused">instructions already read</string>
     <string name="timings_fresh">instructions read now</string>
     <string name="reminder_check">Check the time: %1$s</string>
-    <string name="reminder_confirm">It’s right</string>
     <string name="understood_reminder_check_line">%1$s (check the time): %2$s</string>
     <string name="model_large_note">Larger and slower than E2B, and needs more memory; in tests it was much better at working out reminder times. Download it to try it.</string>
     <string name="settings_writer">Writing model</string>
@@ -345,4 +340,9 @@
     <string name="assistant_voice_sample">This is how answers will sound.</string>
     <string name="assistant_lock_note">On the lock screen it takes notes; a question or a search asks you to unlock first.</string>
     <string name="assistant_off_note">Turning this off removes Inner Monologue from the system’s list; the system then goes back to its default assistant, or none.</string>
+    <string name="pin_items">Pin to activate</string>
+    <string name="unpin_items">Unpin</string>
+    <string name="suggested_items">Suggested · Swipe to dismiss</string>
+    <string name="expand_items">Try splitting items</string>
+    <string name="confirm_time">Confirm time</string>
 </resources>

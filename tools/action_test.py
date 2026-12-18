@@ -8,14 +8,15 @@ are checked by eye (docs/research.md section 6).
 
     python tools/action_test.py MODEL.litertlm PROMPT.txt [--list | --empty] [case numbers...]
 
+Use --expand to compare ordinary and count-hinted requests on lists in English and Italian.
+For method F use app/src/test/resources/todo-tested-prompt.txt as PROMPT.txt.
+
 PROMPT.txt is ActionPrompt.SYSTEM. The app sends the voice note alone (since 2026-12-12); --list
 sends the open to-dos before it as the app used to, --empty the old way with "(none)".
 """
 import re
 import sys
 import time
-
-import litert_lm
 
 TODOS = ["Buy the books for Marta", "Chiamare l'idraulico", "Buy milk", "Buy eggs",
          "Rinnovare il passaporto", "Send the invoice to Luca"]
@@ -44,7 +45,32 @@ CASES = [
 ]
 
 
+# The same transcript twice, first without and then with the retry hint from ActionPrompt.user.
+EXPAND = [
+    ("English", "Buy milk, bread, butter", 3, "TODO milk, bread, butter"),
+    ("Italian", "Comprare latte, pane e burro", 3, "TODO latte, pane, burro"),
+    ("English", "I need tea, no wait, coffee and sugar", 2, "TODO coffee, sugar"),
+    ("Italian", "Mi servono il tè, anzi no, il caffè e lo zucchero", 2, "TODO caffè, zucchero"),
+    ("English", "Remind me at five to call Anna and at seven to take my pills", 2, "REMIND Anna, pills"),
+    ("Italian", "Ricordami alle cinque di chiamare Anna e alle sette le medicine", 2, "REMIND Anna, medicine"),
+    ("English", "I need stamps and paper, and remind me tomorrow to post the letter", 3, "2 TODO, 1 REMIND"),
+    ("Italian", "Mi servono francobolli e carta, e ricordami domani di spedire la lettera", 3, "2 TODO, 1 REMIND"),
+]
+
+
+def expansion_cases():
+    for language, note, count, expected in EXPAND:
+        plain = f"Voice note, in {language}:\n{note}"
+        yield plain, expected
+        hint = (f"{count} items are expected. Split lists into separate lines, repeating the shared verb and any shared reminder time. "
+                "For example, 'Buy milk, bread, butter' gives 'TODO: Buy milk', 'TODO: Buy bread', 'TODO: Buy butter'. "
+                "Keep the speaker's language. Never invent items to reach the count.\n\n")
+        yield hint + plain, expected
+
+
 def main():
+    import litert_lm
+
     model, prompt = sys.argv[1], sys.argv[2]
     rest = sys.argv[3:]
     empty = "--empty" in rest
@@ -53,7 +79,8 @@ def main():
     system = open(prompt).read()
     engine = litert_lm.Engine(model, backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
     todos = "(none)" if empty else "\n".join(f"{n + 1}. {t}" for n, t in enumerate(TODOS))
-    for i, (note, expected) in enumerate(CASES):
+    expand = "--expand" in rest
+    for i, (note, expected) in enumerate(expansion_cases() if expand else CASES):
         if only and i not in only:
             continue
         conv = engine.create_conversation(
@@ -64,7 +91,7 @@ def main():
         )
         start = time.time()
         sent = f"Open to-dos:\n{todos}\n\nVoice note:\n{note}" if listed else f"Voice note:\n{note}"
-        answer = conv.send_message(sent)
+        answer = conv.send_message(note if expand else sent)
         text = "".join(c.get("text", "") for c in answer["content"])
         text = re.sub(r"<think>.*?</think>", "", text, flags=re.S)
         print(f"--- [{i}] {note}\n    expected: {expected}  ({time.time() - start:.1f} s)")

@@ -14,7 +14,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -35,6 +34,13 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.rememberSwipeToDismissBoxState
+import androidx.compose.runtime.key
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.dismiss
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -49,12 +55,14 @@ import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.work.Work
 
-/**
- * How many reminders and to-dos the tidy answer counted for [note], while the next step writes
- * them: what the placeholders show. Null once they're written (or when nothing was counted).
- */
-fun expected(note: Note, work: Work?): Pair<Int, Int>? =
-    work?.takeIf { it.noteId == note.id && !note.understood && it.reminders + it.todos > 0 }?.let { it.reminders to it.todos }
+/** Show a neutral placeholder even when the first pass found nothing. */
+fun expected(note: Note, work: Work?): Pair<Int, Int>? {
+    if (note.understood || work?.noteId != note.id) return null
+    val counted = work.step == Work.Step.TIDYING && note.expectedReminders >= 0 && note.expectedTodos >= 0
+    if (!counted && work.step != Work.Step.UNDERSTANDING) return null
+    // Don't let a malformed model answer create thousands of composables.
+    return note.expectedReminders.coerceIn(0, 12) to note.expectedTodos.coerceIn(0, 12)
+}
 
 /** The slow pulse of things still loading, as Material's placeholders do. */
 @Composable
@@ -77,17 +85,35 @@ private val WIDTHS = listOf(0.7f, 0.5f, 0.85f, 0.6f)
  * to the items as they're written. [hasItems]: whether [content] shows anything.
  */
 @Composable
-fun ColumnScope.TodoCardHost(expected: Pair<Int, Int>?, hasItems: Boolean, content: @Composable ColumnScope.() -> Unit) {
+fun ColumnScope.TodoCardHost(
+    note: Note, expected: Pair<Int, Int>?, hasItems: Boolean, onDismiss: () -> Unit,
+    footer: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit,
+) {
     AnimatedVisibility(
         visible = expected != null || hasItems,
         enter = slideInHorizontally { -it } + fadeIn(),
-        exit = slideOutHorizontally { -it } + fadeOut(),
+        exit = fadeOut(),
     ) {
-        // The count was a forecast: the card takes the size of what's actually written
-        SoftCard(container = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.animateContentSize()) {
-            AnimatedContent(expected, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "items") { e ->
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (e != null) SkeletonItems(e.first, e.second) else content()
+        key(note.id) {
+            val state = rememberSwipeToDismissBoxState()
+            SwipeToDismissBox(
+                state = state, backgroundContent = {}, gesturesEnabled = !note.pinned,
+                enableDismissFromStartToEnd = !note.pinned, enableDismissFromEndToStart = !note.pinned,
+                onDismiss = { onDismiss() },
+                modifier = Modifier.semantics {
+                    if (!note.pinned) dismiss { onDismiss(); true }
+                },
+            ) {
+                SoftCard(
+                    container = if (note.pinned) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+                    modifier = Modifier.animateContentSize().alpha(if (note.pinned) 1f else 0.75f),
+                ) {
+                    AnimatedContent(expected, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "items") { e ->
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (e != null) SkeletonItems(e.first, e.second) else content()
+                        }
+                    }
+                    footer()
                 }
             }
         }
@@ -100,7 +126,12 @@ private fun ColumnScope.SkeletonItems(reminders: Int, todos: Int) {
     val alpha = pulse()
     val on = MaterialTheme.colorScheme.onSecondaryContainer
     val bar = on.copy(alpha = 0.16f)
-    Column(Modifier.graphicsLayer { this.alpha = alpha }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val description = stringResource(R.string.status_understanding)
+    Column(Modifier.semantics { contentDescription = description }.graphicsLayer { this.alpha = alpha }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (reminders + todos == 0) {
+            Bar(0.75f, 16.dp, bar)
+            Bar(0.45f, 12.dp, bar)
+        }
         repeat(reminders) { i ->
             Row(verticalAlignment = Alignment.Top) {
                 Icon(
@@ -131,6 +162,7 @@ fun SkeletonSummary(reminders: Int, todos: Int) {
     val alpha = pulse()
     val color = MaterialTheme.colorScheme.primary
     Row(Modifier.graphicsLayer { this.alpha = alpha }, verticalAlignment = Alignment.CenterVertically) {
+        if (reminders + todos == 0) Bar(0.4f, 12.dp, color.copy(alpha = 0.2f))
         if (reminders > 0) {
             Icon(Icons.Filled.Alarm, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(4.dp))

@@ -20,6 +20,7 @@ import io.github.ljlies.innermonologue.work.Work
 class LiveNote(note: Note, work: Work?) {
     val liveTitle = !work?.title.isNullOrBlank()
     val liveBody = !work?.body.isNullOrBlank()
+    val writing = (work?.step == Work.Step.LOADING_MODEL || work?.step == Work.Step.TIDYING) && !liveTitle && !liveBody
     val title: String = if (liveTitle) work!!.title else note.displayTitle
     val body: String = if (liveBody) work!!.body else note.displayBody
 }

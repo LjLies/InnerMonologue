@@ -47,6 +47,24 @@ class ActionsTest {
     }
 
     @Test
+    fun expansionHintOnlyOnRequest() {
+        for ((language, verb, items) in listOf(
+            Triple("English", "Buy", listOf("milk", "bread", "butter")),
+            Triple("Italian", "Comprare", listOf("latte", "pane", "burro")),
+        )) {
+            val text = "$verb " + items.joinToString()
+            val plain = "Voice note, in $language:\n$text"
+            assertEquals(plain, ActionPrompt.user(text, language))
+            val hint = ActionPrompt.user(text, language, 3)
+            assertTrue(hint.startsWith("3 items are expected"))
+            assertTrue(hint.endsWith(plain))
+            val response = items.joinToString("\n") { "TODO: $verb $it" }
+            assertEquals(items.map { Action.Todo("$verb $it") },
+                ActionPrompt.check(ActionPrompt.parse(response, 0), text, emptyList()))
+        }
+    }
+
+    @Test
     fun countsWhatTheModelRead() {
         // Fields as Gemma wrote them in the JSON test (docs/results/time/json.log), as
         // tools/time_test.py resolve() counts them
