@@ -1,0 +1,252 @@
+{
+  "topic": {
+    "n": 35,
+    "sizes": {
+      "1": 35
+    },
+    "subjects": {
+      "1": {
+        "notes": 24,
+        "any": 21,
+        "all": 21,
+        "exact": 21,
+        "extra": 0,
+        "right_size": 24
+      },
+      "2": {
+        "notes": 10,
+        "any": 2,
+        "all": 0,
+        "exact": 0,
+        "extra": 0,
+        "right_size": 0
+      },
+      "3": {
+        "notes": 1,
+        "any": 1,
+        "all": 0,
+        "exact": 0,
+        "extra": 0,
+        "right_size": 0
+      }
+    },
+    "counts": {
+      "planning_actions": 7,
+      "action_notes": 29,
+      "routes": 34
+    }
+  },
+  "multi": {
+    "n": 35,
+    "sizes": {
+      "1": 1,
+      "2": 34
+    },
+    "subjects": {
+      "1": {
+        "notes": 24,
+        "any": 20,
+        "all": 20,
+        "exact": 1,
+        "extra": 23,
+        "right_size": 1
+      },
+      "2": {
+        "notes": 10,
+        "any": 8,
+        "all": 3,
+        "exact": 3,
+        "extra": 0,
+        "right_size": 10
+      },
+      "3": {
+        "notes": 1,
+        "any": 1,
+        "all": 0,
+        "exact": 0,
+        "extra": 0,
+        "right_size": 0
+      }
+    },
+    "counts": {
+      "planning_actions": 11,
+      "action_notes": 29,
+      "routes": 33
+    }
+  },
+  "free": {
+    "n": 35,
+    "sizes": {
+      "1": 9,
+      "2": 22,
+      "3": 4
+    },
+    "subjects": {
+      "1": {
+        "notes": 24,
+        "any": 21,
+        "all": 21,
+        "exact": 8,
+        "extra": 15,
+        "right_size": 9
+      },
+      "2": {
+        "notes": 10,
+        "any": 9,
+        "all": 3,
+        "exact": 1,
+        "extra": 3,
+        "right_size": 7
+      },
+      "3": {
+        "notes": 1,
+        "any": 1,
+        "all": 0,
+        "exact": 0,
+        "extra": 0,
+        "right_size": 1
+      }
+    },
+    "counts": {
+      "planning_actions": 15,
+      "action_notes": 29,
+      "routes": 31
+    }
+  },
+  "strict": {
+    "n": 35,
+    "sizes": {
+      "1": 17,
+      "2": 15,
+      "3": 3
+    },
+    "subjects": {
+      "1": {
+        "notes": 24,
+        "any": 22,
+        "all": 22,
+        "exact": 16,
+        "extra": 7,
+        "right_size": 17
+      },
+      "2": {
+        "notes": 10,
+        "any": 10,
+        "all": 2,
+        "exact": 1,
+        "extra": 2,
+        "right_size": 8
+      },
+      "3": {
+        "notes": 1,
+        "any": 1,
+        "all": 0,
+        "exact": 0,
+        "extra": 0,
+        "right_size": 1
+      }
+    },
+    "counts": {
+      "planning_actions": 5,
+      "action_notes": 29,
+      "routes": 31
+    }
+  },
+  "challenge": {
+    "free": {
+      "n": 4,
+      "sizes": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "subjects": {
+        "3": {
+          "notes": 3,
+          "any": 1,
+          "all": 0,
+          "exact": 0,
+          "extra": 0,
+          "right_size": 1
+        },
+        "4": {
+          "notes": 1,
+          "any": 1,
+          "all": 0,
+          "exact": 0,
+          "extra": 0,
+          "right_size": 1
+        }
+      },
+      "counts": {
+        "planning_actions": 3,
+        "action_notes": 4,
+        "routes": 4
+      }
+    },
+    "strict": {
+      "n": 4,
+      "sizes": {
+        "1": 1,
+        "3": 2,
+        "4": 1
+      },
+      "subjects": {
+        "3": {
+          "notes": 3,
+          "any": 2,
+          "all": 0,
+          "exact": 0,
+          "extra": 0,
+          "right_size": 2
+        },
+        "4": {
+          "notes": 1,
+          "any": 1,
+          "all": 0,
+          "exact": 0,
+          "extra": 0,
+          "right_size": 1
+        }
+      },
+      "counts": {
+        "planning_actions": 3,
+        "action_notes": 4,
+        "routes": 4
+      }
+    }
+  },
+  "starters": {
+    "n": 11,
+    "control_match": 1,
+    "starters_match": 8,
+    "control_planning": 10,
+    "starters_planning": 0
+  },
+  "projects": {
+    "n": 14,
+    "parent_match": 11,
+    "id_match": 7,
+    "parent_and_id_match": 6,
+    "expected_project": 8,
+    "expected_project_match": 5,
+    "no_project_match": 2
+  },
+  "production-cold": {
+    "n": 11,
+    "expected_topic": 8,
+    "action_notes": 10,
+    "planning_actions": 0,
+    "same_action_route": 9,
+    "tags_present": 11
+  },
+  "production-seeded": {
+    "n": 27,
+    "expected_topic": 21,
+    "action_notes": 21,
+    "planning_actions": 2,
+    "same_action_route": 25,
+    "tags_present": 27
+  }
+}
