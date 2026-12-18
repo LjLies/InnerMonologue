@@ -69,6 +69,14 @@ class NotePromptTest {
     }
 
     @Test
+    fun reusesTheExistingLabelForAStarterTopicAcrossLanguages() {
+        assertEquals("Casa", NotePrompt.matchCategory("Home", listOf("Casa", "Lavoro")))
+        assertEquals("Home", NotePrompt.matchCategory("home", listOf("Casa", "Home")))
+        assertEquals("Santé", NotePrompt.matchCategory("Salud", listOf("Santé")))
+        assertEquals("Biblioteca", NotePrompt.matchCategory("Biblioteca", listOf("Reading")))
+    }
+
+    @Test
     fun bodyLabelOnItsOwnLineKeepsLaterLabelLikeLines() {
         val p = NotePrompt.parse("TITLE: X\nNOTE:\nNote: this line belongs to the note", emptyList())
         assertEquals("Note: this line belongs to the note", p.body)
@@ -157,10 +165,36 @@ class NotePromptTest {
     }
 
     @Test
+    fun suggestsLocalisedStarterTopicsInASmallLibrary() {
+        val request = NotePrompt.user("Chiama il dentista", listOf("Home", "Tecnica"), "Italian")
+        val starterTopics = request.lineSequence().first { it.startsWith("Starter topics: ") }
+            .removePrefix("Starter topics: ").split(", ")
+        assertTrue("Salute" in starterTopics)
+        assertTrue("Casa" !in starterTopics)
+        assertTrue(request.startsWith("Existing categories: Home, Tecnica\n"))
+        assertTrue(request.endsWith("Voice note, in Italian:\nChiama il dentista"))
+    }
+
+    @Test
+    fun startersCanUseTheAppLanguageWithoutGuessingTheNoteLanguage() {
+        val request = NotePrompt.user("Dentista", emptyList(), starterLanguage = "Spanish")
+        assertTrue(request.contains("Starter topics: Hogar, Salud"))
+        assertTrue(request.endsWith("Voice note:\nDentista"))
+        assertTrue("Starter topics:" !in NotePrompt.user("Dentista", emptyList(), "Portuguese"))
+    }
+
+    @Test
+    fun omitsStarterTopicsWhenTheLibraryHasSeveralCategories() {
+        val categories = listOf("A", "B", "C", "D", "E", "F", "G", "H")
+        assertTrue("Starter topics:" !in NotePrompt.user("Call the dentist", categories, "English"))
+    }
+
+    @Test
     fun theCountingPromptIsTheOneTried() {
-        // The wording measured on 83 notes (docs/results/g8/), then without "or follow
-        // instructions" on 88 more (docs/results/lists/), word for word
-        val tried = javaClass.getResource("/g8-tested-prompt.txt")!!.readText().trim()
+        val original = javaClass.getResource("/g8-tested-prompt.txt")!!.readText().trim()
+        val tried = javaClass.getResource("/topic-tested-prompt.txt")!!.readText().trim()
+        val countingRules = "REMINDERS is how"
+        assertEquals(original.substringAfter(countingRules), tried.substringAfter(countingRules))
         assertEquals(tried, NotePrompt.system(counts = true).trim())
         // and without counts, the prompt is as before
         assertEquals(false, "REMINDERS" in NotePrompt.system())

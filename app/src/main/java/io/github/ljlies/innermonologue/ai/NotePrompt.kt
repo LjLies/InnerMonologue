@@ -3,8 +3,6 @@
 
 package io.github.ljlies.innermonologue.ai
 
-import java.text.Normalizer
-
 /**
  * What the language model is asked, and how its answer is read. The wording was tried on
  * invented Italian and English notes (docs/research.md §2); keep changes there in step.
@@ -35,12 +33,12 @@ object NotePrompt {
         |
         |Answer in exactly this format, with these English labels:
         |TITLE: a short title in the language of the voice note, at most 8 words
-        |CATEGORY: one category
+        |CATEGORY: one subject category
         |TAGS: up to 4 short tags, separated by commas, or nothing
         |${if (counts) "REMINDERS: a number\nTODOS: a number\n" else ""}NOTE:
         |the note
         |
-        |Write the title, category, tags and note in the language of the voice note, even when the existing categories are in another language: for a voice note in Italian, the title and the note are in Italian. Only the labels are in English. For CATEGORY, reuse one of the existing categories when one fits; otherwise give a short new one, one or two words.
+        |Write the title, tags and note in the language of the voice note. Use a category for what the note is about, such as Health for calling a dentist or Home for fixing a leak. Having something to do or asking for a reminder does not make the subject Personal Planning. Use Personal Planning only when the subject is organising plans themselves. Prefer an existing category if its subject fits and copy its spelling exactly, even if it is in another language. If no existing category fits, use an appropriate starter topic when provided and copy its spelling exactly. Otherwise use a short reusable subject in the language of the note.
         |
         |How to write the note:
         |${style.trim()}${if (counts) "\n\n" + COUNTS else ""}
@@ -64,9 +62,13 @@ object NotePrompt {
 
     // LLM PROMPT: tidying: the request
     /** [language]: the note's language in English ("Italian"), named to the model if known. */
-    fun user(transcript: String, categories: List<String>, language: String? = null): String = buildString {
+    fun user(
+        transcript: String, categories: List<String>, language: String? = null, starterLanguage: String? = language,
+    ): String = buildString {
         append("Existing categories: ")
         append(if (categories.isEmpty()) "(none yet)" else categories.take(MAX_CATEGORIES).joinToString(", "))
+        val starters = StarterTopics.suggest(categories, starterLanguage)
+        if (starters.isNotEmpty()) append("\nStarter topics: ").append(starters.joinToString(", "))
         append(if (language != null) "\n\nVoice note, in $language:\n" else "\n\nVoice note:\n")
         append(transcript.trim())
     }
@@ -158,15 +160,14 @@ object NotePrompt {
         return c.replaceFirstChar { it.titlecase() }
     }
 
-    /** The existing spelling of [category] if it's one of [categories] (ignoring case and accents). */
+    /** Reuses an existing exact label or a known translation of a starter topic. */
     fun matchCategory(category: String, categories: List<String>): String {
         if (category.isEmpty()) return ""
-        val key = fold(category)
-        return categories.firstOrNull { fold(it) == key } ?: category
+        val key = categoryKey(category)
+        return categories.firstOrNull { categoryKey(it) == key }
+            ?: StarterTopics.findExisting(key, categories)
+            ?: category
     }
-
-    private fun fold(s: String) =
-        Normalizer.normalize(s.lowercase().trim(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
 
     /**
      * Bullets as "- ", no runs of blank lines, no stray markdown fences. Bullets the model ran

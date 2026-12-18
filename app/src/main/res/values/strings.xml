@@ -188,7 +188,7 @@
     <string name="delete_search_model_confirm">Delete the search model? Notes will be found by their words only.</string>
     <string name="instructions_reset">Reset</string>
     <string name="instructions_desc">What the language model is told about writing a note from what you said. Changes apply to the notes tidied from now on; a note can be tidied again from its menu.</string>
-    <string name="instructions_fixed">The model is always also asked for a title, a category and tags, in the language of the note: the app needs them in that form.</string>
+    <string name="instructions_fixed">The model also writes a title and tags in the note’s language and chooses a category for its subject.</string>
 
     <!-- About -->
     <string name="about_title">About</string>

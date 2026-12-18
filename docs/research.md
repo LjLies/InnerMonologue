@@ -1161,3 +1161,145 @@ input through `libmtmd` on CPU (its GPU backends help little on older Adreno, se
 save the image's tokens with the rest of the context state, but nothing suggests it would be
 faster than LiteRT-LM here. Nothing in this feature needs llama.cpp; the design above (screen
 text first, screenshot as an image part of the request) works with either engine.
+
+## 10. Generated tags and categories (2026-12-17)
+
+The app stores Gemma's tags on the note, includes them in backups, and displays them as plain
+hashtag text. The category editor and note-list filters use the category field. SQLite indexes
+the tags alongside the title, body, transcript, and category. The word search can match a word
+that appears only in a tag, including for partial matches and the word-based fallback in Ask.
+The query splits into word prefixes, so typing `#plumbing` has the same effect as typing
+`plumbing`. [NoteStore indexing](../app/src/main/java/io/github/ljlies/innermonologue/data/NoteStore.kt#L331),
+[note detail](../app/src/main/java/io/github/ljlies/innermonologue/ui/NoteScreen.kt#L148),
+[category filtering](../app/src/main/java/io/github/ljlies/innermonologue/ui/NotesScreen.kt#L121),
+[backup](../app/src/main/java/io/github/ljlies/innermonologue/data/Backup.kt#L125).
+
+EmbeddingGemma 2 receives the display title and text, with transcript fallbacks. An indexed
+tag can still change which notes Ask sees because exact word matches rank above semantic matches.
+Ask takes up to five notes and supplies their titles and bodies to the writer.
+[Embedding input](../app/src/main/java/io/github/ljlies/innermonologue/data/Note.kt#L71),
+[search order](../app/src/main/java/io/github/ljlies/innermonologue/data/Search.kt#L46),
+[Ask retrieval](../app/src/main/java/io/github/ljlies/innermonologue/ai/Asker.kt#L82),
+[Ask prompt](../app/src/main/java/io/github/ljlies/innermonologue/ai/AskPrompt.kt#L35).
+
+### Cloud comparison
+
+Gemma 4 E2B took the app's counted tidy prompt and three alternatives on 27 notes chosen from
+the lists and time batteries. The alternatives asked for a topic instead of classifying a note
+by its reminder or to-do wording. They differed in whether Gemma could return one category,
+up to two categories, or one category and up to two specific tags. The experiment replayed
+eight of the notes with only Personal Planning and Technical Discussion in the category list,
+and tried the one- and two-category versions on eight more two-subject notes from G8.
+Each inference started from the same prompt and category inventory for its variant. The replay
+used LiteRT-LM 0.20.1 on CPU, the app's greedy sampling, its default writing style, and short
+transcripts. The baseline system prompt was checked against the compiled app's prompt.
+[Lists notes](results/lists/new68/cases.py), [time battery](results/time/battery/battery.py),
+[G8 notes](results/g8/README.md).
+
+With 16 existing categories, each note was checked against one or more expected categories
+chosen before inference. A match means at least one of those categories could filter to the
+note. The two-category variant was scored using its first two labels.
+
+| Prompt | Expected category present (27 notes) | Personal Planning (21 action notes) |
+|---|---:|---:|
+| Current | 12 | 10 |
+| One topic, without tags | 22 | 2 |
+| Up to two topics, without tags | 22 | 9 |
+| One topic with specific tags | 20 | 3 |
+
+The specific-tag prompt returned 49 parsed tags across 27 notes. Only “hotel” and “tomatoes”
+occurred on multiple notes after folding case and accents. Four outputs gave more than two
+tags. Free-form tags can be good search terms even when they rarely form reusable filters.
+
+The sparse list changed the result. Every variant assigned Personal Planning to all seven
+action notes in the eight-note subset. The one-category topic prompt found an expected
+category on 1/8 notes with the sparse list and 6/8 on those same notes with 16 categories.
+A topic-first prompt needs usable starter topics when the library is new or has few categories.
+
+The counted action route from the two numbers alone matched the battery label on 25/27
+baseline notes, 26/27 with one topic, and 25/27 with either two topics or specific tags.
+The app also consults InTime and can run a second action request. This check covers the
+numbers Gemma emitted, and the transcripts used here were short enough to fit in one chunk.
+
+In the SQLite FTS4 replay, the 27 baseline notes were indexed twice, with only the tags column
+emptied for the second pass. All 15 spoken-word queries still found their intended note. Tags
+added three hits among 15 topic or synonym queries. They supplied “plumbing” for a leaking tap,
+“baking” for taking bread out of the oven, and “manutenzione” for taking the car to the tyre shop
+when the query was “manutenzione auto”.
+
+A second replay used the app's pinned EmbeddingGemma 2 model, title and body input, similarity
+cutoffs, and exact/semantic/partial ordering. The same 30 queries and 10 longer questions found
+the intended note first in 35/40 cases with tags and 34/40 without. Both put the intended note
+in the first five 39/40 times. The only ranking change was “baking”, which moved the intended
+note from second to first. This checks initial retrieval on a small batch. Ask's keyword
+expansion and generated answers were outside the replay.
+
+Allowing two categories let Gemma use at least one of the expected category filters on 7/8 of
+the deliberately two-subject G8 notes, up from 2/8 with one category. It supplied both expected
+categories on 3/8. It also suggested a second category for 23/24 single-subject notes in the
+main set and included Personal Planning on 9/21 action notes, compared with 2/21 for the
+single-category topic prompt.
+
+A separate 14-note probe supplied six existing tags and allowed Gemma to pick up to two.
+It picked the intended tag on 9/10 eligible notes, including “Plumbing” for boiler reminders
+in German, French, and Spanish. On four notes without a candidate tag, it correctly left two
+blank, incorrectly assigned “Tax returns” to a rent reminder, and emitted “Travel” outside the
+allowed tag list. A filter backed by existing tags needs validation against the stored choices
+and a way for the user to correct a match.
+
+### Follow-up on automatic category count, starter topics, and projects (2026-12-17)
+
+The original two-category prompt said “Use a second category only when there are two distinct
+substantial subjects. One subject needs one category.” The follow-up replayed the same 35
+battery notes and same 16-category inventory with two prompts that leave the count to Gemma
+without a numeric limit. One simply asks for enough categories to cover the distinct subjects.
+The other says one is usual, requires a separate substantial part that someone browsing
+the extra category would want to find, and illustrates one, two, and three subjects. Both
+produce their category list within the counted tidy response. The replay uses the same
+Gemma 4 E2B and greedy LiteRT-LM settings as the first comparison.
+
+A separate cold-start test kept Personal Planning and Technical Discussion as the existing
+categories and offered 14 localized starter topics on a separate line in the prompt.
+Across 11 short notes in English, Italian, German, French, and Spanish, the one-category
+prompt selected an expected topic on 8/11 with starter topics versus 1/11 with only the
+existing categories. Personal Planning went from 10/11 to 0/11. For example, Italian
+groceries became “Spesa”, and boiler reminders got “Haushalt” in German and “Hogar” in
+Spanish. The French boiler reminder instead got “Administratif”. The test supplied the
+fixture language, which isolates the category suggestion from production language detection.
+The app already attempts to infer the transcript language and then falls back to the
+configured speech language. Short or mixed-language notes can lack a reliable signal.
+[Language detection](../app/src/main/java/io/github/ljlies/innermonologue/data/Language.kt#L14),
+[tidying call](../app/src/main/java/io/github/ljlies/innermonologue/work/ProcessingService.kt#L197).
+
+| Category instruction | Extra labels on 24 single-subject notes | Both expected subjects on 10 two-subject notes | Personal Planning on 29 action notes |
+|---|---:|---:|---:|
+| One topic | 0 | 0 | 7 |
+| One or two, second only if distinct | 23 | 3 | 11 |
+| Let Gemma choose the count | 15 | 3 | 15 |
+| Let Gemma choose, with a stricter browsing rule | 7 | 2 | 5 |
+
+The count-free prompt produced three labels on four of the 35 battery notes. The stricter
+prompt produced three on three notes. On a separate challenge of three three-topic notes
+from G8 and an invented four-topic note, both prompts could emit three or four labels.
+Neither recovered the full set of expected topics on any of the four challenge notes.
+The stricter prompt improved restraint, but its secondary labels still covered both
+expected topics in only two of ten cases. The counted action routes matched the battery
+labels on 34/35 with one topic, 33/35 with up to two, and 31/35 for each uncapped prompt.
+[Lists cases](results/lists/new68/cases.py), [G8 cases](results/g8/README.md).
+
+The project probe gave Gemma four project names, descriptions and IDs under Coding
+projects. On 14 invented transcripts, it got the expected parent on 11 and the expected
+parent and exact project output on six. It returned the expected IDs on 5/8 eligible notes
+and correctly left the field empty on 2/6 ineligible notes. It sometimes emitted a name
+instead of an ID and guessed InnerMonologue for generic or unrelated app work. A separate
+project field with a known catalog would make the hierarchy easy to present and validate
+syntactically. Automatic assignment still needs a reliable rule for ambiguous mentions.
+
+The implementation replay held the original keyword-tag field in the proposed one-topic
+prompt. With the fuller list, it found an expected category on 21/27 notes compared with
+12/27 for the current app prompt. Personal Planning went from 10/21 to 2/21 for action
+notes. Both prompts matched the counted action route on 25/27 notes. With localized
+starters and a sparse list, the implemented prompt matched 8/11 categories and used
+Personal Planning on 0/10 action notes. All 38 generated answers included tags. The
+requests were checked against the compiled app's prompt builder.
+[Counted prompt fixture](../app/src/test/resources/topic-tested-prompt.txt).
