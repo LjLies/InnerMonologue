@@ -1,0 +1,119 @@
+{"id": "lists-n1", "lang": "en", "note": "Had lunch with my sister today, she's thinking of moving to Lisbon next year.", "todos": [], "reminders": []}
+{"id": "lists-n2", "lang": "en", "note": "Idea for the app: the record button could pulse while it's listening.", "todos": [], "reminders": []}
+{"id": "lists-n3", "lang": "en", "note": "The wifi password at my parents' house is the dog's name followed by 1987.", "todos": [], "reminders": []}
+{"id": "lists-n4", "lang": "en", "note": "I think the new Dune film is better than the first one, the sound especially.", "todos": [], "reminders": []}
+{"id": "lists-n5", "lang": "en", "note": "Why do cats knock things off tables? I wonder if it's about attention.", "todos": [], "reminders": []}
+{"id": "lists-n6", "lang": "en", "note": "Paul has to renew his passport before August, he told me twice.", "todos": [], "reminders": []}
+{"id": "lists-n7", "lang": "en", "note": "The meeting yesterday went on until seven, nobody agreed on anything.", "todos": [], "reminders": []}
+{"id": "lists-n8", "lang": "en", "note": "So um, the train was late again this morning, twenty minutes, uh, third time this week.", "todos": [], "reminders": []}
+{"id": "lists-n9", "lang": "en", "note": "The pharmacy on Via Roma is open on Sundays from nine to one.", "todos": [], "reminders": []}
+{"id": "lists-n10", "lang": "en", "note": "Things I liked about the hotel. The view. The breakfast. The quiet room at the back.", "todos": [], "reminders": []}
+{"id": "lists-n11", "lang": "en", "note": "My favourite pasta sauce. Tomatoes, garlic, a bit of chilli. Olive oil at the end.", "todos": [], "reminders": []}
+{"id": "lists-n12", "lang": "en", "note": "Sarah said the kids need new shoes, a winter coat and gloves before school starts.", "todos": [], "reminders": []}
+{"id": "lists-n13", "lang": "en", "note": "Finally fixed the leaking tap, it was just the washer.", "todos": [], "reminders": []}
+{"id": "lists-n14", "lang": "en", "note": "How to bleed the radiators. Turn off the heating. Open the valve with the key. Close it when water comes out.", "todos": [], "reminders": []}
+{"id": "lists-n15", "lang": "it", "note": "Oggi pomeriggio ho visto Giorgio, è tornato dal Giappone e dice che Kyoto è bellissima.", "todos": [], "reminders": []}
+{"id": "lists-n16", "lang": "it", "note": "Idea per un racconto: un faro che si accende solo quando nessuno guarda.", "todos": [], "reminders": []}
+{"id": "lists-n17", "lang": "it", "note": "Il codice del garage è sette tre otto due.", "todos": [], "reminders": []}
+{"id": "lists-n18", "lang": "it", "note": "Secondo me il nuovo ristorante in piazza è troppo caro per quello che offre.", "todos": [], "reminders": []}
+{"id": "lists-n19", "lang": "it", "note": "Mia madre deve fare le analisi del sangue giovedì mattina.", "todos": [], "reminders": []}
+{"id": "lists-n20", "lang": "it", "note": "Ieri alle otto è venuto l'idraulico e ha cambiato il sifone.", "todos": [], "reminders": []}
+{"id": "lists-n21", "lang": "it", "note": "Allora, gli ingredienti del ragù. Carne macinata. Sedano, carota, cipolla. Vino rosso, passata.", "todos": [], "reminders": []}
+{"id": "lists-n22", "lang": "it", "note": "Cose che ho in macchina. Il triangolo, il giubbotto. Le catene da neve. Un ombrello.", "todos": [], "reminders": []}
+{"id": "lists-n23", "lang": "it", "note": "Come si cambia la lettiera: si toglie tutto, si lava con acqua calda, si asciuga e si rimette la sabbia.", "todos": [], "reminders": []}
+{"id": "lists-n24", "lang": "it", "note": "Mi chiedo perché il pane fatto in casa venga sempre così basso.", "todos": [], "reminders": []}
+{"id": "lists-n25", "lang": "it", "note": "Paolo dice che per la festa servono bicchieri, tovaglioli e ghiaccio.", "todos": [], "reminders": []}
+{"id": "lists-n26", "lang": "it", "note": "Ehm allora, la riunione è andata bene, il cliente ha approvato, ehm, il preventivo.", "todos": [], "reminders": []}
+{"id": "lists-n27", "lang": "en", "note": "Note to self, the Lisbon flight is on the twelfth at six in the morning.", "todos": [], "reminders": []}
+{"id": "lists-n28", "lang": "it", "note": "Il concerto è sabato alle nove, all'Arena.", "todos": [], "reminders": []}
+{"id": "lists-r1", "lang": "en", "note": "Remind me tomorrow at eight to call the dentist.", "todos": [], "reminders": [{"contains": [["dentist"]], "at": "2026-12-10T08:00"}], "ambiguous": true}
+{"id": "lists-r2", "lang": "en", "note": "In twenty minutes remind me to take the bread out of the oven.", "todos": [], "reminders": [{"contains": [["bread"]], "at": "2026-12-09T15:40"}]}
+{"id": "lists-r3", "lang": "en", "note": "Remind me on Friday to send Marco the photos.", "todos": [], "reminders": [{"contains": [["Marco"], ["photo"]], "at": "2026-12-11T09:00"}]}
+{"id": "lists-r4", "lang": "en", "note": "So uh remind me this evening to, um, water the tomatoes.", "todos": [], "reminders": [{"contains": [["tomat"]], "at": "2026-12-09T19:00"}]}
+{"id": "lists-r5", "lang": "en", "note": "Remind me at six to buy milk, eggs and bread.", "todos": [], "reminders": [{"contains": [["milk"], ["egg"], ["bread"]], "at": "2026-12-09T18:00"}], "ambiguous": true}
+{"id": "lists-r6", "lang": "en", "note": "Don't let me forget to move the car before nine tomorrow, street cleaning.", "todos": [], "reminders": [{"contains": [["car"]], "at": "2026-12-10T09:00"}], "ambiguous": true}
+{"id": "lists-r7", "lang": "it", "note": "Ricordami domani alle sette di portare fuori la spazzatura.", "todos": [], "reminders": [{"contains": [["spazzatur", "rifiut"]], "at": "2026-12-10T07:00"}], "ambiguous": true}
+{"id": "lists-r8", "lang": "it", "note": "Fra mezz'ora ricordami di spegnere il forno.", "todos": [], "reminders": [{"contains": [["forno"]], "at": "2026-12-09T15:50"}]}
+{"id": "lists-r9", "lang": "it", "note": "Ricordami lunedì di pagare l'affitto.", "todos": [], "reminders": [{"contains": [["affitto"]], "at": "2026-12-14T09:00"}]}
+{"id": "lists-r10", "lang": "it", "note": "Avvisami stasera alle nove che inizia la partita.", "todos": [], "reminders": [{"contains": [["partita"]], "at": "2026-12-09T21:00"}]}
+{"id": "lists-r11", "lang": "it", "note": "Ricordami sabato mattina di comprare il pane, il latte e le uova.", "todos": [], "reminders": [{"contains": [["pane"], ["latte"], ["uov"]], "at": "2026-12-12T09:00"}]}
+{"id": "lists-r12", "lang": "it", "note": "Allora ehm ricordami tra un'ora di chiamare la nonna.", "todos": [], "reminders": [{"contains": [["nonna"]], "at": "2026-12-09T16:20"}]}
+{"id": "lists-t1", "lang": "en", "note": "I need to call the bank about the card.", "todos": [[["bank"], ["card"]]], "reminders": []}
+{"id": "lists-t2", "lang": "en", "note": "I have to return the library book.", "todos": [[["library"], ["book"]]], "reminders": []}
+{"id": "lists-t3", "lang": "en", "note": "Must remember to buy a birthday present for Anna.", "todos": [[["Anna"], ["present", "gift"]]], "reminders": []}
+{"id": "lists-t4", "lang": "en", "note": "Oh and I need stamps.", "todos": [[["stamps"]]], "reminders": []}
+{"id": "lists-t5", "lang": "en", "note": "I should really book the car service.", "todos": [[["car"], ["service"]]], "reminders": []}
+{"id": "lists-t6", "lang": "it", "note": "Devo chiamare il commercialista.", "todos": [[["commercialista"]]], "reminders": []}
+{"id": "lists-t7", "lang": "it", "note": "Mi serve una lampadina per il bagno.", "todos": [[["lampadin"]]], "reminders": []}
+{"id": "lists-t8", "lang": "it", "note": "Devo ricordarmi di rinnovare l'abbonamento della palestra.", "todos": [[["palestra"]]], "reminders": []}
+{"id": "lists-t9", "lang": "it", "note": "Bisogna che compri le crocchette per il gatto.", "todos": [[["crocchett"]]], "reminders": []}
+{"id": "lists-t10", "lang": "it", "note": "Devo restituire il trapano a Luigi.", "todos": [[["trapano"], ["Luigi"]]], "reminders": []}
+{"id": "lists-a1", "lang": "en", "note": "Remind me at nine to call Anna and at noon to pick up the parcel.", "todos": [], "reminders": [{"contains": [["Anna"]], "at": "2026-12-10T09:00"}, {"contains": [["parcel", "package"]], "at": "2026-12-10T12:00"}], "ambiguous": true}
+{"id": "lists-a2", "lang": "en", "note": "I need to buy paint, brushes and masking tape.", "todos": [[["paint"]], [["brush"]], [["masking tape"]]], "reminders": []}
+{"id": "lists-a3", "lang": "en", "note": "Tomorrow at ten remind me about the vet, and I need to buy cat food.", "todos": [[["cat food"]]], "reminders": [{"contains": [["vet"]], "at": "2026-12-10T10:00"}], "ambiguous": true}
+{"id": "lists-a4", "lang": "en", "note": "Today: call the plumber, email the landlord, pick up the kids at four.", "todos": [[["plumber"]], [["landlord"]], [["kids", "children"]]], "reminders": []}
+{"id": "lists-a5", "lang": "en", "note": "Shopping. Apples. Coffee. Toilet paper. Dish soap.", "todos": [[["apples"]], [["coffee"]], [["toilet paper"]], [["dish soap"]]], "reminders": []}
+{"id": "lists-a6", "lang": "en", "note": "Remind me on Monday to pay the rent, and on Wednesday to renew the insurance.", "todos": [], "reminders": [{"contains": [["rent"]], "at": "2026-12-14T09:00"}, {"contains": [["insurance"]], "at": "2026-12-16T09:00"}], "ambiguous": true}
+{"id": "lists-a7", "lang": "en", "note": "I have to finish the report and then send it to Clara.", "todos": [[["finish"], ["report"]], [["send"], ["report"], ["Clara"]]], "reminders": []}
+{"id": "lists-a8", "lang": "en", "note": "Need to get. Screws. A drill bit. Wood glue.", "todos": [[["screws"]], [["drill bit"]], [["wood glue"]]], "reminders": []}
+{"id": "lists-a9", "lang": "en", "note": "So I need to, uh, book the hotel, and also the train, and remind me tonight to pack.", "todos": [[["hotel"]], [["train"]]], "reminders": [{"contains": [["pack"]], "at": "2026-12-09T19:00"}]}
+{"id": "lists-a10", "lang": "it", "note": "Ricordami alle tre di chiamare Marta e alle cinque di andare in posta.", "todos": [], "reminders": [{"contains": [["Marta"]], "at": "2026-12-10T15:00"}, {"contains": [["posta"]], "at": "2026-12-09T17:00"}], "ambiguous": true}
+{"id": "lists-a11", "lang": "it", "note": "Devo comprare il detersivo, la carta da forno e il caffè.", "todos": [[["detersivo"]], [["carta da forno"]], [["caffè"]]], "reminders": []}
+{"id": "lists-a12", "lang": "it", "note": "Domani devo andare in banca e poi passare dal meccanico.", "todos": [[["banca"]], [["meccanico"]]], "reminders": []}
+{"id": "lists-a13", "lang": "it", "note": "Ricordami stasera di innaffiare le piante, e devo anche comprare il terriccio.", "todos": [[["terriccio"]]], "reminders": [{"contains": [["piant"]], "at": "2026-12-09T19:00"}]}
+{"id": "lists-a14", "lang": "it", "note": "Allora la spesa. Pomodori. Basilico. Mozzarella. Pane.", "todos": [[["pomodor"]], [["basilic"]], [["mozzarella"]], [["pane"]]], "reminders": []}
+{"id": "lists-a15", "lang": "it", "note": "Da fare: rinnovare la carta d'identità, prenotare il dentista, pagare il bollo.", "todos": [[["carta d'identità"]], [["dentista"]], [["bollo"]]], "reminders": []}
+{"id": "lists-a16", "lang": "it", "note": "Ricordami giovedì di portare la macchina dal gommista e venerdì di ritirarla.", "todos": [], "reminders": [{"contains": [["gommista"]], "at": "2026-12-10T09:00"}, {"contains": [["ritir"], ["macchin", "auto"]], "at": "2026-12-11T09:00"}]}
+{"id": "lists-a17", "lang": "it", "note": "Mi servono le viti, i tasselli e una punta da sei.", "todos": [[["viti"]], [["tassell"]], [["punta"]]], "reminders": []}
+{"id": "lists-a18", "lang": "it", "note": "Per la cena di sabato devo comprare il pesce, il vino bianco e i limoni.", "todos": [[["pesce"]], [["vino"]], [["limon"]]], "reminders": []}
+{"id": "actions-0", "lang": "en", "note": "Remind me tomorrow at eleven o'clock that I have to go to the dentist the next day", "todos": [], "reminders": [{"contains": [["dentist"]], "at": "2026-12-10T11:00"}], "ambiguous": true}
+{"id": "actions-2", "lang": "it", "note": "Ricordami venerdì alle cinque di chiamare la mamma", "todos": [], "reminders": [{"contains": [["mamma"]], "at": "2026-12-11T17:00"}], "ambiguous": true}
+{"id": "actions-3", "lang": "it", "note": "Allora devo comprare il latte, ehm, le uova no quelle ce le ho, e il pane", "todos": [[["latte"]], [["pane"]]], "reminders": []}
+{"id": "actions-4", "lang": "it", "note": "Oggi ho pensato che il film di ieri sera era bellissimo, soprattutto la parte finale con la nave", "todos": [], "reminders": []}
+{"id": "actions-6", "lang": "en", "note": "Remind me in twenty minutes to take the pizza out of the oven", "todos": [], "reminders": [{"contains": [["pizza"]], "at": "2026-12-09T15:40"}]}
+{"id": "actions-7", "lang": "en", "note": "So the meeting with Marco is on Thursday, I need to prepare the slides before then, and remind me on Wednesday evening to print them", "todos": [[["prepar"], ["slides"]]], "reminders": [{"contains": [["print"], ["slides"]], "at": "2026-12-09T19:00"}]}
+{"id": "actions-9", "lang": "it", "note": "Mia sorella deve andare dal medico martedì, poverina", "todos": [], "reminders": []}
+{"id": "actions-11", "lang": "it", "note": "Ricordami il 15 dicembre di pagare la bolletta della luce", "todos": [], "reminders": [{"contains": [["bolletta"]], "at": "2026-12-15T09:00"}]}
+{"id": "actions-12", "lang": "it", "note": "Avvisami dopodomani mattina che devo portare la macchina dal meccanico", "todos": [], "reminders": [{"contains": [["meccanico"]], "at": "2026-12-11T09:00"}]}
+{"id": "actions-13", "lang": "en", "note": "Okay so let's see, I need to find the notes, okay here they are, the books to buy are The Name of the Rose, uhm, Dune, and the new one by Zadie Smith", "todos": [[["Name of the Rose"]], [["Dune"]], [["Zadie Smith"]]], "reminders": []}
+{"id": "actions-15", "lang": "en", "note": "Remind me at 7 tonight to water the plants", "todos": [], "reminders": [{"contains": [["plants"]], "at": "2026-12-09T19:00"}]}
+{"id": "actions-16", "lang": "it", "note": "Domani alle 8 e mezza ricordami la riunione", "todos": [], "reminders": [{"contains": [["riunione"]], "at": "2026-12-10T08:30"}], "ambiguous": true}
+{"id": "actions-17", "lang": "it", "note": "Idea per il libro: il protagonista potrebbe essere un faro che parla", "todos": [], "reminders": []}
+{"id": "time-en-0", "lang": "en", "note": "Remind me in a couple of hours to call the plumber about the boiler.", "todos": [], "reminders": [{"contains": [["plumber", "boiler"]], "at": "2026-12-09T17:20"}]}
+{"id": "time-en-3", "lang": "en", "note": "The meeting notes aren't finished, remind me at ten to six to finish them, and the slides too.", "todos": [], "reminders": [{"contains": [["notes", "slides"]], "at": "2026-12-09T17:50"}]}
+{"id": "time-en-5", "lang": "en", "note": "Uhm, okay, at twelve hundred tomorrow remind me that I have to send the photos to Marta.", "todos": [], "reminders": [{"contains": [["photo"], ["Marta"]], "at": "2026-12-10T12:00"}]}
+{"id": "time-en-6", "lang": "en", "note": "So I need to take the pills, remind me at eighteen hundred, yeah.", "todos": [], "reminders": [{"contains": [["pill"]], "at": "2026-12-09T18:00"}]}
+{"id": "time-en-8", "lang": "en", "note": "Remind me in half an hour to call the plumber about the boiler.", "todos": [], "reminders": [{"contains": [["plumber", "boiler"]], "at": "2026-12-09T15:50"}]}
+{"id": "time-en-12", "lang": "en", "note": "Remind me tomorrow morning to call the plumber about the boiler.", "todos": [], "reminders": [{"contains": [["plumber", "boiler"]], "at": "2026-12-10T09:00"}]}
+{"id": "time-en-14", "lang": "en", "note": "So I need to take the pills, remind me tonight at nine, yeah.", "todos": [], "reminders": [{"contains": [["pill"]], "at": "2026-12-09T21:00"}]}
+{"id": "time-en-24", "lang": "en", "note": "Remind me tomorrow at 6 PM to call the plumber about the boiler.", "todos": [], "reminders": [{"contains": [["plumber", "boiler"]], "at": "2026-12-10T18:00"}]}
+{"id": "time-it-0", "lang": "it", "note": "Ricordami fra un paio d'ore di chiamare l'idraulico per la caldaia.", "todos": [], "reminders": [{"contains": [["idraulico", "caldai"]], "at": "2026-12-09T17:20"}]}
+{"id": "time-it-3", "lang": "it", "note": "Gli appunti della riunione non sono finiti, ricordami alle sei meno dieci di finirli, e anche le slide.", "todos": [], "reminders": [{"contains": [["appunti", "slide"]], "at": "2026-12-09T17:50"}]}
+{"id": "time-it-5", "lang": "it", "note": "Allora, ehm, domani a mezzogiorno ricordami che devo mandare le foto a Marta.", "todos": [], "reminders": [{"contains": [["foto"], ["Marta"]], "at": "2026-12-10T12:00"}]}
+{"id": "time-it-8", "lang": "it", "note": "Ricordami fra tre quarti d'ora di chiamare l'idraulico per la caldaia.", "todos": [], "reminders": [{"contains": [["idraulico", "caldai"]], "at": "2026-12-09T16:05"}]}
+{"id": "time-it-9", "lang": "it", "note": "Allora, ehm, domattina ricordami che devo mandare le foto a Marta.", "todos": [], "reminders": [{"contains": [["foto"], ["Marta"]], "at": "2026-12-10T09:00"}]}
+{"id": "time-it-12", "lang": "it", "note": "Ricordami oggi pomeriggio alle quattro di chiamare l'idraulico per la caldaia.", "todos": [], "reminders": [{"contains": [["idraulico", "caldai"]], "at": "2026-12-09T16:00"}]}
+{"id": "time-it-16", "lang": "it", "note": "Ricordami alle diciotto di chiamare l'idraulico per la caldaia.", "todos": [], "reminders": [{"contains": [["idraulico", "caldai"]], "at": "2026-12-09T18:00"}]}
+{"id": "time-it-23", "lang": "it", "note": "Gli appunti della riunione non sono finiti, ricordami domani alle 6 del pomeriggio di finirli, e anche le slide.", "todos": [], "reminders": [{"contains": [["appunti", "slide"]], "at": "2026-12-10T18:00"}]}
+{"id": "context-he1", "lang": "en", "note": "I need to cancel the old gym membership. Ask for a refund on that, too.", "todos": [[["cancel"], ["membership"]], [["refund"], ["membership"]]], "reminders": []}
+{"id": "context-he2", "lang": "en", "note": "Get the camping stove back from Omar. Check whether it still works.", "todos": [[["get", "collect", "retrieve"], ["stove"]], [["check"], ["stove"]]], "reminders": []}
+{"id": "context-he3", "lang": "en", "note": "I need to mark the loose floorboard and tell Vicky about the same issue.", "todos": [[["mark"], ["floorboard"]], [["Vicky"], ["floorboard"]]], "reminders": []}
+{"id": "context-he4", "lang": "en", "note": "Remind me Friday at nine to collect the repaired keyboard and at one to plug it in.", "todos": [], "reminders": [{"contains": [["collect", "pick up"], ["keyboard"]], "at": "2026-12-11T09:00"}, {"contains": [["plug"], ["keyboard"]], "at": "2026-12-11T13:00"}], "ambiguous": true}
+{"id": "context-he5", "lang": "en", "note": "I need a pencil, a rubber and a ruler. I already bought paper.", "todos": [[["pencil"]], [["rubber", "eraser"]], [["ruler"]]], "reminders": []}
+{"id": "context-he6", "lang": "en", "note": "The shop fixed my bicycle. They picked it up on Tuesday.", "todos": [], "reminders": []}
+{"id": "context-hi1", "lang": "it", "note": "Devo disdire l’abbonamento in palestra e farmi rimborsare quello vecchio.", "todos": [[["disdic", "annull", "disdet"], ["abbonament"]], [["rimbors"], ["abbonament"]]], "reminders": []}
+{"id": "context-hi2", "lang": "it", "note": "Riprendere il fornello da Omar e controllare se funziona ancora.", "todos": [[["riprend", "ritir"], ["fornell"]], [["controll", "verific"], ["fornell"]]], "reminders": []}
+{"id": "context-hi3", "lang": "it", "note": "Devo segnare l’asse del pavimento che balla e parlarne a Vicky.", "todos": [[["segn"], ["asse", "paviment"]], [["Vicky"], ["asse", "paviment"]]], "reminders": []}
+{"id": "context-hi4", "lang": "it", "note": "Ricordami venerdì alle nove di ritirare la tastiera riparata e all’una di collegarla.", "todos": [], "reminders": [{"contains": [["ritir"], ["tastier"]], "at": "2026-12-11T09:00"}, {"contains": [["colleg"], ["tastier"]], "at": "2026-12-11T13:00"}], "ambiguous": true}
+{"id": "context-hi5", "lang": "it", "note": "Mi servono una matita, una gomma e un righello. La carta l’ho già comprata.", "todos": [[["matita"]], [["gomma"]], [["righello"]]], "reminders": []}
+{"id": "context-hi6", "lang": "it", "note": "Al negozio mi hanno riparato la bici. Sono passati a prenderla martedì.", "todos": [], "reminders": []}
+{"id": "g8-multi-0", "lang": "it", "note": "Ricordami alle 5 di chiamare Anna, e alle 7 di prendere le medicine.", "todos": [], "reminders": [{"contains": [["Anna"]], "at": "2026-12-09T17:00"}, {"contains": [["medicine"]], "at": "2026-12-09T19:00"}], "ambiguous": true}
+{"id": "g8-multi-1", "lang": "en", "note": "Remind me tomorrow at 9 to call the bank, and on Friday to pay the rent. Oh and I need to buy stamps.", "todos": [[["stamps"]]], "reminders": [{"contains": [["bank"]], "at": "2026-12-10T09:00"}, {"contains": [["rent"]], "at": "2026-12-11T09:00"}], "ambiguous": true}
+{"id": "g8-multi-2", "lang": "it", "note": "Domani alle 8 c'è la riunione, ricordamelo mezz'ora prima. E ricordami anche stasera di stirare la camicia.", "todos": [], "reminders": [{"contains": [["riunione"]], "at": "2026-12-10T07:30"}, {"contains": [["camicia"]], "at": "2026-12-09T19:00"}], "ambiguous": true}
+{"id": "g8-multi2-0", "lang": "it", "note": "Ricordami domani alle 9 di chiamare la banca, alle 11 di andare dal dentista e la sera di comprare il pane.", "todos": [], "reminders": [{"contains": [["banca"]], "at": "2026-12-10T09:00"}, {"contains": [["dentista"]], "at": "2026-12-10T11:00"}, {"contains": [["pane"]], "at": "2026-12-10T19:00"}], "ambiguous": true}
+{"id": "g8-multi2-2", "lang": "it", "note": "Ricordami stasera di stirare la camicia. Ah, e venerdì mattina ricordami di portare la macchina dal meccanico.", "todos": [], "reminders": [{"contains": [["camicia"]], "at": "2026-12-09T19:00"}, {"contains": [["meccanico"]], "at": "2026-12-11T09:00"}]}
+{"id": "g8-multi2-4", "lang": "it", "note": "Ricordami tra mezz'ora di spegnere il forno e tra un'ora di ritirare il bucato.", "todos": [], "reminders": [{"contains": [["forno"]], "at": "2026-12-09T15:50"}, {"contains": [["bucato"]], "at": "2026-12-09T16:20"}]}
+{"id": "g8-multi2-6", "lang": "en", "note": "Remind me at 7 to take the pills, at noon to call mum and at 6 to pick up the kids.", "todos": [], "reminders": [{"contains": [["pill"]], "at": "2026-12-09T19:00"}, {"contains": [["mum", "mom", "mother"]], "at": "2026-12-10T12:00"}, {"contains": [["kids", "children"]], "at": "2026-12-09T18:00"}], "ambiguous": true}
+{"id": "g8-multi2-8", "lang": "en", "note": "Remind me on Monday to send the invoice and on Wednesday to chase the payment.", "todos": [], "reminders": [{"contains": [["invoice"]], "at": "2026-12-14T09:00"}, {"contains": [["payment"]], "at": "2026-12-16T09:00"}], "ambiguous": true}
+{"id": "g8-multi2-11", "lang": "en", "note": "So, reminders: Friday at 10 the car service, Saturday at 9 the farmers market, Sunday lunch at my sister's.", "todos": [], "reminders": [{"contains": [["car"], ["service"]], "at": "2026-12-11T10:00"}, {"contains": [["market"]], "at": "2026-12-12T09:00"}, {"contains": [["sister"]], "at": "2026-12-13T12:00"}], "ambiguous": true}
+{"id": "g8-multi2-18", "lang": "it", "note": "Ricordami fra dieci minuti di girare l'arrosto, fra venti di toglierlo, e stasera alle nove di chiamare Luca.", "todos": [], "reminders": [{"contains": [["gir"], ["arrosto"]], "at": "2026-12-09T15:30"}, {"contains": [["togli"], ["arrosto"]], "at": "2026-12-09T15:40"}, {"contains": [["Luca"]], "at": "2026-12-09T21:00"}]}
