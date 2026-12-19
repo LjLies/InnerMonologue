@@ -305,15 +305,15 @@ Then the things that need a design first:
      reminders (the note's existing ones aren't found twice); the model may change title,
      category and tags with the text; search by meaning re-reads it as after a keyboard edit;
      and an undo, since the model rewrites the whole note. Each a step of its own.
-5. **Tags or several categories** (LjL; important, but how best to do it is still to work out).
-   Today tags are written by the model for every note,
-   shown under it, and found by word search. They're not used by search by meaning, and can't
-   be tapped. Whether they help find notes hasn't been measured. LjL wants categories to stay,
-   since picking among existing ones and correcting them works well. Two ways:
-   - make tags count: reuse existing tags like categories, make them tappable filters;
-   - or drop tags and allow a second category.
+5. **Categories by topic, tags for word search.** The writer picks one topic in the background
+   and gets localized starter suggestions while the library has fewer than eight category
+   names. A suggested topic joins the category list when a note uses it. Reusing an existing
+   label across languages keeps one filter for that topic.
 
-   To measure first: the search test with and without tags.
+   [Cloud trials](research.md#10-generated-tags-and-categories-2026-12-17) found useful
+   keyword matches from tags and unreliable secondary category and project assignments.
+   A project catalog with user-maintained names and aliases is a possible way to offer
+   finer filters later.
 6. **The engine: LiteRT-LM or llama.cpp, again** (LjL). A large task, and less pressing now that
    InTime reads the times and the Play libraries are gone. Decide after the reworked speed test
    (Later, first point) shows whether the GPU is worth it on our phones once loading is counted.

@@ -66,12 +66,23 @@ object Understand {
     }
 
     /** Asks the model; returns whether the note was only a command (nothing to tidy). */
+    /**
+     * The language to name for [note]: its own words' language; if they don't say, the speech
+     * setting's; then the language of most of the other notes; then the phone's. Never none.
+     */
+    fun languageOf(context: Context, store: NoteStore, note: Note): String {
+        val setting = Settings(context).noteLanguage
+        return Language.of(note.transcript, setting)
+            ?: Language.usual(store.notes.value.filter { it.id != note.id }.sortedByDescending { it.created }.map { it.transcript }, setting)
+            ?: context.resources.configuration.locales[0].getDisplayLanguage(java.util.Locale.ENGLISH)
+    }
+
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, expand: Boolean, initial: Doable? = null): Boolean {
         // No open to-dos go with the note: a note doesn't cross them off (docs/plan.md G1)
         val items = emptyList<Doable>()
         // F, the method the phone settled on: the test setting to pick another is gone (LjL, 20 December)
         val method = ActionPrompt.TimeMethod.F
-        val language = Language.of(note.transcript, Settings(context).noteLanguage)
+        val language = languageOf(context, store, note)
         val prompt = ActionPrompt.user(note.transcript, language, if (expand) note.expectedItems else 0)
         val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })

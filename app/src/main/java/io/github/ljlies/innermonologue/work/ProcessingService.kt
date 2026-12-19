@@ -37,6 +37,7 @@ import io.github.ljlies.innermonologue.remind.Reminders
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.Engines
+import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -236,7 +237,7 @@ class ProcessingService : Service() {
         }
         return try {
             val parts = NotePrompt.chunks(note.transcript)
-            val language = Language.of(note.transcript, settings.noteLanguage)
+            val language = Understand.languageOf(this, store, note)
             val counting = understand && write && parts.size == 1
             val actionsFirst = understand && !counting
             _work.value = Work(note.id, if (actionsFirst) Work.Step.UNDERSTANDING else Work.Step.LOADING_MODEL)
@@ -254,8 +255,12 @@ class ProcessingService : Service() {
                 // Publish completed count lines once. A swipe or pin change during the rest
                 // of tidying must survive the final answer.
                 var published = note.expectedReminders >= 0 && note.expectedTodos >= 0
+                // Starter topics are labels in the app's language, whatever the note's (one set of
+                // categories for someone who speaks two languages)
+                val starterLanguage = resources.configuration.locales[0].getDisplayLanguage(Locale.ENGLISH)
+                val request = NotePrompt.user(parts.first(), categories, language, starterLanguage)
                 val first = NotePrompt.parse(
-                    model.generate(NotePrompt.system(style, counts = counting), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
+                    model.generate(NotePrompt.system(style, counts = counting), request, Timings.Kind.TIDY) { text ->
                         val d = NotePrompt.draft(text)
                         if (counting && !published && d.reminders != null && d.todos != null) {
                             store.update(note.id) { if (it.understood) it else it.counted(d.reminders, d.todos) }

@@ -82,7 +82,10 @@ start (`App.recoverInterrupted`).
   Downloaded, not bundled: 2.6 GB, and F-Droid has no partial updates.
 - **The model answers in a fixed labelled format** (TITLE / CATEGORY / TAGS / NOTE), parsed
   leniently (Italian labels, markdown, missing labels). Existing categories are given to the
-  model so it reuses them; matching ignores case and accents.
+  model so it reuses them. It picks a topic in the same background request. While the library
+  has fewer than eight category names, localized starter topics supplement the existing
+  choices. The first use gives a starter topic its stored label. Later notes can reuse that
+  label across languages. Category matching ignores case and accents.
 - **Plain SQLite**, no Room: tables for notes and vectors and an FTS4 index, no annotation
   processing.
 - **Hybrid search**: words first (what you remember saying), then meaning (what it was about),
