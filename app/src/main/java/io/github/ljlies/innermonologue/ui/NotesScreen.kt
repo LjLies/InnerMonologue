@@ -358,7 +358,8 @@ fun NotesScaffold(
 private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch: (() -> Unit)?, onSearchKey: () -> Unit) {
     TextField(
         value = query,
-        onValueChange = onQuery,
+        // A question is one line of text even when it wraps: a pasted line break becomes a space
+        onValueChange = { onQuery(it.replace('\n', ' ')) },
         modifier = Modifier.fillMaxWidth(),
         placeholder = { Text(stringResource(R.string.search_hint)) },
         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
@@ -372,7 +373,10 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch:
                 }
             }
         },
-        singleLine = true,
+        // A long question wraps instead of scrolling sideways: in a one-line field the cursor
+        // handle can't be dragged past the clear and mic buttons, so the hidden part was out of reach.
+        // The keyboard still shows its search key, since the field asks for that action.
+        maxLines = 4,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSearchKey() }),
         shape = MaterialTheme.shapes.extraLarge,
