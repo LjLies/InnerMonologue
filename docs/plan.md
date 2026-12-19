@@ -402,6 +402,12 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
     "Jamma", "Jem"), keep it with its spelling, and use it to correct notes through Gemma's
     instructions, or as hint words for the speech recogniser if it accepts any. Check whether it
     does first (research.md).
+13. **Questions about which notes are about something** (LjL's log, 19 December; research.md §7):
+    code PR #65 gives the search model each note's category and the question without its frame,
+    and the prompt the categories. Left: such a question can have more right notes than the five
+    sent; when it names a category ("which notes are about cooking?") the app could list that
+    category's notes itself, as search results, without the model. The answering indicator
+    (item 5) still waits for the card redesign.
 
 ## Later (parked)
 
