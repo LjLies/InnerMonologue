@@ -160,6 +160,7 @@
     <string name="model_installed">Installed (%1$s)</string>
     <string name="model_installed_cache">Installed (%1$s, plus %2$s of cache)</string>
     <string name="model_no_cache_room">Not enough free space for its cache (%1$s needed): it loads more slowly and uses much more memory.</string>
+    <string name="toast_no_cache_room">Loading the model slowly: not enough free space for its cache (%1$s needed)</string>
     <string name="download">Download</string>
     <string name="download_confirm">%1$s will be downloaded from Hugging Face (%2$s; Wi-Fi recommended). The first time it\'s used, it also makes a cache of about %3$s that lets it load faster and with less memory. While it tidies a note it uses about 1.6 GB of memory.</string>
     <string name="delete_model_confirm">Delete the language model? Notes stay; new ones won\'t be tidied until it\'s downloaded again.</string>
