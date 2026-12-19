@@ -218,7 +218,7 @@ class ScreenshotTest {
         val reminders = store.reminders.value
         shoot("9_todo") {
             NotesScaffold(
-                todoView = { TodoList(all, todos, reminders, StoreTodoActions(RuntimeEnvironment.getApplication()) {}) },
+                todoView = { TodoList(all, todos, reminders, StoreTodoActions(RuntimeEnvironment.getApplication(), {})) },
                 todoCount = 4, notes = emptyList(), allNotes = notes, work = null, query = "", onQuery = {},
                 category = null, onCategory = {}, showEngineSetup = false, showModelSetup = false, modelDownloading = false,
                 onVoiceSearch = {}, onRecord = {}, onOpen = {}, onSettings = {},
