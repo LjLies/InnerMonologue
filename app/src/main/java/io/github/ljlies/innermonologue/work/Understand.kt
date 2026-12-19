@@ -30,11 +30,22 @@ import java.time.ZoneId
 /** Finds what a voice note asks for (to-dos, reminders, things done) and does it. */
 object Understand {
     /** Asks the model; returns whether the note was only a command (nothing to tidy). */
+    /**
+     * The language to name for [note]: its own words' language; if they don't say, the speech
+     * setting's; then the language of most of the other notes; then the phone's. Never none.
+     */
+    fun languageOf(context: Context, store: NoteStore, note: Note): String {
+        val setting = Settings(context).noteLanguage
+        return Language.of(note.transcript, setting)
+            ?: Language.usual(store.notes.value.filter { it.id != note.id }.sortedByDescending { it.created }.map { it.transcript }, setting)
+            ?: context.resources.configuration.locales[0].getDisplayLanguage(java.util.Locale.ENGLISH)
+    }
+
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, onText: (String) -> Unit): Boolean {
         // No open to-dos go with the note: a note doesn't cross them off (docs/plan.md G1)
         val items = emptyList<Doable>()
         val method = runCatching { ActionPrompt.TimeMethod.valueOf(Settings(context).timeMethod) }.getOrDefault(ActionPrompt.TimeMethod.F)
-        val output = model.generate(ActionPrompt.system(method), ActionPrompt.user(note.transcript, Language.of(note.transcript, Settings(context).noteLanguage)), Timings.Kind.ACTIONS, onText)
+        val output = model.generate(ActionPrompt.system(method), ActionPrompt.user(note.transcript, languageOf(context, store, note)), Timings.Kind.ACTIONS, onText)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
         // The parts of each reminder's time: in the answer itself (E), or from a second, narrow
         // request that sees the first one's time (B, D) or only the note (C)
@@ -47,7 +58,7 @@ object Understand {
         // model's reading is kept for other languages, and for notes with several reminders)
         // When InTime reads the note's language but finds no time, the model's reading is used, but
         // always waits for the person to check it (LjL, 2026-12-13)
-        val language = Language.of(note.transcript, Settings(context).noteLanguage)
+        val language = languageOf(context, store, note)
         val one = actions.filterIsInstance<Action.Remind>().singleOrNull()
         val found = one?.let { inTime(note.transcript, language, saidAt(note), Settings(context).night) }
         val missed = one != null && found == null && readsLanguage(language)
@@ -82,7 +93,7 @@ object Understand {
     suspend fun afterTidy(context: Context, store: NoteStore, model: NoteModel, note: Note, title: String, counted: NotePrompt.Parsed) {
         val reminders = counted.reminders
         val todos = counted.todos
-        val language = Language.of(note.transcript, Settings(context).noteLanguage)
+        val language = languageOf(context, store, note)
         val said = saidAt(note)
         val times = futureTimes(note.transcript, language, said)
         val what = if (reminders == null || todos == null) Plan.ASK else plan(reminders, todos, times)

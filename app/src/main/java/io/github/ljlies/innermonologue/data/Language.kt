@@ -28,6 +28,17 @@ object Language {
             ?.takeIf { it.isNotBlank() && it != setting }
     }
 
+    /**
+     * The language most of [others] (other notes' texts, newest first) are in, for a note whose
+     * own words don't say: sent with no language, Gemma 4 E2B followed the categories around it
+     * and wrote an English note in Italian (docs/research.md §2).
+     */
+    fun usual(others: List<String>, setting: String = ""): String? =
+        others.take(USUAL_FROM).mapNotNull { of(it, setting) }.groupingBy { it }.eachCount()
+            .maxByOrNull { it.value }?.key
+
+    private const val USUAL_FROM = 30
+
     private const val MIN_WORDS = 2
 
     // Short words common in speech and particular to each language (accents folded)

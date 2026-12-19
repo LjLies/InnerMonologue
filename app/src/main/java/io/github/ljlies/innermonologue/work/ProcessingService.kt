@@ -198,7 +198,7 @@ class ProcessingService : Service() {
         return try {
             LoadedModel.use(this, onLoading = { _work.value = Work(note.id, Work.Step.LOADING_MODEL) }) { model ->
                 val parts = NotePrompt.chunks(note.transcript)
-                val language = Language.of(note.transcript, settings.noteLanguage)
+                val language = Understand.languageOf(this, store, note)
                 // One request for both (G8): the tidy request also counts reminders and to-dos, in
                 // a note of one part in a language InTime reads (others need the model's times)
                 val counting = understand && write && parts.size == 1 && Understand.readsLanguage(language)
@@ -221,7 +221,9 @@ class ProcessingService : Service() {
                 _work.value = Work(note.id, Work.Step.TIDYING)
                 val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
                 val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
-                val starterLanguage = language ?: resources.configuration.locales[0].getDisplayLanguage(Locale.ENGLISH)
+                // Starter topics are labels in the app's language, whatever the note's (one set of
+                // categories for someone who speaks two languages)
+                val starterLanguage = resources.configuration.locales[0].getDisplayLanguage(Locale.ENGLISH)
                 val request = NotePrompt.user(parts.first(), categories, language, starterLanguage)
                 val first = NotePrompt.parse(
                     model.generate(NotePrompt.system(style, counts = counting), request, Timings.Kind.TIDY) { text ->

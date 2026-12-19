@@ -5,10 +5,12 @@ package io.github.ljlies.innermonologue.ai
 
 import java.text.Normalizer
 
-/** Suggested to the writer while the library has few categories. A topic exists only once used. */
+/**
+ * Suggested to the writer until the library has a category of its own, in the app's language. A
+ * topic exists only once used. Offered any longer, they turned into stray categories that drew
+ * unrelated notes, in another language than the person's own categories (docs/research.md §2).
+ */
 internal object StarterTopics {
-    private const val MIN_EXISTING_CATEGORIES = 8
-
     private class Topic(
         val english: String, val italian: String, val german: String, val french: String, val spanish: String,
     ) {
@@ -43,7 +45,7 @@ internal object StarterTopics {
 
     fun suggest(existing: List<String>, language: String?): List<String> {
         val used = existing.map(::categoryKey).filter { it.isNotBlank() }.toSet()
-        if (used.size >= MIN_EXISTING_CATEGORIES) return emptyList()
+        if (used.isNotEmpty()) return emptyList()
         return topics.filter { it.keys.none(used::contains) }.mapNotNull { it.label(language) }
     }
 

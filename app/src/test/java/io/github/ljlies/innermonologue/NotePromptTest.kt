@@ -165,14 +165,14 @@ class NotePromptTest {
     }
 
     @Test
-    fun suggestsLocalisedStarterTopicsInASmallLibrary() {
-        val request = NotePrompt.user("Chiama il dentista", listOf("Home", "Tecnica"), "Italian")
+    fun suggestsLocalisedStarterTopicsOnlyToAnEmptyLibrary() {
+        val request = NotePrompt.user("Chiama il dentista", emptyList(), "Italian")
         val starterTopics = request.lineSequence().first { it.startsWith("Starter topics: ") }
             .removePrefix("Starter topics: ").split(", ")
         assertTrue("Salute" in starterTopics)
-        assertTrue("Casa" !in starterTopics)
-        assertTrue(request.startsWith("Existing categories: Home, Tecnica\n"))
         assertTrue(request.endsWith("Voice note, in Italian:\nChiama il dentista"))
+        // Once the person has a category, theirs are the only ones offered
+        assertTrue("Starter topics:" !in NotePrompt.user("Chiama il dentista", listOf("Home"), "Italian"))
     }
 
     @Test
