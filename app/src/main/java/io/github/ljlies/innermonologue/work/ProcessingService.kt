@@ -218,6 +218,9 @@ class ProcessingService : Service() {
         if (initial == null && store.get(note.id)?.understood == false) store.update(note.id) {
             if (it.stage == note.stage) it.copy(understood = true) else it
         }
+        // One look again is all: the answer is the same each time, so the button goes whatever
+        // it found (LjL, 20 December: it came back after each try, four times in a row)
+        if (expand) store.update(note.id) { it.copy(expectedReminders = -1, expectedTodos = -1) }
         return command
     }
 

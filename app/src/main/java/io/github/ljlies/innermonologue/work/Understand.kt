@@ -68,7 +68,8 @@ object Understand {
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, expand: Boolean, initial: Doable? = null): Boolean {
         // No open to-dos go with the note: a note doesn't cross them off (docs/plan.md G1)
         val items = emptyList<Doable>()
-        val method = runCatching { ActionPrompt.TimeMethod.valueOf(Settings(context).timeMethod) }.getOrDefault(ActionPrompt.TimeMethod.F)
+        // F, the method the phone settled on: the test setting to pick another is gone (LjL, 20 December)
+        val method = ActionPrompt.TimeMethod.F
         val language = Language.of(note.transcript, Settings(context).noteLanguage)
         val prompt = ActionPrompt.user(note.transcript, language, if (expand) note.expectedItems else 0)
         val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
