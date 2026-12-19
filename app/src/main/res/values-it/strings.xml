@@ -51,10 +51,8 @@
     <!-- Note status -->
     <string name="status_recording">In registrazione</string>
     <string name="status_transcribing">Sto trascrivendo quello che hai detto…</string>
-    <string name="status_loading_model">Sto preparando l\'assistente di scrittura…</string>
     <string name="status_tidying">Sto riordinando la nota…</string>
     <string name="status_waiting_transcription">In attesa di trascrizione</string>
-    <string name="status_waiting_tidy">In attesa di riordino</string>
     <string name="status_no_engine">In attesa di un motore vocale</string>
     <string name="status_no_engine_long">La registrazione è salvata. Scegli un motore vocale nelle impostazioni e verrà trascritta.</string>
     <string name="status_nothing_heard">Non si è sentito niente</string>
@@ -218,7 +216,6 @@
     <string name="reminders_title">Promemoria</string>
     <string name="todo_done_title">Fatto di recente</string>
     <string name="todo_empty">Niente da fare. Di\' cose come «devo comprare il pane» o «ricordami domani alle nove di chiamare Anna», e poi «ho comprato il pane».</string>
-    <string name="todo_remove">Non è da fare</string>
     <plurals name="todo_count">
         <item quantity="one">%1$d da fare</item>
         <item quantity="many">%1$d da fare</item>
@@ -227,7 +224,6 @@
     <string name="reminder_said">Hai detto: «%1$s»</string>
     <string name="reminder_change">Cambia</string>
     <string name="reminder_done">Fatto</string>
-    <string name="reminder_remove">Togli</string>
     <string name="reminder_snooze">Tra 15 minuti</string>
     <string name="understood_reminder">Promemoria impostato</string>
     <string name="understood_reminder_line">%1$s: %2$s</string>
@@ -303,8 +299,6 @@
     <string name="timings_other">Altro</string>
     <string name="timings_reused">istruzioni già lette</string>
     <string name="timings_fresh">istruzioni lette ora</string>
-    <string name="reminder_check">Controlla l’ora: %1$s</string>
-    <string name="reminder_confirm">È giusta</string>
     <string name="understood_reminder_check_line">%1$s (controlla l’ora): %2$s</string>
     <string name="model_large_note">Più grande e lento di E2B, e richiede più memoria; nelle prove capiva molto meglio gli orari dei promemoria. Scaricalo per provarlo.</string>
     <string name="settings_writer">Modello di scrittura</string>
@@ -357,4 +351,10 @@
     <string name="assistant_voice_sample">Le risposte suoneranno così.</string>
     <string name="assistant_lock_note">Sulla schermata di blocco prende note; per una domanda o una ricerca chiede prima di sbloccare.</string>
     <string name="assistant_off_note">Disattivandolo, Inner Monologue sparisce dall’elenco del sistema, che torna al suo assistente predefinito, o a nessuno.</string>
+    <string name="pin_items">Fissa</string>
+    <string name="item_removed">Eliminato</string>
+    <string name="time_to_check">Ora da controllare</string>
+    <string name="unpin_items">Non fissare più</string>
+    <string name="expand_items">Prova a dividere gli elementi</string>
+    <string name="look_again">Cerca di nuovo</string>
 </resources>

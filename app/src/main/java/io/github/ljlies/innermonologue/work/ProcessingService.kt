@@ -27,6 +27,7 @@ import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.ai.NoteModel
 import io.github.ljlies.innermonologue.ai.Timings
 import io.github.ljlies.innermonologue.ai.NotePrompt
+import io.github.ljlies.innermonologue.data.Doable
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Kind
@@ -42,24 +43,40 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * What the processing is doing, for the screens. [title] and [body]: the note so far, while it's
  * being transcribed or written, shown in its place as it grows; empty until there's some.
- * [reminders] and [todos]: how many the tidy answer counted, shown as placeholders until the
- * next step has written them.
  */
 data class Work(
     val noteId: Long, val step: Step, val title: String = "", val body: String = "",
-    val reminders: Int = 0, val todos: Int = 0,
 ) {
     enum class Step { TRANSCRIBING, LOADING_MODEL, UNDERSTANDING, TIDYING }
+}
+
+/** A swipe finishes the card in the store. Cancel just the child doing inference, not the queue. */
+internal suspend fun whilePending(
+    store: NoteStore, id: Long, pending: (Note) -> Boolean = { !it.understood }, generate: suspend () -> Boolean,
+): Boolean = coroutineScope {
+    var command = false
+    val request = launch {
+        if (store.get(id)?.let(pending) == true) command = generate()
+    }
+    val watcher = launch {
+        store.notes.first { notes -> notes.none { it.id == id && pending(it) } }
+        request.cancel()
+    }
+    request.join()
+    watcher.cancel()
+    command
 }
 
 /**
@@ -182,36 +199,50 @@ class ProcessingService : Service() {
         }
     }
 
-    /**
-     * The language model's part: first what the note asks for (to-dos, reminders, things done),
-     * then the tidy title and text, unless the note was only a command.
-     */
+    private suspend fun extract(store: NoteStore, model: NoteModel, note: Note, expand: Boolean = false, initial: Doable? = null): Boolean {
+        _work.value = Work(note.id, Work.Step.UNDERSTANDING)
+        val command = whilePending(store, note.id, pending = {
+            if (initial != null) it.stage == Stage.DONE && it.expectedItems == 1 && it.understood
+            else !it.understood && it.stage == note.stage
+        }) {
+            try {
+                Understand.run(this, store, model, note, expand, initial)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Looking for to-dos failed", e)
+                false
+            }
+        }
+        // A failed request (including a generation timeout) mustn't hold up the queue.
+        if (initial == null && store.get(note.id)?.understood == false) store.update(note.id) {
+            if (it.stage == note.stage) it.copy(understood = true) else it
+        }
+        // One look again is all: the answer is the same each time, so the button goes whatever
+        // it found (LjL, 20 December: it came back after each try, four times in a row)
+        if (expand) store.update(note.id) { it.copy(expectedReminders = -1, expectedTodos = -1) }
+        return command
+    }
+
     private suspend fun tidy(store: NoteStore, note: Note): Boolean {
         val settings = Settings(this)
         val understand = settings.actions && !note.understood
         val write = settings.tidy && !note.tidied
         if (note.transcript.isBlank() || !(understand || write) || !Model.writer(this).installed(this)) {
-            store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
+            store.update(note.id) {
+                it.copy(stage = Stage.DONE, problem = null, understood = it.understood || it.expectedItems > 0)
+            }
             return true
         }
         return try {
-            LoadedModel.use(this, onLoading = { _work.value = Work(note.id, Work.Step.LOADING_MODEL) }) { model ->
-                val parts = NotePrompt.chunks(note.transcript)
-                val language = Language.of(note.transcript, settings.noteLanguage)
-                // One request for both (G8): the tidy request also counts reminders and to-dos, in
-                // a note of one part in a language InTime reads (others need the model's times)
-                val counting = understand && write && parts.size == 1 && Understand.readsLanguage(language)
-                if (understand && !counting) {
-                    _work.value = Work(note.id, Work.Step.UNDERSTANDING)
-                    val command = try {
-                        Understand.run(this, store, model, note) {}
-                    } catch (e: kotlinx.coroutines.CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Log.e(TAG, "Looking for to-dos failed", e)
-                        store.update(note.id) { it.copy(understood = true) }
-                        false
-                    }
+            val parts = NotePrompt.chunks(note.transcript)
+            val language = Language.of(note.transcript, settings.noteLanguage)
+            val counting = understand && write && parts.size == 1
+            val actionsFirst = understand && !counting
+            _work.value = Work(note.id, if (actionsFirst) Work.Step.UNDERSTANDING else Work.Step.LOADING_MODEL)
+            LoadedModel.use(this) { model ->
+                if (actionsFirst) {
+                    val command = extract(store, model, note, expand = note.expectedItems > 0)
                     if (command || !write) {
                         store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
                         return@use true
@@ -220,10 +251,17 @@ class ProcessingService : Service() {
                 _work.value = Work(note.id, Work.Step.TIDYING)
                 val categories = NoteStore.categoriesOf(store.notes.value.filter { it.id != note.id })
                 val style = settings.writingStyle ?: NotePrompt.DEFAULT_STYLE
+                // Publish completed count lines once. A swipe or pin change during the rest
+                // of tidying must survive the final answer.
+                var published = note.expectedReminders >= 0 && note.expectedTodos >= 0
                 val first = NotePrompt.parse(
                     model.generate(NotePrompt.system(style, counts = counting), NotePrompt.user(parts.first(), categories, language), Timings.Kind.TIDY) { text ->
                         val d = NotePrompt.draft(text)
-                        _work.value = Work(note.id, Work.Step.TIDYING, d.title, d.body, d.reminders ?: 0, d.todos ?: 0)
+                        if (counting && !published && d.reminders != null && d.todos != null) {
+                            store.update(note.id) { if (it.understood) it else it.counted(d.reminders, d.todos) }
+                            published = true
+                        }
+                        _work.value = Work(note.id, Work.Step.TIDYING, d.title, d.body)
                     },
                     categories,
                 )
@@ -232,30 +270,30 @@ class ProcessingService : Service() {
                     val text = model.generate(NotePrompt.systemContinuation(style), NotePrompt.userContinuation(part, language), Timings.Kind.TIDY_PART) { text ->
                         _work.value = Work(
                             note.id, Work.Step.TIDYING, first.title, body.toString() + "\n\n" + NotePrompt.cleanBody(text, part = true),
-                            first.reminders ?: 0, first.todos ?: 0,
                         )
                     }
                     body.append("\n\n").append(NotePrompt.cleanBody(text, part = true))
                 }
                 if (body.isBlank()) throw IllegalStateException(getString(R.string.problem_empty_answer))
-                store.update(note.id) {
-                    it.copy(
+                val written = store.update(note.id) {
+                    val counted = if (counting && !published && !it.understood) it.counted(first.reminders, first.todos) else it
+                    counted.copy(
                         title = first.title, body = body.toString().trim(),
                         category = first.category.ifBlank { it.category }, tags = first.tags,
                         stage = if (counting) it.stage else Stage.DONE, tidied = true, problem = null,
                     )
                 }
-                if (counting) {
-                    _work.value = Work(note.id, Work.Step.UNDERSTANDING, reminders = first.reminders ?: 0, todos = first.todos ?: 0)
-                    try {
-                        Understand.afterTidy(this, store, model, note, first.title, first)
-                    } catch (e: kotlinx.coroutines.CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Log.e(TAG, "Looking for to-dos failed", e)
-                        store.update(note.id) { it.copy(understood = true) }
+                if (counting && written != null) {
+                    val initial = if (written.understood) null else Understand.immediate(this, store, written, language)
+                    if (initial != null || written.expectedItems == 0) {
+                        val ready = store.update(note.id) { it.copy(stage = Stage.DONE) }
+                        if (ready != null && (initial != null || !ready.understood)) {
+                            extract(store, model, ready, initial = initial)
+                        }
+                    } else {
+                        if (!written.understood) extract(store, model, written)
+                        store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
                     }
-                    store.update(note.id) { it.copy(stage = Stage.DONE, problem = null) }
                 }
                 true
             }
@@ -264,7 +302,10 @@ class ProcessingService : Service() {
         } catch (e: Throwable) {
             // Throwable: a model that can't load may fail with an Error from native code
             Log.e(TAG, "Tidying failed", e)
-            store.update(note.id) { it.copy(stage = Stage.DONE, problem = getString(R.string.problem_tidy_failed, e.message ?: e.toString())) }
+            store.update(note.id) {
+                it.copy(stage = Stage.DONE, understood = it.understood || (it.tidied && it.expectedItems > 0),
+                    problem = getString(R.string.problem_tidy_failed, e.message ?: e.toString()))
+            }
             true
         }
     }
@@ -325,6 +366,15 @@ class ProcessingService : Service() {
                     stage = if (transcribe) Stage.TRANSCRIBING else Stage.TIDYING, problem = null, tidied = false,
                     understood = it.understood && !transcribe,
                 )
+            }
+            start(context)
+        }
+
+        /** Keep the existing items until a more detailed answer is ready. */
+        fun expand(context: Context, noteId: Long) {
+            context.store.update(noteId) {
+                if (it.stage != Stage.DONE || it.expectedItems <= 0) it
+                else it.copy(stage = Stage.TIDYING, problem = null, understood = false)
             }
             start(context)
         }

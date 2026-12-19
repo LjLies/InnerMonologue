@@ -25,8 +25,8 @@ object NotePrompt {
     // LLM PROMPT: tidying: the instructions
     /**
      * The instructions for a note (or the first part of a long one), with [style] for the writing.
-     * [counts]: also how many reminders and to-dos the note asks for, so that one request per note
-     * is enough for most notes (docs/plan.md G8; the wording was tried on 83 notes, research.md
+     * [counts]: also how many reminders and to-dos the note asks for, to choose the initial pin and show
+     * placeholders during extraction (docs/plan.md G8; the wording was tried on 83 notes, research.md
      * §6). The counts come before the note: asked for after it, the model often stopped without
      * them.
      */
@@ -46,7 +46,7 @@ object NotePrompt {
         |${style.trim()}${if (counts) "\n\n" + COUNTS else ""}
     """.trimMargin()
 
-    // LLM PROMPT: tidying: how to count reminders and to-dos (one request per note, G8)
+    // LLM PROMPT: tidying: how to count reminders and to-dos (G8)
     private val COUNTS = """
         |REMINDERS is how many different times the speaker asks to be reminded at. "Remind me at nine to water the plants and at noon to call the bank" is 2; "remind me tomorrow to buy milk and call Anna" is 1. A voice note may ask for no reminder, for one, or for several; when it asks for none, write 0. Count only when the speaker asks to be reminded or alerted, or to remember something at a given time ("remind me", "remember to … tomorrow", "ricordami", "avvisami"); a note that only mentions a time or a date asks for none.
         |TODOS is how many things the speaker says they themselves must, need or want to do, buy or get ("I need", "I have to", "devo", "mi serve"), each counted once: "I need batteries, a ladder and some glue" is 3. Not what goes in a reminder. When there are none, write 0. A list that only informs (a recipe, the steps of a job, what someone said or decided) has no to-dos. An idea, a fact, an opinion, something already done, what someone else has to do, or a request about how to write the note is not a to-do.
