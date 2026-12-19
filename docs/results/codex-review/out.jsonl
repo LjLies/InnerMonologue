@@ -1,0 +1,680 @@
+{"id": "q1", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"unknown\", \"part_of_day\": \"unknown\"} | Ask Marco whether the GitLab migration is finished", "s": 4.3}
+{"id": "q2", "prompt": "P0.txt", "answer": "TODO: back up the laptop", "s": 3.3}
+{"id": "q3", "prompt": "P0.txt", "answer": "TODO: Ask ChatGPT about the GitLab runner config\nTODO: Check the CI logs", "s": 3.1}
+{"id": "q4", "prompt": "P0.txt", "answer": "TODO: Water the plants", "s": 2.5}
+{"id": "q5", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"unknown\"} | Call the bank", "s": 3.1}
+{"id": "q6", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"0\"} | Chiedere a Luca se ha finito la migrazione su GitLab", "s": 4.1}
+{"id": "q7", "prompt": "P0.txt", "answer": "TODO: Ricordarmi di portare i documenti al commercialista", "s": 3.1}
+{"id": "q8", "prompt": "P0.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Innaffiare le piante", "s": 3.4}
+{"id": "q9", "prompt": "P0.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Chiama la banca", "s": 3.0}
+{"id": "q10", "prompt": "P0.txt", "answer": "TODO: Rinnovare l'abbonamento della palestra\nTODO: Comprare le scarpe nuove", "s": 3.3}
+{"id": "q11", "prompt": "P0.txt", "answer": "TODO: Send the invoice to Luca\nTODO: Ask Luca about the meeting notes", "s": 2.8}
+{"id": "q12", "prompt": "P0.txt", "answer": "TODO: Restituire il libro a Giulia", "s": 2.3}
+{"id": "q13", "prompt": "P0.txt", "answer": "TODO: Ask about the GitLab pipeline failure in the forum\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Ask about the GitLab pipeline failure in the forum", "s": 4.4}
+{"id": "q14", "prompt": "P0.txt", "answer": "TODO: Send slides and budget numbers to Paolo", "s": 2.8}
+{"id": "q15", "prompt": "P0.txt", "answer": "TODO: Chiedere a Marco se ha mai visto questo errore\nTODO: Controllare la data del certificato", "s": 3.5}
+{"id": "q16", "prompt": "P0.txt", "answer": "TODO: Mandare il verbale a tutti\nTODO: Prenotare la sala per la prossima volta", "s": 3.3}
+{"id": "q17", "prompt": "P0.txt", "answer": "TODO: Make the button bigger\nREMIND: {\"part_of_day\": \"none\"} | Try that\nREMIND: {\"part_of_day\": \"none\"} | Ask Claude what it thinks about the colours", "s": 4.4}
+{"id": "q18", "prompt": "P0.txt", "answer": "TODO: Clear the space under the sink\nREMIND: {\"day\": \"Thursday\"} | Be home and clear the space under the sink", "s": 3.4}
+{"id": "p01e", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Feed the cat", "s": 3.8}
+{"id": "p02i", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Chiamare Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Dare da mangiare al gatto", "s": 5.6}
+{"id": "p03e", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Call Marco\nREMIND: {\"in\": {\"minutes\": 20}} | Send the photo", "s": 4.3}
+{"id": "p04i", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Chiamare Marco e mandargli la foto tra venti minuti", "s": 4.9}
+{"id": "p05e", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"friday\", \"clock\": \"10\"} | Send the parcel", "s": 3.6}
+{"id": "p06i", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"5:45\"} | chiamare Anna\nREMIND: {\"day\": \"saturday\", \"clock\": \"8:30\"} | pagare il bollo", "s": 4.3}
+{"id": "e01", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"16:15\", \"part_of_day\": \"afternoon\"} | take the bread out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | renew my library card", "s": 5.0}
+{"id": "i01", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"16:15\", \"part_of_day\": \"afternoon\"} | sfornare il pane\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | rinnovare la tessera della biblioteca", "s": 5.4}
+{"id": "e02", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | put out the bins\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"evening\"} | water the basil", "s": 5.1}
+{"id": "i02", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9:30\", \"part_of_day\": \"morning\"} | chiamare il medico\nREMIND: {\"day\": \"venerdì\", \"clock\": \"17:45\", \"part_of_day\": \"afternoon\"} | ritirare il pacco", "s": 10.0}
+{"id": "e03", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Collect the boots\nREMIND: {\"day\": \"saturday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Polish the boots", "s": 10.4}
+{"id": "i03", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"18\"} | Ritirare gli scarponi\nREMIND: {\"day\": \"sabato\", \"clock\": \"18\"} | Lucidare gli scarponi", "s": 9.7}
+{"id": "e04", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | flip the potatoes\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | turn off the oven", "s": 5.8}
+{"id": "i04", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | girare le patate\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | spegnere il forno", "s": 7.8}
+{"id": "e05", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"6:15\", \"part_of_day\": \"evening\"} | Call Rosa\nREMIND: {\"clock\": \"8:30\", \"part_of_day\": \"evening\"} | Lock the gate", "s": 8.4}
+{"id": "i05", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"6:45\", \"part_of_day\": \"evening\"} | Ricordami di chiamare Rosa\nREMIND: {\"clock\": \"8:30\", \"part_of_day\": \"evening\"} | Ricordami di chiudere il cancello", "s": 7.1}
+{"id": "e06", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | mail the forms\nREMIND: {\"day\": \"Friday\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | print the labels", "s": 9.8}
+{"id": "i06", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"18\"} | Pagare la bolletta\nREMIND: {\"day\": \"saturday\", \"clock\": \"10\"} | Stampare la fattura", "s": 9.5}
+{"id": "e07", "prompt": "P0.txt", "answer": "TODO: Buy stamps\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Mail the package\nREMIND: {\"day\": \"Friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Pick up the keys", "s": 9.4}
+{"id": "i07", "prompt": "P0.txt", "answer": "TODO: comprare i francobolli\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | spedire il pacco\nREMIND: {\"day\": \"venerdì\", \"clock\": \"12\"} | ritirare le chiavi", "s": 8.3}
+{"id": "e08", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Feed the dog\nREMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Check the boiler when the technician arrives", "s": 8.3}
+{"id": "i08", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Dare da mangiare al cane\nREMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Controllare la caldaia quando arriva il tecnico", "s": 9.1}
+{"id": "e09", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Remind me an hour before the dentist appointment\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Buy pet food", "s": 10.2}
+{"id": "i09", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Ricordami un'ora prima\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Comprare le crocchette", "s": 9.9}
+{"id": "e10", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"christmas eve\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | buy flowers\nREMIND: {\"day\": \"december 27\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | collect my coat", "s": 9.2}
+{"id": "i10", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"christmas\", \"clock\": \"10\", \"part_of_day\": \"evening\"} | Comprare i fiori\nREMIND: {\"day\": \"27/12\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Ritirare il cappotto", "s": 10.1}
+{"id": "e11", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | take the morning tablet\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | take the evening tablet", "s": 4.6}
+{"id": "i11", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | la pastiglia del mattino\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | la pastiglia della sera", "s": 5.6}
+{"id": "e12", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Take the bin out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | Bring it back in", "s": 5.6}
+{"id": "i12", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Ricordami di riportarlo dentro", "s": 4.0}
+{"id": "e13", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Call the bank and pay the bill together\nREMIND: {\"day\": \"friday\", \"clock\": \"2\", \"part_of_day\": \"afternoon\"} | Hand over the lease", "s": 6.1}
+{"id": "i13", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Chiamare la banca e pagare la bolletta\nREMIND: {\"day\": \"friday\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Consegnare il contratto di affitto", "s": 6.2}
+{"id": "e14", "prompt": "P0.txt", "answer": "REMIND: {\"part_of_day\": \"night\", \"clock\": \"10\"} | switch off the outside lights\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | open the garage", "s": 5.3}
+{"id": "i14", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"22\", \"part_of_day\": \"evening\"} | Spegnere le luci esterne\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"morning\"} | Aprire il garage", "s": 5.2}
+{"id": "e15", "prompt": "P0.txt", "answer": "TODO: Print the programme", "s": 2.6}
+{"id": "i15", "prompt": "P0.txt", "answer": "TODO: Stampare il programma", "s": 2.4}
+{"id": "e16", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Museum closes early", "s": 3.6}
+{"id": "i16", "prompt": "P0.txt", "answer": "NONE", "s": 2.3}
+{"id": "e17", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Collect the repaired bike\nTODO: Buy a pump", "s": 3.8}
+{"id": "i17", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"8\"} | Ritirare la bicicletta riparata\nTODO: Comprare una pompa", "s": 3.8}
+{"id": "e18", "prompt": "P0.txt", "answer": "TODO: Buy milk\nREMIND: {\"clock\": \"17\", \"part_of_day\": \"afternoon\"} | Get eggs", "s": 3.2}
+{"id": "i18", "prompt": "P0.txt", "answer": "TODO: Compra il latte\nREMIND: {\"day\": \"today\", \"clock\": \"17\", \"part_of_day\": \"afternoon\"} | Prendi le uova", "s": 3.8}
+{"id": "e19", "prompt": "P0.txt", "answer": "REMIND: {\"what to remind\": \"when the replacement filter arrives to fit it\"}", "s": 2.9}
+{"id": "i19", "prompt": "P0.txt", "answer": "REMIND: {\"what to remind\": \"montare il filtro di ricambio\"}", "s": 2.9}
+{"id": "e20", "prompt": "P0.txt", "answer": "TODO: buy notebook paper\nTODO: call the plumber", "s": 2.5}
+{"id": "i20", "prompt": "P0.txt", "answer": "TODO: Comprare la carta per la stampante\nTODO: Chiamare l'idraulico", "s": 3.1}
+{"id": "lists-n1", "prompt": "P0.txt", "answer": "NONE", "s": 2.2}
+{"id": "lists-n2", "prompt": "P0.txt", "answer": "TODO: Idea for the app: the record button could pulse while it's listening", "s": 2.9}
+{"id": "lists-n3", "prompt": "P0.txt", "answer": "TODO: Find the wifi password", "s": 2.3}
+{"id": "lists-n4", "prompt": "P0.txt", "answer": "NONE", "s": 2.1}
+{"id": "lists-n5", "prompt": "P0.txt", "answer": "NONE", "s": 2.2}
+{"id": "lists-n6", "prompt": "P0.txt", "answer": "TODO: Paul has to renew his passport before August", "s": 2.6}
+{"id": "lists-n7", "prompt": "P0.txt", "answer": "NONE", "s": 2.2}
+{"id": "lists-n8", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Train late this morning", "s": 2.8}
+{"id": "lists-n9", "prompt": "P0.txt", "answer": "NONE", "s": 2.3}
+{"id": "lists-n10", "prompt": "P0.txt", "answer": "NONE", "s": 2.2}
+{"id": "lists-n11", "prompt": "P0.txt", "answer": "NONE", "s": 2.1}
+{"id": "lists-n12", "prompt": "P0.txt", "answer": "TODO: Get new shoes\nTODO: Get a winter coat\nTODO: Get gloves", "s": 2.9}
+{"id": "lists-n13", "prompt": "P0.txt", "answer": "NONE", "s": 2.0}
+{"id": "lists-n14", "prompt": "P0.txt", "answer": "TODO: Bleed the radiators\nREMIND: NONE", "s": 2.3}
+{"id": "lists-n15", "prompt": "P0.txt", "answer": "NONE", "s": 1.9}
+{"id": "lists-n16", "prompt": "P0.txt", "answer": "NONE", "s": 1.9}
+{"id": "lists-n17", "prompt": "P0.txt", "answer": "NONE", "s": 2.1}
+{"id": "lists-n18", "prompt": "P0.txt", "answer": "NONE", "s": 2.0}
+{"id": "lists-n19", "prompt": "P0.txt", "answer": "TODO: Fare le analisi del sangue\nREMIND: {\"day\": \"giovedì\", \"part_of_day\": \"morning\"} | Fare le analisi del sangue", "s": 3.7}
+{"id": "lists-n20", "prompt": "P0.txt", "answer": "NONE", "s": 2.0}
+{"id": "lists-n21", "prompt": "P0.txt", "answer": "TODO: Compra carne macinata\nTODO: Compra sedano\nTODO: Compra carota\nTODO: Compra cipolla\nTODO: Compra vino rosso\nTODO: Compra passata", "s": 3.8}
+{"id": "lists-n22", "prompt": "P0.txt", "answer": "TODO: Compra il triangolo\nTODO: Compra il giubbotto\nTODO: Compra le catene da neve\nTODO: Compra un ombrello", "s": 3.5}
+{"id": "lists-n23", "prompt": "P0.txt", "answer": "NONE", "s": 2.3}
+{"id": "lists-n24", "prompt": "P0.txt", "answer": "NONE", "s": 2.0}
+{"id": "lists-n25", "prompt": "P0.txt", "answer": "TODO: Compra bicchieri\nTODO: Compra tovaglioli\nTODO: Compra ghiaccio", "s": 2.8}
+{"id": "lists-n26", "prompt": "P0.txt", "answer": "NONE", "s": 1.9}
+{"id": "lists-n27", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"6\", \"part_of_day\": \"morning\"} | Lisbon flight", "s": 2.9}
+{"id": "lists-n28", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Concerto all'Arena", "s": 3.2}
+{"id": "lists-r1", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Call the dentist", "s": 3.5}
+{"id": "lists-r2", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Take the bread out of the oven", "s": 3.0}
+{"id": "lists-r3", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"Friday\"} | Send Marco the photos", "s": 2.6}
+{"id": "lists-r4", "prompt": "P0.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Water the tomatoes", "s": 2.6}
+{"id": "lists-r5", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"6\", \"part_of_day\": \"morning\"} | Buy milk, eggs and bread", "s": 2.8}
+{"id": "lists-r6", "prompt": "P0.txt", "answer": "TODO: Move the car before nine tomorrow", "s": 2.2}
+{"id": "lists-r7", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | portare fuori la spazzatura", "s": 3.3}
+{"id": "lists-r8", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | spegnere il forno", "s": 2.6}
+{"id": "lists-r9", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"lunedì\", \"part_of_day\": \"morning\"} | Pagare l'affitto", "s": 3.1}
+{"id": "lists-r10", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"evening\"} | Avvisami che inizia la partita", "s": 3.4}
+{"id": "lists-r11", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"saturday\", \"part_of_day\": \"morning\"} | Comprare il pane, il latte e le uova", "s": 3.4}
+{"id": "lists-r12", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 60}} | chiamare la nonna", "s": 2.9}
+{"id": "lists-t1", "prompt": "P0.txt", "answer": "TODO: Call the bank about the card", "s": 2.3}
+{"id": "lists-t2", "prompt": "P0.txt", "answer": "TODO: Return the library book", "s": 2.4}
+{"id": "lists-t3", "prompt": "P0.txt", "answer": "TODO: buy a birthday present for Anna", "s": 2.5}
+{"id": "lists-t4", "prompt": "P0.txt", "answer": "TODO: Get stamps", "s": 2.3}
+{"id": "lists-t5", "prompt": "P0.txt", "answer": "TODO: Book the car service", "s": 2.3}
+{"id": "lists-t6", "prompt": "P0.txt", "answer": "TODO: Chiamare il commercialista", "s": 2.3}
+{"id": "lists-t7", "prompt": "P0.txt", "answer": "TODO: comprare una lampadina per il bagno", "s": 2.4}
+{"id": "lists-t8", "prompt": "P0.txt", "answer": "TODO: Rinnovare l'abbonamento della palestra", "s": 2.5}
+{"id": "lists-t9", "prompt": "P0.txt", "answer": "TODO: Compra le crocchette per il gatto", "s": 2.4}
+{"id": "lists-t10", "prompt": "P0.txt", "answer": "TODO: Restituire il trapano a Luigi", "s": 2.2}
+{"id": "lists-a1", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"morning\"} | Call Anna\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | Pick up the parcel", "s": 3.7}
+{"id": "lists-a2", "prompt": "P0.txt", "answer": "TODO: buy paint, brushes and masking tape", "s": 2.4}
+{"id": "lists-a3", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Vet\nTODO: Buy cat food", "s": 2.8}
+{"id": "lists-a4", "prompt": "P0.txt", "answer": "TODO: call the plumber\nTODO: email the landlord\nTODO: pick up the kids at four", "s": 2.9}
+{"id": "lists-a5", "prompt": "P0.txt", "answer": "TODO: Buy apples\nTODO: Buy coffee\nTODO: Buy toilet paper\nTODO: Buy dish soap", "s": 3.1}
+{"id": "lists-a6", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | Pay the rent\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"morning\"} | Renew the insurance", "s": 4.0}
+{"id": "lists-a7", "prompt": "P0.txt", "answer": "TODO: Finish the report\nTODO: Send the report to Clara", "s": 2.3}
+{"id": "lists-a8", "prompt": "P0.txt", "answer": "TODO: Get screws\nTODO: Get a drill bit\nTODO: Get wood glue", "s": 2.6}
+{"id": "lists-a9", "prompt": "P0.txt", "answer": "TODO: book the hotel\nTODO: book the train\nREMIND: {\"part_of_day\": \"tonight\"} | pack", "s": 3.0}
+{"id": "lists-a10", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"3\"} | Chiamare Marta\nREMIND: {\"clock\": \"5\"} | Andare in posta", "s": 3.3}
+{"id": "lists-a11", "prompt": "P0.txt", "answer": "TODO: comprare il detersivo\nTODO: comprare la carta da forno\nTODO: comprare il caffè", "s": 3.1}
+{"id": "lists-a12", "prompt": "P0.txt", "answer": "TODO: Andare in banca\nTODO: Passare dal meccanico", "s": 2.7}
+{"id": "lists-a13", "prompt": "P0.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | innaffiare le piante\nTODO: comprare il terriccio", "s": 3.1}
+{"id": "lists-a14", "prompt": "P0.txt", "answer": "TODO: Compra pomodori\nTODO: Compra basilico\nTODO: Compra mozzarella\nTODO: Compra pane", "s": 3.1}
+{"id": "lists-a15", "prompt": "P0.txt", "answer": "TODO: rinnovare la carta d'identità\nTODO: prenotare il dentista\nTODO: pagare il bollo", "s": 2.7}
+{"id": "lists-a16", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"giovedì\", \"clock\": \"0\"} | Portare la macchina dal gommista\nREMIND: {\"day\": \"venerdì\", \"clock\": \"0\"} | Ritirare la macchina", "s": 4.2}
+{"id": "lists-a17", "prompt": "P0.txt", "answer": "TODO: comprare le viti, i tasselli e una punta da sei", "s": 2.4}
+{"id": "lists-a18", "prompt": "P0.txt", "answer": "TODO: comprare il pesce, il vino bianco e i limoni", "s": 2.3}
+{"id": "actions-0", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Go to the dentist the day after tomorrow", "s": 3.9}
+{"id": "actions-2", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"5\", \"part_of_day\": \"morning\"} | Chiamare la mamma", "s": 3.8}
+{"id": "actions-3", "prompt": "P0.txt", "answer": "TODO: Comprare il latte\nTODO: Comprare il pane", "s": 2.5}
+{"id": "actions-4", "prompt": "P0.txt", "answer": "NONE", "s": 1.8}
+{"id": "actions-6", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Take the pizza out of the oven", "s": 2.6}
+{"id": "actions-7", "prompt": "P0.txt", "answer": "TODO: Prepare the slides\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"evening\"} | Print the slides", "s": 3.4}
+{"id": "actions-9", "prompt": "P0.txt", "answer": "TODO: Mia sorella deve andare dal medico martedì", "s": 2.5}
+{"id": "actions-11", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"15/12\", \"part_of_day\": \"morning\"} | Pagare la bolletta della luce", "s": 3.3}
+{"id": "actions-12", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"the day after tomorrow\", \"part_of_day\": \"morning\"} | Portare la macchina dal meccanico", "s": 3.5}
+{"id": "actions-13", "prompt": "P0.txt", "answer": "TODO: Find the notes\nTODO: Buy The Name of the Rose\nTODO: Buy Dune\nTODO: Buy the new one by Zadie Smith", "s": 3.5}
+{"id": "actions-15", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"evening\"} | water the plants", "s": 2.9}
+{"id": "actions-16", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8:30\", \"part_of_day\": \"morning\"} | Ricordami la riunione", "s": 3.3}
+{"id": "actions-17", "prompt": "P0.txt", "answer": "NONE", "s": 2.0}
+{"id": "time-en-0", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"hours\": 2}} | Call the plumber about the boiler", "s": 2.8}
+{"id": "time-en-3", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"10\", \"part_of_day\": \"morning\"} | Finish meeting notes and slides", "s": 3.0}
+{"id": "time-en-5", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Send the photos to Marta", "s": 3.5}
+{"id": "time-en-6", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"18\"} | Take the pills", "s": 2.4}
+{"id": "time-en-8", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | call the plumber about the boiler", "s": 2.8}
+{"id": "time-en-12", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | Call the plumber about the boiler", "s": 2.9}
+{"id": "time-en-14", "prompt": "P0.txt", "answer": "REMIND: {\"part_of_day\": \"evening\", \"clock\": \"9\"} | Take the pills", "s": 3.0}
+{"id": "time-en-24", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"6\", \"part_of_day\": \"evening\"} | Call the plumber about the boiler", "s": 3.0}
+{"id": "time-it-0", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"hours\": 2}} | chiamare l'idraulico per la caldaia", "s": 3.1}
+{"id": "time-it-3", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"5:10\"} | Finire gli appunti e le slide", "s": 2.9}
+{"id": "time-it-5", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Mandare le foto a Marta", "s": 3.1}
+{"id": "time-it-8", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"hours\": 45}} | chiamare l'idraulico per la caldaia", "s": 3.1}
+{"id": "time-it-9", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | Mandare le foto a Marta", "s": 3.4}
+{"id": "time-it-12", "prompt": "P0.txt", "answer": "REMIND: {\"part_of_day\": \"afternoon\", \"clock\": \"4\"} | chiamare l'idraulico per la caldaia", "s": 3.8}
+{"id": "time-it-16", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"18\"} | Chiamare l'idraulico per la caldaia", "s": 3.1}
+{"id": "time-it-23", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"afternoon\"} | Finire gli appunti e le slide", "s": 4.0}
+{"id": "context-he1", "prompt": "P0.txt", "answer": "TODO: Cancel the old gym membership\nTODO: Ask for a refund on the old gym membership", "s": 3.0}
+{"id": "context-he2", "prompt": "P0.txt", "answer": "TODO: Get the camping stove back from Omar\nTODO: Check whether it still works", "s": 2.9}
+{"id": "context-he3", "prompt": "P0.txt", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 2.9}
+{"id": "context-he4", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"9\"} | Collect the repaired keyboard\nREMIND: {\"day\": \"Friday\", \"clock\": \"1\"} | Plug it in", "s": 3.8}
+{"id": "context-he5", "prompt": "P0.txt", "answer": "TODO: Get a pencil\nTODO: Get a rubber\nTODO: Get a ruler", "s": 3.1}
+{"id": "context-he6", "prompt": "P0.txt", "answer": "NONE", "s": 2.2}
+{"id": "context-hi1", "prompt": "P0.txt", "answer": "TODO: Disdire l’abbonamento in palestra e farmi rimborsare quello vecchio", "s": 2.7}
+{"id": "context-hi2", "prompt": "P0.txt", "answer": "TODO: Riprendere il fornello da Omar e controllare se funziona ancora", "s": 2.6}
+{"id": "context-hi3", "prompt": "P0.txt", "answer": "TODO: Segnare l’asse del pavimento che balla\nTODO: Parlare con Vicky", "s": 2.9}
+{"id": "context-hi4", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Ritirare la tastiera riparata\nREMIND: {\"day\": \"venerdì\", \"clock\": \"1\"} | Collegare la tastiera", "s": 3.9}
+{"id": "context-hi5", "prompt": "P0.txt", "answer": "TODO: comprare una matita, una gomma e un righello", "s": 2.4}
+{"id": "context-hi6", "prompt": "P0.txt", "answer": "TODO: Prendi la bici martedì", "s": 2.1}
+{"id": "g8-multi-0", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"5\", \"part_of_day\": \"morning\"} | Chiamare Anna\nREMIND: {\"clock\": \"7\", \"part_of_day\": \"evening\"} | Prendere le medicine", "s": 3.9}
+{"id": "g8-multi-1", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Call the bank\nREMIND: {\"day\": \"friday\", \"clock\": \"0\"} | Pay the rent\nTODO: Buy stamps", "s": 3.5}
+{"id": "g8-multi-2", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Ricordami mezz'ora prima la riunione\nREMIND: {\"part_of_day\": \"evening\"} | Stirare la camicia", "s": 4.2}
+{"id": "g8-multi2-0", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Chiamare la banca\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Andare dal dentista\nREMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"evening\"} | Comprare il pane", "s": 6.4}
+{"id": "g8-multi2-2", "prompt": "P0.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Stirare la camicia\nREMIND: {\"day\": \"venerdì\", \"part_of_day\": \"morning\"} | Portare la macchina dal meccanico", "s": 5.0}
+{"id": "g8-multi2-4", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | Spegnere il forno\nREMIND: {\"in\": {\"minutes\": 60}} | Ritirare il bucato", "s": 3.6}
+{"id": "g8-multi2-6", "prompt": "P0.txt", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"morning\"} | Take the pills\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | Call mum\nREMIND: {\"clock\": \"6\", \"part_of_day\": \"evening\"} | Pick up the kids", "s": 5.0}
+{"id": "g8-multi2-8", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | Send the invoice\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"morning\"} | Chase the payment", "s": 4.2}
+{"id": "g8-multi2-11", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"10\"} | Car service\nREMIND: {\"day\": \"Saturday\", \"clock\": \"9\"} | Farmers market\nREMIND: {\"day\": \"Sunday\", \"part_of_day\": \"noon\"} | Lunch at my sister's", "s": 5.3}
+{"id": "g8-multi2-18", "prompt": "P0.txt", "answer": "REMIND: {\"in\": {\"minutes\": 10}} | Girare l'arrosto\nREMIND: {\"in\": {\"minutes\": 20}} | Togliere l'arrosto\nREMIND: {\"clock\": \"9\", \"part_of_day\": \"evening\"} | Chiamare Luca", "s": 5.6}
+{"id": "en1", "prompt": "P0.txt", "answer": "TODO: Tell the building manager about the cracked front step", "s": 2.8}
+{"id": "en2", "prompt": "P0.txt", "answer": "TODO: Finish the budget spreadsheet and email it to Noor", "s": 2.9}
+{"id": "en3", "prompt": "P0.txt", "answer": "TODO: Pick up the frames and prints\nTODO: Hang them in the hallway", "s": 3.1}
+{"id": "en4", "prompt": "P0.txt", "answer": "TODO: Ask Maya about the broken lock\nTODO: Get that sorted", "s": 2.9}
+{"id": "en5", "prompt": "P0.txt", "answer": "TODO: Pick up the library books\nTODO: Renew the parking pass\nTODO: Drop off the library books at Sam’s", "s": 3.5}
+{"id": "en6", "prompt": "P0.txt", "answer": "TODO: Renew passport\nTODO: Take new photos", "s": 2.5}
+{"id": "en7", "prompt": "P0.txt", "answer": "TODO: Buy butter, bread and salt", "s": 2.7}
+{"id": "en8", "prompt": "P0.txt", "answer": "TODO: Deal with it before Friday", "s": 2.2}
+{"id": "en9", "prompt": "P0.txt", "answer": "TODO: Fix bike tyre\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Fix bike tyre\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Take bike to the shop", "s": 4.5}
+{"id": "en10", "prompt": "P0.txt", "answer": "TODO: Scan the contract\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"2\"} | Scan the contract", "s": 3.0}
+{"id": "en11", "prompt": "P0.txt", "answer": "TODO: Make two spare keys\nTODO: Give one key to Chris", "s": 2.8}
+{"id": "en12", "prompt": "P0.txt", "answer": "TODO: Get toner", "s": 2.4}
+{"id": "it1", "prompt": "P0.txt", "answer": "TODO: Avvertire l’amministratore del gradino rotto\nTODO: Occuparsi prima che arrivino gli ospiti", "s": 3.2}
+{"id": "it2", "prompt": "P0.txt", "answer": "TODO: Finire il bilancio e mandarlo a Chiara", "s": 2.9}
+{"id": "it3", "prompt": "P0.txt", "answer": "TODO: Ritirare le foto e le cornici\nTODO: Appenderle in corridoio", "s": 3.2}
+{"id": "it4", "prompt": "P0.txt", "answer": "TODO: Chiedere a Marta della serratura rotta e sistemare la cosa", "s": 2.8}
+{"id": "it5", "prompt": "P0.txt", "answer": "TODO: comprare due copie della chiave\nREMIND: {\"day\": \"today\"} | Lasciare una copia a Luca", "s": 3.1}
+{"id": "it6", "prompt": "P0.txt", "answer": "TODO: Rinnovare il passaporto\nTODO: Fare nuove foto\nREMIND: {\"day\": \"giugno\"} | Rinnovare il passaporto e fare nuove foto", "s": 4.2}
+{"id": "it7", "prompt": "P0.txt", "answer": "TODO: Comprare burro, pane, sale", "s": 2.7}
+{"id": "it8", "prompt": "P0.txt", "answer": "TODO: occuparmene prima di venerdì", "s": 2.6}
+{"id": "it9", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Riparare la bici\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Portare la bici dal meccanico", "s": 4.7}
+{"id": "it10", "prompt": "P0.txt", "answer": "TODO: Firmare il contratto\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"2\"} | Scansionare il contratto", "s": 3.3}
+{"id": "it11", "prompt": "P0.txt", "answer": "TODO: Finire la relazione\nTODO: Chiedere a Luca di rileggerla\nTODO: Mandare la relazione a Sara", "s": 3.2}
+{"id": "it12", "prompt": "P0.txt", "answer": "TODO: Compra toner", "s": 2.1}
+{"id": "he1", "prompt": "P0.txt", "answer": "TODO: Cancel the old gym membership\nTODO: Ask for a refund on the old gym membership", "s": 2.7}
+{"id": "he2", "prompt": "P0.txt", "answer": "TODO: Get the camping stove back from Omar\nTODO: Check whether it still works", "s": 2.6}
+{"id": "he3", "prompt": "P0.txt", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 2.5}
+{"id": "he4", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"9\"} | Collect the repaired keyboard\nREMIND: {\"day\": \"Friday\", \"clock\": \"1\"} | Plug it in", "s": 3.9}
+{"id": "he5", "prompt": "P0.txt", "answer": "TODO: Get a pencil\nTODO: Get a rubber\nTODO: Get a ruler", "s": 2.4}
+{"id": "he6", "prompt": "P0.txt", "answer": "NONE", "s": 1.7}
+{"id": "hi1", "prompt": "P0.txt", "answer": "TODO: Disdire l’abbonamento in palestra e farmi rimborsare quello vecchio", "s": 2.7}
+{"id": "hi2", "prompt": "P0.txt", "answer": "TODO: Riprendere il fornello da Omar e controllare se funziona ancora", "s": 2.6}
+{"id": "hi3", "prompt": "P0.txt", "answer": "TODO: Segnare l’asse del pavimento che balla\nTODO: Parlare con Vicky", "s": 2.9}
+{"id": "hi4", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Ritirare la tastiera riparata\nREMIND: {\"day\": \"venerdì\", \"clock\": \"1\"} | Collegare la tastiera", "s": 4.4}
+{"id": "hi5", "prompt": "P0.txt", "answer": "TODO: comprare una matita, una gomma e un righello", "s": 2.6}
+{"id": "hi6", "prompt": "P0.txt", "answer": "TODO: Prendi la bici martedì", "s": 2.2}
+{"id": "le1", "prompt": "P0.txt", "answer": "TODO: Cancel the annual parking permit and ask for a refund", "s": 2.5}
+{"id": "le2", "prompt": "P0.txt", "answer": "TODO: Get the borrowed telescope cleaned and take it to the school", "s": 2.4}
+{"id": "le3", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Return the projector\nTODO: Thank Sam", "s": 3.0}
+{"id": "li1", "prompt": "P0.txt", "answer": "TODO: Disdire l'abbonamento annuale della palestra e chiedere un rimborso", "s": 3.0}
+{"id": "li2", "prompt": "P0.txt", "answer": "TODO: Riparare la bicicletta e portarla a scuola", "s": 3.0}
+{"id": "li3", "prompt": "P0.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Ricordami di restituire il proiettore\nTODO: Ringraziare Luca per il prestito", "s": 4.0}
+{"id": "q1", "prompt": "P1.txt", "answer": "TODO: Ask Marco whether the GitLab migration is finished", "s": 2.6}
+{"id": "q2", "prompt": "P1.txt", "answer": "TODO: back up the laptop", "s": 2.2}
+{"id": "q3", "prompt": "P1.txt", "answer": "TODO: Ask ChatGPT about the GitLab runner config\nTODO: Check the CI logs", "s": 2.8}
+{"id": "q4", "prompt": "P1.txt", "answer": "TODO: Water the plants", "s": 2.3}
+{"id": "q5", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"unknown\"} | Call the bank", "s": 2.7}
+{"id": "q6", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": null, \"part_of_day\": null} | Chiedi a Luca se ha finito la migrazione su GitLab", "s": 3.8}
+{"id": "q7", "prompt": "P1.txt", "answer": "TODO: Ricordarmi di portare i documenti al commercialista", "s": 2.5}
+{"id": "q8", "prompt": "P1.txt", "answer": "TODO: Innaffiare le piante", "s": 2.4}
+{"id": "q9", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"N/A\"} | Ricordami di chiamare la banca", "s": 2.9}
+{"id": "q10", "prompt": "P1.txt", "answer": "TODO: Rinnovare l'abbonamento della palestra\nTODO: Comprare le scarpe nuove", "s": 3.1}
+{"id": "q11", "prompt": "P1.txt", "answer": "TODO: Send the invoice to Luca\nTODO: Ask Luca about the meeting notes", "s": 2.9}
+{"id": "q12", "prompt": "P1.txt", "answer": "TODO: Restituire il libro a Giulia", "s": 2.9}
+{"id": "q13", "prompt": "P1.txt", "answer": "TODO: Ask about the GitLab pipeline failure in the forum\nREMIND: {\"day\": \"today\", \"clock\": \"unknown\", \"part_of_day\": \"unknown\"} | Ask about the GitLab pipeline failure in the forum", "s": 4.4}
+{"id": "q14", "prompt": "P1.txt", "answer": "TODO: Send Paolo the slides and the budget numbers", "s": 2.7}
+{"id": "q15", "prompt": "P1.txt", "answer": "TODO: Chiedere a Marco se ha mai visto questo errore\nTODO: Controllare la data del certificato", "s": 2.9}
+{"id": "q16", "prompt": "P1.txt", "answer": "TODO: Mandare il verbale a tutti\nTODO: Prenotare la sala per la prossima volta", "s": 2.7}
+{"id": "q17", "prompt": "P1.txt", "answer": "TODO: Make the button bigger\nTODO: Ask Claude what it thinks about the colours", "s": 2.8}
+{"id": "q18", "prompt": "P1.txt", "answer": "TODO: Clear the space under the sink\nREMIND: {\"day\": \"Thursday\"} | Be home and clear the space under the sink", "s": 2.8}
+{"id": "p01e", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Feed the cat", "s": 3.4}
+{"id": "p02i", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Ricordami di chiamare Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Ricordami di dare da mangiare al gatto", "s": 4.3}
+{"id": "p03e", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Call Marco\nREMIND: {\"in\": {\"minutes\": 20}} | Send the photo", "s": 3.5}
+{"id": "p04i", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Chiamarlo e mandargli la foto tra venti minuti", "s": 3.7}
+{"id": "p05e", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"friday\", \"clock\": \"10\"} | Send the parcel", "s": 3.7}
+{"id": "p06i", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"14:45\"} | Chiamare Anna\nREMIND: {\"day\": \"saturday\", \"clock\": \"20:30\"} | Pagare il bollo", "s": 4.5}
+{"id": "e01", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"4:15\", \"part_of_day\": \"afternoon\", \"day\": \"today\"} | take the bread out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | renew my library card", "s": 5.4}
+{"id": "i01", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"16:15\", \"part_of_day\": \"afternoon\"} | sfornare il pane\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | rinnovare la tessera della biblioteca", "s": 4.8}
+{"id": "e02", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | put out the bins\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"evening\"} | water the basil", "s": 4.2}
+{"id": "i02", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9:30\", \"part_of_day\": \"morning\"} | chiama il medico\nREMIND: {\"day\": \"venerdì\", \"clock\": \"17:45\", \"part_of_day\": \"afternoon\"} | ritira il pacco", "s": 5.1}
+{"id": "e03", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Collect the boots\nREMIND: {\"day\": \"saturday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Polish the boots", "s": 4.6}
+{"id": "i03", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"18\"} | Ritirare gli scarponi\nREMIND: {\"day\": \"sabato\", \"clock\": \"18\"} | Lucidare gli scarponi", "s": 4.0}
+{"id": "e04", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | flip the potatoes\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | turn off the oven", "s": 3.4}
+{"id": "i04", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Girare le patate\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | Spegnere il forno", "s": 3.3}
+{"id": "e05", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"6\", \"part_of_day\": \"evening\"} | Call Rosa\nREMIND: {\"clock\": \"8:30\", \"part_of_day\": \"evening\"} | Lock the gate", "s": 3.4}
+{"id": "i05", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"6:45\", \"part_of_day\": \"evening\"} | Ricordami di chiamare Rosa\nREMIND: {\"clock\": \"8:30\", \"part_of_day\": \"evening\"} | Ricordami di chiudere il cancello", "s": 4.3}
+{"id": "e06", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | mail the forms\nREMIND: {\"day\": \"Friday\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | print the labels", "s": 4.2}
+{"id": "i06", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"18\"} | Pagare la bolletta\nREMIND: {\"day\": \"saturday\", \"clock\": \"10\"} | Stampare la fattura", "s": 3.6}
+{"id": "e07", "prompt": "P1.txt", "answer": "TODO: buy stamps\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | mail the package\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | pick up the keys", "s": 4.1}
+{"id": "i07", "prompt": "P1.txt", "answer": "TODO: comprare i francobolli\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | spedire il pacco\nREMIND: {\"day\": \"venerdì\", \"clock\": \"12\"} | ritirare le chiavi", "s": 4.0}
+{"id": "e08", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Check the boiler when the technician arrives\nREMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Feed the dog", "s": 3.5}
+{"id": "i08", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Dare da mangiare al cane\nREMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Controllare la caldaia quando arriva il tecnico", "s": 3.9}
+{"id": "e09", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Dentist appointment in an hour\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Buy pet food", "s": 4.5}
+{"id": "i09", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Ricordami un'ora prima\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Compra le crocchette", "s": 4.9}
+{"id": "e10", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"christmas eve\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | buy flowers\nREMIND: {\"day\": \"december 27\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | collect my coat", "s": 4.9}
+{"id": "i10", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"christmas\", \"clock\": \"10\", \"part_of_day\": \"evening\"} | comprare i fiori\nREMIND: {\"day\": \"27/12\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | ritirare il cappotto", "s": 4.8}
+{"id": "e11", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | Take the morning tablet\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | Take the evening tablet", "s": 4.4}
+{"id": "i11", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | la pastiglia del mattino\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | la pastiglia della sera", "s": 5.1}
+{"id": "e12", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Take the bin out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | Bring it back in", "s": 5.2}
+{"id": "i12", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Ricordami di riportarlo dentro", "s": 4.2}
+{"id": "e13", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Call the bank and pay the bill together\nREMIND: {\"day\": \"friday\", \"clock\": \"2\", \"part_of_day\": \"afternoon\"} | Hand over the lease", "s": 5.5}
+{"id": "i13", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Chiama la banca e paga la bolletta\nREMIND: {\"day\": \"friday\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Consegna il contratto di affitto", "s": 5.6}
+{"id": "e14", "prompt": "P1.txt", "answer": "REMIND: {\"part_of_day\": \"night\", \"clock\": \"10\"} | switch off the outside lights\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | open the garage", "s": 4.0}
+{"id": "i14", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"22\", \"part_of_day\": \"evening\"} | Spegnere le luci esterne\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"morning\"} | Aprire il garage", "s": 4.5}
+{"id": "e15", "prompt": "P1.txt", "answer": "TODO: Print the programme\nREMIND: {\"day\": \"Friday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Print the programme", "s": 4.0}
+{"id": "i15", "prompt": "P1.txt", "answer": "TODO: Stampare il programma", "s": 2.3}
+{"id": "e16", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Museum closes early", "s": 3.4}
+{"id": "i16", "prompt": "P1.txt", "answer": "NONE", "s": 2.2}
+{"id": "e17", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Collect the repaired bike\nTODO: Buy a pump", "s": 3.3}
+{"id": "i17", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"8\"} | ritirare la bicicletta riparata\nTODO: comprare una pompa", "s": 3.7}
+{"id": "e18", "prompt": "P1.txt", "answer": "TODO: buy milk\nREMIND: {\"clock\": \"5\", \"part_of_day\": \"afternoon\"} | get eggs", "s": 3.1}
+{"id": "i18", "prompt": "P1.txt", "answer": "TODO: Comprare il latte\nREMIND: {\"day\": \"today\", \"clock\": \"17\", \"part_of_day\": \"evening\"} | Prendere le uova", "s": 3.3}
+{"id": "e19", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 0}, \"part_of_day\": \"noon\"} | Remind me when the replacement filter arrives to fit it.", "s": 3.1}
+{"id": "i19", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": null, \"part_of_day\": null} | Ricordami di montare il filtro di ricambio", "s": 3.5}
+{"id": "e20", "prompt": "P1.txt", "answer": "TODO: Buy notebook paper\nTODO: Call the plumber", "s": 2.3}
+{"id": "i20", "prompt": "P1.txt", "answer": "TODO: Compra la carta per la stampante\nTODO: Chiama l'idraulico", "s": 2.6}
+{"id": "lists-n1", "prompt": "P1.txt", "answer": "NONE", "s": 1.8}
+{"id": "lists-n2", "prompt": "P1.txt", "answer": "TODO: Idea for the app: the record button could pulse while it's listening", "s": 2.4}
+{"id": "lists-n3", "prompt": "P1.txt", "answer": "TODO: Find the wifi password at my parents' house", "s": 2.3}
+{"id": "lists-n4", "prompt": "P1.txt", "answer": "NONE", "s": 1.8}
+{"id": "lists-n5", "prompt": "P1.txt", "answer": "NONE", "s": 1.7}
+{"id": "lists-n6", "prompt": "P1.txt", "answer": "TODO: Paul has to renew his passport before August", "s": 2.1}
+{"id": "lists-n7", "prompt": "P1.txt", "answer": "NONE", "s": 1.8}
+{"id": "lists-n8", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Train late again", "s": 2.3}
+{"id": "lists-n9", "prompt": "P1.txt", "answer": "NONE", "s": 1.8}
+{"id": "lists-n10", "prompt": "P1.txt", "answer": "NONE", "s": 1.7}
+{"id": "lists-n11", "prompt": "P1.txt", "answer": "NONE", "s": 1.7}
+{"id": "lists-n12", "prompt": "P1.txt", "answer": "TODO: Get new shoes\nTODO: Get a winter coat\nTODO: Get gloves", "s": 2.4}
+{"id": "lists-n13", "prompt": "P1.txt", "answer": "NONE", "s": 1.7}
+{"id": "lists-n14", "prompt": "P1.txt", "answer": "TODO: Bleed the radiators\nREMIND: {\"text\": \"Turn off the heating\"}", "s": 2.6}
+{"id": "lists-n15", "prompt": "P1.txt", "answer": "NONE", "s": 2.0}
+{"id": "lists-n16", "prompt": "P1.txt", "answer": "NONE", "s": 2.1}
+{"id": "lists-n17", "prompt": "P1.txt", "answer": "TODO: Ricordare il codice del garage sette tre otto due", "s": 2.6}
+{"id": "lists-n18", "prompt": "P1.txt", "answer": "NONE", "s": 2.1}
+{"id": "lists-n19", "prompt": "P1.txt", "answer": "TODO: Fare le analisi del sangue\nREMIND: {\"day\": \"giovedì\", \"part_of_day\": \"morning\"} | Mia madre deve fare le analisi del sangue", "s": 3.6}
+{"id": "lists-n20", "prompt": "P1.txt", "answer": "NONE", "s": 2.0}
+{"id": "lists-n21", "prompt": "P1.txt", "answer": "TODO: Compra carne macinata\nTODO: Compra sedano\nTODO: Compra carota\nTODO: Compra cipolla\nTODO: Compra vino rosso\nTODO: Compra passata", "s": 4.1}
+{"id": "lists-n22", "prompt": "P1.txt", "answer": "TODO: Compra il triangolo\nTODO: Compra il giubbotto\nTODO: Compra le catene da neve\nTODO: Compra un ombrello", "s": 3.6}
+{"id": "lists-n23", "prompt": "P1.txt", "answer": "NONE", "s": 2.3}
+{"id": "lists-n24", "prompt": "P1.txt", "answer": "NONE", "s": 2.1}
+{"id": "lists-n25", "prompt": "P1.txt", "answer": "TODO: Compra bicchieri\nTODO: Compra tovaglioli\nTODO: Compra ghiaccio", "s": 3.1}
+{"id": "lists-n26", "prompt": "P1.txt", "answer": "NONE", "s": 2.0}
+{"id": "lists-n27", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"6\", \"part_of_day\": \"morning\"} | Lisbon flight is on the twelfth at six in the morning", "s": 3.8}
+{"id": "lists-n28", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Concerto sabato alle nove all'Arena", "s": 3.6}
+{"id": "lists-r1", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Call the dentist", "s": 3.4}
+{"id": "lists-r2", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Take the bread out of the oven", "s": 3.1}
+{"id": "lists-r3", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"friday\"} | Send Marco the photos", "s": 2.6}
+{"id": "lists-r4", "prompt": "P1.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Water the tomatoes", "s": 2.9}
+{"id": "lists-r5", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"6\", \"part_of_day\": \"morning\"} | buy milk, eggs and bread\nTODO: buy milk, eggs and bread", "s": 3.3}
+{"id": "lists-r6", "prompt": "P1.txt", "answer": "TODO: Move the car before nine tomorrow\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Move the car before nine tomorrow", "s": 3.8}
+{"id": "lists-r7", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | portare fuori la spazzatura", "s": 3.5}
+{"id": "lists-r8", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}, \"part_of_day\": \"afternoon\"} | Spegnere il forno", "s": 3.4}
+{"id": "lists-r9", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"lunedì\"} | Pagare l'affitto", "s": 2.9}
+{"id": "lists-r10", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"evening\"} | Avvisami che inizia la partita", "s": 3.3}
+{"id": "lists-r11", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"saturday\", \"part_of_day\": \"morning\"} | Comprare il pane, il latte e le uova", "s": 3.6}
+{"id": "lists-r12", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 60}} | Chiamare la nonna", "s": 3.1}
+{"id": "lists-t1", "prompt": "P1.txt", "answer": "TODO: Call the bank about the card", "s": 2.6}
+{"id": "lists-t2", "prompt": "P1.txt", "answer": "TODO: Return the library book", "s": 2.4}
+{"id": "lists-t3", "prompt": "P1.txt", "answer": "TODO: buy a birthday present for Anna", "s": 2.3}
+{"id": "lists-t4", "prompt": "P1.txt", "answer": "TODO: Get stamps", "s": 2.1}
+{"id": "lists-t5", "prompt": "P1.txt", "answer": "TODO: Book the car service", "s": 1.9}
+{"id": "lists-t6", "prompt": "P1.txt", "answer": "TODO: Chiamare il commercialista", "s": 2.3}
+{"id": "lists-t7", "prompt": "P1.txt", "answer": "TODO: comprare una lampadina per il bagno", "s": 2.7}
+{"id": "lists-t8", "prompt": "P1.txt", "answer": "TODO: Rinnovare l'abbonamento della palestra", "s": 2.7}
+{"id": "lists-t9", "prompt": "P1.txt", "answer": "TODO: Compra le crocchette per il gatto", "s": 2.6}
+{"id": "lists-t10", "prompt": "P1.txt", "answer": "TODO: Restituire il trapano a Luigi", "s": 2.6}
+{"id": "lists-a1", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"morning\"} | Call Anna\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | Pick up the parcel", "s": 4.2}
+{"id": "lists-a2", "prompt": "P1.txt", "answer": "TODO: buy paint, brushes and masking tape", "s": 2.5}
+{"id": "lists-a3", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | remind me about the vet\nTODO: buy cat food", "s": 3.2}
+{"id": "lists-a4", "prompt": "P1.txt", "answer": "TODO: call the plumber\nTODO: email the landlord\nTODO: pick up the kids at four", "s": 3.0}
+{"id": "lists-a5", "prompt": "P1.txt", "answer": "TODO: Buy apples\nTODO: Buy coffee\nTODO: Buy toilet paper\nTODO: Buy dish soap", "s": 3.2}
+{"id": "lists-a6", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"monday\"} | Pay the rent\nREMIND: {\"day\": \"wednesday\"} | Renew the insurance", "s": 3.4}
+{"id": "lists-a7", "prompt": "P1.txt", "answer": "TODO: Finish the report\nTODO: Send the report to Clara", "s": 2.7}
+{"id": "lists-a8", "prompt": "P1.txt", "answer": "TODO: Get screws\nTODO: Get a drill bit\nTODO: Get wood glue", "s": 2.9}
+{"id": "lists-a9", "prompt": "P1.txt", "answer": "TODO: book the hotel\nTODO: book the train\nREMIND: {\"part_of_day\": \"evening\"} | pack", "s": 3.4}
+{"id": "lists-a10", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"3\", \"part_of_day\": \"morning\"} | Chiama Marta\nREMIND: {\"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Vai in posta", "s": 4.4}
+{"id": "lists-a11", "prompt": "P1.txt", "answer": "TODO: comprare il detersivo\nTODO: comprare la carta da forno\nTODO: comprare il caffè", "s": 2.6}
+{"id": "lists-a12", "prompt": "P1.txt", "answer": "TODO: Andare in banca\nTODO: Passare dal meccanico", "s": 2.6}
+{"id": "lists-a13", "prompt": "P1.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | innaffiare le piante\nTODO: comprare il terriccio", "s": 3.7}
+{"id": "lists-a14", "prompt": "P1.txt", "answer": "TODO: Compra pomodori\nTODO: Compra basilico\nTODO: Compra mozzarella\nTODO: Compra pane", "s": 3.6}
+{"id": "lists-a15", "prompt": "P1.txt", "answer": "TODO: rinnovare la carta d'identità\nTODO: prenotare il dentista\nTODO: pagare il bollo", "s": 3.1}
+{"id": "lists-a16", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"giovedì\"} | Porta la macchina dal gommista\nREMIND: {\"day\": \"venerdì\"} | Ritira la macchina", "s": 3.7}
+{"id": "lists-a17", "prompt": "P1.txt", "answer": "TODO: comprare le viti, i tasselli e una punta da sei", "s": 3.2}
+{"id": "lists-a18", "prompt": "P1.txt", "answer": "TODO: comprare il pesce, il vino bianco e i limoni", "s": 3.0}
+{"id": "actions-0", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Go to the dentist the next day", "s": 3.7}
+{"id": "actions-2", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"5\", \"part_of_day\": \"morning\"} | chiamare la mamma", "s": 3.6}
+{"id": "actions-3", "prompt": "P1.txt", "answer": "TODO: comprare il latte\nTODO: comprare il pane", "s": 2.4}
+{"id": "actions-4", "prompt": "P1.txt", "answer": "NONE", "s": 2.1}
+{"id": "actions-6", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Take the pizza out of the oven", "s": 3.0}
+{"id": "actions-7", "prompt": "P1.txt", "answer": "TODO: Prepare the slides before Thursday\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"evening\"} | Print the slides", "s": 3.8}
+{"id": "actions-9", "prompt": "P1.txt", "answer": "TODO: Mia sorella deve andare dal medico martedì", "s": 2.5}
+{"id": "actions-11", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"15/12\", \"part_of_day\": \"morning\"} | Pagare la bolletta della luce", "s": 3.2}
+{"id": "actions-12", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"the day after tomorrow\", \"part_of_day\": \"morning\"} | Devo portare la macchina dal meccanico", "s": 3.2}
+{"id": "actions-13", "prompt": "P1.txt", "answer": "TODO: Find the notes\nTODO: Buy The Name of the Rose\nTODO: Buy Dune\nTODO: Buy the new one by Zadie Smith", "s": 3.5}
+{"id": "actions-15", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"evening\"} | water the plants", "s": 3.2}
+{"id": "actions-16", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8:30\", \"part_of_day\": \"morning\"} | Ricordami la riunione", "s": 3.7}
+{"id": "actions-17", "prompt": "P1.txt", "answer": "NONE", "s": 2.2}
+{"id": "time-en-0", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 2}} | Call the plumber about the boiler", "s": 3.0}
+{"id": "time-en-3", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"10\", \"part_of_day\": \"morning\"} | Finish meeting notes and slides", "s": 3.1}
+{"id": "time-en-5", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Send the photos to Marta", "s": 3.5}
+{"id": "time-en-6", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"18\"} | Take the pills", "s": 2.8}
+{"id": "time-en-8", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | Call the plumber about the boiler", "s": 3.1}
+{"id": "time-en-12", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | Call the plumber about the boiler", "s": 3.5}
+{"id": "time-en-14", "prompt": "P1.txt", "answer": "REMIND: {\"part_of_day\": \"night\", \"clock\": \"9\"} | take the pills", "s": 3.3}
+{"id": "time-en-24", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"evening\"} | Call the plumber about the boiler", "s": 3.5}
+{"id": "time-it-0", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"hours\": 2}} | Chiama l'idraulico per la caldaia", "s": 3.3}
+{"id": "time-it-3", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"5:10\"} | Finire gli appunti e le slide", "s": 3.2}
+{"id": "time-it-5", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Mandare le foto a Marta", "s": 3.7}
+{"id": "time-it-8", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"hours\": 0, \"minutes\": 45}} | Chiama l'idraulico per la caldaia", "s": 3.6}
+{"id": "time-it-9", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | ricordami che devo mandare le foto a Marta", "s": 3.2}
+{"id": "time-it-12", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"4\", \"part_of_day\": \"afternoon\"} | chiamare l'idraulico per la caldaia", "s": 3.7}
+{"id": "time-it-16", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"18\"} | Chiamare l'idraulico per la caldaia", "s": 3.3}
+{"id": "time-it-23", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"afternoon\"} | Finire gli appunti e le slide", "s": 3.5}
+{"id": "context-he1", "prompt": "P1.txt", "answer": "TODO: Cancel the old gym membership\nTODO: Ask for a refund on that", "s": 3.0}
+{"id": "context-he2", "prompt": "P1.txt", "answer": "TODO: Get the camping stove back from Omar\nTODO: Check whether it still works", "s": 3.0}
+{"id": "context-he3", "prompt": "P1.txt", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 3.1}
+{"id": "context-he4", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Collect the repaired keyboard\nREMIND: {\"day\": \"Friday\", \"clock\": \"1\", \"part_of_day\": \"afternoon\"} | Plug it in", "s": 5.1}
+{"id": "context-he5", "prompt": "P1.txt", "answer": "TODO: Get a pencil\nTODO: Get a rubber\nTODO: Get a ruler", "s": 2.4}
+{"id": "context-he6", "prompt": "P1.txt", "answer": "NONE", "s": 2.0}
+{"id": "context-hi1", "prompt": "P1.txt", "answer": "TODO: Disdire l’abbonamento in palestra e farmi rimborsare quello vecchio", "s": 2.6}
+{"id": "context-hi2", "prompt": "P1.txt", "answer": "TODO: Riprendere il fornello da Omar e controllare se funziona ancora", "s": 2.8}
+{"id": "context-hi3", "prompt": "P1.txt", "answer": "TODO: Segnare l’asse del pavimento che balla\nTODO: Parlare con Vicky", "s": 3.1}
+{"id": "context-hi4", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Ritirare la tastiera riparata e collegarla", "s": 3.8}
+{"id": "context-hi5", "prompt": "P1.txt", "answer": "TODO: comprare una matita, una gomma e un righello", "s": 2.9}
+{"id": "context-hi6", "prompt": "P1.txt", "answer": "TODO: Prendi la bici martedì", "s": 2.5}
+{"id": "g8-multi-0", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"5\", \"part_of_day\": \"morning\"} | Chiama Anna\nREMIND: {\"clock\": \"7\", \"part_of_day\": \"evening\"} | Prendi le medicine", "s": 4.4}
+{"id": "g8-multi-1", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Call the bank\nREMIND: {\"day\": \"friday\", \"clock\": \"0\"} | Pay the rent\nTODO: Buy stamps", "s": 4.1}
+{"id": "g8-multi-2", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Ricordati la riunione mezz'ora prima\nREMIND: {\"part_of_day\": \"evening\"} | Stira la camicia", "s": 4.9}
+{"id": "g8-multi2-0", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Chiama la banca\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Vai dal dentista\nREMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"evening\"} | Compra il pane", "s": 6.8}
+{"id": "g8-multi2-2", "prompt": "P1.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | stirare la camicia\nREMIND: {\"day\": \"venerdì\", \"part_of_day\": \"morning\"} | portare la macchina dal meccanico", "s": 4.6}
+{"id": "g8-multi2-4", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | Spegnere il forno\nREMIND: {\"in\": {\"minutes\": 60}} | Ritirare il bucato", "s": 4.4}
+{"id": "g8-multi2-6", "prompt": "P1.txt", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"morning\"} | Take the pills\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | Call mum\nREMIND: {\"clock\": \"6\", \"part_of_day\": \"evening\"} | Pick up the kids", "s": 5.7}
+{"id": "g8-multi2-8", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"monday\"} | Send the invoice\nREMIND: {\"day\": \"wednesday\"} | Chase the payment", "s": 3.6}
+{"id": "g8-multi2-11", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Car service\nREMIND: {\"day\": \"saturday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Farmers market\nREMIND: {\"day\": \"sunday\", \"part_of_day\": \"noon\"} | Lunch at my sister's", "s": 6.2}
+{"id": "g8-multi2-18", "prompt": "P1.txt", "answer": "REMIND: {\"in\": {\"minutes\": 10}} | Girare l'arrosto\nREMIND: {\"in\": {\"minutes\": 20}} | Togliere l'arrosto\nREMIND: {\"clock\": \"9\", \"part_of_day\": \"evening\"} | Chiamare Luca", "s": 5.6}
+{"id": "en1", "prompt": "P1.txt", "answer": "TODO: Tell the building manager about the cracked front step", "s": 2.8}
+{"id": "en2", "prompt": "P1.txt", "answer": "TODO: Finish the budget spreadsheet and email it to Noor", "s": 2.8}
+{"id": "en3", "prompt": "P1.txt", "answer": "TODO: Pick up the frames and prints\nTODO: Hang them in the hallway", "s": 2.9}
+{"id": "en4", "prompt": "P1.txt", "answer": "TODO: Ask Maya about the broken lock\nTODO: Get that sorted", "s": 2.8}
+{"id": "en5", "prompt": "P1.txt", "answer": "TODO: Pick up the library books\nTODO: Renew the parking pass\nTODO: Drop the library books off at Sam’s", "s": 3.7}
+{"id": "en6", "prompt": "P1.txt", "answer": "TODO: Renew my passport\nTODO: Take new photos", "s": 2.7}
+{"id": "en7", "prompt": "P1.txt", "answer": "TODO: Buy butter, bread and salt", "s": 2.6}
+{"id": "en8", "prompt": "P1.txt", "answer": "TODO: Deal with it before Friday", "s": 2.4}
+{"id": "en9", "prompt": "P1.txt", "answer": "TODO: Fix my bike tyre\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Fix my bike\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Take it to the shop", "s": 4.6}
+{"id": "en10", "prompt": "P1.txt", "answer": "TODO: Sign the contract\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"2\"} | Scan the contract", "s": 3.3}
+{"id": "en11", "prompt": "P1.txt", "answer": "TODO: Make two spare keys\nTODO: Give one key to Chris", "s": 2.7}
+{"id": "en12", "prompt": "P1.txt", "answer": "TODO: Get toner", "s": 2.4}
+{"id": "it1", "prompt": "P1.txt", "answer": "TODO: Avvertire l’amministratore del gradino rotto\nTODO: Occuparsi prima che arrivino gli ospiti", "s": 3.5}
+{"id": "it2", "prompt": "P1.txt", "answer": "TODO: Finire il bilancio e mandarlo a Chiara", "s": 2.8}
+{"id": "it3", "prompt": "P1.txt", "answer": "TODO: Ritirare le foto e le cornici\nTODO: Appenderle in corridoio", "s": 2.9}
+{"id": "it4", "prompt": "P1.txt", "answer": "TODO: Chiedere a Marta della serratura rotta e sistemare la cosa", "s": 3.0}
+{"id": "it5", "prompt": "P1.txt", "answer": "TODO: comprare due copie della chiave\nREMIND: {\"day\": \"today\"} | Lasciare una copia a Luca", "s": 3.3}
+{"id": "it6", "prompt": "P1.txt", "answer": "TODO: Rinnovare il passaporto\nTODO: Fare nuove foto", "s": 2.9}
+{"id": "it7", "prompt": "P1.txt", "answer": "TODO: Comprare burro, pane, sale", "s": 2.8}
+{"id": "it8", "prompt": "P1.txt", "answer": "TODO: Occuparmi di questo prima di venerdì", "s": 2.6}
+{"id": "it9", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Riparare la bici\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Portare la bici dal meccanico", "s": 4.4}
+{"id": "it10", "prompt": "P1.txt", "answer": "TODO: Firmare il contratto\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"2\"} | Scansionare il contratto", "s": 3.7}
+{"id": "it11", "prompt": "P1.txt", "answer": "TODO: Finire la relazione\nTODO: Chiedere a Luca di rileggerla\nTODO: Mandare la relazione a Sara", "s": 3.1}
+{"id": "it12", "prompt": "P1.txt", "answer": "TODO: Compra toner\nREMIND: {\"day\": \"today\"} | La stampante è senza toner", "s": 2.7}
+{"id": "he1", "prompt": "P1.txt", "answer": "TODO: Cancel the old gym membership\nTODO: Ask for a refund on that", "s": 2.7}
+{"id": "he2", "prompt": "P1.txt", "answer": "TODO: Get the camping stove back from Omar\nTODO: Check whether it still works", "s": 2.7}
+{"id": "he3", "prompt": "P1.txt", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 2.7}
+{"id": "he4", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Collect the repaired keyboard\nREMIND: {\"day\": \"Friday\", \"clock\": \"1\", \"part_of_day\": \"afternoon\"} | Plug it in", "s": 4.8}
+{"id": "he5", "prompt": "P1.txt", "answer": "TODO: Get a pencil\nTODO: Get a rubber\nTODO: Get a ruler", "s": 2.6}
+{"id": "he6", "prompt": "P1.txt", "answer": "NONE", "s": 1.8}
+{"id": "hi1", "prompt": "P1.txt", "answer": "TODO: Disdire l’abbonamento in palestra e farmi rimborsare quello vecchio", "s": 2.6}
+{"id": "hi2", "prompt": "P1.txt", "answer": "TODO: Riprendere il fornello da Omar e controllare se funziona ancora", "s": 2.4}
+{"id": "hi3", "prompt": "P1.txt", "answer": "TODO: Segnare l’asse del pavimento che balla\nTODO: Parlare con Vicky", "s": 2.7}
+{"id": "hi4", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Ritirare la tastiera riparata e collegarla", "s": 3.6}
+{"id": "hi5", "prompt": "P1.txt", "answer": "TODO: comprare una matita, una gomma e un righello", "s": 2.6}
+{"id": "hi6", "prompt": "P1.txt", "answer": "TODO: Prendi la bici martedì", "s": 2.4}
+{"id": "le1", "prompt": "P1.txt", "answer": "TODO: Cancel the annual parking permit and ask for a refund", "s": 2.7}
+{"id": "le2", "prompt": "P1.txt", "answer": "TODO: Get the borrowed telescope cleaned and take it to the school", "s": 2.9}
+{"id": "le3", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Return the projector\nTODO: Thank Sam", "s": 3.5}
+{"id": "li1", "prompt": "P1.txt", "answer": "TODO: Disdire l'abbonamento annuale della palestra\nTODO: Chiedere un rimborso", "s": 2.9}
+{"id": "li2", "prompt": "P1.txt", "answer": "TODO: Ripararla e portarla a scuola", "s": 2.5}
+{"id": "li3", "prompt": "P1.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Ricordami di restituire il proiettore\nTODO: Ringraziare Luca per il prestito", "s": 3.8}
+{"id": "q1", "prompt": "P2.txt", "answer": "TODO: Ask Marco whether the GitLab migration is finished", "s": 3.4}
+{"id": "q2", "prompt": "P2.txt", "answer": "TODO: Back up the laptop", "s": 3.3}
+{"id": "q3", "prompt": "P2.txt", "answer": "TODO: Ask ChatGPT about the GitLab runner config\nTODO: Check the CI logs", "s": 3.7}
+{"id": "q4", "prompt": "P2.txt", "answer": "TODO: Water the plants", "s": 2.9}
+{"id": "q5", "prompt": "P2.txt", "answer": "REMIND: {\"same_time\": true} | Call the bank", "s": 3.2}
+{"id": "q6", "prompt": "P2.txt", "answer": "REMIND: {\"what to remind\": \"chiedere a Luca se ha finito la migrazione su GitLab\"}", "s": 4.1}
+{"id": "q7", "prompt": "P2.txt", "answer": "TODO: Ricordarsi di portare i documenti al commercialista", "s": 4.0}
+{"id": "q8", "prompt": "P2.txt", "answer": "TODO: Innaffiare le piante", "s": 3.5}
+{"id": "q9", "prompt": "P2.txt", "answer": "REMIND: {\"same_time\": true} | Chiamare la banca", "s": 3.8}
+{"id": "q10", "prompt": "P2.txt", "answer": "TODO: Rinnovare l'abbonamento della palestra\nTODO: Comprare le scarpe nuove", "s": 4.0}
+{"id": "q11", "prompt": "P2.txt", "answer": "TODO: Send the invoice to Luca\nTODO: Ask Luca about the meeting notes", "s": 4.1}
+{"id": "q12", "prompt": "P2.txt", "answer": "TODO: Restituire il libro a Giulia", "s": 4.0}
+{"id": "q13", "prompt": "P2.txt", "answer": "TODO: Ask about the GitLab pipeline failure in the forum", "s": 4.2}
+{"id": "q14", "prompt": "P2.txt", "answer": "TODO: Send him the slides\nTODO: Send him the budget numbers", "s": 3.8}
+{"id": "q15", "prompt": "P2.txt", "answer": "TODO: Chiedere a Marco se ha mai visto questo errore\nTODO: Controllare la data del certificato", "s": 3.9}
+{"id": "q16", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"today\", \"part_of_day\": \"evening\"} | Mandare il verbale a tutti\nREMIND: {\"day\": \"today\", \"part_of_day\": \"evening\"} | Prenotare la sala per la prossima volta", "s": 5.6}
+{"id": "q17", "prompt": "P2.txt", "answer": "TODO: Try the button\nTODO: Ask Claude what it thinks about the colours", "s": 4.6}
+{"id": "q18", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"Thursday\"} | Be home and clear the space under the sink", "s": 4.1}
+{"id": "p01e", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Feed the cat", "s": 4.8}
+{"id": "p02i", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Chiamare Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Dare da mangiare al gatto", "s": 4.6}
+{"id": "p03e", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"9\"} | Call Marco\nREMIND: {\"in\": {\"minutes\": 20}} | Send the photo", "s": 5.0}
+{"id": "p04i", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Chiamarlo\nREMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Mandargli la foto in 20 minuti", "s": 5.7}
+{"id": "p05e", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"Friday\", \"clock\": \"10\"} | Send the parcel", "s": 5.1}
+{"id": "p06i", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"4:45\"} | Chiamare Anna\nREMIND: {\"day\": \"saturday\", \"clock\": \"8:30\"} | Pagare il bollo", "s": 5.9}
+{"id": "e01", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"4:15 PM\", \"part_of_day\": \"afternoon\"} | Take the bread out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Renew my library card", "s": 5.8}
+{"id": "i01", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"16:15\", \"part_of_day\": \"afternoon\"} | Sfornare il pane\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Rinnovare la tessera della biblioteca", "s": 6.0}
+{"id": "e02", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\"} | Put out the bins\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"18\"} | Water the basil", "s": 4.6}
+{"id": "i02", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9:30\"} | Chiamare il medico\nREMIND: {\"day\": \"venerdì\", \"clock\": \"17:45\"} | Ritirare il pacco", "s": 5.7}
+{"id": "e03", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"5\"} | Collect the boots\nREMIND: {\"day\": \"saturday\", \"clock\": \"5\"} | Polish the boots", "s": 4.7}
+{"id": "i03", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"18\"} | Ritirare gli scarponi\nREMIND: {\"day\": \"sabato\", \"clock\": \"18\"} | Lucidare gli scarponi", "s": 5.6}
+{"id": "e04", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Flip the potatoes\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | Turn off the oven", "s": 4.5}
+{"id": "i04", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Girare le patate\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | Spegnere il forno", "s": 5.2}
+{"id": "e05", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"evening\", \"clock\": \"5:45\"} | Call Rosa\nREMIND: {\"part_of_day\": \"evening\", \"clock\": \"8:30\"} | Lock the gate", "s": 5.5}
+{"id": "i05", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"evening\", \"clock\": \"5:45\"} | Chiamare Rosa\nREMIND: {\"part_of_day\": \"evening\", \"clock\": \"8:30\"} | Chiudere il cancello", "s": 6.0}
+{"id": "e06", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"5\"} | Mail the forms\nREMIND: {\"day\": \"Friday\", \"clock\": \"8\"} | Print the labels", "s": 4.7}
+{"id": "i06", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"18\"} | Pagare la bolletta\nREMIND: {\"day\": \"saturday\", \"clock\": \"10\"} | Stampare la fattura", "s": 4.9}
+{"id": "e07", "prompt": "P2.txt", "answer": "TODO: Buy stamps\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Mail the package\nREMIND: {\"day\": \"Friday\", \"clock\": \"12\"} | Pick up the keys", "s": 4.6}
+{"id": "i07", "prompt": "P2.txt", "answer": "TODO: Comprare i francobolli\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Spedire il pacco\nREMIND: {\"day\": \"venerdì\", \"clock\": \"12\"} | Ritirare le chiavi", "s": 5.1}
+{"id": "e08", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"18\"} | Check the boiler when the technician arrives\nREMIND: {\"clock\": \"18\"} | Feed the dog", "s": 4.1}
+{"id": "i08", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"18\"} | Dare da mangiare al cane\nREMIND: {\"day\": \"today\", \"clock\": \"18\"} | Controllare la caldaia quando arriva il tecnico", "s": 5.0}
+{"id": "e09", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"2\"} | Dentist appointment\nREMIND: {\"day\": \"Friday\", \"clock\": \"12\"} | Buy pet food", "s": 4.5}
+{"id": "i09", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"14\"} | Ricordami un'ora prima\nREMIND: {\"day\": \"friday\", \"clock\": \"12\"} | Comprare le crocchette", "s": 5.4}
+{"id": "e10", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"christmas eve\", \"clock\": \"10\"} | Buy flowers\nREMIND: {\"day\": \"december 27\", \"clock\": \"14\"} | Collect my coat", "s": 4.9}
+{"id": "i10", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"christmas\", \"clock\": \"10\"} | Comprare i fiori\nREMIND: {\"day\": \"27/12\", \"clock\": \"14\"} | Ritirare il cappotto", "s": 5.7}
+{"id": "e11", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\"} | Take the morning tablet\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\"} | Take the evening tablet", "s": 5.6}
+{"id": "i11", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\"} | la pastiglia del mattino\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\"} | la pastiglia della sera", "s": 5.3}
+{"id": "e12", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Take the bin out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\"} | Bring it back in", "s": 5.7}
+{"id": "i12", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Ricordami di portare fuori il bidone\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\"} | Ricordami di riportarlo dentro", "s": 5.9}
+{"id": "e13", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Call the bank and pay the bill together\nREMIND: {\"day\": \"friday\", \"clock\": \"2\"} | Hand over the lease", "s": 5.6}
+{"id": "i13", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Chiamare la banca e pagare la bolletta\nREMIND: {\"day\": \"friday\", \"clock\": \"14\"} | Consegnare il contratto di affitto", "s": 5.6}
+{"id": "e14", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"night\", \"clock\": \"10\"} | Switch off the outside lights\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Open the garage", "s": 5.6}
+{"id": "i14", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"22\"} | Spegnere le luci esterne\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"8\"} | Aprire il garage", "s": 5.2}
+{"id": "e15", "prompt": "P2.txt", "answer": "TODO: Print the programme\nREMIND: {\"day\": \"Friday\", \"clock\": \"9\"} | Print the programme", "s": 4.2}
+{"id": "i15", "prompt": "P2.txt", "answer": "TODO: Stampare il programma\nREMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Stampare il programma", "s": 4.1}
+{"id": "e16", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"12\"} | Museum closes early", "s": 3.5}
+{"id": "i16", "prompt": "P2.txt", "answer": "NONE", "s": 3.6}
+{"id": "e17", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"8\"} | Collect the repaired bike\nTODO: Buy a pump", "s": 4.6}
+{"id": "i17", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"8\"} | Ritirare la bicicletta riparata\nTODO: Comprare una pompa", "s": 5.4}
+{"id": "e18", "prompt": "P2.txt", "answer": "TODO: Buy milk\nREMIND: {\"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Get eggs", "s": 4.4}
+{"id": "i18", "prompt": "P2.txt", "answer": "TODO: Comprare il latte\nREMIND: {\"clock\": \"17\"} | Prendere le uova", "s": 4.5}
+{"id": "e19", "prompt": "P2.txt", "answer": "REMIND: {\"what to remind\": \"replacement filter arrives to fit it\"}", "s": 3.7}
+{"id": "i19", "prompt": "P2.txt", "answer": "REMIND: {\"what to remind\": \"montarlo\"}", "s": 3.5}
+{"id": "e20", "prompt": "P2.txt", "answer": "TODO: Buy notebook paper\nTODO: Call the plumber", "s": 3.2}
+{"id": "i20", "prompt": "P2.txt", "answer": "TODO: Comprare la carta per la stampante\nTODO: Chiamare l'idraulico", "s": 4.2}
+{"id": "lists-n1", "prompt": "P2.txt", "answer": "NONE", "s": 3.4}
+{"id": "lists-n2", "prompt": "P2.txt", "answer": "TODO: Idea for the app: the record button could pulse while it's listening", "s": 3.8}
+{"id": "lists-n3", "prompt": "P2.txt", "answer": "TODO: Find the wifi password at my parents' house", "s": 3.9}
+{"id": "lists-n4", "prompt": "P2.txt", "answer": "NONE", "s": 3.2}
+{"id": "lists-n5", "prompt": "P2.txt", "answer": "NONE", "s": 3.2}
+{"id": "lists-n6", "prompt": "P2.txt", "answer": "TODO: Renew Paul's passport before August", "s": 3.2}
+{"id": "lists-n7", "prompt": "P2.txt", "answer": "NONE", "s": 2.9}
+{"id": "lists-n8", "prompt": "P2.txt", "answer": "NONE", "s": 2.8}
+{"id": "lists-n9", "prompt": "P2.txt", "answer": "NONE", "s": 3.1}
+{"id": "lists-n10", "prompt": "P2.txt", "answer": "NONE", "s": 3.3}
+{"id": "lists-n11", "prompt": "P2.txt", "answer": "NONE", "s": 3.4}
+{"id": "lists-n12", "prompt": "P2.txt", "answer": "TODO: Get new shoes\nTODO: Get a winter coat\nTODO: Get gloves", "s": 4.1}
+{"id": "lists-n13", "prompt": "P2.txt", "answer": "NONE", "s": 3.4}
+{"id": "lists-n14", "prompt": "P2.txt", "answer": "TODO: Bleed the radiators\nTODO: Turn off the heating\nTODO: Open the valve with the key\nTODO: Close it when water comes out", "s": 4.8}
+{"id": "lists-n15", "prompt": "P2.txt", "answer": "NONE", "s": 3.3}
+{"id": "lists-n16", "prompt": "P2.txt", "answer": "NONE", "s": 3.4}
+{"id": "lists-n17", "prompt": "P2.txt", "answer": "NONE", "s": 3.0}
+{"id": "lists-n18", "prompt": "P2.txt", "answer": "NONE", "s": 3.1}
+{"id": "lists-n19", "prompt": "P2.txt", "answer": "TODO: Fare le analisi del sangue\nREMIND: {\"day\": \"giovedì\", \"part_of_day\": \"morning\"} | Fare le analisi del sangue", "s": 4.6}
+{"id": "lists-n20", "prompt": "P2.txt", "answer": "NONE", "s": 3.2}
+{"id": "lists-n21", "prompt": "P2.txt", "answer": "TODO: Comprare carne macinata\nTODO: Comprare sedano\nTODO: Comprare carota\nTODO: Comprare cipolla\nTODO: Comprare vino rosso\nTODO: Comprare passata", "s": 5.5}
+{"id": "lists-n22", "prompt": "P2.txt", "answer": "TODO: Prendere il triangolo\nTODO: Prendere il giubbotto\nTODO: Prendere le catene da neve\nTODO: Prendere un ombrello", "s": 5.3}
+{"id": "lists-n23", "prompt": "P2.txt", "answer": "NONE", "s": 3.7}
+{"id": "lists-n24", "prompt": "P2.txt", "answer": "NONE", "s": 3.2}
+{"id": "lists-n25", "prompt": "P2.txt", "answer": "TODO: Comprare bicchieri\nTODO: Comprare tovaglioli\nTODO: Comprare ghiaccio", "s": 4.5}
+{"id": "lists-n26", "prompt": "P2.txt", "answer": "NONE", "s": 3.7}
+{"id": "lists-n27", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"6\"} | Lisbon flight", "s": 3.8}
+{"id": "lists-n28", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"9\"} | Andare al concerto all'Arena", "s": 3.9}
+{"id": "lists-r1", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\"} | Call the dentist", "s": 3.7}
+{"id": "lists-r2", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Take the bread out of the oven", "s": 3.6}
+{"id": "lists-r3", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"Friday\"} | Send Marco the photos", "s": 3.3}
+{"id": "lists-r4", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Water the tomatoes", "s": 3.9}
+{"id": "lists-r5", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"6\"} | Buy milk, eggs and bread", "s": 3.9}
+{"id": "lists-r6", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Move the car before nine tomorrow", "s": 4.2}
+{"id": "lists-r7", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\"} | Portare fuori la spazzatura", "s": 4.1}
+{"id": "lists-r8", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | Spegnere il forno", "s": 3.8}
+{"id": "lists-r9", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"lunedì\"} | Pagare l'affitto", "s": 3.8}
+{"id": "lists-r10", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"evening\", \"clock\": \"9\"} | Avvisami che inizia la partita", "s": 4.4}
+{"id": "lists-r11", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"saturday\", \"part_of_day\": \"morning\"} | Comprare il pane, il latte e le uova", "s": 4.4}
+{"id": "lists-r12", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 60}} | Chiamare la nonna", "s": 4.1}
+{"id": "lists-t1", "prompt": "P2.txt", "answer": "TODO: Call the bank about the card", "s": 3.8}
+{"id": "lists-t2", "prompt": "P2.txt", "answer": "TODO: Return the library book", "s": 3.3}
+{"id": "lists-t3", "prompt": "P2.txt", "answer": "TODO: Buy a birthday present for Anna", "s": 3.3}
+{"id": "lists-t4", "prompt": "P2.txt", "answer": "TODO: Get stamps", "s": 3.3}
+{"id": "lists-t5", "prompt": "P2.txt", "answer": "TODO: Book the car service", "s": 3.7}
+{"id": "lists-t6", "prompt": "P2.txt", "answer": "TODO: Chiamare il commercialista", "s": 3.4}
+{"id": "lists-t7", "prompt": "P2.txt", "answer": "TODO: Mi serve una lampadina per il bagno", "s": 3.4}
+{"id": "lists-t8", "prompt": "P2.txt", "answer": "TODO: Ricordarsi di rinnovare l'abbonamento della palestra", "s": 3.9}
+{"id": "lists-t9", "prompt": "P2.txt", "answer": "TODO: Compri le crocchette per il gatto", "s": 3.6}
+{"id": "lists-t10", "prompt": "P2.txt", "answer": "TODO: Restituire il trapano a Luigi", "s": 3.5}
+{"id": "lists-a1", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"morning\"} | Call Anna\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | Pick up the parcel", "s": 5.1}
+{"id": "lists-a2", "prompt": "P2.txt", "answer": "TODO: Buy paint\nTODO: Buy brushes\nTODO: Buy masking tape", "s": 4.0}
+{"id": "lists-a3", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Vet\nTODO: Buy cat food", "s": 4.3}
+{"id": "lists-a4", "prompt": "P2.txt", "answer": "TODO: Call the plumber\nTODO: Email the landlord\nTODO: Pick up the kids at four", "s": 4.0}
+{"id": "lists-a5", "prompt": "P2.txt", "answer": "TODO: Buy apples\nTODO: Buy coffee\nTODO: Buy toilet paper\nTODO: Buy dish soap", "s": 4.2}
+{"id": "lists-a6", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"monday\", \"clock\": \"0\"} | Pay the rent\nREMIND: {\"day\": \"wednesday\", \"clock\": \"0\"} | Renew the insurance", "s": 5.4}
+{"id": "lists-a7", "prompt": "P2.txt", "answer": "TODO: Finish the report\nTODO: Send the report to Clara", "s": 4.1}
+{"id": "lists-a8", "prompt": "P2.txt", "answer": "TODO: Get screws\nTODO: Get a drill bit\nTODO: Get wood glue", "s": 4.3}
+{"id": "lists-a9", "prompt": "P2.txt", "answer": "TODO: Book the hotel\nTODO: Book the train\nREMIND: {\"part_of_day\": \"tonight\"} | Pack", "s": 4.4}
+{"id": "lists-a10", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"3\"} | Chiamare Marta\nREMIND: {\"clock\": \"5\"} | Andare in posta", "s": 4.4}
+{"id": "lists-a11", "prompt": "P2.txt", "answer": "TODO: Comprare il detersivo\nTODO: Comprare la carta da forno\nTODO: Comprare il caffè", "s": 4.1}
+{"id": "lists-a12", "prompt": "P2.txt", "answer": "TODO: Andare in banca\nTODO: Passare dal meccanico", "s": 3.4}
+{"id": "lists-a13", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Innaffiare le piante\nTODO: Comprare il terriccio", "s": 3.7}
+{"id": "lists-a14", "prompt": "P2.txt", "answer": "TODO: Fare la spesa\nTODO: Comprare pomodori\nTODO: Comprare basilico\nTODO: Comprare mozzarella\nTODO: Comprare pane", "s": 4.0}
+{"id": "lists-a15", "prompt": "P2.txt", "answer": "TODO: Rinnovare la carta d'identità\nTODO: Prenotare il dentista\nTODO: Pagare il bollo", "s": 3.7}
+{"id": "lists-a16", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"giovedì\"} | Portare la macchina dal gommista\nREMIND: {\"day\": \"venerdì\"} | Ritirare la macchina", "s": 4.4}
+{"id": "lists-a17", "prompt": "P2.txt", "answer": "TODO: Mi servono le viti\nTODO: Mi servono i tasselli\nTODO: Mi serve una punta da sei", "s": 3.6}
+{"id": "lists-a18", "prompt": "P2.txt", "answer": "TODO: Comprare il pesce\nTODO: Comprare il vino bianco\nTODO: Comprare i limoni", "s": 3.5}
+{"id": "actions-0", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Go to the dentist the next day", "s": 3.7}
+{"id": "actions-2", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"5\"} | Chiamare la mamma", "s": 3.7}
+{"id": "actions-3", "prompt": "P2.txt", "answer": "TODO: Comprare il latte\nTODO: Comprare il pane", "s": 3.2}
+{"id": "actions-4", "prompt": "P2.txt", "answer": "NONE", "s": 2.8}
+{"id": "actions-6", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Take the pizza out of the oven", "s": 3.9}
+{"id": "actions-7", "prompt": "P2.txt", "answer": "TODO: Prepare the slides\nREMIND: {\"day\": \"Wednesday\", \"part_of_day\": \"evening\"} | Print the slides", "s": 4.1}
+{"id": "actions-9", "prompt": "P2.txt", "answer": "TODO: Mia sorella deve andare dal medico martedì", "s": 3.4}
+{"id": "actions-11", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"15/12\", \"clock\": \"0\"} | Pagare la bolletta della luce", "s": 3.8}
+{"id": "actions-12", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"the day after tomorrow\", \"part_of_day\": \"morning\"} | Portare la macchina dal meccanico", "s": 4.0}
+{"id": "actions-13", "prompt": "P2.txt", "answer": "TODO: Find the notes\nTODO: Buy The Name of the Rose\nTODO: Buy Dune\nTODO: Buy the new one by Zadie Smith", "s": 4.4}
+{"id": "actions-15", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"night\"} | water the plants", "s": 3.7}
+{"id": "actions-16", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8:30\"} | la riunione", "s": 3.6}
+{"id": "actions-17", "prompt": "P2.txt", "answer": "NONE", "s": 3.1}
+{"id": "time-en-0", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"hours\": 2}} | Call the plumber about the boiler", "s": 3.8}
+{"id": "time-en-3", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"10\", \"part_of_day\": \"morning\"} | Finish the meeting notes\nREMIND: {\"clock\": \"6\", \"part_of_day\": \"evening\"} | Finish the slides", "s": 5.1}
+{"id": "time-en-5", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\"} | Send the photos to Marta", "s": 3.8}
+{"id": "time-en-6", "prompt": "P2.txt", "answer": "TODO: Take the pills\nREMIND: {\"clock\": \"18\"} | Take the pills", "s": 3.9}
+{"id": "time-en-8", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | Call the plumber about the boiler", "s": 3.4}
+{"id": "time-en-12", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | Call the plumber about the boiler", "s": 3.7}
+{"id": "time-en-14", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"night\", \"clock\": \"9\"} | Take the pills", "s": 3.5}
+{"id": "time-en-24", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"6\", \"part_of_day\": \"evening\"} | Call the plumber about the boiler", "s": 3.9}
+{"id": "time-it-0", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"hours\": 2}} | Chiamare l'idraulico per la caldaia", "s": 3.7}
+{"id": "time-it-3", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"5:50\"} | Finire gli appunti e le slide", "s": 3.9}
+{"id": "time-it-5", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\"} | Mandare le foto a Marta", "s": 3.7}
+{"id": "time-it-8", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 45}} | Chiamare l'idraulico per la caldaia", "s": 3.7}
+{"id": "time-it-9", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | Mandare le foto a Marta", "s": 3.6}
+{"id": "time-it-12", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"afternoon\", \"clock\": \"4\"} | Chiamare l'idraulico per la caldaia", "s": 4.0}
+{"id": "time-it-16", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"18\"} | Chiamare l'idraulico per la caldaia", "s": 4.4}
+{"id": "time-it-23", "prompt": "P2.txt", "answer": "TODO: Finire gli appunti\nTODO: Finire le slide\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"18\"} | Finire gli appunti e le slide", "s": 4.6}
+{"id": "context-he1", "prompt": "P2.txt", "answer": "TODO: Cancel the old gym membership\nTODO: Ask for a refund on that", "s": 3.3}
+{"id": "context-he2", "prompt": "P2.txt", "answer": "TODO: Get the camping stove back from Omar\nTODO: Check whether the camping stove still works", "s": 3.3}
+{"id": "context-he3", "prompt": "P2.txt", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 3.4}
+{"id": "context-he4", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"9\"} | Collect the repaired keyboard\nREMIND: {\"day\": \"Friday\", \"clock\": \"1\"} | Plug it in", "s": 4.3}
+{"id": "context-he5", "prompt": "P2.txt", "answer": "TODO: Get a pencil\nTODO: Get a rubber\nTODO: Get a ruler", "s": 3.3}
+{"id": "context-he6", "prompt": "P2.txt", "answer": "NONE", "s": 2.7}
+{"id": "context-hi1", "prompt": "P2.txt", "answer": "TODO: Disdire l’abbonamento in palestra\nTODO: Farmi rimborsare quello vecchio", "s": 3.9}
+{"id": "context-hi2", "prompt": "P2.txt", "answer": "TODO: Riprendere il fornello da Omar\nTODO: Controllare se il fornello funziona ancora", "s": 3.9}
+{"id": "context-hi3", "prompt": "P2.txt", "answer": "TODO: Segnare l’asse del pavimento che balla\nTODO: Parlare a Vicky", "s": 3.6}
+{"id": "context-hi4", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Ritirare la tastiera riparata\nREMIND: {\"day\": \"venerdì\", \"clock\": \"1\"} | Collegare la tastiera riparata", "s": 4.7}
+{"id": "context-hi5", "prompt": "P2.txt", "answer": "TODO: Mi servono una matita\nTODO: Mi servono una gomma\nTODO: Mi servono un righello", "s": 3.7}
+{"id": "context-hi6", "prompt": "P2.txt", "answer": "TODO: Prendere la bici martedì", "s": 3.0}
+{"id": "g8-multi-0", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"5\"} | Chiamare Anna\nREMIND: {\"clock\": \"7\"} | Prendere le medicine", "s": 3.7}
+{"id": "g8-multi-1", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Call the bank\nREMIND: {\"day\": \"Friday\", \"clock\": \"0\"} | Pay the rent\nTODO: Buy stamps", "s": 4.6}
+{"id": "g8-multi-2", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Ricordamelo mezz'ora prima\nREMIND: {\"part_of_day\": \"evening\"} | Stirare la camicia", "s": 4.9}
+{"id": "g8-multi2-0", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Chiamare la banca\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Andare dal dentista\nREMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"evening\"} | Comprare il pane", "s": 5.3}
+{"id": "g8-multi2-2", "prompt": "P2.txt", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Stirare la camicia\nREMIND: {\"day\": \"venerdì\", \"part_of_day\": \"morning\"} | Portare la macchina dal meccanico", "s": 4.6}
+{"id": "g8-multi2-4", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | Spegnere il forno\nREMIND: {\"in\": {\"minutes\": 60}} | Ritirare il bucato", "s": 4.3}
+{"id": "g8-multi2-6", "prompt": "P2.txt", "answer": "REMIND: {\"clock\": \"7\"} | Take the pills\nREMIND: {\"clock\": \"12\"} | Call mum\nREMIND: {\"clock\": \"6\"} | Pick up the kids", "s": 4.5}
+{"id": "g8-multi2-8", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | Send the invoice\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"morning\"} | Chase the payment", "s": 4.9}
+{"id": "g8-multi2-11", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"10\"} | Car service\nREMIND: {\"day\": \"Saturday\", \"clock\": \"9\"} | Farmers market\nREMIND: {\"day\": \"Sunday\", \"part_of_day\": \"noon\"} | Lunch at my sister's", "s": 6.2}
+{"id": "g8-multi2-18", "prompt": "P2.txt", "answer": "REMIND: {\"in\": {\"minutes\": 10}} | Girare l'arrosto\nREMIND: {\"in\": {\"minutes\": 20}} | Togliere l'arrosto\nREMIND: {\"part_of_day\": \"evening\", \"clock\": \"9\"} | Chiamare Luca", "s": 6.2}
+{"id": "en1", "prompt": "P2.txt", "answer": "TODO: Tell the building manager about the cracked front step\nTODO: Deal with the cracked front step before guests arrive", "s": 3.8}
+{"id": "en2", "prompt": "P2.txt", "answer": "TODO: Finish the budget spreadsheet\nTODO: Email the budget spreadsheet to Noor", "s": 3.4}
+{"id": "en3", "prompt": "P2.txt", "answer": "TODO: Pick up the frames and prints\nTODO: Hang the frames and prints in the hallway", "s": 3.8}
+{"id": "en4", "prompt": "P2.txt", "answer": "TODO: Ask Maya about the broken lock\nTODO: Get the broken lock sorted", "s": 3.7}
+{"id": "en5", "prompt": "P2.txt", "answer": "TODO: Pick up the library books\nTODO: Renew the parking pass\nTODO: Drop the library books off at Sam’s", "s": 4.1}
+{"id": "en6", "prompt": "P2.txt", "answer": "TODO: Renew passport\nTODO: Take new photos", "s": 3.2}
+{"id": "en7", "prompt": "P2.txt", "answer": "TODO: Buy butter\nTODO: Buy bread\nTODO: Buy salt", "s": 3.4}
+{"id": "en8", "prompt": "P2.txt", "answer": "TODO: Deal with it before Friday", "s": 3.2}
+{"id": "en9", "prompt": "P2.txt", "answer": "TODO: Fix the flat tyre\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Fix it\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Take it to the shop", "s": 5.2}
+{"id": "en10", "prompt": "P2.txt", "answer": "TODO: Sign the contract\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"2\"} | Scan it\nTODO: Send the contract to Priya", "s": 4.4}
+{"id": "en11", "prompt": "P2.txt", "answer": "TODO: Make two spare keys\nTODO: Give one key to Chris", "s": 3.5}
+{"id": "en12", "prompt": "P2.txt", "answer": "TODO: Get toner", "s": 3.1}
+{"id": "it1", "prompt": "P2.txt", "answer": "TODO: Avvertire l’amministratore del gradino rotto\nTODO: Occuparsi del gradino rotto prima che arrivino gli ospiti", "s": 4.4}
+{"id": "it2", "prompt": "P2.txt", "answer": "TODO: Finire il bilancio\nTODO: Mandare il bilancio a Chiara", "s": 3.4}
+{"id": "it3", "prompt": "P2.txt", "answer": "TODO: Ritirare le foto\nTODO: Ritirare le cornici\nTODO: Appenderle in corridoio", "s": 3.7}
+{"id": "it4", "prompt": "P2.txt", "answer": "TODO: Chiedere a Marta della serratura rotta\nTODO: Sistemare la cosa", "s": 3.9}
+{"id": "it5", "prompt": "P2.txt", "answer": "TODO: Servire due copie della chiave\nTODO: Lasciare una copia della chiave a Luca", "s": 4.0}
+{"id": "it6", "prompt": "P2.txt", "answer": "TODO: Rinnovare il passaporto\nTODO: Fare nuove foto", "s": 3.9}
+{"id": "it7", "prompt": "P2.txt", "answer": "TODO: Comprare burro\nTODO: Comprare pane\nTODO: Comprare sale", "s": 4.0}
+{"id": "it8", "prompt": "P2.txt", "answer": "TODO: Occuparsi di [non specificato] prima di venerdì", "s": 3.6}
+{"id": "it9", "prompt": "P2.txt", "answer": "TODO: Riparare la bici\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Riparare la bici\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Portare la bici dal meccanico", "s": 5.0}
+{"id": "it10", "prompt": "P2.txt", "answer": "TODO: Firmare il contratto\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"2\"} | Scansionare il contratto\nTODO: Mandare il contratto a Giulia", "s": 4.4}
+{"id": "it11", "prompt": "P2.txt", "answer": "TODO: Finire la relazione\nTODO: Chiedere a Luca di rileggerla\nTODO: Mandare la relazione a Sara", "s": 4.0}
+{"id": "it12", "prompt": "P2.txt", "answer": "TODO: Comprare toner", "s": 3.4}
+{"id": "he1", "prompt": "P2.txt", "answer": "TODO: Cancel the old gym membership\nTODO: Ask for a refund on that", "s": 3.9}
+{"id": "he2", "prompt": "P2.txt", "answer": "TODO: Get the camping stove back from Omar\nTODO: Check whether the camping stove still works", "s": 4.1}
+{"id": "he3", "prompt": "P2.txt", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 3.7}
+{"id": "he4", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"9\"} | Collect the repaired keyboard\nREMIND: {\"day\": \"Friday\", \"clock\": \"1\"} | Plug it in", "s": 4.9}
+{"id": "he5", "prompt": "P2.txt", "answer": "TODO: Get a pencil\nTODO: Get a rubber\nTODO: Get a ruler", "s": 4.1}
+{"id": "he6", "prompt": "P2.txt", "answer": "NONE", "s": 3.4}
+{"id": "hi1", "prompt": "P2.txt", "answer": "TODO: Disdire l’abbonamento in palestra\nTODO: Farmi rimborsare quello vecchio", "s": 4.0}
+{"id": "hi2", "prompt": "P2.txt", "answer": "TODO: Riprendere il fornello da Omar\nTODO: Controllare se il fornello funziona ancora", "s": 3.6}
+{"id": "hi3", "prompt": "P2.txt", "answer": "TODO: Segnare l’asse del pavimento che balla\nTODO: Parlare a Vicky", "s": 3.6}
+{"id": "hi4", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Ritirare la tastiera riparata\nREMIND: {\"day\": \"venerdì\", \"clock\": \"1\"} | Collegare la tastiera riparata", "s": 4.8}
+{"id": "hi5", "prompt": "P2.txt", "answer": "TODO: Mi servono una matita\nTODO: Mi servono una gomma\nTODO: Mi servono un righello", "s": 3.7}
+{"id": "hi6", "prompt": "P2.txt", "answer": "TODO: Prendere la bici martedì", "s": 3.0}
+{"id": "le1", "prompt": "P2.txt", "answer": "TODO: Cancel the annual parking permit\nTODO: Ask for a refund", "s": 3.2}
+{"id": "le2", "prompt": "P2.txt", "answer": "TODO: Get the borrowed telescope cleaned\nTODO: Take the borrowed telescope to the school", "s": 3.3}
+{"id": "le3", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Return the projector\nTODO: Thank Sam", "s": 3.8}
+{"id": "li1", "prompt": "P2.txt", "answer": "TODO: Disdire l'abbonamento annuale della palestra\nTODO: Chiedere un rimborso", "s": 3.4}
+{"id": "li2", "prompt": "P2.txt", "answer": "TODO: Riparare la bicicletta\nTODO: Portare la bicicletta a scuola", "s": 3.3}
+{"id": "li3", "prompt": "P2.txt", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Restituire il proiettore\nTODO: Ringraziare Luca per il prestito", "s": 4.1}
+{"id": "q1", "prompt": "P3.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"00\"} | Ask Marco whether the GitLab migration is finished", "s": 3.6}
+{"id": "q2", "prompt": "P3.txt", "answer": "TODO: Back up the laptop", "s": 2.9}
+{"id": "q3", "prompt": "P3.txt", "answer": "TODO: Ask ChatGPT about the GitLab runner config\nTODO: Check the CI logs", "s": 3.3}
+{"id": "q4", "prompt": "P3.txt", "answer": "TODO: Water the plants", "s": 2.8}
+{"id": "q5", "prompt": "P3.txt", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"unknown\"} | Call the bank", "s": 3.4}

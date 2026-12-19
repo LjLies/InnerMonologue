@@ -63,3 +63,13 @@ The answer prompt's drafts and the script.
 - `tidy/requests-1.log`, `requests-2.log` (`requests.py`, the two wordings): requests about the
   note inside the note. `tidy/addition.log` (`addition.py`, `addition.txt`): an addition to a
   finished note, as a separate request.
+
+## codex-review/ — Codex's PRs on the wide battery (research.md §6, 2026-12-19)
+
+Gemma 4 E2B, same setup. `out.jsonl`: ACTIONS prompts P0 (main), P1 (#51 reword), P2 (#35),
+P3 on the 183 notes of `probes`, `trials46` and `older119` (`run.py`, `score.py`,
+`report.py`). `tidy.jsonl`, `tidy_en_out.jsonl`: TIDY prompts T0 (main) and T1 (#49) on
+`tidy_it.jsonl` (96 Italian notes) and `tidy_en.jsonl` (91 English) with English categories
+(`tidy.py`). `mix.jsonl`: T1 and T2 (#60) with mixed English and Italian categories, prompt
+names ending `-mix` (language named) or `-mixnl` (no language); `mixreport.py` counts titles
+and notes in the wrong language with a rough word list, so a few Italian flags are wrong.

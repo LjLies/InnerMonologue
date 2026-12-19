@@ -82,7 +82,14 @@
     <string name="new_category">New category</string>
     <string name="remove_category">Remove the category</string>
     <string name="edit_title">Title</string>
-    <string name="edit_text">Edit the text</string>
+    <string name="edit_note">Edit the note</string>
+    <string name="save">Save</string>
+    <string name="edit_body_hint">Text</string>
+    <string name="edit_format_hint">A line that starts with “- ” is a bullet; one with “## ” is a heading.</string>
+    <string name="edit_discard_confirm">Discard your changes to this note?</string>
+    <string name="edit_discard">Discard</string>
+    <string name="edit_keep_editing">Keep editing</string>
+    <string name="redo_replaces_text">This writes the title and text again, in place of the ones the note has now, changes you made included.</string>
     <string name="redo_transcription">Write it down again</string>
     <string name="redo_tidy">Tidy it again</string>
     <string name="delete_confirm">Delete this note and its recording?</string>

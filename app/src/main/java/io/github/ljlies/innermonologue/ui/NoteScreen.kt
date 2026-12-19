@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.MoreVert
@@ -98,6 +99,13 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
     val reminders by store.reminders.collectAsState()
     LaunchedEffect(note == null) { if (note == null) onBack() }
     note ?: return
+    // Not while a step is still writing the note: it would write over the changes
+    val idle = note.stage == Stage.DONE || note.problem != null
+    var editing by rememberSaveable { mutableStateOf<String?>(null) }
+    if (editing != null && idle) {
+        NoteEditor(note, focusTitle = editing == "title", onSave = { title, body -> saveEdit(context, note, title, body) }) { editing = null }
+        return
+    }
     var dialog by rememberSaveable { mutableStateOf<String?>(null) }
     var menu by remember { mutableStateOf(false) }
     val audio = remember(note.audio) { store.audioFile(note)?.takeIf { it.exists() } }
@@ -120,6 +128,9 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
         snackbarHost = { SnackbarHost(snackbars) },
         topBar = {
             BackTopBar("", onBack) {
+                IconButton(onClick = { editing = "text" }, enabled = idle) {
+                    Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.edit_note))
+                }
                 IconButton(onClick = { share(context, note) }) {
                     Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share))
                 }
@@ -130,20 +141,18 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                     Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.more))
                 }
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    val idle = note.stage == Stage.DONE || note.problem != null
                     if (audio != null) DropdownMenuItem(
                         text = { Text(stringResource(R.string.redo_transcription)) }, enabled = idle,
-                        onClick = { menu = false; ProcessingService.redo(context, note.id, transcribe = true) },
+                        onClick = { menu = false; if (note.tidied) dialog = "redo_transcription" else ProcessingService.redo(context, note.id, transcribe = true) },
                     )
                     if (note.transcript.isNotBlank()) DropdownMenuItem(
                         text = { Text(stringResource(R.string.redo_tidy)) }, enabled = idle,
-                        onClick = { menu = false; ProcessingService.redo(context, note.id, transcribe = false) },
+                        onClick = { menu = false; if (note.tidied) dialog = "redo_tidy" else ProcessingService.redo(context, note.id, transcribe = false) },
                     )
                     if (note.transcript.isNotBlank() && Settings(context).actions && Model.writer(context).installed(context)) DropdownMenuItem(
                         text = { Text(stringResource(R.string.redo_understand)) }, enabled = idle,
                         onClick = { menu = false; ProcessingService.understandAgain(context, note.id) },
                     )
-                    DropdownMenuItem(text = { Text(stringResource(R.string.edit_text)) }, onClick = { menu = false; dialog = "text" })
                 }
             }
         },
@@ -157,7 +166,7 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
             Text(
                 live.title.ifBlank { stringResource(R.string.untitled) },
                 style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.fillMaxWidth().fadeInWhen(live.liveTitle).clickable { dialog = "title" },
+                modifier = Modifier.fillMaxWidth().fadeInWhen(live.liveTitle).clickable(enabled = idle) { editing = "title" },
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
@@ -214,20 +223,10 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
             stringResource(R.string.delete_confirm), yes = stringResource(R.string.delete),
             onYes = { dialog = null; store.delete(note.id) }, onNo = { dialog = null },
         )
-        "title" -> TextDialog(stringResource(R.string.edit_title), note.displayTitle, singleLine = true) { new ->
-            dialog = null
-            if (new != null) {
-                store.update(note.id) { it.copy(title = new.trim()) }
-                ProcessingService.start(context) // search index
-            }
-        }
-        "text" -> TextDialog(stringResource(R.string.edit_text), note.displayBody, singleLine = false) { new ->
-            dialog = null
-            if (new != null) {
-                store.update(note.id) { it.copy(body = new.trim()) }
-                ProcessingService.start(context) // search index
-            }
-        }
+        "redo_tidy", "redo_transcription" -> ConfirmDialog(
+            stringResource(R.string.redo_replaces_text), yes = stringResource(if (dialog == "redo_tidy") R.string.redo_tidy else R.string.redo_transcription),
+            onYes = { ProcessingService.redo(context, note.id, transcribe = dialog == "redo_transcription"); dialog = null }, onNo = { dialog = null },
+        )
         "category" -> CategoryDialog(note.category, NoteStore.categoriesOf(notes)) { new ->
             dialog = null
             if (new != null) store.update(note.id) { it.copy(category = new.trim()) }
@@ -406,23 +405,6 @@ private fun Player(playback: Playback) {
 }
 
 @Composable
-private fun TextDialog(title: String, initial: String, singleLine: Boolean, onDone: (String?) -> Unit) {
-    var text by rememberSaveable { mutableStateOf(initial) }
-    AlertDialog(
-        onDismissRequest = { onDone(null) },
-        title = { Text(title) },
-        text = {
-            OutlinedTextField(
-                text, { text = it }, singleLine = singleLine, minLines = if (singleLine) 1 else 6,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        },
-        confirmButton = { TextButton(onClick = { onDone(text) }) { Text(stringResource(R.string.ok)) } },
-        dismissButton = { TextButton(onClick = { onDone(null) }) { Text(stringResource(R.string.cancel)) } },
-    )
-}
-
-@Composable
 private fun CategoryDialog(current: String, categories: List<String>, onDone: (String?) -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     AlertDialog(
@@ -454,6 +436,24 @@ private fun CategoryDialog(current: String, categories: List<String>, onDone: (S
             }
         },
     )
+}
+
+/**
+ * Keeps the title and text written by keyboard. The search index follows (the words at once,
+ * the meaning once the search model has read it again); the category, tags, to-dos and
+ * reminders stay as they are (docs/design.md, "Editing a note").
+ */
+private fun saveEdit(context: android.content.Context, note: Note, title: String, body: String) {
+    val bodyChanged = body != note.displayBody.trim()
+    context.store.update(note.id) {
+        it.copy(
+            title = title,
+            body = if (bodyChanged) body else it.body,
+            // Text written by hand isn't written over when the model tidies the notes it hasn't
+            tidied = it.tidied || (bodyChanged && body.isNotBlank()),
+        )
+    }
+    ProcessingService.start(context) // search by meaning
 }
 
 private fun share(context: android.content.Context, note: Note) {

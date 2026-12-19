@@ -1015,6 +1015,102 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
   - Not yet run on a phone without them (CPU and GPU).
   - Gemma 4 E2B is 2.58 GB as `.litertlm` and 2.84 GB as llama.cpp's Q4_0 GGUF (§2): not smaller.
 
+### Phone log, 19 December: "processed twice" and slower notes (LjL, mixed test build)
+
+*2026-12-19: LjL's Timings from 07:36 and 20:26–20:45, and a screen recording, from a test build
+mixing Codex's branches (#47 pinned actions among them).*
+
+- **No note was processed twice.** The second TIDY/TIME/ACTIONS at 20:45:34 was a second note
+  with the same words: the TIME entries count "tra dieci minuti" from 20:44:16.7 and 20:45:15.5,
+  and the time is counted from the note's own creation (`Understand.saidAt`). The recording
+  shows that second note, created at 20:45, being written for the first time: the title comes
+  in, then the body streams over the transcript ("retyping itself"), then the card. The late
+  change of the reminder's text is #47's rename after ACTIONS.
+- **LOAD: 17.9 and 18.0 s**, against 0.5–1.4 s, or 6.6–7.5 s when the file had left memory, on
+  12 December, and 6.5 s that morning. Two loads 17 minutes apart both took 18 s, so it isn't
+  the file being cold. Likeliest: no XNNPACK cache, so the weights are repacked in RAM on every
+  load (§2: 2.5× as long and 3.5 GB on the desktop). The cache is in `context.cacheDir`, which
+  Android clears first from apps far over their cache quota (788 MB is), and it is only made
+  again with 1.09 GB free. A GPU that fails and falls back to the CPU would also add time without
+  showing. The log couldn't tell these apart; PR #53 makes LOAD say which. Not yet confirmed.
+- **Reading the tidy instructions: 8.0–8.4 s**, against 3.2–4.2 s on 12 December. The
+  instructions grew from about 2,100 to 3,650 characters (G8's counts, then #49's categories);
+  the time grew with them.
+- **A second PRIME and ACTIONS for every note** (5.7–8.4 s + 2–3 s after a load, ~2 s when warm),
+  also for the 07:36 note counted 0 and 0 (answer: NONE). That is G9 (#47) by design: the
+  to-do request runs after zero or one counted item, for suggestions and the better wording. On
+  main a note counted 0/0 or 1 skips it. It runs after the note is shown, so it delays the card
+  and the next note in the queue, not the note.
+- The 07:36 note in English got a Spanish title ("Sueños y memoria"); followed up in the
+  English battery for #49.
+
+### Codex's PRs on the wide battery (2026-12-19)
+
+*2026-12-19: Gemma 4 E2B (the app's file, sha256 181938…a63c), LiteRT-LM 0.21.0 Python
+package, x86 CPU, greedy. "Now" is 2026-12-09 15:20. Raw outputs and scripts in
+`docs/results/codex-review/`.*
+
+**ACTIONS, on the 183 labelled notes** (the 18 "remember to…" probes, the 46 multi-reminder
+trials, the 119 older cases), scored as the app reads them (times approximate):
+
+| Prompt | Exact | To-dos | Reminders | Times | Extra actions | `{"what to remind": …}` lines |
+|---|---|---|---|---|---|---|
+| P0, main | 156 | 90/107 | 146/151 | 101/145 | 29 | 2 |
+| P0, before #51's parser | 154 | | | | | |
+| P1, label reworded | 153 | 88/107 | 145/151 | 102/145 | 29 | 1 |
+| P2, #35 | 160 | 99/107 | 147/151 | 105/145 | 36 | 3 |
+
+- **The JSON reminder** comes from the format line `REMIND: {when as JSON} | what to remind`:
+  for a reminder with no time, Gemma sometimes writes the whole line as one object with the
+  label as its key (e19 "Remind me when the replacement filter arrives to fit it", and its
+  Italian version; on the phone "Ricordami quando arriva il filtro di montarlo" and "remind me
+  that I also want to inquire…"). #51 reads it; the reword (P1: `| reminder text`) still made one,
+  changed 71 of 183 answers and broke times ("in a couple of hours" → 2 minutes, 5:45 → 14:45).
+  So the parser takes the quirk and the prompt stays.
+- **#35** against P0: 12 notes better, 10 worse (an invented conference reminder, radiator steps
+  as to-dos, "Mi serve una lampadina" echoed, "Fare la spesa" added, "Ricordamelo mezz'ora
+  prima"). Inside the noise of a two-word change.
+- **The pendulum:** small prompt changes reshuffle about 40% of the answers, so ±3–4 on 68 or
+  183 notes says nothing. Compare prompts on the 183, by clear margins only.
+
+**The late rename (#47).** On the 24 Italian notes TIDY counted one item for and ACTIONS
+answered one: ACTIONS' wording was better than TIDY's title about 16 times ("Lampadina per il
+bagno" → "comprare una lampadina per il bagno", "Avviso meccanico dopodomani mattina" →
+"Portare la macchina dal meccanico", "Inizio convegno venerdì mattina" → "Stampare il
+programma"), the same 3 times, a tie otherwise. Kept; it cross-fades now (#56). Its one habit,
+copying the request ("Ricordami di controllare il pin"), is cut by the parser (#56).
+
+**TIDY's language, main (T0) against #49 (T1)**, with English categories: 96 Italian notes and
+91 English ones, each with the language named. Every title and note stayed in the note's
+language with both prompts. Categories: T0 invented "Reminders" 10 times, "To Do" once and the
+Italian "Eventi" twice; T1 none of these.
+
+**Mixed-language categories** (LjL's case: notes in English and Italian, one set of categories):
+the categories were the phone's, with Giardinaggio, Cucina and Casa among the English ones,
+and T2 is T1 plus "even when the categories are in another language" (raw results in
+`docs/results/codex-review/`).
+
+| TIDY prompt | English notes with an Italian title or note (of 91) | Both counts right (of 175) |
+|---|---|---|
+| T1 (#49), language named | 7 | 139 |
+| T2, language named | 2 | 140 |
+| T1, no language named | about 45 | 74 of 91 |
+| T2, no language named | about 46 | 72 of 91 |
+
+Italian notes didn't drift with either prompt; reminder counts were the same (169 and 170).
+So the Italian categories do pull English notes, a little when the language is named (T2
+mostly fixes that) and half of them when it isn't. That's why a note must always be sent with a
+language: when its words don't tell, the usual language of the latest notes, then the phone's
+(PR #60). "Personal Planning" still takes a third of the notes.
+
+**On the phone (LjL, ci351, 21:36–21:51):** #49's starter topics, offered while the library had
+fewer than 8 categories and in the note's language, made "Giardinaggio" from "the filter
+arrives" (in English the starter would have been "Gardening"). The next note, "My recipe
+includes bread, butter, salt…", had too few common words for its language to be told, went to
+Gemma as "Voice note:" and came back in Italian, filed under Giardinaggio. Fixed on top of #49:
+starter topics only for an empty library, in the app's language; a note whose words don't
+say takes the language of most other notes, then the phone's.
+
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
 - **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.
