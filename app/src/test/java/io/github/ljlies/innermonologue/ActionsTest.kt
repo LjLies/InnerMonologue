@@ -23,19 +23,36 @@ class ActionsTest {
     private fun t(d: Int, h: Int, m: Int = 0, month: Int = 12, y: Int = 2026) = LocalDateTime.of(y, month, d, h, m)
 
     @Test
-    fun rejectsMalformedRemindersAndJsonLabelsWhileKeepingOtherActions() {
+    fun readsActionsWrittenAsJsonAndDropsJsonWithoutText() {
+        // Gemma's quirk on LjL's phone: the whole reminder as one object, keyed by the format
+        // line's "what to remind" (alpha8-ci252 and later)
         val output = """
             REMIND: {"what to remind":"ask about GitLab"}
+            REMIND: {"what to remind": "Call Anna", "day": "tomorrow", "clock": "10"}
             REMIND: {"what to remind":"a | b"}
-            REMIND: {} | {"text":"Call Anna"}
+            REMIND: {} | {"text":"Call the bank"}
             TODO: {"text":"Buy milk"}
+            REMIND: {"day": "tomorrow"}
+            REMIND: {"day": "tomorrow"} | {"clock": "9"}
+            TODO: {"items": ["a", "b"]}
             REMIND: {} | Collect the parcel
             TODO: Buy stamps
         """.trimIndent()
+        val actions = ActionPrompt.parse(output, 0)
         assertEquals(
-            listOf(Action.Remind("{}", "Collect the parcel"), Action.Todo("Buy stamps")),
-            ActionPrompt.parse(output, 0),
+            listOf(
+                Action.Remind("{}", "ask about GitLab"),
+                Action.Remind("""{"day":"tomorrow","clock":"10"}""", "Call Anna"),
+                Action.Remind("{}", "a | b"),
+                Action.Remind("{}", "Call the bank"),
+                Action.Todo("Buy milk"),
+                Action.Remind("{}", "Collect the parcel"),
+                Action.Todo("Buy stamps"),
+            ),
+            actions,
         )
+        // The time beside the text is read as any other
+        assertEquals(t(11, 10), at(actions[1].let { (it as Action.Remind).whenText }))
     }
 
     @Test

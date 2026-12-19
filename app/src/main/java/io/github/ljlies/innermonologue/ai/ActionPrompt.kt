@@ -4,6 +4,7 @@
 package io.github.ljlies.innermonologue.ai
 
 import java.text.Normalizer
+import org.json.JSONObject
 
 /**
  * Asks the language model what a voice note asks for: things to do and reminders. Crossing off
@@ -132,16 +133,24 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             val value = m.groupValues[2].trim().trim('"', '*', '`').trim()
             when (m.groupValues[1].uppercase()) {
                 "TODO", "TO-DO" -> {
-                    if (value.isNotEmpty() && fold(value) !in NOTHING && !looksLikeJson(value)) {
-                        actions += Action.Todo(value.removeSuffix("."))
+                    val text = if (looksLikeJson(value)) jsonText(value)?.first else value
+                    if (!text.isNullOrEmpty() && fold(text) !in NOTHING) {
+                        actions += Action.Todo(text.removeSuffix("."))
                     }
                 }
                 "REMIND", "REMINDER" -> {
                     val separator = reminderSeparator(value)
-                    if (separator < 0) continue
-                    val whenText = value.substring(0, separator).trim()
-                    val label = value.substring(separator + 1).trim().removeSuffix(".")
-                    if (label.isBlank() || looksLikeJson(label)) continue
+                    // Gemma sometimes writes the whole reminder as one JSON object, reading the
+                    // format line's label as a key: {"what to remind": "Ask about GitLab"}. The
+                    // text is still there, and so are any parts of the time beside it.
+                    val (whenText, written) = if (separator < 0) {
+                        val (text, rest) = jsonText(value) ?: continue
+                        rest to text
+                    } else {
+                        value.substring(0, separator).trim() to value.substring(separator + 1).trim()
+                    }
+                    val label = (if (looksLikeJson(written)) jsonText(written)?.first else written)?.removeSuffix(".")
+                    if (label.isNullOrBlank()) continue
                     val sure = '?' !in whenText
                     actions += Action.Remind(whenText.replace("?", "").trim(), label, sure)
                 }
@@ -160,6 +169,43 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             }
         }
         return actions
+    }
+
+    /** The keys Gemma has used, or might, for the text when it wraps a whole action in JSON. */
+    private val TEXT_KEYS = listOf("what to remind", "what", "reminder text", "reminder", "remind", "text", "todo", "task", "action", "label")
+
+    /**
+     * The text of an action the model wrote as a JSON object (under one of [TEXT_KEYS]), and the
+     * rest of the object, for a reminder's time ("{}" when nothing is left). Null when it isn't
+     * JSON or has no such text: that is dropped, never shown raw.
+     */
+    private fun jsonText(value: String): Pair<String, String>? {
+        val start = value.indexOf('{')
+        if (start < 0) return null
+        var depth = 0
+        var quoted = false
+        var escaped = false
+        var end = -1
+        for (i in start until value.length) {
+            val c = value[i]
+            when {
+                escaped -> escaped = false
+                quoted && c == '\\' -> escaped = true
+                c == '"' -> quoted = !quoted
+                quoted -> Unit
+                c == '{' -> depth++
+                c == '}' -> if (--depth == 0) { end = i; break }
+            }
+        }
+        if (end < 0) return null
+        val o = runCatching { JSONObject(value.substring(start, end + 1)) }.getOrNull() ?: return null
+        val key = o.keys().asSequence().firstOrNull { k ->
+            fold(k).replace('_', ' ') in TEXT_KEYS && (o.opt(k) as? String)?.isNotBlank() == true
+        } ?: return null
+        val text = o.getString(key).trim()
+        if (looksLikeJson(text)) return null
+        o.remove(key)
+        return text to o.toString()
     }
 
     /** A pipe inside the JSON time is part of the field value. */
