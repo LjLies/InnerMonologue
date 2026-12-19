@@ -314,8 +314,8 @@ Then the things that need a design first:
      and an undo, since the model rewrites the whole note. Each a step of its own.
 5. **Tags or several categories** (LjL; important, but how best to do it is still to work out).
    Today tags are written by the model for every note,
-   shown under it, and found by word search. They're not used by search by meaning, and can't
-   be tapped. Whether they help find notes hasn't been measured. LjL wants categories to stay,
+   shown under it, and found by word search; tapping one searches the notes for it (#62).
+   They're not used by search by meaning. Whether they help find notes hasn't been measured. LjL wants categories to stay,
    since picking among existing ones and correcting them works well. Two ways:
    - make tags count: reuse existing tags like categories, make them tappable filters;
    - or drop tags and allow a second category.
