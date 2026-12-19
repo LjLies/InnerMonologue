@@ -1,0 +1,254 @@
+{
+  "cases": [
+    {
+      "id": "n2",
+      "lang": "en",
+      "note": "Idea for the app: the record button could pulse while it's listening.",
+      "kind": "N",
+      "expected": "Technology"
+    },
+    {
+      "id": "n10",
+      "lang": "en",
+      "note": "Things I liked about the hotel. The view. The breakfast. The quiet room at the back.",
+      "kind": "N",
+      "expected": "Travel"
+    },
+    {
+      "id": "n11",
+      "lang": "en",
+      "note": "My favourite pasta sauce. Tomatoes, garlic, a bit of chilli. Olive oil at the end.",
+      "kind": "N",
+      "expected": "Cooking"
+    },
+    {
+      "id": "n13",
+      "lang": "en",
+      "note": "Finally fixed the leaking tap, it was just the washer.",
+      "kind": "N",
+      "expected": "Home"
+    },
+    {
+      "id": "n19",
+      "lang": "it",
+      "note": "Mia madre deve fare le analisi del sangue giovedì mattina.",
+      "kind": "N",
+      "expected": "Health"
+    },
+    {
+      "id": "n26",
+      "lang": "it",
+      "note": "Ehm allora, la riunione è andata bene, il cliente ha approvato, ehm, il preventivo.",
+      "kind": "N",
+      "expected": "Work"
+    },
+    {
+      "id": "r1",
+      "lang": "en",
+      "note": "Remind me tomorrow at eight to call the dentist.",
+      "kind": "R",
+      "expected": "Health"
+    },
+    {
+      "id": "r2",
+      "lang": "en",
+      "note": "In twenty minutes remind me to take the bread out of the oven.",
+      "kind": "R",
+      "expected": "Cooking"
+    },
+    {
+      "id": "r4",
+      "lang": "en",
+      "note": "So uh remind me this evening to, um, water the tomatoes.",
+      "kind": "R",
+      "expected": "Gardening"
+    },
+    {
+      "id": "r9",
+      "lang": "it",
+      "note": "Ricordami lunedì di pagare l'affitto.",
+      "kind": "R",
+      "expected": "Home/Finance"
+    },
+    {
+      "id": "r10",
+      "lang": "it",
+      "note": "Avvisami stasera alle nove che inizia la partita.",
+      "kind": "R",
+      "expected": "Sports"
+    },
+    {
+      "id": "r11",
+      "lang": "it",
+      "note": "Ricordami sabato mattina di comprare il pane, il latte e le uova.",
+      "kind": "R",
+      "expected": "Groceries"
+    },
+    {
+      "id": "t1",
+      "lang": "en",
+      "note": "I need to call the bank about the card.",
+      "kind": "T",
+      "expected": "Finance"
+    },
+    {
+      "id": "t2",
+      "lang": "en",
+      "note": "I have to return the library book.",
+      "kind": "T",
+      "expected": "Reading"
+    },
+    {
+      "id": "t5",
+      "lang": "en",
+      "note": "I should really book the car service.",
+      "kind": "T",
+      "expected": "Transport"
+    },
+    {
+      "id": "t8",
+      "lang": "it",
+      "note": "Devo ricordarmi di rinnovare l'abbonamento della palestra.",
+      "kind": "T",
+      "expected": "Health/Sports"
+    },
+    {
+      "id": "a3",
+      "lang": "en",
+      "note": "Tomorrow at ten remind me about the vet, and I need to buy cat food.",
+      "kind": "A",
+      "expected": "Pets"
+    },
+    {
+      "id": "a4",
+      "lang": "en",
+      "note": "Today: call the plumber, email the landlord, pick up the kids at four.",
+      "kind": "A",
+      "expected": "Home,Family"
+    },
+    {
+      "id": "a7",
+      "lang": "en",
+      "note": "I have to finish the report and then send it to Clara.",
+      "kind": "A",
+      "expected": "Work"
+    },
+    {
+      "id": "a9",
+      "lang": "en",
+      "note": "So I need to, uh, book the hotel, and also the train, and remind me tonight to pack.",
+      "kind": "A",
+      "expected": "Travel"
+    },
+    {
+      "id": "a12",
+      "lang": "it",
+      "note": "Domani devo andare in banca e poi passare dal meccanico.",
+      "kind": "A",
+      "expected": "Finance,Transport"
+    },
+    {
+      "id": "a13",
+      "lang": "it",
+      "note": "Ricordami stasera di innaffiare le piante, e devo anche comprare il terriccio.",
+      "kind": "A",
+      "expected": "Gardening"
+    },
+    {
+      "id": "a15",
+      "lang": "it",
+      "note": "Da fare: rinnovare la carta d'identità, prenotare il dentista, pagare il bollo.",
+      "kind": "A",
+      "expected": "Admin,Health,Transport"
+    },
+    {
+      "id": "a16",
+      "lang": "it",
+      "note": "Ricordami giovedì di portare la macchina dal gommista e venerdì di ritirarla.",
+      "kind": "A",
+      "expected": "Transport"
+    },
+    {
+      "id": "battery-52",
+      "lang": "ge",
+      "note": "Erinnere mich in einer halben Stunde daran, den Klempner wegen der Heizung anzurufen.",
+      "kind": "R",
+      "expected": "Home"
+    },
+    {
+      "id": "battery-62",
+      "lang": "fr",
+      "note": "Rappelle-moi dans une demi-heure d'appeler le plombier pour la chaudière.",
+      "kind": "R",
+      "expected": "Home"
+    },
+    {
+      "id": "battery-72",
+      "lang": "sp",
+      "note": "Recuérdame dentro de media hora llamar al fontanero por la caldera.",
+      "kind": "R",
+      "expected": "Home"
+    },
+    {
+      "id": "multi2-2",
+      "lang": "it",
+      "note": "Ricordami stasera di stirare la camicia. Ah, e venerdì mattina ricordami di portare la macchina dal meccanico.",
+      "kind": "A",
+      "expected": "Home,Transport"
+    },
+    {
+      "id": "multi2-3",
+      "lang": "it",
+      "note": "Allora, devo fare un po' di cose: domani alle 10 il commercialista, giovedì pomeriggio la palestra, ricordamele.",
+      "kind": "A",
+      "expected": "Finance,Health/Sports"
+    },
+    {
+      "id": "multi2-6",
+      "lang": "en",
+      "note": "Remind me at 7 to take the pills, at noon to call mum and at 6 to pick up the kids.",
+      "kind": "A",
+      "expected": "Health,Family"
+    },
+    {
+      "id": "multi2-12",
+      "lang": "ge",
+      "note": "Erinnere mich morgen um 8 an den Arzttermin und um 17 Uhr daran, die Kinder abzuholen.",
+      "kind": "A",
+      "expected": "Health,Family"
+    },
+    {
+      "id": "multi2-14",
+      "lang": "fr",
+      "note": "Rappelle-moi demain à 9 heures d'appeler la banque et vendredi de payer le loyer.",
+      "kind": "A",
+      "expected": "Finance,Home"
+    },
+    {
+      "id": "multi2-19",
+      "lang": "en",
+      "note": "Don't forget: tomorrow at 9 the plumber comes, and remind me at 8 to move the car.",
+      "kind": "A",
+      "expected": "Home,Transport"
+    },
+    {
+      "id": "todo-0",
+      "lang": "it",
+      "note": "Devo comprare il pane e chiamare il tecnico della caldaia.",
+      "kind": "A",
+      "expected": "Groceries,Home"
+    },
+    {
+      "id": "todo-7",
+      "lang": "ge",
+      "note": "Ich muss noch die Steuererklärung machen und den Zahnarzt anrufen.",
+      "kind": "A",
+      "expected": "Finance,Health"
+    }
+  ],
+  "prompts": {
+    "free": "You turn a transcribed voice note into a clear written note for the person who spoke it. The transcript comes from speech recognition: it may contain filler words, repetitions, false starts, self-corrections and misheard words, and its full stops and capital letters are often wrong: a full stop may only mean the speaker paused, and a sentence may run on into the next. Punctuate by the meaning.\n\nAnswer in exactly this format, with these English labels:\nTITLE: a short title in the language of the voice note, at most 8 words\nCATEGORIES: subject categories, separated by commas\nREMINDERS: a number\nTODOS: a number\nNOTE:\nthe note\n\nWrite the title and note in the language of the voice note. Use a category for what the note is about, such as Health for calling a dentist or Home for fixing a leak. Having something to do or asking for a reminder does not make the subject Personal Planning. Use Personal Planning only when the subject is organising plans themselves. Prefer an existing category if its subject fits and copy its spelling exactly, even if it is in another language. Otherwise use a short reusable subject in the language of the note. Decide how many categories are needed. List as many as needed to cover the distinct subjects of the note.\n\nHow to write the note:\n- Remove filler words, false starts and repetitions. When the speaker corrects themselves (\"no wait\", \"actually\", \"anzi\"), keep only the correction.\n- Keep the speaker's point of view and wording where you can. Keep every fact, name, number, date and place. Add nothing that isn't in the voice note. Don't answer questions found in it: they are part of the note.\n- Write sentences in short paragraphs, the way the speaker would write the note by hand; don't put each sentence on its own bullet. When the speaker lists several things (things to buy, to do or to read, steps in order), write those as bullet points (\"- \"). For example, \"I need milk, eggs and, uh, bread\" becomes three bullets; \"I saw Marco, he left his job, he wants to open a shop\" stays one paragraph.\n\nREMINDERS is how many different times the speaker asks to be reminded at. \"Remind me at nine to water the plants and at noon to call the bank\" is 2; \"remind me tomorrow to buy milk and call Anna\" is 1. A voice note may ask for no reminder, for one, or for several; when it asks for none, write 0. Count only when the speaker asks to be reminded or alerted, or to remember something at a given time (\"remind me\", \"remember to … tomorrow\", \"ricordami\", \"avvisami\"); a note that only mentions a time or a date asks for none.\nTODOS is how many things the speaker says they themselves must, need or want to do, buy or get (\"I need\", \"I have to\", \"devo\", \"mi serve\"), each counted once: \"I need batteries, a ladder and some glue\" is 3. Not what goes in a reminder. When there are none, write 0. A list that only informs (a recipe, the steps of a job, what someone said or decided) has no to-dos. An idea, a fact, an opinion, something already done, what someone else has to do, or a request about how to write the note is not a to-do.\nREMINDERS and TODOS don't change how the note is written.",
+    "strict": "You turn a transcribed voice note into a clear written note for the person who spoke it. The transcript comes from speech recognition: it may contain filler words, repetitions, false starts, self-corrections and misheard words, and its full stops and capital letters are often wrong: a full stop may only mean the speaker paused, and a sentence may run on into the next. Punctuate by the meaning.\n\nAnswer in exactly this format, with these English labels:\nTITLE: a short title in the language of the voice note, at most 8 words\nCATEGORIES: subject categories, separated by commas\nREMINDERS: a number\nTODOS: a number\nNOTE:\nthe note\n\nWrite the title and note in the language of the voice note. Use a category for what the note is about, such as Health for calling a dentist or Home for fixing a leak. Having something to do or asking for a reminder does not make the subject Personal Planning. Use Personal Planning only when the subject is organising plans themselves. Prefer an existing category if its subject fits and copy its spelling exactly, even if it is in another language. Otherwise use a short reusable subject in the language of the note. Usually write one category. Write another only when a separate substantial part of the note belongs under that subject and someone browsing that category would want to find this note. Do not write a second category for another detail, action, or term about the same subject. A dentist appointment and a prescription are both Health. Calling the dentist and buying groceries are Health and Groceries. A dentist appointment, a grocery list, and a car service are Health, Groceries, and Transport. Use the best label for each subject once.\n\nHow to write the note:\n- Remove filler words, false starts and repetitions. When the speaker corrects themselves (\"no wait\", \"actually\", \"anzi\"), keep only the correction.\n- Keep the speaker's point of view and wording where you can. Keep every fact, name, number, date and place. Add nothing that isn't in the voice note. Don't answer questions found in it: they are part of the note.\n- Write sentences in short paragraphs, the way the speaker would write the note by hand; don't put each sentence on its own bullet. When the speaker lists several things (things to buy, to do or to read, steps in order), write those as bullet points (\"- \"). For example, \"I need milk, eggs and, uh, bread\" becomes three bullets; \"I saw Marco, he left his job, he wants to open a shop\" stays one paragraph.\n\nREMINDERS is how many different times the speaker asks to be reminded at. \"Remind me at nine to water the plants and at noon to call the bank\" is 2; \"remind me tomorrow to buy milk and call Anna\" is 1. A voice note may ask for no reminder, for one, or for several; when it asks for none, write 0. Count only when the speaker asks to be reminded or alerted, or to remember something at a given time (\"remind me\", \"remember to … tomorrow\", \"ricordami\", \"avvisami\"); a note that only mentions a time or a date asks for none.\nTODOS is how many things the speaker says they themselves must, need or want to do, buy or get (\"I need\", \"I have to\", \"devo\", \"mi serve\"), each counted once: \"I need batteries, a ladder and some glue\" is 3. Not what goes in a reminder. When there are none, write 0. A list that only informs (a recipe, the steps of a job, what someone said or decided) has no to-dos. An idea, a fact, an opinion, something already done, what someone else has to do, or a request about how to write the note is not a to-do.\nREMINDERS and TODOS don't change how the note is written."
+  },
+  "inventory": "Personal Planning, Home, Health, Finance, Work, Travel, Transport, Cooking, Groceries, Reading, Family, Pets, Gardening, Technical Discussion, Sports, Admin"
+}

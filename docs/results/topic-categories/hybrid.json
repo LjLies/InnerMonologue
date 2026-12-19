@@ -1,0 +1,604 @@
+[
+  {
+    "kind": "spoken",
+    "query": "record button",
+    "want": "n2",
+    "with_tags": [
+      "n2"
+    ],
+    "without_tags": [
+      "n2"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "breakfast",
+    "want": "n10",
+    "with_tags": [
+      "n10",
+      "r11",
+      "n11",
+      "a4",
+      "n13"
+    ],
+    "without_tags": [
+      "n10",
+      "r11",
+      "n11",
+      "a4",
+      "n13"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "pasta sauce",
+    "want": "n11",
+    "with_tags": [
+      "n11"
+    ],
+    "without_tags": [
+      "n11"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "leaking tap",
+    "want": "n13",
+    "with_tags": [
+      "n13"
+    ],
+    "without_tags": [
+      "n13"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "analisi del sangue",
+    "want": "n19",
+    "with_tags": [
+      "n19"
+    ],
+    "without_tags": [
+      "n19"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "preventivo",
+    "want": "n26",
+    "with_tags": [
+      "n26",
+      "a16",
+      "battery-72",
+      "a15",
+      "r10",
+      "n19"
+    ],
+    "without_tags": [
+      "n26",
+      "a16",
+      "battery-72",
+      "a15",
+      "r10",
+      "n19"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "dentist",
+    "want": "r1",
+    "with_tags": [
+      "a15",
+      "r1",
+      "t5"
+    ],
+    "without_tags": [
+      "a15",
+      "r1",
+      "t5"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "water tomatoes",
+    "want": "r4",
+    "with_tags": [
+      "r4"
+    ],
+    "without_tags": [
+      "r4"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "affitto",
+    "want": "r9",
+    "with_tags": [
+      "r9"
+    ],
+    "without_tags": [
+      "r9"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "palestra",
+    "want": "t8",
+    "with_tags": [
+      "t8"
+    ],
+    "without_tags": [
+      "t8"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "cat food",
+    "want": "a3",
+    "with_tags": [
+      "a3"
+    ],
+    "without_tags": [
+      "a3"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "train hotel",
+    "want": "a9",
+    "with_tags": [
+      "a9",
+      "n10"
+    ],
+    "without_tags": [
+      "a9",
+      "n10"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "terriccio",
+    "want": "a13",
+    "with_tags": [
+      "a13",
+      "a16"
+    ],
+    "without_tags": [
+      "a13",
+      "a16"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "gommista",
+    "want": "a16",
+    "with_tags": [
+      "a16",
+      "a13",
+      "battery-72",
+      "a12",
+      "battery-52",
+      "battery-62"
+    ],
+    "without_tags": [
+      "a16",
+      "a13",
+      "battery-72",
+      "a12",
+      "battery-52",
+      "battery-62"
+    ]
+  },
+  {
+    "kind": "spoken",
+    "query": "dentista bollo",
+    "want": "a15",
+    "with_tags": [
+      "a15",
+      "a16",
+      "battery-72",
+      "a12",
+      "r1",
+      "battery-62"
+    ],
+    "without_tags": [
+      "a15",
+      "a16",
+      "battery-72",
+      "a12",
+      "r1",
+      "battery-62"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "app design",
+    "want": "n2",
+    "with_tags": [
+      "n2"
+    ],
+    "without_tags": [
+      "n2"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "vacation",
+    "want": "n10",
+    "with_tags": [
+      "n10",
+      "t2",
+      "a16",
+      "t5",
+      "a9"
+    ],
+    "without_tags": [
+      "n10",
+      "t2",
+      "a16",
+      "t5",
+      "a9"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "recipe",
+    "want": "n11",
+    "with_tags": [
+      "n11"
+    ],
+    "without_tags": [
+      "n11"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "plumbing",
+    "want": "n13",
+    "with_tags": [
+      "n13",
+      "battery-62",
+      "battery-72",
+      "battery-52",
+      "a4"
+    ],
+    "without_tags": [
+      "n13",
+      "battery-62",
+      "battery-72",
+      "battery-52",
+      "a4"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "esami del sangue",
+    "want": "n19",
+    "with_tags": [
+      "n19"
+    ],
+    "without_tags": [
+      "n19"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "dental",
+    "want": "r1",
+    "with_tags": [
+      "a15",
+      "r1",
+      "n13",
+      "t5",
+      "battery-72"
+    ],
+    "without_tags": [
+      "a15",
+      "r1",
+      "n13",
+      "t5",
+      "battery-72"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "baking",
+    "want": "r2",
+    "with_tags": [
+      "r2",
+      "n11",
+      "r11"
+    ],
+    "without_tags": [
+      "n11",
+      "r2",
+      "r11"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "gardening",
+    "want": "r4",
+    "with_tags": [
+      "r4",
+      "a13",
+      "t2",
+      "n11"
+    ],
+    "without_tags": [
+      "r4",
+      "a13",
+      "t2",
+      "n11"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "pagamento",
+    "want": "r9",
+    "with_tags": [
+      "r9",
+      "a15",
+      "battery-62",
+      "battery-72",
+      "t8",
+      "n26"
+    ],
+    "without_tags": [
+      "r9",
+      "a15",
+      "battery-62",
+      "battery-72",
+      "t8",
+      "n26"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "spesa",
+    "want": "r11",
+    "with_tags": [
+      "r11",
+      "a13",
+      "a16",
+      "t8",
+      "a15",
+      "r9"
+    ],
+    "without_tags": [
+      "r11",
+      "a13",
+      "a16",
+      "t8",
+      "a15",
+      "r9"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "banking",
+    "want": "t1",
+    "with_tags": [
+      "t1",
+      "a12",
+      "a15"
+    ],
+    "without_tags": [
+      "t1",
+      "a12",
+      "a15"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "reading",
+    "want": "t2",
+    "with_tags": [
+      "t2",
+      "a4",
+      "t5",
+      "a7"
+    ],
+    "without_tags": [
+      "t2",
+      "a4",
+      "t5",
+      "a7"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "manutenzione auto",
+    "want": "a16",
+    "with_tags": [
+      "a16",
+      "a12",
+      "t5",
+      "a15",
+      "t8"
+    ],
+    "without_tags": [
+      "a16",
+      "a12",
+      "t5",
+      "a15",
+      "t8"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "viaggio",
+    "want": "a9",
+    "with_tags": [
+      "a16",
+      "a13",
+      "a12",
+      "a15",
+      "t8"
+    ],
+    "without_tags": [
+      "a16",
+      "a13",
+      "a12",
+      "a15",
+      "t8"
+    ]
+  },
+  {
+    "kind": "topic_or_synonym",
+    "query": "giardinaggio",
+    "want": "a13",
+    "with_tags": [
+      "a13",
+      "a16"
+    ],
+    "without_tags": [
+      "a13",
+      "a16"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "What was my idea for the app interface?",
+    "want": "n2",
+    "with_tags": [
+      "n2"
+    ],
+    "without_tags": [
+      "n2"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "What did I say I liked about the hotel I stayed at?",
+    "want": "n10",
+    "with_tags": [
+      "n10"
+    ],
+    "without_tags": [
+      "n10"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "How did I fix the bathroom leak?",
+    "want": "n13",
+    "with_tags": [
+      "n13"
+    ],
+    "without_tags": [
+      "n13"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "What do I need to do about the appointment for my teeth?",
+    "want": "r1",
+    "with_tags": [
+      "a15",
+      "r1",
+      "t5",
+      "a4",
+      "a9",
+      "a3",
+      "t1"
+    ],
+    "without_tags": [
+      "a15",
+      "r1",
+      "t5",
+      "a4",
+      "a9",
+      "a3",
+      "t1"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "Cosa devo ricordare di pagare lunedì?",
+    "want": "r9",
+    "with_tags": [
+      "r9",
+      "a15"
+    ],
+    "without_tags": [
+      "r9",
+      "a15"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "What did I have to do with my library book?",
+    "want": "t2",
+    "with_tags": [
+      "t2"
+    ],
+    "without_tags": [
+      "t2"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "Che cosa devo rinnovare per continuare ad allenarmi?",
+    "want": "t8",
+    "with_tags": [
+      "t8",
+      "a15"
+    ],
+    "without_tags": [
+      "t8",
+      "a15"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "What should I do before taking the trip?",
+    "want": "a9",
+    "with_tags": [
+      "a9",
+      "t2",
+      "t5",
+      "a15",
+      "a16"
+    ],
+    "without_tags": [
+      "a9",
+      "t2",
+      "t5",
+      "a15",
+      "a16"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "Dove devo portare l’auto giovedì?",
+    "want": "a16",
+    "with_tags": [
+      "a16",
+      "a12",
+      "n19"
+    ],
+    "without_tags": [
+      "a16",
+      "a12",
+      "n19"
+    ]
+  },
+  {
+    "kind": "question",
+    "query": "À qui dois-je téléphoner au sujet du chauffage ?",
+    "want": "battery-62",
+    "with_tags": [
+      "battery-52",
+      "battery-62",
+      "battery-72",
+      "n10"
+    ],
+    "without_tags": [
+      "battery-52",
+      "battery-62",
+      "battery-72",
+      "n10"
+    ]
+  }
+]

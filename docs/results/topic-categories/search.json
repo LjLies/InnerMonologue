@@ -1,0 +1,1121 @@
+{
+  "baseline": [
+    {
+      "kind": "spoken",
+      "query": "record button",
+      "want": "n2",
+      "hits": [
+        "n2"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "breakfast",
+      "want": "n10",
+      "hits": [
+        "n10"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "pasta sauce",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "leaking tap",
+      "want": "n13",
+      "hits": [
+        "n13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "analisi del sangue",
+      "want": "n19",
+      "hits": [
+        "n19"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "preventivo",
+      "want": "n26",
+      "hits": [
+        "n26"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentist",
+      "want": "r1",
+      "hits": [
+        "a15",
+        "r1"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "water tomatoes",
+      "want": "r4",
+      "hits": [
+        "r4"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "affitto",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "palestra",
+      "want": "t8",
+      "hits": [
+        "t8"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "cat food",
+      "want": "a3",
+      "hits": [
+        "a3"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "train hotel",
+      "want": "a9",
+      "hits": [
+        "a9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "terriccio",
+      "want": "a13",
+      "hits": [
+        "a13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "gommista",
+      "want": "a16",
+      "hits": [
+        "a16"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentista bollo",
+      "want": "a15",
+      "hits": [
+        "a15"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "app design",
+      "want": "n2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "vacation",
+      "want": "n10",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "recipe",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "plumbing",
+      "want": "n13",
+      "hits": [
+        "n13"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "esami del sangue",
+      "want": "n19",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "dental",
+      "want": "r1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "baking",
+      "want": "r2",
+      "hits": [
+        "r2"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "gardening",
+      "want": "r4",
+      "hits": [
+        "r4"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "pagamento",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "spesa",
+      "want": "r11",
+      "hits": [
+        "r11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "banking",
+      "want": "t1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "reading",
+      "want": "t2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "manutenzione auto",
+      "want": "a16",
+      "hits": [
+        "a16"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "viaggio",
+      "want": "a9",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "giardinaggio",
+      "want": "a13",
+      "hits": []
+    }
+  ],
+  "baseline_minus_tags": [
+    {
+      "kind": "spoken",
+      "query": "record button",
+      "want": "n2",
+      "hits": [
+        "n2"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "breakfast",
+      "want": "n10",
+      "hits": [
+        "n10"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "pasta sauce",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "leaking tap",
+      "want": "n13",
+      "hits": [
+        "n13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "analisi del sangue",
+      "want": "n19",
+      "hits": [
+        "n19"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "preventivo",
+      "want": "n26",
+      "hits": [
+        "n26"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentist",
+      "want": "r1",
+      "hits": [
+        "a15",
+        "r1"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "water tomatoes",
+      "want": "r4",
+      "hits": [
+        "r4"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "affitto",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "palestra",
+      "want": "t8",
+      "hits": [
+        "t8"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "cat food",
+      "want": "a3",
+      "hits": [
+        "a3"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "train hotel",
+      "want": "a9",
+      "hits": [
+        "a9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "terriccio",
+      "want": "a13",
+      "hits": [
+        "a13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "gommista",
+      "want": "a16",
+      "hits": [
+        "a16"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentista bollo",
+      "want": "a15",
+      "hits": [
+        "a15"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "app design",
+      "want": "n2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "vacation",
+      "want": "n10",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "recipe",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "plumbing",
+      "want": "n13",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "esami del sangue",
+      "want": "n19",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "dental",
+      "want": "r1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "baking",
+      "want": "r2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "gardening",
+      "want": "r4",
+      "hits": [
+        "r4"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "pagamento",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "spesa",
+      "want": "r11",
+      "hits": [
+        "r11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "banking",
+      "want": "t1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "reading",
+      "want": "t2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "manutenzione auto",
+      "want": "a16",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "viaggio",
+      "want": "a9",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "giardinaggio",
+      "want": "a13",
+      "hits": []
+    }
+  ],
+  "topic": [
+    {
+      "kind": "spoken",
+      "query": "record button",
+      "want": "n2",
+      "hits": [
+        "n2"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "breakfast",
+      "want": "n10",
+      "hits": [
+        "n10"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "pasta sauce",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "leaking tap",
+      "want": "n13",
+      "hits": [
+        "n13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "analisi del sangue",
+      "want": "n19",
+      "hits": [
+        "n19"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "preventivo",
+      "want": "n26",
+      "hits": [
+        "n26"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentist",
+      "want": "r1",
+      "hits": [
+        "a15",
+        "r1"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "water tomatoes",
+      "want": "r4",
+      "hits": [
+        "r4"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "affitto",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "palestra",
+      "want": "t8",
+      "hits": [
+        "t8"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "cat food",
+      "want": "a3",
+      "hits": [
+        "a3"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "train hotel",
+      "want": "a9",
+      "hits": [
+        "a9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "terriccio",
+      "want": "a13",
+      "hits": [
+        "a13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "gommista",
+      "want": "a16",
+      "hits": [
+        "a16"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentista bollo",
+      "want": "a15",
+      "hits": [
+        "a15"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "app design",
+      "want": "n2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "vacation",
+      "want": "n10",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "recipe",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "plumbing",
+      "want": "n13",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "esami del sangue",
+      "want": "n19",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "dental",
+      "want": "r1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "baking",
+      "want": "r2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "gardening",
+      "want": "r4",
+      "hits": [
+        "a13",
+        "r4"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "pagamento",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "spesa",
+      "want": "r11",
+      "hits": [
+        "r11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "banking",
+      "want": "t1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "reading",
+      "want": "t2",
+      "hits": [
+        "t2"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "manutenzione auto",
+      "want": "a16",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "viaggio",
+      "want": "a9",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "giardinaggio",
+      "want": "a13",
+      "hits": []
+    }
+  ],
+  "multi": [
+    {
+      "kind": "spoken",
+      "query": "record button",
+      "want": "n2",
+      "hits": [
+        "n2"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "breakfast",
+      "want": "n10",
+      "hits": [
+        "n10"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "pasta sauce",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "leaking tap",
+      "want": "n13",
+      "hits": [
+        "n13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "analisi del sangue",
+      "want": "n19",
+      "hits": [
+        "n19"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "preventivo",
+      "want": "n26",
+      "hits": [
+        "n26"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentist",
+      "want": "r1",
+      "hits": [
+        "a15",
+        "r1"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "water tomatoes",
+      "want": "r4",
+      "hits": [
+        "r4"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "affitto",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "palestra",
+      "want": "t8",
+      "hits": [
+        "t8"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "cat food",
+      "want": "a3",
+      "hits": [
+        "a3"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "train hotel",
+      "want": "a9",
+      "hits": [
+        "a9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "terriccio",
+      "want": "a13",
+      "hits": [
+        "a13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "gommista",
+      "want": "a16",
+      "hits": [
+        "a16"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentista bollo",
+      "want": "a15",
+      "hits": [
+        "a15"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "app design",
+      "want": "n2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "vacation",
+      "want": "n10",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "recipe",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "plumbing",
+      "want": "n13",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "esami del sangue",
+      "want": "n19",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "dental",
+      "want": "r1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "baking",
+      "want": "r2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "gardening",
+      "want": "r4",
+      "hits": [
+        "a13",
+        "r4"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "pagamento",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "spesa",
+      "want": "r11",
+      "hits": [
+        "r11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "banking",
+      "want": "t1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "reading",
+      "want": "t2",
+      "hits": [
+        "t2",
+        "n10"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "manutenzione auto",
+      "want": "a16",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "viaggio",
+      "want": "a9",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "giardinaggio",
+      "want": "a13",
+      "hits": []
+    }
+  ],
+  "focused": [
+    {
+      "kind": "spoken",
+      "query": "record button",
+      "want": "n2",
+      "hits": [
+        "n2"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "breakfast",
+      "want": "n10",
+      "hits": [
+        "n10"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "pasta sauce",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "leaking tap",
+      "want": "n13",
+      "hits": [
+        "n13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "analisi del sangue",
+      "want": "n19",
+      "hits": [
+        "n19"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "preventivo",
+      "want": "n26",
+      "hits": [
+        "n26"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentist",
+      "want": "r1",
+      "hits": [
+        "a15",
+        "r1"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "water tomatoes",
+      "want": "r4",
+      "hits": [
+        "r4"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "affitto",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "palestra",
+      "want": "t8",
+      "hits": [
+        "t8"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "cat food",
+      "want": "a3",
+      "hits": [
+        "a3"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "train hotel",
+      "want": "a9",
+      "hits": [
+        "a9"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "terriccio",
+      "want": "a13",
+      "hits": [
+        "a13"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "gommista",
+      "want": "a16",
+      "hits": [
+        "a16"
+      ]
+    },
+    {
+      "kind": "spoken",
+      "query": "dentista bollo",
+      "want": "a15",
+      "hits": [
+        "a15"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "app design",
+      "want": "n2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "vacation",
+      "want": "n10",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "recipe",
+      "want": "n11",
+      "hits": [
+        "n11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "plumbing",
+      "want": "n13",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "esami del sangue",
+      "want": "n19",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "dental",
+      "want": "r1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "baking",
+      "want": "r2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "gardening",
+      "want": "r4",
+      "hits": [
+        "a13",
+        "r4"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "pagamento",
+      "want": "r9",
+      "hits": [
+        "r9"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "spesa",
+      "want": "r11",
+      "hits": [
+        "r11"
+      ]
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "banking",
+      "want": "t1",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "reading",
+      "want": "t2",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "manutenzione auto",
+      "want": "a16",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "viaggio",
+      "want": "a9",
+      "hits": []
+    },
+    {
+      "kind": "topic_or_synonym",
+      "query": "giardinaggio",
+      "want": "a13",
+      "hits": []
+    }
+  ]
+}

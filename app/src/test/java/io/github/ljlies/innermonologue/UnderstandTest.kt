@@ -40,6 +40,17 @@ class UnderstandTest {
     private fun note(text: String) = store.get(store.add(Note(0, said, transcript = text, stage = Stage.TIDYING)))!!
 
     @Test
+    fun unknownReminderTimeStartsReviewThirtyMinutesAfterNightEnds() {
+        Settings(context).nightEnd = 8 * 60 + 15
+        val n = note("Remind me when the parcel arrives.")
+        Understand.apply(context, store, n, listOf(Action.Remind("", "Collect the parcel")), emptyList())
+
+        val reminder = store.reminders.value.single()
+        assertEquals(Reminder.State.CHECK, reminder.state)
+        assertEquals(LocalDateTime.of(2026, 12, 11, 8, 45).atZone(zone).toInstant().toEpochMilli(), reminder.at)
+    }
+
+    @Test
     fun remindersAndTodosFromANote() {
         val n = note("remind me tomorrow at eleven to go to the dentist, and I need stamps")
         val command = Understand.apply(

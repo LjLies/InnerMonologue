@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.github.ljlies.innermonologue.ai.looksLikeJson
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.data.Doable
 import io.github.ljlies.innermonologue.data.Note
@@ -215,7 +216,7 @@ fun ReminderRow(r: Reminder, actions: TodoActions, showNote: String?, buttonsInF
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
             } else {
-                if (r.said.isNotBlank()) Text(
+                if (r.said.isNotBlank() && !looksLikeJson(r.said)) Text(
                     stringResource(R.string.reminder_said, r.said), style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

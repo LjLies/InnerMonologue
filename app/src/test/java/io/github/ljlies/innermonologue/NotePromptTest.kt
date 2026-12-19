@@ -11,6 +11,18 @@ import org.junit.Test
 
 class NotePromptTest {
     @Test
+    fun jsonModelTextIsNotShownAsTheNote() {
+        val output = """TITLE: {"title":"Groceries"}""" + "\nNOTE:\n" + """{"note":"Buy milk"}"""
+        val note = NotePrompt.parse(output, emptyList())
+        assertEquals("", note.title)
+        assertEquals("", note.body)
+        assertEquals("", NotePrompt.draft("NOTE:\n{\"note\":").body)
+        assertEquals("", NotePrompt.cleanBody("""```json
+            |{"note":"Buy milk"}
+            |```""".trimMargin(), part = true))
+    }
+
+    @Test
     fun parsesTheAskedFormat() {
         // Gemma 4 E2B's actual answer to the Lisbon test note (docs/research.md), in the asked format
         val out = """

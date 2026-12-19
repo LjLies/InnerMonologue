@@ -155,7 +155,7 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
             val items = remember(todos, reminders) { (todos + reminders).associateBy { it.key } }
             UnderstoodCard(
                 note,
-                todos = todos.filter { it.noteId == note.id },
+                todos = todos.filter { it.noteId == note.id }.sortedBy { it.id },
                 reminders = reminders.filter { it.noteId == note.id },
                 crossed = remember(todos, reminders, note.id) {
                     todos.filter { it.doneBy == note.id } + reminders.filter { it.doneBy == note.id }

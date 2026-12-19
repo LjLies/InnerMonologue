@@ -1,0 +1,1 @@
+{"id": "i09-ricordamelo", "lang": "it", "note": "Domani alle 15:00 ho il dentista, ricordamelo un'ora prima. Venerdì a mezzogiorno ricordami di comprare le crocchette.", "reminders": [{"contains": [["dentist"]], "at": "2026-12-10T14:00"}, {"contains": [["crocchett", "cibo"]], "at": "2026-12-11T12:00"}], "todos": [], "issue": "noncontiguous lead time and separate reminder"}
