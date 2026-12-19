@@ -220,36 +220,56 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
 
         /**
          * Loads the model (takes seconds; not on the main thread). On the GPU if [gpu], falling
-         * back to the CPU if the GPU won't start.
+         * back to the CPU if the GPU won't start. The Timings entry says whether the cache was
+         * used, made or left out (and why), and whether the GPU failed: a load without the cache
+         * takes several times as long, and LjL's shared Timings are how that shows.
          */
         fun load(context: Context, gpu: Boolean): NoteModel {
             val startedAt = System.currentTimeMillis()
-            val model = loadEngine(context, gpu)
-            Timings.record(Timings.Kind.LOAD, startedAt, gpu = model.onGpu, model = model.name)
+            val how = mutableListOf<String>()
+            val model = loadEngine(context, gpu, how)
+            Timings.record(Timings.Kind.LOAD, startedAt, gpu = model.onGpu, model = model.name, answer = how.joinToString("\n"))
             return model
         }
 
-        private fun loadEngine(context: Context, gpu: Boolean): NoteModel {
+        private fun loadEngine(context: Context, gpu: Boolean, how: MutableList<String>): NoteModel {
             val model = Model.writer(context)
             val path = model.file(context).absolutePath
             fun engine(backend: Backend): Engine {
                 val onGpu = backend is Backend.GPU
+                val ready = model.cacheReady(context, onGpu)
                 val cache = model.cacheSetting(context, onGpu)
-                return Engine(
+                val engine = Engine(
                     EngineConfig(modelPath = path, backend = backend, maxNumTokens = MAX_TOKENS, cacheDir = cache),
                 ).apply {
                     initialize()
                     model.cacheOk(context, cache, onGpu)
                 }
+                how += cacheReport(model, context, cache, ready)
+                return engine
             }
             if (gpu) {
                 try {
                     return NoteModel(engine(Backend.GPU()), onGpu = true, name = model.title)
                 } catch (e: Exception) {
                     Log.w(TAG, "The GPU backend didn't start; using the CPU", e)
+                    how += "GPU didn't start, CPU used: ${e.message ?: e}"
                 }
             }
             return NoteModel(engine(Backend.CPU()), onGpu = false, name = model.title)
+        }
+
+        private fun mb(bytes: Long) = "${bytes / 1_000_000} MB"
+
+        /** One line on the cache for the LOAD entry. */
+        private fun cacheReport(model: Model, context: Context, setting: String, wasReady: Boolean): String {
+            val free = Model.freeBytes(Model.cacheDir(context))
+            return when {
+                setting == Model.NO_CACHE ->
+                    "no cache: ${mb(free)} free, it needs ${mb(model.cacheBytes + Model.RESERVE_BYTES)}"
+                wasReady -> "cache used (${mb(model.cacheSize(context))})"
+                else -> "cache made (${mb(model.cacheSize(context))}, ${mb(free)} left free)"
+            }
         }
     }
 }

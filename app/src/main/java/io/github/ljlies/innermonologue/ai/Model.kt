@@ -95,13 +95,17 @@ enum class Model(
         File(cacheDir(context), "$fileName.ok").delete()
     }
 
+    /** Whether a complete cache for [gpu]'s backend is there, before a load. */
+    fun cacheReady(context: Context, gpu: Boolean = false): Boolean =
+        okMarker(context, gpu).exists() && cacheFiles(context).isNotEmpty()
+
     /**
      * The cache setting for loading the model: its cache folder if the cache is complete, or if
      * there's room to make it; LiteRT-LM's ":nocache" if not.
      */
     fun cacheSetting(context: Context, gpu: Boolean = false): String {
         val dir = cacheDir(context)
-        if (okMarker(context, gpu).exists() && cacheFiles(context).isNotEmpty()) return dir.path
+        if (cacheReady(context, gpu)) return dir.path
         if (!anyMarker(context)) deleteCache(context) // leftovers of a load cut short
         return if (freeBytes(dir) >= cacheBytes + RESERVE_BYTES) dir.path else NO_CACHE
     }
