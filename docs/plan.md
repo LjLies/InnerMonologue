@@ -302,6 +302,16 @@ Then the things that need a design first:
    fact added. Wrong were "translate it into Italian" (ignored) and a name spelled out
    ("TransportAmi, one word", copied in as text; the app is really TrasportaMi). Next to build
    after G2–G5.
+   - **By keyboard: built** (2026-12-19, #58): a pencil opens the note in a full-screen editor,
+     cursor at the end (design.md, "Editing a note"). That covers typed additions and fixes,
+     the title included, with no model.
+   - **Still to build: additions and changes by asking** (LjL, 2026-12-19: "we cannot change
+     them by directing the model"). The box above, spoken or typed. What it must handle, beyond
+     the prompt: an addition by voice keeps its own recording and transcript after the note's
+     (segments shifted, or a second recording); only the addition is looked at for to-dos and
+     reminders (the note's existing ones aren't found twice); the model may change title,
+     category and tags with the text; search by meaning re-reads it as after a keyboard edit;
+     and an undo, since the model rewrites the whole note. Each a step of its own.
 5. **Tags or several categories** (LjL; important, but how best to do it is still to work out).
    Today tags are written by the model for every note,
    shown under it, and found by word search. They're not used by search by meaning, and can't

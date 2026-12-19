@@ -196,6 +196,24 @@ start (`App.recoverInterrupted`).
   says what's happening. The card with the model's raw answer, which looked like debugging, is
   gone. The answer is read as it grows by `NotePrompt.draft`, the same reading as the finished
   one, so nothing here depends on the runtime: any backend that hands over text as it comes works.
+- **Editing a note by keyboard** (LjL, 2026-12-19: notes looked immutable). Editing existed
+  from the start but didn't show (a tap on the title, ⋮ › "Edit the text" in a small dialog). Now
+  a pencil in the note's top bar opens M3's full-screen editor: ✕ on the left, Save on the
+  right, title and text as plain fields in the note's own type sizes, the cursor at the end of the
+  text so that adding to a note is pencil and type; a tap on the title opens it at the title.
+  Leaving with changes asks before discarding them. The text is edited as written, "- " and
+  "## " included (a hint line says so): no rich-text toolbar for two kinds of line.
+  What an edit does to the rest:
+  - Off while a step is still writing the note: its answer would land on top of the changes.
+  - Words index (FTS): rewritten in the same transaction, as every `NoteStore.update` does.
+  - Search by meaning: its key is the hash of title and text, so the next run re-reads the note.
+  - Category: unchanged; it has its own chip. Tags: unchanged (the model's; still searchable).
+  - To-dos and reminders: unchanged, and not looked for again, since that would duplicate or undo
+    what the user ticked. "Look again for to-dos" still reads what was said, not the edit.
+  - Text written on a note the model never tidied marks it tidied, so tidying all the untidied
+    notes (after installing the model) doesn't write over it. "Tidy it again" and "Write it down
+    again" on a tidied note ask first, since they replace the title and text, edits included.
+    An `edited` flag (so that only edited notes ask) waits for #47's change to the database.
 - **Editable writing rules, fixed format**: the user can change how notes are written
   (Settings → How notes are written), not the labelled answer format the app parses.
 
