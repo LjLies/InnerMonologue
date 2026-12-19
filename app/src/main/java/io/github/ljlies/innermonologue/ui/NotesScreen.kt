@@ -155,6 +155,17 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     val canVoiceSearch = remember { searchIntent.resolveActivity(context.packageManager) != null }
     val searchPrompt = stringResource(R.string.search_voice_prompt)
     val askPrompt = stringResource(R.string.ask_voice_prompt)
+    // A tag tapped in a note: search all the notes for it
+    val searchRequested by MainActivity.search.collectAsState()
+    LaunchedEffect(searchRequested) {
+        searchRequested?.let {
+            MainActivity.search.value = null
+            query = it
+            category = null
+            todoView = false
+            askedByVoice = false
+        }
+    }
     // The "Ask your notes" shortcut
     val askRequested by MainActivity.ask.collectAsState()
     LaunchedEffect(askRequested) {

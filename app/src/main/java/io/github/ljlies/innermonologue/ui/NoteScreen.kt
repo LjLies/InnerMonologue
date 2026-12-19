@@ -8,6 +8,7 @@ import android.media.MediaPlayer
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -59,6 +60,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.Model
@@ -156,10 +158,19 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                 Spacer(Modifier.width(8.dp))
                 Label(note.category.ifBlank { stringResource(R.string.add_category) }) { dialog = "category" }
             }
-            if (note.tags.isNotEmpty()) Text(
-                note.tags.joinToString("  ") { "#$it" },
-                style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary,
-            )
+            // A tap on a tag goes back to the notes, searching for it
+            if (note.tags.isNotEmpty()) FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                note.tags.forEach { tag ->
+                    Text(
+                        "#$tag",
+                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary,
+                        modifier = Modifier.clickable {
+                            MainActivity.search.value = "#$tag"
+                            onBack()
+                        }.padding(vertical = 6.dp),
+                    )
+                }
+            }
             NoteStatus(note, work?.takeIf { it.noteId == note.id }, onSettings)
             val items = remember(todos, reminders) { (todos + reminders).associateBy { it.key } }
             UnderstoodCard(
