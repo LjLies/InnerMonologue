@@ -11,14 +11,15 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /**
- * Asking the notes a question ("when is the dentist?"): the best few notes found and the
- * question go to the language model, which answers from them and says which it used. Tried on
- * Gemma 4 E2B (docs/research.md §7).
+ * Asking the notes a question ("when is the dentist?", "which notes are about cooking?"): the
+ * best few notes found, each with its day and category, and the question go to the language
+ * model, which answers from them and says which it used. Tried on Gemma 4 E2B (docs/research.md
+ * §7; topic questions in tools/ask_topic_test.py).
  */
 object AskPrompt {
     // LLM PROMPT: asking the notes: the instructions
     val SYSTEM = """
-        You answer a person's question from their own voice notes, given below with the day each was recorded. Use only what the notes say; don't add advice or anything else. Answer in one or two short sentences, in the language of the question. End with the numbers of the notes you used, in square brackets: [2] or [1, 3].
+        You answer a person's question from their own voice notes, given below with the day each was recorded and its category. Use only what the notes say; don't add advice or anything else. Answer in one or two short sentences, in the language of the question. If the question asks which notes are about something, the answer is the notes on that subject, even when they say it in other words: say in a few words what they are about, without listing them. Write no note numbers in your sentences: put them only at the very end, in square brackets: [2] or [1, 3].
         If the notes don't answer the question, answer only: NOT FOUND
     """.trimIndent()
 
@@ -42,7 +43,9 @@ object AskPrompt {
         append("Today: ").append(day.format(today)).append("\n\nNotes:\n")
         notes.forEachIndexed { i, n ->
             val d = Instant.ofEpochMilli(n.created).atZone(zone).toLocalDate()
-            append('[').append(i + 1).append("] ").append(day.format(d)).append(": ").append(n.displayTitle).append('\n')
+            append('[').append(i + 1).append("] ").append(day.format(d))
+            if (n.category.isNotBlank()) append(" · ").append(n.category.trim())
+            append(": ").append(n.displayTitle).append('\n')
             append(n.displayBody.take(MAX_NOTE_CHARS).trim()).append("\n\n")
         }
         append("Question: ").append(question.trim())
@@ -51,6 +54,9 @@ object AskPrompt {
     data class Answer(val text: String, val cited: List<Int>, val found: Boolean)
 
     private val brackets = Regex("""\s*\[(\d+(?:\s*,\s*\d+)*)]""")
+
+    /** Numbers in a row inside a sentence: "[1], [2] and [3]", taken out together with what joins them. */
+    private val bracketRun = Regex("""\s*\[\d+(?:\s*,\s*\d+)*](?:\s*,?\s*(?:and|or|e|o|ed)?\s*\[\d+(?:\s*,\s*\d+)*])+""", RegexOption.IGNORE_CASE)
     private val noteOf = Regex("""\s*\(?\bnot[ea]s?\s+(?:of\s+)?(\d+)\)?""", RegexOption.IGNORE_CASE)
 
     /** Reads the answer: its text without the note numbers, and the notes cited (0-based). */
@@ -60,14 +66,15 @@ object AskPrompt {
         val cited = (brackets.findAll(t).flatMap { m -> m.groupValues[1].split(',').map { it.trim().toInt() } } +
             noteOf.findAll(t).map { it.groupValues[1].toInt() })
             .filter { it in 1..count }.map { it - 1 }.distinct().toList()
-        val text = t.replace(brackets, "").replace(noteOf, "").replace(Regex("\\s+([.,;!?])"), "$1").trim()
+        val text = t.replace(bracketRun, "").replace(brackets, "").replace(noteOf, "").replace(Regex("\\s+([.,;!?])"), "$1").trim()
         return Answer(text, cited, true)
     }
 
     fun keywords(output: String): List<String> =
         output.split(',', '\n', ';').map { it.trim().trim('.', '"', '*') }.filter { it.isNotEmpty() }
 
-    private val QUESTION_WORDS = setOf(
+    /** Words a question begins with, in English and Italian. */
+    val QUESTION_WORDS = setOf(
         "what", "when", "where", "who", "how", "which", "why", "did", "do", "does", "is", "are", "was", "were", "have", "had",
         "cosa", "che", "quando", "dove", "chi", "come", "quale", "quali", "perché", "perche", "quanto", "quanti", "quante",
         "devo", "ho", "avevo", "ero", "c'è", "è",

@@ -29,6 +29,15 @@ class AskTest {
     }
 
     @Test
+    fun numbersInsideASentenceGoWithWhatJoinsThem() {
+        // As Gemma 4 E2B answered "which notes talk about computer coding?" (research.md §7)
+        val a = AskPrompt.parse("Notes [1], [2], [3], and [4] talk about computer coding projects and app coding.", 5)
+        assertEquals("Notes talk about computer coding projects and app coding.", a.text)
+        assertEquals(listOf(0, 1, 2, 3), a.cited)
+        assertEquals("Le note sulla cucina sono queste.", AskPrompt.parse("Le note sulla cucina sono queste [1] e [3].", 5).text)
+    }
+
+    @Test
     fun questionsAreToldFromWords() {
         assertTrue(AskPrompt.isQuestion("when is the dentist?"))
         assertTrue(AskPrompt.isQuestion("quando devo andare dal dentista"))
@@ -41,11 +50,30 @@ class AskTest {
     fun notesGoInWithTheirDays() {
         val day = LocalDate.of(2026, 12, 9).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
         val n = Note(1, day, title = "Dentista", body = "Martedì prossimo alle 10", stage = Stage.DONE)
-        val u = AskPrompt.user("quando è il dentista?", listOf(n), LocalDate.of(2026, 12, 11), ZoneOffset.UTC)
+        val m = Note(2, day, title = "Bread", body = "Flour, butter, salt", category = "Cooking", stage = Stage.DONE)
+        val u = AskPrompt.user("quando è il dentista?", listOf(n, m), LocalDate.of(2026, 12, 11), ZoneOffset.UTC)
         assertEquals(
-            "Today: Friday 11 December 2026\n\nNotes:\n[1] Wednesday 9 December 2026: Dentista\nMartedì prossimo alle 10\n\nQuestion: quando è il dentista?",
+            "Today: Friday 11 December 2026\n\nNotes:\n[1] Wednesday 9 December 2026: Dentista\nMartedì prossimo alle 10\n\n" +
+                "[2] Wednesday 9 December 2026 · Cooking: Bread\nFlour, butter, salt\n\nQuestion: quando è il dentista?",
             u,
         )
+    }
+
+    @Test
+    fun meaningSearchLeavesOutTheQuestionsFrame() {
+        assertEquals("cooking", Search.meaningQuery("What notes are about cooking?"))
+        assertEquals("Android applications", Search.meaningQuery("Which notes are about Android applications."))
+        assertEquals("next coding project", Search.meaningQuery("What's the next coding project I need to do?"))
+        assertEquals("cucina", Search.meaningQuery("Quali note parlano di cucina?"))
+        assertEquals("dentist appointment", Search.meaningQuery("dentist appointment"))
+        assertEquals("which notes are about?", Search.meaningQuery(" which notes are about? "))
+    }
+
+    @Test
+    fun meaningSearchSeesTheCategory() {
+        val n = Note(1, 0, title = "Bread", body = "Flour, butter, salt", category = "Cooking", stage = Stage.DONE)
+        assertEquals("Cooking: Bread\nFlour, butter, salt", n.searchText)
+        assertEquals("Bread\nFlour, butter, salt", n.copy(category = "").searchText)
     }
 
     @Test

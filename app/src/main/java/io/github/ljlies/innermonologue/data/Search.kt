@@ -5,6 +5,7 @@ package io.github.ljlies.innermonologue.data
 
 import android.content.Context
 import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.AskPrompt
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.ai.SearchModel
 import io.github.ljlies.innermonologue.store
@@ -53,6 +54,28 @@ object Search {
         return Results(exact, related, partial.filter { it !in exact && it !in related })
     }
 
+    /** Words that frame a question about the notes ("which notes are about…") and say nothing of what. */
+    private val FRAME = setOf(
+        "are", "is", "do", "i", "me", "my", "need", "to", "of", "in", "on", "talks", "mention", "mentions",
+        "parlano", "parla", "di", "riguardano", "riguarda", "mi", "mente",
+    )
+
+    /**
+     * What the search model is given for [query]: the words without the frame of a question.
+     * "Which notes are about cooking?" is closest in meaning to notes about notes, which is most
+     * of LjL's (the app is a notes app); "cooking" finds the recipes (research.md §7). The query
+     * as typed if nothing is left.
+     */
+    fun meaningQuery(query: String): String {
+        val kept = Regex("""[\p{L}\p{N}'’-]+""").findAll(query).map { it.value }
+            .filter { w ->
+                val l = w.lowercase().replace('’', '\'').removeSuffix("'s")
+                l !in NoteStore.STOPWORDS && l !in FRAME && l !in AskPrompt.QUESTION_WORDS
+            }
+            .toList()
+        return if (kept.isEmpty()) query.trim() else kept.joinToString(" ")
+    }
+
     /** Searches the notes for [query]; null if it's blank. */
     suspend fun run(context: Context, query: String): Results? = withContext(Dispatchers.IO) {
         if (query.isBlank()) return@withContext null
@@ -60,7 +83,7 @@ object Search {
         val exact = store.search(query)
         val partial = store.searchSome(query)
         val useMeaning = Settings(context).smartSearch && Model.SEARCH.installed(context)
-        val vector = if (useMeaning) SearchModel.embed(context, query) else null
+        val vector = if (useMeaning) SearchModel.embed(context, meaningQuery(query)) else null
         val scores = if (vector == null) emptyList() else store.vectors(::key).map { (id, v) -> id to SearchModel.similarity(vector, v) }
         combine(exact, scores, partial)
     }
