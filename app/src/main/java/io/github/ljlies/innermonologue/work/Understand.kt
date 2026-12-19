@@ -22,20 +22,20 @@ import io.github.ljlies.innermonologue.data.Todo
 import io.github.ljlies.innermonologue.data.When
 import io.github.ljlies.innermonologue.remind.Reminders
 import intime.InTime
+import intime.Parts
+import intime.Reading
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 
 /** Finds what a voice note asks for (to-dos, reminders, things done) and does it. */
 object Understand {
-    /** How many times to come InTime finds in [transcript]: not said about the past, not only how long. */
-    fun futureTimes(transcript: String, language: String?, said: LocalDateTime): Int {
-        val code = if (language == null) null else IN_TIME[language] ?: return 0
-        return InTime.analyse(transcript, code, said).times.count { t ->
+    /** How many times to come InTime finds: exclude past mentions and durations on their own. */
+    private fun futureTimes(reading: Reading, said: LocalDateTime): Int =
+        reading.times.count { t ->
             !t.past && !t.parts.copy(duration = null).isEmpty &&
                 InTime.resolve(t.parts, said).start?.let { !it.isBefore(said.minusHours(1)) } == true
         }
-    }
 
     /** Restore G8's immediate item. The optional second pass may only rename this row. */
     fun immediate(context: Context, store: NoteStore, note: Note, language: String?): Doable? {
@@ -46,9 +46,10 @@ object Understand {
             return store.todos.value.singleOrNull { it.noteId == note.id }
         }
         val said = saidAt(note)
-        if (!readsLanguage(language) || futureTimes(note.transcript, language, said) > 1) return null
+        val reading = readTimes(note.transcript, language, said) ?: return null
+        if (reading.advanceReminders.isEmpty() && futureTimes(reading, said) > 1) return null
         val reminder = Action.Remind("", text)
-        val time = inTime(note.transcript, language, said, Settings(context).night)
+        val time = inTime(reading, note.transcript, said, Settings(context).night)
         apply(context, store, note, listOf(reminder), emptyList(),
             found = if (time == null) emptyMap() else mapOf(reminder to time))
         return store.reminders.value.singleOrNull { it.noteId == note.id }
@@ -85,13 +86,18 @@ object Understand {
         val prompt = ActionPrompt.user(note.transcript, language, if (expand) note.expectedItems else 0)
         val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
+        val said = saidAt(note)
+        val reminders = actions.filterIsInstance<Action.Remind>()
+        val reading = if (initial is Reminder || reminders.isNotEmpty()) readTimes(note.transcript, language, said) else null
+        val advance = reading?.advanceReminders?.isNotEmpty() == true
         if (initial != null) {
-            refine(store, initial, actions)
+            // Keep the appointment title. The model's standalone action may only say "an hour before".
+            if (initial !is Reminder || !advance) refine(store, initial, actions)
             return false
         }
         // The parts of each reminder's time: in the answer itself (E), or from a second, narrow
         // request that sees the first one's time (B, D) or only the note (C)
-        val times = actions.filterIsInstance<Action.Remind>().associateWith { a ->
+        val times = reminders.associateWith { a ->
             if (method == ActionPrompt.TimeMethod.E || method == ActionPrompt.TimeMethod.F) return@associateWith When.fields(a.whenText)?.let { When.withSameTime(it, note.transcript) }
             val whenText = if (method == ActionPrompt.TimeMethod.C) null else When.withSameTime(a.whenText, note.transcript)
             When.fields(model.generate(WhenPrompt.SYSTEM, WhenPrompt.user(note.transcript, whenText, a.what), Timings.Kind.WHEN) {})
@@ -100,19 +106,27 @@ object Understand {
         // model's reading is kept for other languages, and for notes with several reminders)
         // When InTime reads the note's language but finds no time, the model's reading is used, but
         // always waits for the person to check it (LjL, 2026-12-13)
-        val one = actions.filterIsInstance<Action.Remind>().singleOrNull()
-        val found = one?.let { inTime(note.transcript, language, saidAt(note), Settings(context).night) }
-        val missed = one != null && found == null && readsLanguage(language)
+        val one = reminders.singleOrNull()
+        val found = if (one != null && reading != null) inTime(reading, note.transcript, said, Settings(context).night) else null
+        val unsure = when {
+            // With several extracted reminders the relationship between each action and time is unknown.
+            advance && one == null -> reminders.toSet()
+            one != null && found == null && readsLanguage(language) -> setOf(one)
+            else -> emptySet()
+        }
         return apply(
             context, store, note, actions, items, times,
             found = if (one != null && found != null) mapOf(one to found) else emptyMap(),
-            unsure = if (missed) setOf(one) else emptySet(),
+            unsure = unsure,
             expand = expand,
         )
     }
 
     /** A reminder's time as InTime read it: the moment, the words it came from, and its parts. */
-    data class Found(val at: LocalDateTime, val words: String, val parts: String, val how: Night.Said = Night.Said.OTHER)
+    data class Found(
+        val at: LocalDateTime, val words: String, val parts: String, val how: Night.Said = Night.Said.OTHER,
+        val check: Boolean = false, val advance: Boolean = false, val instant: Instant? = null,
+    )
 
     /** The languages InTime reads, by the names [Language] gives them. */
     private val IN_TIME = mapOf("English" to "en", "Italian" to "it", "German" to "de", "French" to "fr", "Spanish" to "es", "Chinese" to "zh")
@@ -124,10 +138,21 @@ object Understand {
     /** Whether InTime reads [language] (null: not known, so it tries all of its own). */
     fun readsLanguage(language: String?): Boolean = language == null || language in IN_TIME
 
-    fun inTime(transcript: String, language: String?, said: LocalDateTime, night: Night.Window = Night.Window.DEFAULT): Found? {
-        val started = System.currentTimeMillis()
+    private fun readTimes(transcript: String, language: String?, said: LocalDateTime): Reading? {
         val code = if (language == null) null else IN_TIME[language] ?: return null
-        val reading = InTime.analyse(transcript, code, said)
+        return InTime.analyse(transcript, code, said)
+    }
+
+    fun inTime(transcript: String, language: String?, said: LocalDateTime, night: Night.Window = Night.Window.DEFAULT): Found? =
+        readTimes(transcript, language, said)?.let { inTime(it, transcript, said, night) }
+
+    private fun inTime(reading: Reading, transcript: String, said: LocalDateTime, night: Night.Window): Found? {
+        val started = System.currentTimeMillis()
+        if (reading.advanceReminders.isNotEmpty()) {
+            val result = advanceTime(reading, transcript, said, night)
+            Timings.record(Timings.Kind.TIME, started, sent = transcript, answer = "${result.at} ${result.parts}")
+            return result
+        }
         // InTime lists every time in the note; a reminder wants the best one that is to come: not
         // said about the past ("ieri alle 5") and not only how long ("per mezz'ora")
         val pick = reading.times
@@ -145,6 +170,44 @@ object Understand {
         val p = time.parts
         val how = Night.saidOf(p.inSpan != null, p.day ?: p.anchor?.day, p.clock, p.partOfDay, p.sameTime)
         return Found(at, words.ifEmpty { p.toJson() }, p.toJson(), how)
+    }
+
+    private fun advanceTime(reading: Reading, transcript: String, said: LocalDateTime, night: Night.Window): Found {
+        val fallback = said.toLocalDate().plusDays(1).atTime(When.DEFAULT_TIME)
+        val requests = reading.advanceReminders
+        val request = requests.singleOrNull()
+        val anchor = request?.anchor
+        val snippets = requests.mapNotNull { r -> r.matchedText(transcript)?.let { r.start to it } } +
+            listOfNotNull(anchor?.let { a -> a.matchedText(transcript)?.let { a.start to it } })
+        val words = snippets.sortedBy { it.first }.joinToString(" · ") { it.second }
+        if (request == null || anchor == null) return Found(fallback, words, "{}", check = true, advance = true)
+
+        val parts = asSlept(anchor.parts.copy(duration = null, until = null), said, night)
+        val relative = Parts(inSpan = request.offset, anchor = parts).toJson()
+        val event = InTime.resolve(parts, said).start
+            ?: return Found(fallback, words, relative, check = true, advance = true)
+        val explicitClock = parts.clock != null || parts.sameTime || parts.inSpan?.hasTime == true ||
+            parts.partOfDay == "noon" || parts.partOfDay == "midnight"
+        if (request.offset.hasTime && !explicitClock) {
+            val proposed = event.toLocalDate().atTime(When.DEFAULT_TIME)
+            return Found(if (proposed.isAfter(said)) proposed else fallback, words, relative, check = true, advance = true)
+        }
+
+        val base = when {
+            !explicitClock && parts.partOfDay == null -> event.toLocalDate().atTime(When.DEFAULT_TIME)
+            Night.saidOf(false, parts.day, parts.clock, parts.partOfDay, parts.sameTime) == Night.Said.BARE_HOUR ->
+                Night.place(event, Night.Said.BARE_HOUR, night).at
+            else -> event
+        }
+        // Keep calendar days local, then subtract elapsed hours/minutes on the actual timeline.
+        val zone = ZoneId.systemDefault()
+        val offset = request.offset
+        val alarm = base.atZone(zone).plusWeeks(offset.weeks.toLong()).plusDays(offset.days.toLong())
+            .plusHours(offset.hours.toLong()).plusMinutes(offset.minutes.toLong())
+        if (!alarm.toInstant().isAfter(said.atZone(zone).toInstant())) {
+            return Found(fallback, words, relative, check = true, advance = true)
+        }
+        return Found(alarm.toLocalDateTime(), words, relative, Night.Said.EXPLICIT, advance = true, instant = alarm.toInstant())
     }
 
     /**
@@ -222,14 +285,15 @@ object Understand {
                 val parsed = f?.at ?: fields?.let { When.at(it, said) }
                 // At night: a bare hour moves to the day, anything meant waits to be checked (G3)
                 val placed = parsed?.let { Night.place(it, f?.how ?: fields?.let(Night::saidOf) ?: Night.Said.OTHER, night) }
-                val at = placed?.at ?: said.toLocalDate().plusDays(1).atTime(night.end).plusMinutes(30)
-                val millis = at.atZone(zone).toInstant().toEpochMilli()
-                val check = (f == null && (!a.sure || a in unsure)) || parsed == null || placed?.check == true
-                val id = store.addReminder(note.id, a.what.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
+                val at = placed?.at ?: said.toLocalDate().plusDays(1).atTime(night.end).plusMinutes(Night.AFTER_NIGHT_MINUTES)
+                val millis = (f?.instant ?: at.atZone(zone).toInstant()).toEpochMilli()
+                val check = f?.check == true || (f == null && (!a.sure || a in unsure)) || parsed == null || placed?.check == true
+                val text = if (f?.advance == true && note.title.isNotBlank()) note.title else a.what
+                val id = store.addReminder(note.id, text.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
                 if (check) checks += id to millis
                 told += context.getString(
                     if (check) R.string.understood_reminder_check_line else R.string.understood_reminder_line,
-                    Reminders.format(context, millis), a.what.capitalized(),
+                    Reminders.format(context, millis), text.capitalized(),
                 )
                 reminded = true
             }
