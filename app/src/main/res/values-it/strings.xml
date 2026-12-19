@@ -82,7 +82,14 @@
     <string name="new_category">Nuova categoria</string>
     <string name="remove_category">Togli la categoria</string>
     <string name="edit_title">Titolo</string>
-    <string name="edit_text">Modifica il testo</string>
+    <string name="edit_note">Modifica la nota</string>
+    <string name="save">Salva</string>
+    <string name="edit_body_hint">Testo</string>
+    <string name="edit_format_hint">Una riga che comincia con “- ” è un elenco puntato; una con “## ” è un titoletto.</string>
+    <string name="edit_discard_confirm">Scartare le modifiche a questa nota?</string>
+    <string name="edit_discard">Scarta</string>
+    <string name="edit_keep_editing">Continua a modificare</string>
+    <string name="redo_replaces_text">Il titolo e il testo verranno scritti di nuovo al posto di quelli che la nota ha ora, comprese le tue modifiche.</string>
     <string name="redo_transcription">Trascrivi di nuovo</string>
     <string name="redo_tidy">Riordina di nuovo</string>
     <string name="delete_confirm">Eliminare questa nota e la sua registrazione?</string>
