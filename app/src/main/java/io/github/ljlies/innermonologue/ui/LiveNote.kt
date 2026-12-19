@@ -20,9 +20,18 @@ import io.github.ljlies.innermonologue.work.Work
 class LiveNote(note: Note, work: Work?) {
     val liveTitle = !work?.title.isNullOrBlank()
     val liveBody = !work?.body.isNullOrBlank()
-    val writing = (work?.step == Work.Step.LOADING_MODEL || work?.step == Work.Step.TIDYING) && !liveTitle && !liveBody
+    /**
+     * Still waiting for the tidied text: the shimmer goes on after the title arrives, until the
+     * text itself has a few words (LjL, 19 December: it stopped at the title, before anything changed).
+     */
+    val writing = (work?.step == Work.Step.LOADING_MODEL || work?.step == Work.Step.TIDYING) &&
+        (!liveBody || work!!.body.trim().split(Regex("\\s+")).size < WRITTEN_WORDS)
     val title: String = if (liveTitle) work!!.title else note.displayTitle
     val body: String = if (liveBody) work!!.body else note.displayBody
+
+    private companion object {
+        const val WRITTEN_WORDS = 3
+    }
 }
 
 /**

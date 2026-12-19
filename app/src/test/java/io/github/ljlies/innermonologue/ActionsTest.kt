@@ -197,6 +197,12 @@ class ActionsTest {
         val note = "remind me tomorrow at eleven to call mum, and I need to buy stamps"
         val actions = listOf(Action.Todo("Call mum"), Action.Remind("tomorrow 11:00", "Call mum"), Action.Todo("Buy stamps"), Action.Todo("buy stamps"))
         assertEquals(listOf(Action.Remind("tomorrow 11:00", "Call mum"), Action.Todo("Buy stamps")), ActionPrompt.check(actions, note, open))
+        // A reminder the note doesn't ask for goes, but not its to-do twin (LjL's log, 19 December)
+        val idea = "we do need a glossary, and to check whether the speech recogniser takes hint words"
+        assertEquals(
+            listOf(Action.Todo("Add a glossary")),
+            ActionPrompt.check(listOf(Action.Todo("Add a glossary"), Action.Remind("tomorrow 10:00", "Add a glossary")), idea, open),
+        )
         // A short note that is a to-do isn't taken for an echo
         assertEquals(listOf(Action.Todo("comprare il latte")), ActionPrompt.check(listOf(Action.Todo("comprare il latte")), "devo comprare il latte", open))
     }

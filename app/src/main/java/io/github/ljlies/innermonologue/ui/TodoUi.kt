@@ -115,7 +115,15 @@ fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
         onPinnedSwipe = { nudged++ },
         pin = { PinButton(note.pinned, nudged) { actions.pin(note.id, it) } },
         footer = {
-            if (missing && expected == null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+            // Nothing found at all: the button says what it does, on a card that would otherwise be
+            // empty but for it (LjL's screenshot, 19 December)
+            if (missing && expected == null && !hasItems) {
+                TextButton(onClick = { actions.expand(note.id) }) {
+                    Icon(Icons.AutoMirrored.Filled.FormatListBulleted, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.look_again))
+                }
+            } else if (missing && expected == null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 IconButton(onClick = { actions.expand(note.id) }) {
                     Icon(
                         Icons.AutoMirrored.Filled.FormatListBulleted,
@@ -325,7 +333,7 @@ private fun ListRow(
         Checkbox(checked = done, onCheckedChange = { actions.setDone(item, it) })
         Column(Modifier.weight(1f).padding(top = 12.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                item.text, style = MaterialTheme.typography.bodyLarge,
+                item.text, style = MaterialTheme.typography.bodyMedium,
                 textDecoration = if (done) TextDecoration.LineThrough else null,
                 color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
             )

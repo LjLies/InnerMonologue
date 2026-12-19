@@ -344,4 +344,5 @@
     <string name="time_to_check">Time to check</string>
     <string name="unpin_items">Unpin</string>
     <string name="expand_items">Try splitting items</string>
+    <string name="look_again">Look for items again</string>
 </resources>

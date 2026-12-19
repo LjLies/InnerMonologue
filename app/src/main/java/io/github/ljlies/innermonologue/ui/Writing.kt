@@ -36,7 +36,9 @@ fun WritingText(writing: Boolean, content: @Composable () -> Unit) {
         return
     }
     val description = stringResource(R.string.status_tidying)
-    val glow = MaterialTheme.colorScheme.primary
+    // The band fades the text towards the background: it shows in both themes, where a tint of
+    // the primary colour was hardly seen on the dark theme's light text (LjL, 19 December)
+    val glow = MaterialTheme.colorScheme.surface
     val progress by rememberInfiniteTransition(label = "shimmer").animateFloat(
         0f, 1f, infiniteRepeatable(tween(SHIMMER_MS, easing = LinearEasing)), label = "sweep",
     )
@@ -47,11 +49,11 @@ fun WritingText(writing: Boolean, content: @Composable () -> Unit) {
             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
             .drawWithContent {
                 drawContent()
-                val band = size.width * 0.6f
+                val band = size.width * 0.5f
                 val x = -band + (size.width + 2 * band) * progress
                 drawRect(
                     Brush.linearGradient(
-                        listOf(glow.copy(alpha = 0f), glow.copy(alpha = 0.75f), glow.copy(alpha = 0f)),
+                        listOf(glow.copy(alpha = 0f), glow.copy(alpha = 0.85f), glow.copy(alpha = 0f)),
                         start = Offset(x - band / 2, 0f), end = Offset(x + band / 2, size.height / 3),
                     ),
                     blendMode = BlendMode.SrcAtop,
@@ -60,4 +62,4 @@ fun WritingText(writing: Boolean, content: @Composable () -> Unit) {
     ) { content() }
 }
 
-private const val SHIMMER_MS = 1600
+private const val SHIMMER_MS = 1300

@@ -257,7 +257,9 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
     fun check(actions: List<Action>, transcript: String, open: List<String>): List<Action> {
         val asks = asksToRemind(transcript)
         val openKeys = open.map(::fold).toSet()
-        val remindKeys = actions.filterIsInstance<Action.Remind>().map { fold(it.what) }.toSet()
+        // Only reminders that stay: one dropped (the note asks for none) mustn't take its to-do
+        // twin with it, which left an empty card (LjL's log, 19 December)
+        val remindKeys = if (!asks) emptySet() else actions.filterIsInstance<Action.Remind>().map { fold(it.what) }.toSet()
         val seen = mutableSetOf<String>()
         val noteWords = words(transcript)
         return actions.filter { a ->
