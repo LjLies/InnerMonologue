@@ -1,0 +1,91 @@
+{"id": "q1", "lang": "en", "note": "Remember to ask Marco whether the GitLab migration is finished."}
+{"id": "q2", "lang": "en", "note": "I should remember to back up the laptop before the trip."}
+{"id": "q3", "lang": "en", "note": "Okay so, remember to ask ChatGPT about the GitLab runner config, and also check the CI logs."}
+{"id": "q4", "lang": "en", "note": "Don't forget to water the plants."}
+{"id": "q5", "lang": "en", "note": "Remind me to call the bank."}
+{"id": "q11", "lang": "en", "note": "Remember that I have to send the invoice to Luca and ask him about the meeting notes."}
+{"id": "q13", "lang": "en", "note": "So I was looking at the GitLab pipeline again and it keeps failing on the same step, the cache thing, I don't know why. Remember to ask about it in the forum, maybe someone had the same problem with the runner."}
+{"id": "q14", "lang": "en", "note": "Uh, the meeting went fine I think, Paolo agreed with most of it. Remember to send him the slides, and the budget numbers he asked for."}
+{"id": "q17", "lang": "en", "note": "I was thinking about the app, the button should probably be bigger. Remember to try that, and to ask Claude what it thinks about the colours."}
+{"id": "q18", "lang": "en", "note": "Remember: the plumber comes on Thursday, so I have to be home and clear the space under the sink."}
+{"id": "p01e", "lang": "en", "note": "Remind me tomorrow at ten to call Anna and at eleven to feed the cat."}
+{"id": "p03e", "lang": "en", "note": "I saw Marco yesterday at ten. Remind me Friday at nine to call him and in twenty minutes to send the photo."}
+{"id": "p05e", "lang": "en", "note": "Remind me at ten to call Anna and on Friday at ten to send the parcel."}
+{"id": "e01", "lang": "en", "note": "At 4:15 PM today remind me to take the bread out. Tomorrow at 9 AM remind me to renew my library card."}
+{"id": "e02", "lang": "en", "note": "Tomorrow, remind me at 8 AM to put out the bins, and at 6 PM to water the basil."}
+{"id": "e03", "lang": "en", "note": "Yesterday at 5 PM I dropped off the boots. Remind me Friday at 5 PM to collect them, and remind me Saturday at 5 PM to polish them."}
+{"id": "e04", "lang": "en", "note": "Remind me in twenty minutes to flip the potatoes and in an hour and a half to turn off the oven."}
+{"id": "e05", "lang": "en", "note": "Remind me at quarter to six this evening to call Rosa. Then at half past eight this evening remind me to lock the gate."}
+{"id": "e06", "lang": "en", "note": "First remind me Friday at 5 PM to mail the forms. Earlier that day, at 8 AM, remind me to print the labels."}
+{"id": "e07", "lang": "en", "note": "I need to buy stamps. Remind me tomorrow at 9 AM to mail the package and Friday at noon to pick up the keys."}
+{"id": "e08", "lang": "en", "note": "Remind me to check the boiler when the technician arrives. At 6 PM today remind me to feed the dog."}
+{"id": "e09", "lang": "en", "note": "The dentist is tomorrow at 3 PM, remind me an hour before. Separately, remind me Friday at noon to buy pet food."}
+{"id": "e10", "lang": "en", "note": "Remind me Christmas Eve at 10 AM to buy flowers, and then on December 27 at 2 PM to collect my coat."}
+{"id": "e11", "lang": "en", "note": "Remind me tomorrow at 7 AM to take the morning tablet. At 7 PM tomorrow, remind me to take the evening tablet."}
+{"id": "e12", "lang": "en", "note": "Remind me tomorrow at 8 AM to take the bin out. Actually make that 9 AM. At 7 PM tomorrow remind me to bring it back in."}
+{"id": "e13", "lang": "en", "note": "Tomorrow at 10 AM remind me to call the bank and pay the bill together. Friday at 2 PM remind me to hand over the lease."}
+{"id": "e14", "lang": "en", "note": "Remind me tonight at 10 PM to switch off the outside lights. Tomorrow at 8 AM remind me to open the garage."}
+{"id": "e15", "lang": "en", "note": "The conference starts Friday at 9 AM. I need to print the programme."}
+{"id": "e16", "lang": "en", "note": "Yesterday at 3 PM I saw Anna, and Friday at noon the museum closes early."}
+{"id": "e17", "lang": "en", "note": "Remind me Friday at 8 AM to collect the repaired bike. I need to buy a pump, too."}
+{"id": "e18", "lang": "en", "note": "I need to buy milk. Remind me at 5 PM today to get eggs."}
+{"id": "e19", "lang": "en", "note": "Remind me when the replacement filter arrives to fit it."}
+{"id": "e20", "lang": "en", "note": "I need to buy notebook paper and call the plumber."}
+{"id": "lists-n1", "lang": "en", "note": "Had lunch with my sister today, she's thinking of moving to Lisbon next year."}
+{"id": "lists-n2", "lang": "en", "note": "Idea for the app: the record button could pulse while it's listening."}
+{"id": "lists-n3", "lang": "en", "note": "The wifi password at my parents' house is the dog's name followed by 1987."}
+{"id": "lists-n4", "lang": "en", "note": "I think the new Dune film is better than the first one, the sound especially."}
+{"id": "lists-n5", "lang": "en", "note": "Why do cats knock things off tables? I wonder if it's about attention."}
+{"id": "lists-n6", "lang": "en", "note": "Paul has to renew his passport before August, he told me twice."}
+{"id": "lists-n7", "lang": "en", "note": "The meeting yesterday went on until seven, nobody agreed on anything."}
+{"id": "lists-n8", "lang": "en", "note": "So um, the train was late again this morning, twenty minutes, uh, third time this week."}
+{"id": "lists-n9", "lang": "en", "note": "The pharmacy on Via Roma is open on Sundays from nine to one."}
+{"id": "lists-n10", "lang": "en", "note": "Things I liked about the hotel. The view. The breakfast. The quiet room at the back."}
+{"id": "lists-n11", "lang": "en", "note": "My favourite pasta sauce. Tomatoes, garlic, a bit of chilli. Olive oil at the end."}
+{"id": "lists-n12", "lang": "en", "note": "Sarah said the kids need new shoes, a winter coat and gloves before school starts."}
+{"id": "lists-n13", "lang": "en", "note": "Finally fixed the leaking tap, it was just the washer."}
+{"id": "lists-n14", "lang": "en", "note": "How to bleed the radiators. Turn off the heating. Open the valve with the key. Close it when water comes out."}
+{"id": "lists-n27", "lang": "en", "note": "Note to self, the Lisbon flight is on the twelfth at six in the morning."}
+{"id": "lists-r1", "lang": "en", "note": "Remind me tomorrow at eight to call the dentist."}
+{"id": "lists-r2", "lang": "en", "note": "In twenty minutes remind me to take the bread out of the oven."}
+{"id": "lists-r3", "lang": "en", "note": "Remind me on Friday to send Marco the photos."}
+{"id": "lists-r4", "lang": "en", "note": "So uh remind me this evening to, um, water the tomatoes."}
+{"id": "lists-r5", "lang": "en", "note": "Remind me at six to buy milk, eggs and bread."}
+{"id": "lists-r6", "lang": "en", "note": "Don't let me forget to move the car before nine tomorrow, street cleaning."}
+{"id": "lists-t1", "lang": "en", "note": "I need to call the bank about the card."}
+{"id": "lists-t2", "lang": "en", "note": "I have to return the library book."}
+{"id": "lists-t3", "lang": "en", "note": "Must remember to buy a birthday present for Anna."}
+{"id": "lists-t4", "lang": "en", "note": "Oh and I need stamps."}
+{"id": "lists-t5", "lang": "en", "note": "I should really book the car service."}
+{"id": "lists-a1", "lang": "en", "note": "Remind me at nine to call Anna and at noon to pick up the parcel."}
+{"id": "lists-a2", "lang": "en", "note": "I need to buy paint, brushes and masking tape."}
+{"id": "lists-a3", "lang": "en", "note": "Tomorrow at ten remind me about the vet, and I need to buy cat food."}
+{"id": "lists-a4", "lang": "en", "note": "Today: call the plumber, email the landlord, pick up the kids at four."}
+{"id": "lists-a5", "lang": "en", "note": "Shopping. Apples. Coffee. Toilet paper. Dish soap."}
+{"id": "lists-a6", "lang": "en", "note": "Remind me on Monday to pay the rent, and on Wednesday to renew the insurance."}
+{"id": "lists-a7", "lang": "en", "note": "I have to finish the report and then send it to Clara."}
+{"id": "lists-a8", "lang": "en", "note": "Need to get. Screws. A drill bit. Wood glue."}
+{"id": "lists-a9", "lang": "en", "note": "So I need to, uh, book the hotel, and also the train, and remind me tonight to pack."}
+{"id": "actions-0", "lang": "en", "note": "Remind me tomorrow at eleven o'clock that I have to go to the dentist the next day"}
+{"id": "actions-6", "lang": "en", "note": "Remind me in twenty minutes to take the pizza out of the oven"}
+{"id": "actions-7", "lang": "en", "note": "So the meeting with Marco is on Thursday, I need to prepare the slides before then, and remind me on Wednesday evening to print them"}
+{"id": "actions-13", "lang": "en", "note": "Okay so let's see, I need to find the notes, okay here they are, the books to buy are The Name of the Rose, uhm, Dune, and the new one by Zadie Smith"}
+{"id": "actions-15", "lang": "en", "note": "Remind me at 7 tonight to water the plants"}
+{"id": "time-en-0", "lang": "en", "note": "Remind me in a couple of hours to call the plumber about the boiler."}
+{"id": "time-en-3", "lang": "en", "note": "The meeting notes aren't finished, remind me at ten to six to finish them, and the slides too."}
+{"id": "time-en-5", "lang": "en", "note": "Uhm, okay, at twelve hundred tomorrow remind me that I have to send the photos to Marta."}
+{"id": "time-en-6", "lang": "en", "note": "So I need to take the pills, remind me at eighteen hundred, yeah."}
+{"id": "time-en-8", "lang": "en", "note": "Remind me in half an hour to call the plumber about the boiler."}
+{"id": "time-en-12", "lang": "en", "note": "Remind me tomorrow morning to call the plumber about the boiler."}
+{"id": "time-en-14", "lang": "en", "note": "So I need to take the pills, remind me tonight at nine, yeah."}
+{"id": "time-en-24", "lang": "en", "note": "Remind me tomorrow at 6 PM to call the plumber about the boiler."}
+{"id": "context-he1", "lang": "en", "note": "I need to cancel the old gym membership. Ask for a refund on that, too."}
+{"id": "context-he2", "lang": "en", "note": "Get the camping stove back from Omar. Check whether it still works."}
+{"id": "context-he3", "lang": "en", "note": "I need to mark the loose floorboard and tell Vicky about the same issue."}
+{"id": "context-he4", "lang": "en", "note": "Remind me Friday at nine to collect the repaired keyboard and at one to plug it in."}
+{"id": "context-he5", "lang": "en", "note": "I need a pencil, a rubber and a ruler. I already bought paper."}
+{"id": "context-he6", "lang": "en", "note": "The shop fixed my bicycle. They picked it up on Tuesday."}
+{"id": "g8-multi-1", "lang": "en", "note": "Remind me tomorrow at 9 to call the bank, and on Friday to pay the rent. Oh and I need to buy stamps."}
+{"id": "g8-multi2-6", "lang": "en", "note": "Remind me at 7 to take the pills, at noon to call mum and at 6 to pick up the kids."}
+{"id": "g8-multi2-8", "lang": "en", "note": "Remind me on Monday to send the invoice and on Wednesday to chase the payment."}
+{"id": "g8-multi2-11", "lang": "en", "note": "So, reminders: Friday at 10 the car service, Saturday at 9 the farmers market, Sunday lunch at my sister's."}

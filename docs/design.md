@@ -199,6 +199,22 @@ start (`App.recoverInterrupted`).
 - **Editable writing rules, fixed format**: the user can change how notes are written
   (Settings → How notes are written), not the labelled answer format the app parses.
 
+- **The reminders and to-dos card (C3, LjL 2026-12-19; mockups: "Action card layouts").** Every
+  group has a heading: each time over the reminders that ring then (tapping it changes all of
+  their times), then "To do" with a checklist icon over the to-dos. The items' boxes sit between
+  the heading's icon and its text, so items are only slightly indented and keep most of the
+  width. A time to check is an alarm with a question mark in the error colour, not words. The pin
+  is Material Symbols' "keep", top right: solid in the primary colour on a pinned card, a muted
+  outline on a suggestion. A suggestion is an outlined, quieter card that swipes away whole; on a
+  pinned card rows swipe away one by one (Undo in a snackbar) and the card only gives a little,
+  its pin shaking. Skeletons take the same layout and style, and show only for items TIDY
+  counted. Work in progress is shown with shapes, not words: the note's text shimmers while it's
+  written, and text a model changes cross-fades. The To do list puts every box in one column,
+  with the time and the note's title on one small line.
+- **Categories are labels, one set whatever the note's language** (LjL, 2026-12-19, for people
+  who speak two languages). Starter topics only for an empty library, in the app's language;
+  a note is always sent with a language (its own, else most notes', else the phone's).
+
 ## The assistant (planned, 2026-12-14)
 
 LjL: InnerMonologue can optionally be the phone's assistant app. Invoked (long press on home or

@@ -355,6 +355,44 @@ Open:
 - Follow-up questions without invoking it again: not in the first version.
 - Languages beyond English and Italian for the detector's word lists.
 
+## J. After the Codex review (LjL, 2026-12-19)
+
+The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") left these:
+
+1. **Merge order** once tested on the phone: #47, #56 (the C3 cards, contains #47), #36, #49,
+   then #60 (the language fix, on #49; it will need merging with #47 and main). #35 held.
+2. **#36's fallback:** an advance reminder whose anchor has no time falls back to 09:00
+   (`When.DEFAULT_TIME`), while #38 puts reminders without a time after the night. Pick one.
+3. **"Try splitting" is often offered for nothing:** TIDY counts an item twice (a reminder and a
+   to-do for the same thing), so fewer items were found than counted. Offer it only when the note
+   reads like a list, or stop counting to-dos inside reminders.
+4. **#35:** move its docs to their own PR; the code made no clear difference (+12/−10).
+5. **Asking shows a text status** ("answering your question…") while the notes now show work
+   with shapes. Give it a graphical one too: a book turning its pages, or an animated icon in the
+   search box (where the X is, or on the left). After the card redesign, which sets the look.
+6. **Swipe a note away in the list** (LjL). To-dos already have their boxes.
+7. **Punctuation in TIDY** for when the app is also a speech engine: quotation marks,
+   parentheses, which speech doesn't make obvious. Check whether Gemma places them well first.
+8. **Suggestions when TIDY counted nothing:** ACTIONS might suggest fitting items (a recipe →
+   the ingredients to buy). LjL liked the one time ACTIONS summed up a long note as a to-do, but
+   it could overdo it. A prompt experiment, on the 183 plus notes with nothing to do.
+9. **Statements made into to-dos** (LjL's log, 19 December): "I am about to try CI358" →
+   "Try CI358", "I must pay more attention", "I want to see the light theme" → "Switch to the
+   light theme", "we need note editing, with a keyboard" → "Do note editing", "Get a keyboard".
+   TIDY counted none in each. They show as unpinned suggestions, so nothing rings, but they
+   clutter the To do view. Prompt experiment: a to-do is something the speaker still has to do
+   and would want to tick off; test on the 183 plus these notes.
+10. **A time counted from another reminder:** "remind me tomorrow morning… and then one hour
+    later remind me again" gave the second as "in 1 hour" from now. Needs a way to say "after the
+    previous one" (a field such as `"after": "previous"`), read by the app; test first.
+11. **Reminders on an event, not a time** ("remind me when the filter arrives"): Gemma wrote
+    `{"in": {"minutes": 0}}`, which the app reads as no time, so the reminder waits for a time to
+    be checked. Consider saying so on the card ("when the filter arrives") and offering a time.
+12. **A glossary of the speaker's words** (LjL): when a word is corrected (Gemma, heard as
+    "Jamma", "Jem"), keep it with its spelling, and use it to correct notes through Gemma's
+    instructions, or as hint words for the speech recogniser if it accepts any. Check whether it
+    does first (research.md).
+
 ## Later (parked)
 
 - ~~**The speed test with and without loading**~~ — built (alpha6); its result also goes to
