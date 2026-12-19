@@ -100,8 +100,8 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     var query by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf<String?>(null) }
     var todoView by rememberSaveable { mutableStateOf(false) }
-    val todos by store.todos.collectAsState()
-    val reminders by store.reminders.collectAsState()
+    val todos by store.activeTodos.collectAsState()
+    val reminders by store.activeReminders.collectAsState()
     val settings = remember { Settings(context) }
     var resumed by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
@@ -396,10 +396,12 @@ fun NoteCard(note: Note, work: Work?, todos: Pair<List<Todo>, List<Reminder>> = 
             modifier = Modifier.fadeInWhen(live.liveTitle),
         )
         val snippet = remember(live.body) { snippet(live.body) }
-        if (snippet.isNotBlank()) Text(
-            snippet, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.fadeInWhen(live.liveBody),
-        )
+        WritingText(live.writing) {
+            if (snippet.isNotBlank()) Text(
+                snippet, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.fadeInWhen(live.liveBody),
+            )
+        }
         StatusLine(note, work)
         val counted = expected(note, work)
         if (counted != null) SkeletonSummary(counted.first, counted.second) else TodoSummary(todos.first, todos.second)
@@ -422,13 +424,10 @@ fun NoteCard(note: Note, work: Work?, todos: Pair<List<Todo>, List<Reminder>> = 
 fun StatusLine(note: Note, work: Work?) {
     val text = when {
         work?.step == Work.Step.TRANSCRIBING -> stringResource(R.string.status_transcribing)
-        work?.step == Work.Step.LOADING_MODEL -> stringResource(R.string.status_loading_model)
-        work?.step == Work.Step.UNDERSTANDING -> stringResource(R.string.status_understanding)
-        work?.step == Work.Step.TIDYING -> stringResource(R.string.status_tidying)
+        work != null -> null // In-place writing and action placeholders
         note.problem == RecordingService.NO_ENGINE -> stringResource(R.string.status_no_engine)
         note.problem != null -> note.problem
         note.stage == Stage.TRANSCRIBING -> stringResource(R.string.status_waiting_transcription)
-        note.stage == Stage.TIDYING -> stringResource(R.string.status_waiting_tidy)
         note.stage == Stage.RECORDING -> stringResource(R.string.status_recording)
         note.stage == Stage.DONE && note.transcript.isBlank() -> stringResource(R.string.status_nothing_heard)
         else -> null

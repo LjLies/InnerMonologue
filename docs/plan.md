@@ -20,7 +20,7 @@ Mechanical things first, which need little tweaking, and tests that take time bu
 6. **The slow CPU-against-GPU debug mode** (Later).
 
 Then the things that need a design first:
-- suggestions from the to-do request, and a "dismiss all" (G9); asking for a time (G10);
+- asking for a time (G10);
 - **the search "assist"** (G1): crossing off, and acting on what a search finds;
 - adding to a note (H4, a mockup first);
 - asking about times (G5);
@@ -178,17 +178,10 @@ Then the things that need a design first:
      later. Measured on 124 notes, 68 of them new: no note that asks for something is counted as
      nothing; about 1 note in 10 that asks for nothing is counted as something, 1 in 4 when it's a
      list that only informs. PR on `claude/lists-prompts`, stacked on G8.
-9. **Suggestions, not only to-dos** (LjL, 2026-12-13). The to-do request's guesses are often fair
-   ("Compra carne macinata…" for a ragù's ingredients) but unwanted as to-dos. So:
-   - it runs on every note, also when the count says nothing; what it finds then is shown as
-     suggestions, added only if accepted (each, or all at once), so ignoring them costs nothing;
-   - for a note counted as nothing it runs quietly, with no status line: the suggestions just
-     appear if the note is still on screen;
-   - when the count says one or more, as G8 does now (one item added directly; several from the
-     to-do request, added). Open: whether "several" should be suggestions too, which is safer
-     (the count wrongly says something for about 1 note in 10) but makes shopping lists need a
-     tap;
-   - a "dismiss all" for the pink to-do block, for what was added and isn't wanted;
+9. ~~**Suggestions and dismissal** (G9)~~ (2026-12-15). Run the to-do request even after
+   zero or one counted item. Pin the card by default for a positive count, leave suggestions
+   unpinned and allow a swipe to remove the whole unpinned card. Offer a count-hinted retry
+   when items seem to be missing. See design.md for the change to G8.
    - on 28 notes that ask for nothing: NONE for 15, reasonable for 7, understandable but unwanted
      for 6 (research.md §6). Costs the second request again on such notes (about 2 s on LjL's
      phones), after the note is shown.
@@ -302,6 +295,16 @@ Then the things that need a design first:
    fact added. Wrong were "translate it into Italian" (ignored) and a name spelled out
    ("TransportAmi, one word", copied in as text; the app is really TrasportaMi). Next to build
    after G2–G5.
+   - **By keyboard: built** (2026-12-19, #58): a pencil opens the note in a full-screen editor,
+     cursor at the end (design.md, "Editing a note"). That covers typed additions and fixes,
+     the title included, with no model.
+   - **Still to build: additions and changes by asking** (LjL, 2026-12-19: "we cannot change
+     them by directing the model"). The box above, spoken or typed. What it must handle, beyond
+     the prompt: an addition by voice keeps its own recording and transcript after the note's
+     (segments shifted, or a second recording); only the addition is looked at for to-dos and
+     reminders (the note's existing ones aren't found twice); the model may change title,
+     category and tags with the text; search by meaning re-reads it as after a keyboard edit;
+     and an undo, since the model rewrites the whole note. Each a step of its own.
 5. **Categories by topic, tags for word search.** The writer picks one topic in the background
    and gets localized starter suggestions while the library has fewer than eight category
    names. A suggested topic joins the category list when a note uses it. Reusing an existing
@@ -354,6 +357,44 @@ anything from the notes is shown or read aloud.
 Open:
 - Follow-up questions without invoking it again: not in the first version.
 - Languages beyond English and Italian for the detector's word lists.
+
+## J. After the Codex review (LjL, 2026-12-19)
+
+The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") left these:
+
+1. **Merge order** once tested on the phone: #47, #56 (the C3 cards, contains #47), #36, #49,
+   then #60 (the language fix, on #49; it will need merging with #47 and main). #35 held.
+2. **#36's fallback:** an advance reminder whose anchor has no time falls back to 09:00
+   (`When.DEFAULT_TIME`), while #38 puts reminders without a time after the night. Pick one.
+3. **"Try splitting" is often offered for nothing:** TIDY counts an item twice (a reminder and a
+   to-do for the same thing), so fewer items were found than counted. Offer it only when the note
+   reads like a list, or stop counting to-dos inside reminders.
+4. **#35:** move its docs to their own PR; the code made no clear difference (+12/−10).
+5. **Asking shows a text status** ("answering your question…") while the notes now show work
+   with shapes. Give it a graphical one too: a book turning its pages, or an animated icon in the
+   search box (where the X is, or on the left). After the card redesign, which sets the look.
+6. **Swipe a note away in the list** (LjL). To-dos already have their boxes.
+7. **Punctuation in TIDY** for when the app is also a speech engine: quotation marks,
+   parentheses, which speech doesn't make obvious. Check whether Gemma places them well first.
+8. **Suggestions when TIDY counted nothing:** ACTIONS might suggest fitting items (a recipe →
+   the ingredients to buy). LjL liked the one time ACTIONS summed up a long note as a to-do, but
+   it could overdo it. A prompt experiment, on the 183 plus notes with nothing to do.
+9. **Statements made into to-dos** (LjL's log, 19 December): "I am about to try CI358" →
+   "Try CI358", "I must pay more attention", "I want to see the light theme" → "Switch to the
+   light theme", "we need note editing, with a keyboard" → "Do note editing", "Get a keyboard".
+   TIDY counted none in each. They show as unpinned suggestions, so nothing rings, but they
+   clutter the To do view. Prompt experiment: a to-do is something the speaker still has to do
+   and would want to tick off; test on the 183 plus these notes.
+10. **A time counted from another reminder:** "remind me tomorrow morning… and then one hour
+    later remind me again" gave the second as "in 1 hour" from now. Needs a way to say "after the
+    previous one" (a field such as `"after": "previous"`), read by the app; test first.
+11. **Reminders on an event, not a time** ("remind me when the filter arrives"): Gemma wrote
+    `{"in": {"minutes": 0}}`, which the app reads as no time, so the reminder waits for a time to
+    be checked. Consider saying so on the card ("when the filter arrives") and offering a time.
+12. **A glossary of the speaker's words** (LjL): when a word is corrected (Gemma, heard as
+    "Jamma", "Jem"), keep it with its spelling, and use it to correct notes through Gemma's
+    instructions, or as hint words for the speech recogniser if it accepts any. Check whether it
+    does first (research.md).
 
 ## Later (parked)
 

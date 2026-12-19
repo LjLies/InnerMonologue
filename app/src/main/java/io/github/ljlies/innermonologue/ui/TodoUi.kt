@@ -3,18 +3,22 @@
 
 package io.github.ljlies.innermonologue.ui
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
@@ -23,32 +27,46 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.dismiss
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.github.ljlies.innermonologue.ai.looksLikeJson
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.ai.looksLikeJson
 import io.github.ljlies.innermonologue.data.Doable
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.Reminder
 import io.github.ljlies.innermonologue.data.Todo
+import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.work.ProcessingService
 import io.github.ljlies.innermonologue.remind.Reminders
 import java.time.Instant
 import java.time.LocalDate
@@ -60,9 +78,14 @@ import java.time.ZoneOffset
 /** What the buttons on to-dos and reminders do. */
 interface TodoActions {
     fun setDone(item: Doable, done: Boolean)
-    fun remove(item: Doable)
+    fun pin(noteId: Long, pinned: Boolean)
+    fun dismiss(noteId: Long)
+    fun expand(noteId: Long)
     fun changeTime(reminder: Reminder, at: Long)
     fun open(noteId: Long)
+
+    /** Removes one item from a pinned card (it can be put back from the snackbar). */
+    fun remove(item: Doable) {}
 
     /** Undoes what the voice note [noteId] understood. */
     fun undo(noteId: Long)
@@ -73,8 +96,9 @@ interface TodoActions {
 
 /**
  * What the language model understood from a note, right under its title, so that a mistake is
- * seen and put right at once: its reminders (with the words the time came from), its to-dos,
- * what it crossed off, and the question when it couldn't tell which.
+ * seen and put right at once. Every group has a heading: each time over the reminders that ring
+ * then (tap it to change the time), then "To do" over the to-dos. Items have their box on the
+ * left, between the heading's icon and its text. The card's pin sits top right.
  */
 @Composable
 fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
@@ -82,20 +106,172 @@ fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
     expected: Pair<Int, Int>? = null,
 ) {
     val hasItems = todos.isNotEmpty() || reminders.isNotEmpty() || crossed.isNotEmpty() || choices.isNotEmpty()
-    TodoCardHost(expected, hasItems) {
-        val onCard = MaterialTheme.colorScheme.onSecondaryContainer
-        for (r in reminders) ReminderRow(r, actions, showNote = null)
+    // Fewer items than the tidy answer counted: offer to look again, splitting lists
+    val missing = note.understood && note.stage == Stage.DONE && note.expectedItems > todos.size + reminders.size
+    var nudged by remember { mutableIntStateOf(0) }
+    TodoCardHost(
+        note, expected, hasItems || missing,
+        onDismiss = { actions.dismiss(note.id) },
+        onPinnedSwipe = { nudged++ },
+        pin = { PinButton(note.pinned, nudged) { actions.pin(note.id, it) } },
+        footer = {
+            // Nothing found at all: the button says what it does, on a card that would otherwise be
+            // empty but for it (LjL's screenshot, 19 December)
+            if (missing && expected == null && !hasItems) {
+                TextButton(onClick = { actions.expand(note.id) }) {
+                    Icon(Icons.AutoMirrored.Filled.FormatListBulleted, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.look_again))
+                }
+            } else if (missing && expected == null) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                IconButton(onClick = { actions.expand(note.id) }) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.FormatListBulleted,
+                        contentDescription = stringResource(if (note.expectedItems == 1) R.string.retry else R.string.expand_items),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+        },
+    ) {
+        // One heading per time; reminders at the same moment share it
+        for ((_, group) in reminders.groupBy { it.at }.toSortedMap()) {
+            ReminderGroup(group, actions, removable = note.pinned)
+        }
         if (todos.isNotEmpty()) {
-            Text(stringResource(R.string.todo_title), style = MaterialTheme.typography.titleSmall, color = onCard)
-            for (t in todos) TodoRow(t, actions, showNote = null, removable = true)
+            GroupHeading(Glyphs.Checklist, LocalContentColor.current.copy(alpha = 0.75f)) {
+                Text(stringResource(R.string.todo_title), style = MaterialTheme.typography.titleSmall)
+            }
+            for (t in todos) Removable(t, note.pinned, actions) { ItemRow(t, actions) }
         }
         if (crossed.isNotEmpty()) {
-            Text(stringResource(R.string.understood_crossed), style = MaterialTheme.typography.titleSmall, color = onCard)
-            for (item in crossed) Text("✓  " + item.text, style = MaterialTheme.typography.bodyLarge, color = onCard)
+            Text(stringResource(R.string.understood_crossed), style = MaterialTheme.typography.titleSmall)
+            for (item in crossed) Text("✓  " + item.text, style = MaterialTheme.typography.bodyLarge)
             TextButton(onClick = { actions.undo(note.id) }) { Text(stringResource(R.string.undo)) }
         }
         if (choices.isNotEmpty()) Choices(note, choices, actions)
     }
+}
+
+/**
+ * The card's pin, Material 3's "keep": solid in the theme's colour while the card is pinned (its
+ * items are active), a muted outline while they're only suggested. [nudged] grows each time
+ * someone tries to swipe a pinned card away: the pin gives a short shake, which says why the card
+ * stayed.
+ */
+@Composable
+private fun PinButton(pinned: Boolean, nudged: Int, onChange: (Boolean) -> Unit) {
+    val angle = remember { Animatable(0f) }
+    LaunchedEffect(nudged) {
+        if (nudged == 0) return@LaunchedEffect
+        for (a in listOf(-18f, 16f, -12f, 8f, -4f, 0f)) angle.animateTo(a, tween(55))
+    }
+    IconToggleButton(checked = pinned, onCheckedChange = onChange) {
+        Icon(
+            if (pinned) Glyphs.Pinned else Glyphs.Unpinned,
+            contentDescription = stringResource(if (pinned) R.string.unpin_items else R.string.pin_items),
+            tint = if (pinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            modifier = Modifier.graphicsLayer { rotationZ = angle.value },
+        )
+    }
+}
+
+/** On a pinned card, a row swipes away on its own (the card itself stays). */
+@Composable
+private fun Removable(item: Doable, enabled: Boolean, actions: TodoActions, content: @Composable () -> Unit) {
+    if (!enabled) {
+        content()
+        return
+    }
+    key(item.key) {
+        val state = rememberSwipeToDismissBoxState()
+        SwipeToDismissBox(
+            state = state, backgroundContent = {},
+            onDismiss = { actions.remove(item) },
+            modifier = Modifier.semantics { dismiss { actions.remove(item); true } },
+        ) { content() }
+    }
+}
+
+/** How far a heading's icon sits in from the card's edge: the items' boxes fall between it and its text. */
+private val HEADING_INSET = 4.dp
+
+/**
+ * A group's heading on a card: an icon and its label. An item's box, under it, sits between the
+ * icon's middle and the label, so items are indented only a little.
+ */
+@Composable
+internal fun GroupHeading(
+    icon: ImageVector, tint: Color, modifier: Modifier = Modifier, iconDescription: String? = null,
+    label: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
+) {
+    Row(modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
+        Spacer(Modifier.width(HEADING_INSET))
+        Icon(icon, contentDescription = iconDescription, tint = tint, modifier = Modifier.size(22.dp))
+        Spacer(Modifier.width(10.dp))
+        label()
+    }
+}
+
+/**
+ * A time as a heading, and the reminders that ring then under it. Tapping the heading changes the
+ * time of all of them. A time to check has a question mark in its alarm, in the error colour.
+ */
+@Composable
+private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable: Boolean) {
+    val context = LocalContext.current
+    val first = group.first()
+    val check = group.any { it.state == Reminder.State.CHECK }
+    val urgent = check || group.any { it.state == Reminder.State.RINGING }
+    val color = if (urgent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    var changing by rememberSaveable(first.id) { mutableStateOf(false) }
+    GroupHeading(
+        if (check) Glyphs.AlarmCheck else Icons.Filled.Alarm, color,
+        modifier = Modifier.clip(MaterialTheme.shapes.small).clickable { changing = true },
+        iconDescription = if (check) stringResource(R.string.time_to_check) else null,
+    ) {
+        Text(timeLine(context, first), style = MaterialTheme.typography.titleSmall, color = color, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+    }
+    val said = first.said
+    if (said.isNotBlank() && !looksLikeJson(said)) Text(
+        stringResource(R.string.reminder_said, said), style = MaterialTheme.typography.labelMedium,
+        color = LocalContentColor.current.copy(alpha = 0.75f), modifier = Modifier.padding(start = HEADING_INSET + 32.dp),
+    )
+    for (r in group) Removable(r, removable, actions) { ItemRow(r, actions) }
+    // Confirming the time in the picker is what checking it means; it moves every item under it
+    if (changing) ReminderTimeDialog(first.at) { at ->
+        changing = false
+        if (at != null) for (r in group) actions.changeTime(r, at)
+    }
+}
+
+/** An item on a card: its box and its text, which fades to a new wording as the model refines it. */
+@Composable
+private fun ItemRow(item: Doable, actions: TodoActions) {
+    val done = when (item) {
+        is Todo -> item.done != null
+        is Reminder -> !item.open
+    }
+    val color = LocalContentColor.current.let { if (done) it.copy(alpha = 0.6f) else it }
+    Row(Modifier.fillMaxWidth().clickable { actions.setDone(item, !done) }, verticalAlignment = Alignment.CenterVertically) {
+        Checkbox(checked = done, onCheckedChange = { actions.setDone(item, it) })
+        Crossfade(item.text, Modifier.weight(1f), label = "item text") { text ->
+            Text(
+                text, style = MaterialTheme.typography.bodyLarge, color = color,
+                textDecoration = if (done) TextDecoration.LineThrough else null,
+                modifier = Modifier.padding(vertical = 8.dp),
+            )
+        }
+    }
+}
+
+/** "Tomorrow at 18:00 · In 26 hours", as Android words it. */
+private fun timeLine(context: android.content.Context, r: Reminder): String {
+    val now = System.currentTimeMillis()
+    val until = if (r.open && r.at > now) " · " + android.text.format.DateUtils.getRelativeTimeSpanString(
+        r.at, now, android.text.format.DateUtils.MINUTE_IN_MILLIS,
+    ) else ""
+    return Reminders.format(context, r.at) + until
 }
 
 @Composable
@@ -118,87 +294,62 @@ private fun Choices(note: Note, choices: List<Doable>, actions: TodoActions) {
     }
 }
 
-/** A to-do with its box; [showNote], when given, is the title of the note it came from. */
+/** A to-do in the list of every note's to-dos: its box, what it says, and its note's title; tapping it opens the note. */
 @Composable
-fun TodoRow(todo: Todo, actions: TodoActions, showNote: String?, removable: Boolean = false) {
-    val done = todo.done != null
+fun TodoRow(todo: Todo, actions: TodoActions, showNote: String?) {
+    ListRow(todo, done = todo.done != null, actions, meta = null, showNote = showNote)
+}
+
+/**
+ * A reminder in the list of every note's reminders, with its box in the same column as the
+ * to-dos': what it says, then its time and its note's title on one small line.
+ */
+@Composable
+fun ReminderRow(r: Reminder, actions: TodoActions, showNote: String) {
+    val context = LocalContext.current
+    val check = r.state == Reminder.State.CHECK
+    val late = r.open && (r.state == Reminder.State.RINGING || r.at < System.currentTimeMillis())
+    val color = if (check || late) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    ListRow(r, done = !r.open, actions, showNote = showNote, meta = {
+        Icon(
+            if (check) Glyphs.AlarmCheck else Icons.Filled.Alarm,
+            contentDescription = if (check) stringResource(R.string.time_to_check) else null,
+            tint = color, modifier = Modifier.size(15.dp),
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(timeLine(context, r), style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1)
+    })
+}
+
+@Composable
+private fun ListRow(
+    item: Doable, done: Boolean, actions: TodoActions, showNote: String?,
+    meta: (@Composable androidx.compose.foundation.layout.RowScope.() -> Unit)?,
+) {
     Row(
-        Modifier.fillMaxWidth().clickable { if (showNote != null) actions.open(todo.noteId) else actions.setDone(todo, !done) },
-        verticalAlignment = Alignment.CenterVertically,
+        Modifier.fillMaxWidth().clickable { actions.open(item.noteId) },
+        verticalAlignment = Alignment.Top,
     ) {
-        Checkbox(checked = done, onCheckedChange = { actions.setDone(todo, it) })
-        Column(Modifier.weight(1f)) {
+        Checkbox(checked = done, onCheckedChange = { actions.setDone(item, it) })
+        Column(Modifier.weight(1f).padding(top = 12.dp, bottom = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
-                todo.text, style = MaterialTheme.typography.bodyLarge,
+                item.text, style = MaterialTheme.typography.bodyMedium,
                 textDecoration = if (done) TextDecoration.LineThrough else null,
                 color = if (done) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
             )
-            if (!showNote.isNullOrBlank()) Text(
-                showNote, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
-            )
-        }
-        if (removable) IconButton(onClick = { actions.remove(todo) }) {
-            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.todo_remove))
-        }
-    }
-}
-
-/** A reminder: its time, what it says, and (on its note) the words the time came from. */
-@Composable
-fun ReminderRow(r: Reminder, actions: TodoActions, showNote: String?) {
-    val context = LocalContext.current
-    var changing by rememberSaveable(r.id) { mutableStateOf(false) }
-    val done = r.state == Reminder.State.DONE
-    val check = r.state == Reminder.State.CHECK
-    val urgent = r.state == Reminder.State.RINGING || check
-    Row(
-        Modifier.fillMaxWidth().clickable(enabled = showNote != null) { actions.open(r.noteId) },
-        verticalAlignment = Alignment.Top,
-    ) {
-        Icon(
-            Icons.Filled.Alarm, contentDescription = null,
-            tint = if (urgent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(top = 12.dp, start = 12.dp, end = 12.dp).size(22.dp),
-        )
-        Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
-            Text(
-                r.text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium,
-                textDecoration = if (done) TextDecoration.LineThrough else null,
-            )
-            // When, and how long until then ("Tomorrow at 18:00 · In 26 hours"), as Android words it
-            val until = if (!done && r.at > System.currentTimeMillis()) " · " + android.text.format.DateUtils.getRelativeTimeSpanString(
-                r.at, System.currentTimeMillis(), android.text.format.DateUtils.MINUTE_IN_MILLIS,
-            ) else ""
-            val time = Reminders.format(context, r.at) + until
-            Text(
-                if (check) stringResource(R.string.reminder_check, time) else time,
-                style = MaterialTheme.typography.labelLarge,
-                color = if (urgent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-            )
-            if (showNote != null) {
-                if (showNote.isNotBlank()) Text(
-                    showNote, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
-                )
-            } else {
-                if (r.said.isNotBlank() && !looksLikeJson(r.said)) Text(
-                    stringResource(R.string.reminder_said, r.said), style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Row {
-                    if (check) TextButton(onClick = { actions.changeTime(r, r.at) }) { Text(stringResource(R.string.reminder_confirm)) }
-                    TextButton(onClick = { changing = true }) { Text(stringResource(R.string.reminder_change)) }
-                    if (!done) TextButton(onClick = { actions.setDone(r, true) }) { Text(stringResource(R.string.reminder_done)) }
-                    TextButton(onClick = { actions.remove(r) }) { Text(stringResource(R.string.reminder_remove)) }
+            if (meta != null || !showNote.isNullOrBlank()) Row(verticalAlignment = Alignment.CenterVertically) {
+                if (meta != null) {
+                    meta()
+                    if (!showNote.isNullOrBlank()) Text(
+                        "  ·  ", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
+                if (!showNote.isNullOrBlank()) Text(
+                    showNote, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
+                )
             }
         }
-        if (showNote != null) Checkbox(checked = done, onCheckedChange = { actions.setDone(r, it) })
-    }
-    if (changing) ReminderTimeDialog(r.at) { at ->
-        changing = false
-        if (at != null) actions.changeTime(r, at)
     }
 }
 
@@ -301,10 +452,41 @@ fun TodoSummary(todos: List<Todo>, reminders: List<Reminder>) {
 private const val MAX_DONE_SHOWN = 20
 
 /** [TodoActions] on the app's notes. */
-class StoreTodoActions(private val context: android.content.Context, private val onOpen: (Long) -> Unit) : TodoActions {
+class StoreTodoActions(
+    private val context: android.content.Context,
+    private val onOpen: (Long) -> Unit,
+    /** Shows that [item] was removed, with a way to put it back ([restore]). */
+    private val onRemoved: (item: Doable, restore: () -> Unit) -> Unit = { _, _ -> },
+) : TodoActions {
     private val store get() = io.github.ljlies.innermonologue.App.storeOf(context)
 
+    /**
+     * Once the person ticks or removes an item, the card is theirs: the tidy answer's count no
+     * longer offers to look again for more items.
+     */
+    private fun taken(noteId: Long) {
+        store.update(noteId) { if (it.expectedItems > 0) it.copy(expectedReminders = -1, expectedTodos = -1) else it }
+    }
+
+    override fun remove(item: Doable) {
+        taken(item.noteId)
+        when (item) {
+            is Todo -> {
+                store.deleteTodo(item.id)
+                onRemoved(item) {
+                    val id = store.addTodo(item.noteId, item.text, item.created)
+                    if (item.done != null) store.setTodoDone(id, true)
+                }
+            }
+            is Reminder -> {
+                store.deleteReminder(item.id)
+                onRemoved(item) { store.addReminder(item.noteId, item.text, item.at, item.said, item.state) }
+            }
+        }
+    }
+
     override fun setDone(item: Doable, done: Boolean) {
+        if (done) taken(item.noteId)
         when (item) {
             is Todo -> { store.setTodoDone(item.id, done) }
             is Reminder -> if (done) store.setReminderState(item.id, Reminder.State.DONE)
@@ -313,12 +495,16 @@ class StoreTodoActions(private val context: android.content.Context, private val
         }
     }
 
-    override fun remove(item: Doable) {
-        when (item) {
-            is Todo -> { store.deleteTodo(item.id) }
-            is Reminder -> { store.deleteReminder(item.id) }
-        }
+    override fun pin(noteId: Long, pinned: Boolean) {
+        store.update(noteId) { it.copy(pinned = pinned) }
+        if (!pinned) Reminders.clearUnderstood(context, noteId)
     }
+
+    override fun dismiss(noteId: Long) {
+        if (store.dismissCard(noteId)) Reminders.clearUnderstood(context, noteId)
+    }
+
+    override fun expand(noteId: Long) = ProcessingService.expand(context, noteId)
 
     override fun changeTime(reminder: Reminder, at: Long) {
         store.setReminderTime(reminder.id, at)

@@ -45,7 +45,6 @@ import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.Bench
 import io.github.ljlies.innermonologue.ai.ModelDownloadService
-import io.github.ljlies.innermonologue.ai.ActionPrompt
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.data.Backup
 import io.github.ljlies.innermonologue.data.Stage
@@ -117,7 +116,6 @@ fun SettingsScreen(
         }
     }
     var writerName by remember { mutableStateOf(s.writer) }
-    var timeMethod by remember { mutableStateOf(runCatching { ActionPrompt.TimeMethod.valueOf(s.timeMethod).name }.getOrDefault("B")) }
     val smallState by Model.WRITER.state.collectAsState()
     val largeState by Model.WRITER_LARGE.state.collectAsState()
     val active = remember(writerName, smallState, largeState) { Model.writer(context) }
@@ -176,8 +174,6 @@ fun SettingsScreen(
                 stringResource(R.string.settings_processor),
                 processorSummary(processor, (benchState as? Bench.State.Done)?.result ?: remember(benchState) { Bench.saved(context) }),
             ) { dialog = "processor" }
-            // For LjL's testing, not translated (docs/plan.md F)
-            Row2("Reminder times (test)", ActionPrompt.TimeMethod.valueOf(timeMethod).label) { dialog = "time_method" }
             SwitchRow(stringResource(R.string.settings_tidy), stringResource(R.string.settings_tidy_desc), tidy) {
                 tidy = it
                 s.tidy = it
@@ -287,11 +283,6 @@ fun SettingsScreen(
                     if (it.isEmpty()) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it),
                 )
             }
-        }
-        "time_method" -> ChoiceDialog("Reminder times (test)", ActionPrompt.TimeMethod.entries.map { it.name }, timeMethod, { ActionPrompt.TimeMethod.valueOf(it).label }) {
-            timeMethod = it
-            s.timeMethod = it
-            dialog = null
         }
         "writer" -> ChoiceDialog(stringResource(R.string.settings_writer), Model.WRITERS.map { it.name }, writerName, { n -> Model.WRITERS.first { it.name == n }.title }) {
             writerName = it

@@ -166,11 +166,19 @@ start (`App.recoverInterrupted`).
   moves to the day without asking; a time meant for the night, or counted from now and landing
   in it, waits to be checked; "tomorrow" said after midnight is today's date. A reminder waiting
   to be checked has a Confirm button on the notification, so it isn't missed.
-- **One request per note** (2026-12-13, G8): the tidy request also counts, before the note, the
-  reminders (by different times) and to-dos. Nothing, one reminder or one to-do need no other
-  request, the title being the item's text; several (or two times to come in InTime's list) run
-  the to-do request. Asked after the note, the counts were often left out; asked for as a text
-  line (`ITEM:`), the note was (research.md §6).
+- **Action cards** (2026-12-15, G9). With both options enabled, tidying a single chunk
+  counts reminders and to-dos before the body. The next request extracts the items even for
+  zero or one. Two explicit zeroes finish the note and show a muted suggestion while
+  extraction runs. A single item uses the G8 shortcut immediately, including InTime for
+  reminders. Background extraction can refine the item's wording while preserving its
+  time and state. Positive counts and older notes stay pinned by default. Long
+  notes and actions without tidying still use direct extraction.
+  The pin applies to the whole card. Unpinned rows stay on the note and in backups, outside
+  the agenda, summary and alarms. Checking a guessed time is separate from activating a card.
+  A swipe dismisses an unpinned card, cancels pending extraction and leaves tidying alone.
+  If fewer items survived extraction than the total count, the footer offers another pass
+  with the expected number. Keep the existing rows until a larger result is available.
+  Compare prompts with `tools/action_test.py MODEL app/src/test/resources/todo-tested-prompt.txt --expand`.
 - **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
   questions found in it", no longer "or follow instructions"; with that, more requests about the
   note were done, and nothing that only looked like an instruction. The to-do request is told
@@ -199,8 +207,42 @@ start (`App.recoverInterrupted`).
   says what's happening. The card with the model's raw answer, which looked like debugging, is
   gone. The answer is read as it grows by `NotePrompt.draft`, the same reading as the finished
   one, so nothing here depends on the runtime: any backend that hands over text as it comes works.
+- **Editing a note by keyboard** (LjL, 2026-12-19: notes looked immutable). Editing existed
+  from the start but didn't show (a tap on the title, ⋮ › "Edit the text" in a small dialog). Now
+  a pencil in the note's top bar opens M3's full-screen editor: ✕ on the left, Save on the
+  right, title and text as plain fields in the note's own type sizes, the cursor at the end of the
+  text so that adding to a note is pencil and type; a tap on the title opens it at the title.
+  Leaving with changes asks before discarding them. The text is edited as written, "- " and
+  "## " included (a hint line says so): no rich-text toolbar for two kinds of line.
+  What an edit does to the rest:
+  - Off while a step is still writing the note: its answer would land on top of the changes.
+  - Words index (FTS): rewritten in the same transaction, as every `NoteStore.update` does.
+  - Search by meaning: its key is the hash of title and text, so the next run re-reads the note.
+  - Category: unchanged; it has its own chip. Tags: unchanged (the model's; still searchable).
+  - To-dos and reminders: unchanged, and not looked for again, since that would duplicate or undo
+    what the user ticked. "Look again for to-dos" still reads what was said, not the edit.
+  - Text written on a note the model never tidied marks it tidied, so tidying all the untidied
+    notes (after installing the model) doesn't write over it. "Tidy it again" and "Write it down
+    again" on a tidied note ask first, since they replace the title and text, edits included.
+    An `edited` flag (so that only edited notes ask) waits for #47's change to the database.
 - **Editable writing rules, fixed format**: the user can change how notes are written
   (Settings → How notes are written), not the labelled answer format the app parses.
+
+- **The reminders and to-dos card (C3, LjL 2026-12-19; mockups: "Action card layouts").** Every
+  group has a heading: each time over the reminders that ring then (tapping it changes all of
+  their times), then "To do" with a checklist icon over the to-dos. The items' boxes sit between
+  the heading's icon and its text, so items are only slightly indented and keep most of the
+  width. A time to check is an alarm with a question mark in the error colour, not words. The pin
+  is Material Symbols' "keep", top right: solid in the primary colour on a pinned card, a muted
+  outline on a suggestion. A suggestion is an outlined, quieter card that swipes away whole; on a
+  pinned card rows swipe away one by one (Undo in a snackbar) and the card only gives a little,
+  its pin shaking. Skeletons take the same layout and style, and show only for items TIDY
+  counted. Work in progress is shown with shapes, not words: the note's text shimmers while it's
+  written, and text a model changes cross-fades. The To do list puts every box in one column,
+  with the time and the note's title on one small line.
+- **Categories are labels, one set whatever the note's language** (LjL, 2026-12-19, for people
+  who speak two languages). Starter topics only for an empty library, in the app's language;
+  a note is always sent with a language (its own, else most notes', else the phone's).
 
 ## The assistant (planned, 2026-12-14)
 

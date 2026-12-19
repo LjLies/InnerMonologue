@@ -127,6 +127,7 @@ object Backup {
         .put("transcript", n.transcript).put("segments", JSONArray(Note.segmentsToJson(n.segments)))
         .put("title", n.title).put("body", n.body).put("category", n.category).put("tags", JSONArray(n.tags))
         .put("stage", n.stage.name).put("tidied", n.tidied).put("kind", n.kind.name).put("understood", n.understood)
+        .put("pinned", n.pinned).put("expectedReminders", n.expectedReminders).put("expectedTodos", n.expectedTodos)
 
     private fun noteFrom(o: JSONObject) = Note(
         id = o.getLong("id"), created = o.getLong("created"), durationMs = o.optLong("duration"),
@@ -138,6 +139,8 @@ object Backup {
         tidied = o.optBoolean("tidied"), kind = runCatching { Kind.valueOf(o.optString("kind")) }.getOrDefault(Kind.NOTE),
         // Not looked at again: "tomorrow" in an old note isn't tomorrow
         understood = true,
+        pinned = o.optBoolean("pinned", true),
+        expectedReminders = o.optInt("expectedReminders", -1), expectedTodos = o.optInt("expectedTodos", -1),
     )
 
     private fun todoJson(t: Todo) = JSONObject().put("note", t.noteId).put("text", t.text).put("created", t.created)
