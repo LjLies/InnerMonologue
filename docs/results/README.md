@@ -43,7 +43,9 @@ English categories, told "same language" / told the language / with the prompt i
 
 ## ask/ — asking notes questions (research.md §7)
 
-The answer prompt's drafts and the script.
+The answer prompt's drafts and the script. `topic-2026-12-19.txt`: `tools/ask_topic_test.py`'s
+output (topic questions, the search before and after, both prompts; research.md §7 "Questions about
+which notes are about something").
 
 ## phone/ — shared Timings from the phones
 

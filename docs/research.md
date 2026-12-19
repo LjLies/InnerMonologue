@@ -1155,6 +1155,43 @@ E2B and EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU.*
   no harm (34). So the app shows: every word, then meaning, then some of the words; and uses
   Gemma's keywords only to pick the notes to answer from when there's no search model.
 
+### Questions about which notes are about something
+
+*2026-12-19, LjL's log of that day; `tools/ask_topic_test.py` (PR #65): 30 notes like LjL's
+(most of them App coding, some made up), 24 topic questions and the 10 above, Gemma 4 E2B and
+EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU, greedy. Output in
+`docs/results/ask/topic-2026-12-19.txt`.*
+
+- **What went wrong.** "Which notes are about Android applications?" and "…talk about computer
+  coding?" got NOT FOUND although the five notes sent were app notes: none says "Android" or
+  "coding", and the model never saw their category. "What's the next coding project I need to
+  do?" got short Italian test reminders: the search sent them.
+- **The search was half the fault.** The question as asked ("which notes are about X") is
+  closest in meaning to notes *about notes*, which most of LjL's are, since the app is a notes
+  app; short notes such as "Ricordami di fare la cosa A" sit close to any question. The search
+  model never saw the category either (the word index did, but "coding" is in more than half of
+  LjL's notes, so `searchSome` drops it as a common word). Right notes among the five sent, of
+  24: 15.6 as before; 17.9 with the category in the note's vector; 18.0 with the question's
+  frame left out (question words, `STOPWORDS`, "are", "about", "my"…); **21.9 with both**.
+  EmbeddingGemma's task prefixes did worse than leaving out the frame (17.4–18.3). On the 36
+  queries of `embedding_test.py` (with categories made up for them) nothing changed for the right
+  note first (34), and one fell out of the first three (35 → 34: "macchina" alone, for an English
+  note about a tyre).
+- **The prompt was the other half.** With the earlier prompt, on the log's very notes, both app
+  questions stay NOT FOUND; adding only the category doesn't fix it (19 of 37, more numbers in the
+  sentence). Saying that a question about which notes are about something asks for the notes on
+  that subject even in other words fixes them. Answers right, of 37: **29 → 33**; the 10 old
+  questions stay 10 of 10.
+- **Numbers inside the sentence** (LjL's earlier log: "found in notes 1, 2, 3…" read badly once
+  the numbers are taken out): the earlier prompt wrote them inside 13 times of 37 ("The notes
+  about cooking are [3] and [4]." → "The notes about cooking are and."). Asking for a few words on
+  what the notes are about, "without listing them", and the numbers "only at the very end" leaves
+  1. The parser now also takes "[1], [2] and [3]" out with its "and". Wordings that said only
+  "don't mention note numbers in the sentence" left 5–6.
+- **Left over:** one Italian question ("Quali note parlano dell'app?") answered in Spanish, with
+  either prompt. A topic question can have more right notes than the five sent; the answer then
+  names only those.
+
 ## 8. Being the phone's assistant
 
 *2026-12-14, AOSP source (`PermissionController` `roles.xml` and `AssistantRoleBehavior`,
