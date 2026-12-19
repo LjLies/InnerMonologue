@@ -132,6 +132,21 @@ Then the things that need a design first:
    - E's to-do instructions take 7–9 s to read once per load, against 3–4 s for tidying. A
      shorter field list would help. Reading both instructions at load, rather than one after
      the other, would hide some of it.
+   - **Loading the model while the note is dictated** (LjL, 2026-12-19; Codex's deferred plan
+     on `codex/gemma-warmup-notes`, `docs/gemma-warmup-experiment.md`, not merged, no code). The
+     model will be needed, so load it once recording starts, only if memory allows and at low
+     priority, so that speech recognition stays fast. Order:
+     1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
+        With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
+        do early. Without it, it repacks the weights: 18 s of CPU and 3.5 GB, the worst thing to
+        run beside a recognizer. So warm only when the cache is complete (`cacheReady`).
+     2. Early LOAD alone, through `LoadedModel.warm` (the assistant already uses it): a few
+        seconds into a recording, when `ActivityManager.MemoryInfo` isn't `lowMemory` and
+        `availMem` leaves room. The native threads can't be reniced from the app, so measure:
+        the live transcript's delay and dropped audio, with and without, on both phones.
+     3. Only if that works, early PRIME of the tidy instructions (8 s of prefill, the biggest
+        part of the wait after a load). That is real CPU work, so try it right when recording
+        stops (while the recognizer finishes) before trying it during recording.
    - ~~**Caching the note rather than the instructions**~~ (LjL's question) — rejected: it would
      make the instructions unreusable (LjL: "a horrible idea at this point"). A model can only reuse
      a beginning it has already read, so the note would have to come first and the

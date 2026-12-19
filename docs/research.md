@@ -1015,6 +1015,35 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
   - Not yet run on a phone without them (CPU and GPU).
   - Gemma 4 E2B is 2.58 GB as `.litertlm` and 2.84 GB as llama.cpp's Q4_0 GGUF (§2): not smaller.
 
+### Phone log, 19 December: "processed twice" and slower notes (LjL, mixed test build)
+
+*2026-12-19: LjL's Timings from 07:36 and 20:26–20:45, and a screen recording, from a test build
+mixing Codex's branches (#47 pinned actions among them).*
+
+- **No note was processed twice.** The second TIDY/TIME/ACTIONS at 20:45:34 was a second note
+  with the same words: the TIME entries count "tra dieci minuti" from 20:44:16.7 and 20:45:15.5,
+  and the time is counted from the note's own creation (`Understand.saidAt`). The recording
+  shows that second note, created at 20:45, being written for the first time: the title comes
+  in, then the body streams over the transcript ("retyping itself"), then the card. The late
+  change of the reminder's text is #47's rename after ACTIONS.
+- **LOAD: 17.9 and 18.0 s**, against 0.5–1.4 s, or 6.6–7.5 s when the file had left memory, on
+  12 December, and 6.5 s that morning. Two loads 17 minutes apart both took 18 s, so it isn't
+  the file being cold. Likeliest: no XNNPACK cache, so the weights are repacked in RAM on every
+  load (§2: 2.5× as long and 3.5 GB on the desktop). The cache is in `context.cacheDir`, which
+  Android clears first from apps far over their cache quota (788 MB is), and it is only made
+  again with 1.09 GB free. A GPU that fails and falls back to the CPU would also add time without
+  showing. The log couldn't tell these apart; PR #53 makes LOAD say which. Not yet confirmed.
+- **Reading the tidy instructions: 8.0–8.4 s**, against 3.2–4.2 s on 12 December. The
+  instructions grew from about 2,100 to 3,650 characters (G8's counts, then #49's categories);
+  the time grew with them.
+- **A second PRIME and ACTIONS for every note** (5.7–8.4 s + 2–3 s after a load, ~2 s when warm),
+  also for the 07:36 note counted 0 and 0 (answer: NONE). That is G9 (#47) by design: the
+  to-do request runs after zero or one counted item, for suggestions and the better wording. On
+  main a note counted 0/0 or 1 skips it. It runs after the note is shown, so it delays the card
+  and the next note in the queue, not the note.
+- The 07:36 note in English got a Spanish title ("Sueños y memoria"); followed up in the
+  English battery for #49.
+
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
 - **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.
