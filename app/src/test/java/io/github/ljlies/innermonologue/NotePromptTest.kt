@@ -189,6 +189,12 @@ class NotePromptTest {
         assertTrue("Starter topics:" !in NotePrompt.user("Call the dentist", categories, "English"))
     }
 
+    /** Italian categories pulled English notes into Italian titles: 7 of 91 without this, 2 with (research.md §6). */
+    @Test
+    fun keepsTheNoteLanguageWhateverTheCategories() {
+        assertTrue("even when the categories are in another language" in NotePrompt.system(counts = true))
+    }
+
     @Test
     fun theCountingPromptIsTheOneTried() {
         val original = javaClass.getResource("/g8-tested-prompt.txt")!!.readText().trim()

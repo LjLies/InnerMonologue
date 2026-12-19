@@ -9,7 +9,7 @@ TODOS: a number
 NOTE:
 the note
 
-Write the title, tags and note in the language of the voice note. Use a category for what the note is about, such as Health for calling a dentist or Home for fixing a leak. Having something to do or asking for a reminder does not make the subject Personal Planning. Use Personal Planning only when the subject is organising plans themselves. Prefer an existing category if its subject fits and copy its spelling exactly, even if it is in another language. If no existing category fits, use an appropriate starter topic when provided and copy its spelling exactly. Otherwise use a short reusable subject in the language of the note.
+Write the title, tags and note in the language of the voice note, even when the categories are in another language. Use a category for what the note is about, such as Health for calling a dentist or Home for fixing a leak. Having something to do or asking for a reminder does not make the subject Personal Planning. Use Personal Planning only when the subject is organising plans themselves. Prefer an existing category if its subject fits and copy its spelling exactly, even if it is in another language. If no existing category fits, use an appropriate starter topic when provided and copy its spelling exactly. Otherwise use a short reusable subject in the language of the note.
 
 How to write the note:
 - Remove filler words, false starts and repetitions. When the speaker corrects themselves ("no wait", "actually", "anzi"), keep only the correction.
