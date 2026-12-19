@@ -154,6 +154,7 @@
     <string name="model_installed">Installato (%1$s)</string>
     <string name="model_installed_cache">Installato (%1$s, più %2$s di cache)</string>
     <string name="model_no_cache_room">Spazio libero insufficiente per la sua cache (servono %1$s): si carica più lentamente e usa molta più memoria.</string>
+    <string name="toast_no_cache_room">Caricamento lento del modello: spazio libero insufficiente per la sua cache (servono %1$s)</string>
     <string name="download">Scarica</string>
     <string name="download_confirm">%1$s verrà scaricato da Hugging Face (%2$s; consigliato il Wi-Fi). La prima volta che viene usato crea anche una cache di circa %3$s, che lo fa caricare più in fretta e con meno memoria. Mentre riordina una nota usa circa 1,6 GB di memoria.</string>
     <string name="delete_model_confirm">Eliminare il modello linguistico? Le note restano; le nuove non verranno riordinate finché non lo scarichi di nuovo.</string>

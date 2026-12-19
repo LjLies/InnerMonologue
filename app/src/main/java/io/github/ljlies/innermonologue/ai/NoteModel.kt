@@ -5,6 +5,7 @@ package io.github.ljlies.innermonologue.ai
 
 import android.content.Context
 import android.util.Log
+import io.github.ljlies.innermonologue.R
 import com.google.ai.edge.litertlm.Backend
 import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.Contents
@@ -239,6 +240,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
                 val onGpu = backend is Backend.GPU
                 val ready = model.cacheReady(context, onGpu)
                 val cache = model.cacheSetting(context, onGpu)
+                if (cache == Model.NO_CACHE) tellNoCacheRoom(context, model)
                 val engine = Engine(
                     EngineConfig(modelPath = path, backend = backend, maxNumTokens = MAX_TOKENS, cacheDir = cache),
                 ).apply {
@@ -257,6 +259,15 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
                 }
             }
             return NoteModel(engine(Backend.CPU()), onGpu = false, name = model.title)
+        }
+
+        /** A load without the cache is several times slower: say why, and what would help. */
+        private fun tellNoCacheRoom(context: Context, model: Model) {
+            val app = context.applicationContext
+            val needed = android.text.format.Formatter.formatShortFileSize(app, model.cacheBytes + Model.RESERVE_BYTES)
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                android.widget.Toast.makeText(app, app.getString(R.string.toast_no_cache_room, needed), android.widget.Toast.LENGTH_LONG).show()
+            }
         }
 
         private fun mb(bytes: Long) = "${bytes / 1_000_000} MB"
