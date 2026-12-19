@@ -31,33 +31,43 @@ class ActionCardTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun onlyUnpinnedCardsSwipeAway() {
+    fun pinnedRowsSwipeAwayOneByOneAndUnpinnedCardsAsAWhole() {
         val app = RuntimeEnvironment.getApplication()
         val store = app.store
         val id = store.add(Note(0, 100, transcript = "Shopping", stage = Stage.DONE, understood = true, expectedTodos = 3))
         store.addTodo(id, "Buy milk and bread")
+        store.addTodo(id, "Buy stamps")
         compose.setContent { InnerMonologueTheme { NoteScreen(id, {}, {}) } }
-        val row = compose.onNodeWithText("Buy milk and bread")
-        compose.onNodeWithText(app.getString(R.string.expand_items, 3)).assertExists()
-        row.performTouchInput { swipeLeft() }
-        row.assertExists()
+        compose.onNodeWithContentDescription(app.getString(R.string.expand_items)).assertExists()
+        // Pinned: one row goes, the card and its other row stay, and the row can be put back
+        compose.onNodeWithText("Buy stamps").performTouchInput { swipeLeft() }
+        compose.waitForIdle()
+        compose.onNodeWithText("Buy stamps").assertDoesNotExist()
+        compose.onNodeWithText("Buy milk and bread").assertExists()
+        assertEquals(1, store.todos.value.size)
+        compose.onNodeWithText(app.getString(R.string.undo)).performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Buy stamps").assertExists()
+        assertEquals(2, store.todos.value.size)
+        // Unpinned: a suggestion, not active, and the whole card swipes away
         compose.onNodeWithContentDescription(app.getString(R.string.unpin_items)).performClick()
         compose.onNodeWithContentDescription(app.getString(R.string.pin_items)).assertExists()
         assertEquals(0, store.activeTodos.value.size)
-        row.performTouchInput { swipeLeft() }
+        compose.onNodeWithText("Buy milk and bread").performTouchInput { swipeLeft() }
         compose.waitForIdle()
-        row.assertDoesNotExist()
+        compose.onNodeWithText("Buy milk and bread").assertDoesNotExist()
         assertEquals(0, store.todos.value.size)
-        assertEquals(0, store.get(id)!!.expectedItems)
     }
 
     @Test
-    fun zeroCountsStillHaveASkeleton() {
+    fun onlyCountedItemsHaveASkeleton() {
         val note = Note(1, 100).counted(0, 0)
         val work = Work(1, Work.Step.UNDERSTANDING)
-        assertEquals(0 to 0, expected(note, work))
+        // Counted none: the second pass still looks, without a placeholder
+        assertNull(expected(note, work))
         assertEquals(1 to 2, expected(note.counted(1, 2), work))
-        assertNull(expected(note.copy(understood = true), work))
-        assertNull(expected(note.copy(id = 2), work))
+        assertNull(expected(note.counted(1, 2).copy(understood = true), work))
+        assertNull(expected(note.counted(1, 2).copy(id = 2), work))
+        assertNull(expected(note.counted(1, 2), Work(1, Work.Step.TRANSCRIBING)))
     }
 }

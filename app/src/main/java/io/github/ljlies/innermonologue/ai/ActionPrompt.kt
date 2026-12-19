@@ -132,6 +132,20 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
 
     private val line = Regex("""^[\s*#>\-]*(TODO|TO-DO|REMIND|REMINDER|DONE|NONE)\b[\s*]*:?[\s*]*(.*)$""", RegexOption.IGNORE_CASE)
 
+    /**
+     * Gemma often copies the request itself into the item ("Ricordami di controllare il pin",
+     * "Remind me to call Anna"): the item is what to do, so the asking is left out.
+     */
+    private val asking = Regex(
+        """^(?:please\s+|per favore\s+)?(?:remind me|ricordami|ricordati|ricordarmi|avvisami|remember)\b[\s,]*(?:(?:to|that|about|di|che)\b\s*)?""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    fun withoutAsking(text: String): String {
+        val rest = text.replaceFirst(asking, "").trim()
+        return if (rest.length >= 2 && rest != text.trim()) rest else text
+    }
+
     /** Reads the answer; [openCount] open to-dos were offered. */
     fun parse(output: String, openCount: Int): List<Action> {
         val actions = mutableListOf<Action>()
@@ -142,7 +156,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
                 "TODO", "TO-DO" -> {
                     val text = if (looksLikeJson(value)) jsonText(value)?.first else value
                     if (!text.isNullOrEmpty() && fold(text) !in NOTHING) {
-                        actions += Action.Todo(text.removeSuffix("."))
+                        actions += Action.Todo(withoutAsking(text.removeSuffix(".")))
                     }
                 }
                 "REMIND", "REMINDER" -> {
@@ -159,7 +173,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
                     val label = (if (looksLikeJson(written)) jsonText(written)?.first else written)?.removeSuffix(".")
                     if (label.isNullOrBlank()) continue
                     val sure = '?' !in whenText
-                    actions += Action.Remind(whenText.replace("?", "").trim(), label, sure)
+                    actions += Action.Remind(whenText.replace("?", "").trim(), withoutAsking(label), sure)
                 }
                 "DONE" -> {
                     val numbers = Regex("\\d+").findAll(value).map { it.value.toInt() }.filter { it in 1..openCount }.distinct().toList()

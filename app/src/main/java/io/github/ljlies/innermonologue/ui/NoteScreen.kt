@@ -38,6 +38,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
@@ -95,8 +101,23 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
     var dialog by rememberSaveable { mutableStateOf<String?>(null) }
     var menu by remember { mutableStateOf(false) }
     val audio = remember(note.audio) { store.audioFile(note)?.takeIf { it.exists() } }
+    val snackbars = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val removedText = stringResource(R.string.item_removed)
+    val undoText = stringResource(R.string.undo)
+    // A row swiped off a pinned card can be put back from the snackbar
+    val actions = remember {
+        StoreTodoActions(context, {}) { _, restore ->
+            scope.launch {
+                snackbars.currentSnackbarData?.dismiss()
+                val result = snackbars.showSnackbar(removedText, undoText, duration = SnackbarDuration.Short)
+                if (result == SnackbarResult.ActionPerformed) restore()
+            }
+        }
+    }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbars) },
         topBar = {
             BackTopBar("", onBack) {
                 IconButton(onClick = { share(context, note) }) {
@@ -161,7 +182,7 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                     todos.filter { it.doneBy == note.id } + reminders.filter { it.doneBy == note.id }
                 },
                 choices = note.choices.mapNotNull { items[it] }.filter { (it as? Todo)?.done == null && (it as? Reminder)?.open != false },
-                actions = remember { StoreTodoActions(context) {} },
+                actions = actions,
                 // While the next step writes the reminders and to-dos the tidy answer counted
                 expected = expected(note, work),
             )

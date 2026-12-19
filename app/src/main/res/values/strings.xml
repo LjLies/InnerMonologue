@@ -289,7 +289,6 @@
     <string name="timings_other">Other</string>
     <string name="timings_reused">instructions already read</string>
     <string name="timings_fresh">instructions read now</string>
-    <string name="reminder_check">Check the time: %1$s</string>
     <string name="understood_reminder_check_line">%1$s (check the time): %2$s</string>
     <string name="model_large_note">Larger and slower than E2B, and needs more memory; in tests it was much better at working out reminder times. Download it to try it.</string>
     <string name="settings_writer">Writing model</string>
@@ -340,9 +339,9 @@
     <string name="assistant_voice_sample">This is how answers will sound.</string>
     <string name="assistant_lock_note">On the lock screen it takes notes; a question or a search asks you to unlock first.</string>
     <string name="assistant_off_note">Turning this off removes Inner Monologue from the system’s list; the system then goes back to its default assistant, or none.</string>
-    <string name="pin_items">Pin to activate</string>
+    <string name="pin_items">Pin</string>
+    <string name="item_removed">Removed</string>
+    <string name="time_to_check">Time to check</string>
     <string name="unpin_items">Unpin</string>
-    <string name="suggested_items">Suggested · Swipe to dismiss</string>
     <string name="expand_items">Try splitting items</string>
-    <string name="confirm_time">Confirm time</string>
 </resources>

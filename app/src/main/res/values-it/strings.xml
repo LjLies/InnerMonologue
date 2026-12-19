@@ -292,7 +292,6 @@
     <string name="timings_other">Altro</string>
     <string name="timings_reused">istruzioni già lette</string>
     <string name="timings_fresh">istruzioni lette ora</string>
-    <string name="reminder_check">Controlla l’ora: %1$s</string>
     <string name="understood_reminder_check_line">%1$s (controlla l’ora): %2$s</string>
     <string name="model_large_note">Più grande e lento di E2B, e richiede più memoria; nelle prove capiva molto meglio gli orari dei promemoria. Scaricalo per provarlo.</string>
     <string name="settings_writer">Modello di scrittura</string>
@@ -345,9 +344,9 @@
     <string name="assistant_voice_sample">Le risposte suoneranno così.</string>
     <string name="assistant_lock_note">Sulla schermata di blocco prende note; per una domanda o una ricerca chiede prima di sbloccare.</string>
     <string name="assistant_off_note">Disattivandolo, Inner Monologue sparisce dall’elenco del sistema, che torna al suo assistente predefinito, o a nessuno.</string>
-    <string name="pin_items">Fissa per attivare</string>
+    <string name="pin_items">Fissa</string>
+    <string name="item_removed">Eliminato</string>
+    <string name="time_to_check">Ora da controllare</string>
     <string name="unpin_items">Non fissare più</string>
-    <string name="suggested_items">Suggeriti · Scorri per eliminare</string>
     <string name="expand_items">Prova a dividere gli elementi</string>
-    <string name="confirm_time">Conferma ora</string>
 </resources>

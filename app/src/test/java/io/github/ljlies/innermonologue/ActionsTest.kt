@@ -260,4 +260,23 @@ class ActionsTest {
         val g = When.withSameTime(When.fields("""{"in": {"hours": 2}}""")!!, "same time as usual, in two hours")
         assertEquals(t(10, 17, 20), When.at(g, now))
     }
+
+    @Test
+    fun itemsLeaveOutTheAsking() {
+        val actions = ActionPrompt.parse(
+            """
+            REMIND: {"in": {"minutes": 1}} | Ricordami di controllare il pin
+            REMIND: {"clock": "9"} | Avvisami che inizia la partita
+            REMIND: {} | Remind me to call Anna
+            REMIND: {"what to remind": "remind me that the shop closes early"}
+            TODO: Remember to buy stamps
+            REMIND: {} | Ricordami
+            REMIND: {} | Remembering names
+            """.trimIndent(), 0,
+        )
+        assertEquals(
+            listOf("controllare il pin", "inizia la partita", "call Anna", "the shop closes early", "buy stamps", "Ricordami", "Remembering names"),
+            actions.map { (it as? Action.Remind)?.what ?: (it as Action.Todo).text },
+        )
+    }
 }

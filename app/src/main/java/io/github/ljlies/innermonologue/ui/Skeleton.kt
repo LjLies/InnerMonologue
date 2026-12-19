@@ -6,17 +6,22 @@ package io.github.ljlies.innermonologue.ui
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -30,38 +35,47 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSwipeToDismissBoxState
-import androidx.compose.runtime.key
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.dismiss
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.dismiss
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.work.Work
+import kotlinx.coroutines.launch
 
-/** Show a neutral placeholder even when the first pass found nothing. */
+/**
+ * The reminders and to-dos the tidy answer counted, while the next step writes them: their
+ * placeholders. Nothing when it counted none: the step still looks, quietly, and a card shows
+ * only if it finds something.
+ */
 fun expected(note: Note, work: Work?): Pair<Int, Int>? {
     if (note.understood || work?.noteId != note.id) return null
-    val counted = work.step == Work.Step.TIDYING && note.expectedReminders >= 0 && note.expectedTodos >= 0
-    if (!counted && work.step != Work.Step.UNDERSTANDING) return null
+    if (work.step != Work.Step.TIDYING && work.step != Work.Step.UNDERSTANDING) return null
+    if (note.expectedReminders < 0 || note.expectedTodos < 0) return null
     // Don't let a malformed model answer create thousands of composables.
-    return note.expectedReminders.coerceIn(0, 12) to note.expectedTodos.coerceIn(0, 12)
+    val counted = note.expectedReminders.coerceIn(0, 12) to note.expectedTodos.coerceIn(0, 12)
+    return counted.takeIf { it.first + it.second > 0 }
 }
 
 /** The slow pulse of things still loading, as Material's placeholders do. */
@@ -80,79 +94,115 @@ private fun Bar(fraction: Float, height: Dp, color: Color, modifier: Modifier = 
 private val WIDTHS = listOf(0.7f, 0.5f, 0.85f, 0.6f)
 
 /**
- * The note's reminders and to-dos card. It slides in from the left (it will be swiped away), at
- * first with as many placeholders as the tidy answer counted ([expected]), which then give way
- * to the items as they're written. [hasItems]: whether [content] shows anything.
+ * The note's reminders and to-dos card. It fades in, at first with as many placeholders as the
+ * tidy answer counted ([expected]), which then give way to the items as they're written.
+ * [hasItems]: whether [content] shows anything. A pinned card is filled with the secondary
+ * container colour; a suggestion is an outlined, quieter card that swipes away. A pinned card
+ * only gives a little when dragged, and calls [onPinnedSwipe] so that its [pin] can say why.
  */
 @Composable
 fun ColumnScope.TodoCardHost(
     note: Note, expected: Pair<Int, Int>?, hasItems: Boolean, onDismiss: () -> Unit,
+    onPinnedSwipe: () -> Unit, pin: @Composable () -> Unit,
     footer: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit,
 ) {
     AnimatedVisibility(
         visible = expected != null || hasItems,
-        enter = slideInHorizontally { -it } + fadeIn(),
-        exit = fadeOut(),
+        enter = fadeIn(tween(FADE_MS)) + expandVertically(),
+        exit = fadeOut(tween(FADE_MS)) + shrinkVertically(),
     ) {
-        key(note.id) {
-            val state = rememberSwipeToDismissBoxState()
-            SwipeToDismissBox(
-                state = state, backgroundContent = {}, gesturesEnabled = !note.pinned,
-                enableDismissFromStartToEnd = !note.pinned, enableDismissFromEndToStart = !note.pinned,
-                onDismiss = { onDismiss() },
-                modifier = Modifier.semantics {
-                    if (!note.pinned) dismiss { onDismiss(); true }
-                },
-            ) {
-                SoftCard(
-                    container = if (note.pinned) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier.animateContentSize().alpha(if (note.pinned) 1f else 0.75f),
-                ) {
-                    AnimatedContent(expected, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "items") { e ->
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (e != null) SkeletonItems(e.first, e.second) else content()
-                        }
-                    }
-                    footer()
-                }
+        key(note.id, note.pinned) {
+            if (note.pinned) {
+                Box(Modifier.rubberBand(onPinnedSwipe)) { CardBody(true, expected, pin, footer, content) }
+            } else {
+                val state = rememberSwipeToDismissBoxState()
+                SwipeToDismissBox(
+                    state = state, backgroundContent = {},
+                    onDismiss = { onDismiss() },
+                    modifier = Modifier.semantics { dismiss { onDismiss(); true } },
+                ) { CardBody(false, expected, pin, footer, content) }
             }
         }
     }
 }
 
-/** Placeholder rows shaped like reminders and to-dos, pulsing, until the real ones are written. */
 @Composable
-private fun ColumnScope.SkeletonItems(reminders: Int, todos: Int) {
+private fun CardBody(
+    pinned: Boolean, expected: Pair<Int, Int>?, pin: @Composable () -> Unit,
+    footer: @Composable () -> Unit, content: @Composable ColumnScope.() -> Unit,
+) {
+    val scheme = MaterialTheme.colorScheme
+    Box {
+        SoftCard(
+            container = if (pinned) scheme.secondaryContainer else scheme.surfaceContainerLow,
+            border = if (pinned) null else BorderStroke(1.dp, scheme.outlineVariant),
+            modifier = Modifier.animateContentSize(),
+        ) {
+            AnimatedContent(expected, transitionSpec = { fadeIn(tween(FADE_MS)) togetherWith fadeOut(tween(FADE_MS)) }, label = "items") { e ->
+                // Room on the right for the pin
+                Column(Modifier.padding(end = 28.dp)) {
+                    if (e != null) SkeletonItems(e.first, e.second) else content()
+                }
+            }
+            footer()
+        }
+        Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) { pin() }
+    }
+}
+
+/** Follows a sideways drag a little and springs back; past a few dp, calls [onPull] once. */
+@Composable
+private fun Modifier.rubberBand(onPull: () -> Unit): Modifier {
+    val offset = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    val limit = with(LocalDensity.current) { 24.dp.toPx() }
+    return this
+        .graphicsLayer { translationX = offset.value }
+        .pointerInput(Unit) {
+            var pulled = false
+            detectHorizontalDragGestures(
+                onDragStart = { pulled = false },
+                onDragEnd = { scope.launch { offset.animateTo(0f, spring()) } },
+                onDragCancel = { scope.launch { offset.animateTo(0f, spring()) } },
+            ) { change, amount ->
+                change.consume()
+                scope.launch { offset.snapTo((offset.value + amount * 0.25f).coerceIn(-limit * 2, limit * 2)) }
+                if (!pulled && kotlin.math.abs(offset.value) > limit) {
+                    pulled = true
+                    onPull()
+                }
+            }
+        }
+}
+
+/**
+ * Placeholders laid out like the card will be: a heading with an alarm for each counted
+ * reminder, then the "To do" heading, each with rows of boxes and bars, pulsing.
+ */
+@Composable
+private fun SkeletonItems(reminders: Int, todos: Int) {
     val alpha = pulse()
-    val on = MaterialTheme.colorScheme.onSecondaryContainer
+    val on = LocalContentColor.current
     val bar = on.copy(alpha = 0.16f)
     val description = stringResource(R.string.status_understanding)
-    Column(Modifier.semantics { contentDescription = description }.graphicsLayer { this.alpha = alpha }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (reminders + todos == 0) {
-            Bar(0.75f, 16.dp, bar)
-            Bar(0.45f, 12.dp, bar)
-        }
+    Column(Modifier.semantics { contentDescription = description }.graphicsLayer { this.alpha = alpha }) {
         repeat(reminders) { i ->
-            Row(verticalAlignment = Alignment.Top) {
-                Icon(
-                    Icons.Filled.Alarm, contentDescription = null, tint = bar,
-                    modifier = Modifier.padding(top = 12.dp, start = 12.dp, end = 12.dp).size(22.dp),
-                )
-                Column(Modifier.weight(1f).padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Bar(WIDTHS[i % WIDTHS.size], 16.dp, bar)
-                    Bar(0.4f, 12.dp, bar)
-                }
-            }
+            GroupHeading(Icons.Filled.Alarm, MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)) { Bar(0.35f, 12.dp, bar) }
+            SkeletonRow(WIDTHS[i % WIDTHS.size], bar)
         }
         if (todos > 0) {
-            Text(stringResource(R.string.todo_title), style = MaterialTheme.typography.titleSmall, color = on)
-            repeat(todos) { i ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = false, onCheckedChange = null, enabled = false, modifier = Modifier.padding(12.dp))
-                    Bar(WIDTHS[(i + 1) % WIDTHS.size], 16.dp, bar, Modifier.padding(end = 12.dp))
-                }
-            }
+            GroupHeading(Glyphs.Checklist, on.copy(alpha = 0.5f)) { Bar(0.2f, 12.dp, bar) }
+            repeat(todos) { i -> SkeletonRow(WIDTHS[(i + 1) % WIDTHS.size], bar) }
         }
+    }
+}
+
+/** A box where a checkbox will be (where Material draws one) and a bar where its text will be. */
+@Composable
+private fun SkeletonRow(width: Float, bar: Color) {
+    Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.padding(15.dp).size(18.dp).border(2.dp, bar, RoundedCornerShape(2.dp)))
+        Bar(width, 16.dp, bar)
     }
 }
 
@@ -177,3 +227,4 @@ fun SkeletonSummary(reminders: Int, todos: Int) {
 }
 
 private const val PULSE_MS = 800
+private const val FADE_MS = 400
