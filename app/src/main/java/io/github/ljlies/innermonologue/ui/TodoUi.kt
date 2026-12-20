@@ -3,6 +3,9 @@
 
 package io.github.ljlies.innermonologue.ui
 
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.layout.height
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -391,40 +394,64 @@ fun ReminderTimeDialog(initial: Long, onDone: (Long?) -> Unit) {
  * Every note's reminders and to-dos in one list: reminders to come, open to-dos, then the
  * ones done lately.
  */
-@Composable
-fun TodoList(notes: List<Note>, todos: List<Todo>, reminders: List<Reminder>, actions: TodoActions) {
-    val titles = remember(notes) { notes.associate { it.id to it.displayTitle } }
+/**
+ * The to-do view: open reminders, open to-dos and the latest done, as rows of the notes list
+ * itself, so only the rows on screen are drawn (LjL, 20 December: with 58 to-dos the view took
+ * a moment to open, drawn all at once). Each group still looks like one card.
+ */
+fun LazyListScope.todoItems(notes: List<Note>, todos: List<Todo>, reminders: List<Reminder>, actions: TodoActions) {
+    val titles = notes.associate { it.id to it.displayTitle }
     val open = reminders.filter { it.open }
     val openTodos = todos.filter { it.done == null }
-    val done: List<Doable> = remember(todos, reminders) {
-        (todos.filter { it.done != null }.map { it to it.done!! } + reminders.filter { !it.open }.map { it to it.at })
-            .sortedByDescending { it.second }.take(MAX_DONE_SHOWN).map { it.first }
+    val done: List<Doable> = (todos.filter { it.done != null }.map { it to it.done!! } + reminders.filter { !it.open }.map { it to it.at })
+        .sortedByDescending { it.second }.take(MAX_DONE_SHOWN).map { it.first }
+    if (open.isEmpty() && openTodos.isEmpty()) item(key = "todo-empty") {
+        Text(
+            stringResource(R.string.todo_empty), style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 8.dp, vertical = 16.dp),
+        )
     }
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        if (open.isEmpty() && openTodos.isEmpty()) {
-            Text(
-                stringResource(R.string.todo_empty), style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 8.dp, vertical = 16.dp),
-            )
+    fun row(item: Doable) = @Composable {
+        when (item) {
+            is Todo -> TodoRow(item, actions, showNote = titles[item.noteId].orEmpty())
+            is Reminder -> ReminderRow(item, actions, showNote = titles[item.noteId].orEmpty())
         }
-        if (open.isNotEmpty()) SoftCard {
-            Text(stringResource(R.string.reminders_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-            for (r in open) ReminderRow(r, actions, showNote = titles[r.noteId].orEmpty())
+    }
+    if (open.isNotEmpty()) cardGroup("reminders", R.string.reminders_title, open, ::row)
+    if (openTodos.isNotEmpty()) cardGroup("todos", R.string.todo_title, openTodos, ::row)
+    if (done.isNotEmpty()) {
+        item(key = "done-title") { SectionTitle(stringResource(R.string.todo_done_title)) }
+        cardGroup("done", null, done, ::row)
+    }
+}
+
+/** [rows] as one card: a heading ([title]) on top, each row an item of its own. */
+private fun LazyListScope.cardGroup(key: String, title: Int?, rows: List<Doable>, row: (Doable) -> @Composable () -> Unit) {
+    if (title != null) item(key = "$key-title") {
+        CardPart(first = true, last = false) {
+            Text(stringResource(title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
         }
-        if (openTodos.isNotEmpty()) SoftCard {
-            Text(stringResource(R.string.todo_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-            for (t in openTodos) TodoRow(t, actions, showNote = titles[t.noteId].orEmpty())
-        }
-        if (done.isNotEmpty()) {
-            SectionTitle(stringResource(R.string.todo_done_title))
-            SoftCard {
-                for (item in done) when (item) {
-                    is Todo -> TodoRow(item, actions, showNote = titles[item.noteId].orEmpty())
-                    is Reminder -> ReminderRow(item, actions, showNote = titles[item.noteId].orEmpty())
-                }
-            }
-        }
-        Spacer(Modifier.width(1.dp))
+    }
+    itemsIndexed(rows, key = { _, it -> "$key-${if (it is Todo) "t" else "r"}${it.id}" }) { i, item ->
+        CardPart(first = title == null && i == 0, last = i == rows.lastIndex) { row(item)() }
+    }
+    item(key = "$key-gap") { Spacer(Modifier.height(12.dp)) }
+}
+
+/** A slice of a card: rounded at the top if [first], at the bottom if [last]. */
+@Composable
+private fun CardPart(first: Boolean, last: Boolean, content: @Composable () -> Unit) {
+    val corner = (MaterialTheme.shapes.large as? androidx.compose.foundation.shape.CornerBasedShape)
+    val none = androidx.compose.foundation.shape.CornerSize(0.dp)
+    val shape = when {
+        corner == null -> androidx.compose.ui.graphics.RectangleShape
+        first && last -> corner
+        first -> corner.copy(bottomStart = none, bottomEnd = none)
+        last -> corner.copy(topStart = none, topEnd = none)
+        else -> androidx.compose.ui.graphics.RectangleShape
+    }
+    androidx.compose.material3.Surface(color = MaterialTheme.colorScheme.surfaceContainer, shape = shape, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = if (first) 20.dp else 4.dp, bottom = if (last) 20.dp else 4.dp)) { content() }
     }
 }
 
