@@ -3,6 +3,7 @@
 
 package io.github.ljlies.innermonologue.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.lazy.LazyListScope
 import android.app.Activity
 import android.content.Intent
@@ -265,13 +266,16 @@ fun NotesScaffold(
         LazyColumn(
             Modifier.padding(padding).fillMaxSize(),
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 112.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            // The to-do view's cards are made of one item per row, so there the list puts no space
+            // between items, and the search and the chips keep theirs as padding
+            verticalArrangement = Arrangement.spacedBy(if (todoView != null) 0.dp else 12.dp),
         ) {
+            val gap = Modifier.padding(bottom = if (todoView != null) 12.dp else 0.dp)
             if (allNotes.isNotEmpty()) item {
-                SearchField(query, onQuery, onVoiceSearch, onSearchKey)
+                Box(gap) { SearchField(query, onQuery, onVoiceSearch, onSearchKey) }
             }
             if (categories.isNotEmpty() || todoCount > 0 || todoView != null) item {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyRow(gap, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item {
                         FilterChip(
                             selected = todoView != null, onClick = { onTodoView(todoView == null) },
