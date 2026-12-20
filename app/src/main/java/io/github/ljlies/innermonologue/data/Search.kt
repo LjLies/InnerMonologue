@@ -67,7 +67,8 @@ object Search {
      * as typed if nothing is left.
      */
     fun meaningQuery(query: String): String {
-        val kept = Regex("""[\p{L}\p{N}'’-]+""").findAll(query).map { it.value }
+        val asked = AskPrompt.opener(query)?.let { query.trim().drop(it.length) } ?: query
+        val kept = Regex("""[\p{L}\p{N}'’-]+""").findAll(asked).map { it.value }
             .filter { w ->
                 val l = w.lowercase().replace('’', '\'').removeSuffix("'s")
                 l !in NoteStore.STOPWORDS && l !in FRAME && l !in AskPrompt.QUESTION_WORDS

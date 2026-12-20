@@ -51,6 +51,17 @@ class AskTest {
         assertTrue(AskPrompt.isQuestion("dentista?"))
         assertFalse(AskPrompt.isQuestion("dentista"))
         assertFalse(AskPrompt.isQuestion("lista della spesa"))
+        // Openers without a question word (LjL, 20 December), and question words of the other languages
+        assertTrue(AskPrompt.isQuestion("Please list the notes about cooking"))
+        assertTrue(AskPrompt.isQuestion("I would like to know when the dentist is"))
+        assertTrue(AskPrompt.isQuestion("vorrei sapere quando è il dentista"))
+        assertTrue(AskPrompt.isQuestion("dimmi le note sulla cucina"))
+        assertTrue(AskPrompt.isQuestion("Wann ist der Zahnarzt"))
+        assertTrue(AskPrompt.isQuestion("dis-moi quand est le dentiste"))
+        assertTrue(AskPrompt.isQuestion("Cuándo es el dentista"))
+        assertFalse(AskPrompt.isQuestion("per favore comprare il latte"))
+        assertFalse(AskPrompt.isQuestion("sailing trip notes"))
+        assertFalse(AskPrompt.isQuestion("please"))
     }
 
     @Test
@@ -72,6 +83,7 @@ class AskTest {
         assertEquals("Android applications", Search.meaningQuery("Which notes are about Android applications."))
         assertEquals("next coding project", Search.meaningQuery("What's the next coding project I need to do?"))
         assertEquals("cucina", Search.meaningQuery("Quali note parlano di cucina?"))
+        assertEquals("dentist", Search.meaningQuery("I would like to know about the dentist"))
         assertEquals("dentist appointment", Search.meaningQuery("dentist appointment"))
         assertEquals("which notes are about?", Search.meaningQuery(" which notes are about? "))
     }

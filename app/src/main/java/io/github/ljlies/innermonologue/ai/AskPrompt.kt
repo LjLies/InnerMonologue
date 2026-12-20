@@ -80,18 +80,45 @@ object AskPrompt {
     fun keywords(output: String): List<String> =
         output.split(',', '\n', ';').map { it.trim().trim('.', '"', '*') }.filter { it.isNotEmpty() }
 
-    /** Words a question begins with, in English and Italian. */
+    /** Words a question begins with, in the languages the app knows (data/Language.kt). */
     val QUESTION_WORDS = setOf(
         "what", "when", "where", "who", "how", "which", "why", "did", "do", "does", "is", "are", "was", "were", "have", "had",
         "cosa", "che", "quando", "dove", "chi", "come", "quale", "quali", "perché", "perche", "quanto", "quanti", "quante",
         "devo", "ho", "avevo", "ero", "c'è", "è",
+        "wann", "wo", "wer", "wie", "welche", "welcher", "welches", "warum", "wieviel", "wohin", "muss", "habe", "hatte",
+        "quoi", "quand", "où", "qui", "comment", "quels", "quelles", "pourquoi", "combien",
+        "qu'est-ce", "est-ce", "ai-je", "dois-je",
+        "qué", "cuándo", "cuando", "dónde", "donde", "quién", "quien", "cómo", "cuál", "cuáles", "cual", "cuales",
+        "cuánto", "cuántos", "cuántas", "tenía",
     )
+
+    /**
+     * Phrases that open a question or a request to the notes without a question word ("please
+     * tell me…", "vorrei sapere…"; LjL, 20 December). Not "per favore", which an Italian doesn't
+     * put before a question. Typed or said in the search box only: the assistant tells notes
+     * from requests with its own rules (voice/RequestDetector.kt), where these begin notes too.
+     */
+    val OPENERS = listOf(
+        "please", "tell me", "i'd like to know", "i would like to know", "i want to know", "i wonder",
+        "can you", "could you", "do you know", "show me which", "show me what",
+        "dimmi", "mi dici", "mi sai dire", "puoi dirmi", "vorrei sapere", "voglio sapere", "sai",
+        "bitte", "sag mir", "ich möchte wissen", "ich will wissen", "weißt du", "kannst du", "zeig mir",
+        "dis-moi", "dites-moi", "je voudrais savoir", "je veux savoir", "peux-tu", "pouvez-vous", "montre-moi",
+        "dime", "por favor", "quiero saber", "me gustaría saber", "quisiera saber", "puedes decirme", "muéstrame",
+    )
+
+    /** The opener [query] begins with ([OPENERS]), as typed, or null. */
+    fun opener(query: String): String? {
+        val q = query.trim().lowercase().replace('’', '\'')
+        val o = OPENERS.firstOrNull { q.startsWith(it) && q.length > it.length && !q[it.length].isLetterOrDigit() } ?: return null
+        return query.trim().take(o.length)
+    }
 
     /** Whether a search looks like a question worth answering, rather than words to find. */
     fun isQuestion(query: String): Boolean {
         val q = query.trim()
         if (q.endsWith("?")) return true
         val words = q.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
-        return words.size >= 3 && words.first() in QUESTION_WORDS
+        return words.size >= 3 && (words.first() in QUESTION_WORDS || opener(q) != null)
     }
 }
