@@ -122,12 +122,12 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
     // LLM PROMPT: to-dos and reminders: suggestions when tidying counted nothing
     /**
      * For a note tidying counted nothing in: a reminder for an appointment that was only mentioned
-     * ("Have an appointment to morrow with a dentist at 15", LjL's log, 20 December). Asking for
-     * to-dos as well brought back statements made into to-dos; asking only for appointments also
-     * cleared those (docs/research.md §6, "Suggestions and looking again").
+     * ("Have an appointment to morrow with a dentist at 15", LjL's log, 20 December), and to-dos
+     * the note implies, such as a recipe's ingredients (LjL). Asking for any clear to-do brought
+     * back statements made into to-dos (docs/research.md §6, "Suggestions and looking again").
      */
     val SUGGEST = "The speaker didn't ask for anything in this voice note. Still, if they mention an appointment or event of their own " +
-        "at a future day or time, suggest a reminder for it: a REMIND with that time. If nothing like that is in the voice note, answer NONE."
+        "at a future day or time, suggest a reminder for it: a REMIND with that time. $IMPLIED If nothing like that is in the voice note, answer NONE."
 
     // LLM PROMPT: to-dos and reminders: looking again for the counted items
     /** Looking again, with tidying's counts, reminders and to-dos apart. */
