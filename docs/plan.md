@@ -413,6 +413,11 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
     sent (now in rounds of 5, 10 and 20 notes while every one is cited: to try on the phone); when it names a category ("which notes are about cooking?") the app could list that
     category's notes itself, as search results, without the model. The answering indicator
     (item 5): a spinner in the search box, in PR #65.
+    From LjL's phone test (ci486, 20 December): a round of 20 took 19 s (38 s for all three, on
+    "which notes concern app coding?"), so a cap at 10 or a time limit may be better; a later
+    round can drop a note an earlier one cited (recipes: [5]); notes that are only a question
+    ("A che ora devo andare dal dentista?") get cited as answers. Questions with a time range
+    ("between tomorrow and next week", "before now") are the item in G above, for later.
 
 ## Later (parked)
 
