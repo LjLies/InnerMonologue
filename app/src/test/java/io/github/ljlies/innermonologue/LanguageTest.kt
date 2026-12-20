@@ -31,4 +31,13 @@ class LanguageTest {
         assertTrue(NotePrompt.user("devo comprare il latte", listOf("Work"), "Italian").contains("Voice note, in Italian:\n"))
         assertTrue(NotePrompt.user("devo comprare il latte", listOf("Work")).contains("Voice note:\n"))
     }
+
+    @Test
+    fun aNoteThatDoesntSayTakesTheUsualLanguage() {
+        val recipe = "My recipe includes bread, butter, salt, pepper, onions, garlic, cinnamon."
+        assertNull(Language.of(recipe))
+        val others = listOf("Remind me to call the dentist", "Devo comprare il pane", "I need to fix the bike and the car", "Unclear")
+        assertEquals("English", Language.usual(others))
+        assertNull(Language.usual(listOf("Unclear", "Nothing")))
+    }
 }

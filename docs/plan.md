@@ -20,7 +20,7 @@ Mechanical things first, which need little tweaking, and tests that take time bu
 6. **The slow CPU-against-GPU debug mode** (Later).
 
 Then the things that need a design first:
-- suggestions from the to-do request, and a "dismiss all" (G9); asking for a time (G10);
+- asking for a time (G10);
 - **the search "assist"** (G1): crossing off, and acting on what a search finds;
 - adding to a note (H4, a mockup first);
 - asking about times (G5);
@@ -178,17 +178,10 @@ Then the things that need a design first:
      later. Measured on 124 notes, 68 of them new: no note that asks for something is counted as
      nothing; about 1 note in 10 that asks for nothing is counted as something, 1 in 4 when it's a
      list that only informs. PR on `claude/lists-prompts`, stacked on G8.
-9. **Suggestions, not only to-dos** (LjL, 2026-12-13). The to-do request's guesses are often fair
-   ("Compra carne macinata…" for a ragù's ingredients) but unwanted as to-dos. So:
-   - it runs on every note, also when the count says nothing; what it finds then is shown as
-     suggestions, added only if accepted (each, or all at once), so ignoring them costs nothing;
-   - for a note counted as nothing it runs quietly, with no status line: the suggestions just
-     appear if the note is still on screen;
-   - when the count says one or more, as G8 does now (one item added directly; several from the
-     to-do request, added). Open: whether "several" should be suggestions too, which is safer
-     (the count wrongly says something for about 1 note in 10) but makes shopping lists need a
-     tap;
-   - a "dismiss all" for the pink to-do block, for what was added and isn't wanted;
+9. ~~**Suggestions and dismissal** (G9)~~ (2026-12-15). Run the to-do request even after
+   zero or one counted item. Pin the card by default for a positive count, leave suggestions
+   unpinned and allow a swipe to remove the whole unpinned card. Offer a count-hinted retry
+   when items seem to be missing. See design.md for the change to G8.
    - on 28 notes that ask for nothing: NONE for 15, reasonable for 7, understandable but unwanted
      for 6 (research.md §6). Costs the second request again on such notes (about 2 s on LjL's
      phones), after the note is shown.
@@ -312,15 +305,16 @@ Then the things that need a design first:
      reminders (the note's existing ones aren't found twice); the model may change title,
      category and tags with the text; search by meaning re-reads it as after a keyboard edit;
      and an undo, since the model rewrites the whole note. Each a step of its own.
-5. **Tags or several categories** (LjL; important, but how best to do it is still to work out).
-   Today tags are written by the model for every note,
-   shown under it, and found by word search; tapping one searches the notes for it (#62).
-   They're not used by search by meaning. Whether they help find notes hasn't been measured. LjL wants categories to stay,
-   since picking among existing ones and correcting them works well. Two ways:
-   - make tags count: reuse existing tags like categories, make them tappable filters;
-   - or drop tags and allow a second category.
+5. **Categories by topic, tags for word search.** The writer picks one topic in the background
+   and gets localized starter suggestions while the library has fewer than eight category
+   names. A suggested topic joins the category list when a note uses it. Reusing an existing
+   label across languages keeps one filter for that topic. Tapping a tag in a note searches
+   the notes for it (#62).
 
-   To measure first: the search test with and without tags.
+   [Cloud trials](research.md#10-generated-tags-and-categories-2026-12-17) found useful
+   keyword matches from tags and unreliable secondary category and project assignments.
+   A project catalog with user-maintained names and aliases is a possible way to offer
+   finer filters later.
 6. **The engine: LiteRT-LM or llama.cpp, again** (LjL). A large task, and less pressing now that
    InTime reads the times and the Play libraries are gone. Decide after the reworked speed test
    (Later, first point) shows whether the GPU is worth it on our phones once loading is counted.

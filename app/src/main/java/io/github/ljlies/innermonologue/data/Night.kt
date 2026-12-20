@@ -51,6 +51,9 @@ object Night {
      * - outside the night: as it is;
      * - a bare hour at night: the same hour 12 hours later ("alle 2" at 02:00 becomes 14:00);
      *   if that is at night too (a night longer than 12 hours), as it is, to be checked;
+     * - an hour the app chose (a day alone, "tomorrow", or "morning") that falls in the night before
+     *   it ends: half an hour after the night, to be checked, as for a reminder with no time at all
+     *   (LjL, 20 December: "tomorrow" rang at 9:00, still in their night);
      * - anything else at night: as it is, to be checked.
      */
     fun place(at: LocalDateTime, said: Said, window: Window): Outcome {
@@ -59,8 +62,14 @@ object Night {
             val day = at.plusHours(12)
             if (day.toLocalTime() !in window) return Outcome(day, false)
         }
+        if (said == Said.OTHER && at.toLocalTime() < window.end) {
+            return Outcome(at.toLocalDate().atTime(window.end).plusMinutes(AFTER_NIGHT_MINUTES), true)
+        }
         return Outcome(at, true)
     }
+
+    /** How long after the night a reminder goes when the app picks its hour. */
+    const val AFTER_NIGHT_MINUTES = 30L
 
     /** How a time was said, from InTime's parts. */
     fun saidOf(inSpan: Boolean, day: String?, clock: String?, partOfDay: String?, sameTime: Boolean): Said = when {

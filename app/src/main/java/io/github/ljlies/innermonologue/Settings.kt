@@ -52,10 +52,6 @@ class Settings(context: Context) {
         set(v) = prefs.edit { putString("bench_result", v) }
 
     /** The writing model picked ([io.github.ljlies.innermonologue.ai.Model] name). */
-    /** How a reminder's time is read, for comparing on the phone (ActionPrompt.TimeMethod). */
-    var timeMethod: String
-        get() = prefs.getString("time_method", null) ?: "F"
-        set(v) = prefs.edit { putString("time_method", v) }
 
     var writer: String
         get() = prefs.getString("writer", null) ?: "WRITER"

@@ -82,7 +82,10 @@ start (`App.recoverInterrupted`).
   Downloaded, not bundled: 2.6 GB, and F-Droid has no partial updates.
 - **The model answers in a fixed labelled format** (TITLE / CATEGORY / TAGS / NOTE), parsed
   leniently (Italian labels, markdown, missing labels). Existing categories are given to the
-  model so it reuses them; matching ignores case and accents.
+  model so it reuses them. It picks a topic in the same background request. While the library
+  has fewer than eight category names, localized starter topics supplement the existing
+  choices. The first use gives a starter topic its stored label. Later notes can reuse that
+  label across languages. Category matching ignores case and accents.
 - **Plain SQLite**, no Room: tables for notes and vectors and an FTS4 index, no annotation
   processing.
 - **Hybrid search**: words first (what you remember saying), then meaning (what it was about),
@@ -163,11 +166,19 @@ start (`App.recoverInterrupted`).
   moves to the day without asking; a time meant for the night, or counted from now and landing
   in it, waits to be checked; "tomorrow" said after midnight is today's date. A reminder waiting
   to be checked has a Confirm button on the notification, so it isn't missed.
-- **One request per note** (2026-12-13, G8): the tidy request also counts, before the note, the
-  reminders (by different times) and to-dos. Nothing, one reminder or one to-do need no other
-  request, the title being the item's text; several (or two times to come in InTime's list) run
-  the to-do request. Asked after the note, the counts were often left out; asked for as a text
-  line (`ITEM:`), the note was (research.md §6).
+- **Action cards** (2026-12-15, G9). With both options enabled, tidying a single chunk
+  counts reminders and to-dos before the body. The next request extracts the items even for
+  zero or one. Two explicit zeroes finish the note and show a muted suggestion while
+  extraction runs. A single item uses the G8 shortcut immediately, including InTime for
+  reminders. Background extraction can refine the item's wording while preserving its
+  time and state. Positive counts and older notes stay pinned by default. Long
+  notes and actions without tidying still use direct extraction.
+  The pin applies to the whole card. Unpinned rows stay on the note and in backups, outside
+  the agenda, summary and alarms. Checking a guessed time is separate from activating a card.
+  A swipe dismisses an unpinned card, cancels pending extraction and leaves tidying alone.
+  If fewer items survived extraction than the total count, the footer offers another pass
+  with the expected number. Keep the existing rows until a larger result is available.
+  Compare prompts with `tools/action_test.py MODEL app/src/test/resources/todo-tested-prompt.txt --expand`.
 - **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
   questions found in it", no longer "or follow instructions"; with that, more requests about the
   note were done, and nothing that only looked like an instruction. The to-do request is told

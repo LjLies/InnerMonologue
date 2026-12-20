@@ -64,6 +64,24 @@ class ActionsTest {
     }
 
     @Test
+    fun expansionHintOnlyOnRequest() {
+        for ((language, verb, items) in listOf(
+            Triple("English", "Buy", listOf("milk", "bread", "butter")),
+            Triple("Italian", "Comprare", listOf("latte", "pane", "burro")),
+        )) {
+            val text = "$verb " + items.joinToString()
+            val plain = "Voice note, in $language:\n$text"
+            assertEquals(plain, ActionPrompt.user(text, language))
+            val hint = ActionPrompt.user(text, language, 3)
+            assertTrue(hint.startsWith("3 items are expected"))
+            assertTrue(hint.endsWith(plain))
+            val response = items.joinToString("\n") { "TODO: $verb $it" }
+            assertEquals(items.map { Action.Todo("$verb $it") },
+                ActionPrompt.check(ActionPrompt.parse(response, 0), text, emptyList()))
+        }
+    }
+
+    @Test
     fun countsWhatTheModelRead() {
         // Fields as Gemma wrote them in the JSON test (docs/results/time/json.log), as
         // tools/time_test.py resolve() counts them
@@ -179,6 +197,12 @@ class ActionsTest {
         val note = "remind me tomorrow at eleven to call mum, and I need to buy stamps"
         val actions = listOf(Action.Todo("Call mum"), Action.Remind("tomorrow 11:00", "Call mum"), Action.Todo("Buy stamps"), Action.Todo("buy stamps"))
         assertEquals(listOf(Action.Remind("tomorrow 11:00", "Call mum"), Action.Todo("Buy stamps")), ActionPrompt.check(actions, note, open))
+        // A reminder the note doesn't ask for goes, but not its to-do twin (LjL's log, 19 December)
+        val idea = "we do need a glossary, and to check whether the speech recogniser takes hint words"
+        assertEquals(
+            listOf(Action.Todo("Add a glossary")),
+            ActionPrompt.check(listOf(Action.Todo("Add a glossary"), Action.Remind("tomorrow 10:00", "Add a glossary")), idea, open),
+        )
         // A short note that is a to-do isn't taken for an echo
         assertEquals(listOf(Action.Todo("comprare il latte")), ActionPrompt.check(listOf(Action.Todo("comprare il latte")), "devo comprare il latte", open))
     }
@@ -241,5 +265,24 @@ class ActionsTest {
         assertEquals(t(11, 15, 20), When.at(f, now))
         val g = When.withSameTime(When.fields("""{"in": {"hours": 2}}""")!!, "same time as usual, in two hours")
         assertEquals(t(10, 17, 20), When.at(g, now))
+    }
+
+    @Test
+    fun itemsLeaveOutTheAsking() {
+        val actions = ActionPrompt.parse(
+            """
+            REMIND: {"in": {"minutes": 1}} | Ricordami di controllare il pin
+            REMIND: {"clock": "9"} | Avvisami che inizia la partita
+            REMIND: {} | Remind me to call Anna
+            REMIND: {"what to remind": "remind me that the shop closes early"}
+            TODO: Remember to buy stamps
+            REMIND: {} | Ricordami
+            REMIND: {} | Remembering names
+            """.trimIndent(), 0,
+        )
+        assertEquals(
+            listOf("controllare il pin", "inizia la partita", "call Anna", "the shop closes early", "buy stamps", "Ricordami", "Remembering names"),
+            actions.map { (it as? Action.Remind)?.what ?: (it as Action.Todo).text },
+        )
     }
 }
