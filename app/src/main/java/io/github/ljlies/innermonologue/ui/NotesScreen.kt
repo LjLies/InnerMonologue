@@ -3,6 +3,7 @@
 
 package io.github.ljlies.innermonologue.ui
 
+import androidx.compose.foundation.lazy.LazyListScope
 import android.app.Activity
 import android.content.Intent
 import android.speech.RecognizerIntent
@@ -164,9 +165,10 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         }
     }
 
+    val todoActions = remember { StoreTodoActions(context, onOpen) }
     NotesScaffold(
         todoView = if (todoView) {
-            { TodoList(notes, todos, reminders, remember { StoreTodoActions(context, onOpen) }) }
+            { todoItems(notes, todos, reminders, todoActions) }
         } else null,
         todoCount = remember(todos, reminders) { todos.count { it.done == null } + reminders.count { it.open } },
         onTodoView = { todoView = it },
@@ -212,7 +214,7 @@ fun NotesScaffold(
     answer: (@Composable () -> Unit)? = null,
     onSearchKey: () -> Unit = {},
     /** The to-do list, when it's shown instead of the notes. */
-    todoView: (@Composable () -> Unit)? = null,
+    todoView: (LazyListScope.() -> Unit)? = null,
     todoCount: Int = 0,
     onTodoView: (Boolean) -> Unit = {},
     todosOf: (Long) -> Pair<List<Todo>, List<Reminder>> = { emptyList<Todo>() to emptyList() },
@@ -293,7 +295,7 @@ fun NotesScaffold(
                 }
             }
             if (todoView != null) {
-                item { todoView() }
+                todoView()
                 return@LazyColumn
             }
             if (showEngineSetup) item {
