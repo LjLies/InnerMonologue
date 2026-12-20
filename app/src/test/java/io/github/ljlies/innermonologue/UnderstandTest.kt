@@ -9,6 +9,7 @@ import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Note
 import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Reminder
+import io.github.ljlies.innermonologue.data.Todo
 import io.github.ljlies.innermonologue.data.When
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.data.Night
@@ -20,7 +21,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -415,18 +415,30 @@ class UnderstandTest {
     }
 
     @Test
-    fun aToDoWithATimeIsSuggestedAsAReminder() {
-        // LjL's log, 20 December: counted as one to-do, it became a to-do with "tomorrow" in it
+    fun aTimedToDoBecomesAReminderToCheckWhenActionsSaysSo() {
+        // LjL's ci486 log, 20 December: counted as one to-do, "tomorrow" in it
         val n = note("Domani devo andare a comprare delle scarpe alle 10.")
         val ready = store.update(n.id) { it.counted(0, 1).copy(title = "Comprare scarpe") }!!
-        val r = Understand.immediate(context, store, ready, "Italian") as Reminder
+        val todo = Understand.immediate(context, store, ready, "Italian") as Todo
+        val found = Understand.inTime(n.transcript, "Italian", LocalDateTime.of(2026, 12, 10, 15, 20))!!
+        Understand.toReminder(context, store, todo, "Andare a comprare le scarpe", found)
+        val r = store.reminders.value.single { it.noteId == n.id }
+        assertEquals(Reminder.State.CHECK, r.state)
+        assertEquals("Andare a comprare le scarpe", r.text)
         assertEquals(LocalDateTime.of(2026, 12, 11, 10, 0).atZone(zone).toInstant().toEpochMilli(), r.at)
-        assertFalse(store.get(n.id)!!.pinned)
         assertTrue(store.todos.value.none { it.noteId == n.id })
-        assertTrue(store.activeReminders.value.none { it.id == r.id })
-        // The rewording takes the reminder beside a to-do
-        Understand.refine(store, r, listOf(Action.Todo("Buy shoes"), Action.Remind("{}", "Go buy shoes")))
-        assertEquals("Go buy shoes", store.reminder(r.id)!!.text)
+        assertTrue(store.get(n.id)!!.pinned)
+        // A to-do already edited stays one
+        val m = note("I need to buy shoes tomorrow at 10.")
+        val other = Understand.immediate(context, store, store.update(m.id) { it.counted(0, 1).copy(title = "Buy shoes") }!!, "English") as Todo
+        store.setTodoText(other.id, "Buy running shoes")
+        Understand.toReminder(context, store, other, "Buy shoes", found)
+        assertEquals("Buy running shoes", store.todos.value.single { it.noteId == m.id }.text)
+        assertTrue(store.reminders.value.none { it.noteId == m.id })
+        // The rewording takes the item of its kind beside another
+        val milk = Understand.immediate(context, store, store.update(note("I need milk").id) { it.counted(0, 1).copy(title = "Milk") }!!, "English")!!
+        Understand.refine(store, milk, listOf(Action.Remind("{}", "Buy milk"), Action.Todo("Buy milk")))
+        assertEquals("Buy milk", store.todos.value.single { it.id == milk.id }.text)
     }
 
     @Test

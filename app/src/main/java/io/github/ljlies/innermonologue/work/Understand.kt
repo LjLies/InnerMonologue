@@ -43,18 +43,6 @@ object Understand {
         val text = note.title.ifBlank { note.transcript.take(80) }
         val said = saidAt(note)
         if (note.expectedTodos == 1) {
-            // A to-do said with one time to come ("I need to buy shoes tomorrow", "Devo andare dal
-            // dentista domani alle 15") is suggested as a reminder at that time instead: the card
-            // is unpinned, so it rings only once pinned (LjL, 20 December)
-            val timed = readTimes(note.transcript, language, said)
-                ?.takeIf { it.advanceReminders.isEmpty() && futureTimes(it, said) == 1 }
-                ?.let { inTime(it, note.transcript, said, Settings(context).night) }
-            if (timed != null) {
-                store.update(note.id) { it.copy(pinned = false) }
-                val reminder = Action.Remind("", text)
-                apply(context, store, store.get(note.id) ?: return null, listOf(reminder), emptyList(), found = mapOf(reminder to timed))
-                return store.reminders.value.singleOrNull { it.noteId == note.id }
-            }
             apply(context, store, note, listOf(Action.Todo(text)), emptyList())
             return store.todos.value.singleOrNull { it.noteId == note.id }
         }
@@ -66,6 +54,27 @@ object Understand {
         apply(context, store, note, listOf(reminder), emptyList(),
             found = if (time == null) emptyMap() else mapOf(reminder to time))
         return store.reminders.value.singleOrNull { it.noteId == note.id }
+    }
+
+    /**
+     * Turns the to-do shown at once into a reminder at InTime's time, waiting to be checked: TIDY
+     * counted a to-do, ACTIONS answered a reminder, and neither is sure (LjL, 20 December). Not
+     * once the to-do was edited or ticked off.
+     */
+    internal fun toReminder(context: Context, store: NoteStore, todo: Todo, what: String, found: Found) {
+        val current = store.todos.value.firstOrNull { it.id == todo.id } ?: return
+        if (current.text != todo.text || current.done != null) return
+        store.deleteTodo(todo.id)
+        val millis = (found.instant ?: found.at.atZone(ZoneId.systemDefault()).toInstant()).toEpochMilli()
+        val text = what.ifBlank { todo.text }.capitalized()
+        val id = store.addReminder(todo.noteId, text, millis, found.words, Reminder.State.CHECK)
+        if (store.get(todo.noteId)?.pinned == true) {
+            Reminders.understood(
+                context, todo.noteId, context.getString(R.string.understood_reminder),
+                context.getString(R.string.understood_reminder_check_line, Reminders.format(context, millis), text),
+                listOf(id to millis),
+            )
+        }
     }
 
     /** Rewords [item] with the one action of its kind among [actions] (a to-do beside it is ignored). */
@@ -98,7 +107,14 @@ object Understand {
         // Tidying's counts steer the request: nothing counted asks for suggestions (the card is
         // unpinned, so nothing rings until it is pinned); looking again names what was counted
         val counted = note.expectedReminders >= 0 && note.expectedTodos >= 0
+        val said = saidAt(note)
+        // A to-do shown at once that mentions one time to come ("I need to buy shoes tomorrow"):
+        // ACTIONS is told, and decides whether it is a reminder (LjL, 20 December)
+        val timed = if (initial !is Todo) null else readTimes(note.transcript, language, said)
+            ?.takeIf { it.advanceReminders.isEmpty() && futureTimes(it, said) == 1 }
+            ?.let { inTime(it, note.transcript, said, Settings(context).night) }
         val hint = when {
+            timed != null -> ActionPrompt.Hint.Timed
             initial != null || !counted -> null
             expand -> ActionPrompt.Hint.Expected(note.expectedReminders, note.expectedTodos)
             note.expectedItems == 0 -> ActionPrompt.Hint.Suggest
@@ -108,10 +124,15 @@ object Understand {
         val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
         // A reminder the note doesn't ask for in words stays when it is a suggestion, or when
         // tidying counted one ("I must go to the dentist tomorrow at 15", LjL, 20 December)
-        val remindersWanted = hint == ActionPrompt.Hint.Suggest || initial is Reminder || (counted && note.expectedReminders > 0)
+        val remindersWanted = hint == ActionPrompt.Hint.Suggest || hint == ActionPrompt.Hint.Timed || initial is Reminder ||
+            (counted && note.expectedReminders > 0)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text }, remindersWanted)
-        val said = saidAt(note)
         val reminders = actions.filterIsInstance<Action.Remind>()
+        if (initial is Todo && timed != null) {
+            val remind = reminders.firstOrNull()
+            if (remind == null) refine(store, initial, actions) else toReminder(context, store, initial, remind.what, timed)
+            return false
+        }
         val reading = if (initial is Reminder || reminders.isNotEmpty()) readTimes(note.transcript, language, said) else null
         val advance = reading?.advanceReminders?.isNotEmpty() == true
         if (initial != null) {

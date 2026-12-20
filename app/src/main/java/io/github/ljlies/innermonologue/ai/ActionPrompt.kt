@@ -110,6 +110,9 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
         /** It counted nothing: the answer's items are suggestions, on an unpinned card. */
         data object Suggest : Hint
 
+        /** It counted one to-do, and InTime found a time to come in the note. */
+        data object Timed : Hint
+
         /** "Look for items again": it counted more than were found. */
         data class Expected(val reminders: Int, val todos: Int) : Hint
     }
@@ -128,6 +131,11 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
      */
     val SUGGEST = "The speaker didn't ask for anything in this voice note. Still, if they mention an appointment or event of their own " +
         "at a future day or time, suggest a reminder for it: a REMIND with that time. $IMPLIED If nothing like that is in the voice note, answer NONE."
+
+    // LLM PROMPT: to-dos and reminders: a to-do with a time
+    /** For a note counted as one to-do in which InTime found a time to come (docs/research.md §6). */
+    val TIMED = "This voice note mentions a time to come. If the speaker means to do this at that time, answer it as a REMIND with that time; " +
+        "if the time is only a deadline or a detail, keep it a TODO."
 
     // LLM PROMPT: to-dos and reminders: looking again for the counted items
     /** Looking again, with tidying's counts, reminders and to-dos apart. */
@@ -151,6 +159,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
     fun user(transcript: String, language: String? = null, hint: Hint? = null): String = buildString {
         when (hint) {
             Hint.Suggest -> append(SUGGEST).append("\n\n")
+            Hint.Timed -> append(TIMED).append("\n\n")
             is Hint.Expected -> append(expected(hint.reminders.coerceAtLeast(0), hint.todos.coerceAtLeast(0))).append("\n\n")
             null -> Unit
         }
