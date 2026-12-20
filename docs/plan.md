@@ -377,15 +377,20 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
 6. **Swipe a note away in the list** (LjL). To-dos already have their boxes.
 7. **Punctuation in TIDY** for when the app is also a speech engine: quotation marks,
    parentheses, which speech doesn't make obvious. Check whether Gemma places them well first.
-8. **Suggestions when TIDY counted nothing:** ACTIONS might suggest fitting items (a recipe →
-   the ingredients to buy). LjL liked the one time ACTIONS summed up a long note as a to-do, but
-   it could overdo it. A prompt experiment, on the 183 plus notes with nothing to do.
+8. **Suggestions when TIDY counted nothing:** ~~a prompt experiment~~ done (research.md §6,
+   "Suggestions and looking again", 2026-12-20): ACTIONS is asked for appointments of the
+   speaker's own and for implied to-dos (a recipe's ingredients), and the reminder it suggests
+   is kept. It also suggests other people's appointments and opening hours (fine for LjL). LjL to judge on the phone whether an appointment should
+   get a real (pinned) reminder rather than a suggestion. An Italian "Devo andare dal dentista
+   domani alle 15" is counted as one to-do, so it never reaches the suggestion; the single-item
+   path could take ACTIONS' reminder over TIDY's to-do.
 9. **Statements made into to-dos** (LjL's log, 19 December): "I am about to try CI358" →
    "Try CI358", "I must pay more attention", "I want to see the light theme" → "Switch to the
    light theme", "we need note editing, with a keyboard" → "Do note editing", "Get a keyboard".
    TIDY counted none in each. They show as unpinned suggestions, so nothing rings, but they
    clutter the To do view. Prompt experiment: a to-do is something the speaker still has to do
-   and would want to tick off; test on the 183 plus these notes.
+   and would want to tick off; test on the 183 plus these notes. With 8's suggestion request
+   (2026-12-20) these notes answer NONE when TIDY counts nothing, which is when they came.
 10. **A time counted from another reminder:** "remind me tomorrow morning… and then one hour
     later remind me again" gave the second as "in 1 hour" from now. Needs a way to say "after the
     previous one" (a field such as `"after": "previous"`), read by the app; test first.

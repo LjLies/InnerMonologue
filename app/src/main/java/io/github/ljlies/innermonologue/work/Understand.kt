@@ -84,9 +84,21 @@ object Understand {
         // F, the method the phone settled on: the test setting to pick another is gone (LjL, 20 December)
         val method = ActionPrompt.TimeMethod.F
         val language = languageOf(context, store, note)
-        val prompt = ActionPrompt.user(note.transcript, language, if (expand) note.expectedItems else 0)
+        // Tidying's counts steer the request: nothing counted asks for suggestions (the card is
+        // unpinned, so nothing rings until it is pinned); looking again names what was counted
+        val counted = note.expectedReminders >= 0 && note.expectedTodos >= 0
+        val hint = when {
+            initial != null || !counted -> null
+            expand -> ActionPrompt.Hint.Expected(note.expectedReminders, note.expectedTodos)
+            note.expectedItems == 0 -> ActionPrompt.Hint.Suggest
+            else -> null
+        }
+        val prompt = ActionPrompt.user(note.transcript, language, hint)
         val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
-        val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text })
+        // A reminder the note doesn't ask for in words stays when it is a suggestion, or when
+        // tidying counted one ("I must go to the dentist tomorrow at 15", LjL, 20 December)
+        val remindersWanted = hint == ActionPrompt.Hint.Suggest || (counted && note.expectedReminders > 0)
+        val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text }, remindersWanted)
         val said = saidAt(note)
         val reminders = actions.filterIsInstance<Action.Remind>()
         val reading = if (initial is Reminder || reminders.isNotEmpty()) readTimes(note.transcript, language, said) else null

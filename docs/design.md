@@ -180,7 +180,15 @@ start (`App.recoverInterrupted`).
   the agenda, summary and alarms. Checking a guessed time is separate from activating a card.
   A swipe dismisses an unpinned card, cancels pending extraction and leaves tidying alone.
   If fewer items survived extraction than the total count, the footer offers another pass
-  with the expected number. Keep the existing rows until a larger result is available.
+  with the counted reminders and to-dos named apart, and may suggest to-dos the note implies (a
+  recipe's ingredients) (2026-12-20). Keep the existing rows until a
+  larger result is available.
+- **Suggestions when nothing was counted** (2026-12-20, LjL): after two zeroes the extraction
+  request asks for a reminder for an appointment or event of the speaker's own, and for to-dos
+  the note implies (a recipe's ingredients); that reminder is kept although the note doesn't say
+  "remind me": the card is unpinned, so nothing rings until it is pinned. A reminder is kept the
+  same way when tidying counted one. Asking for any clear to-do brought back statements made
+  into to-dos (research.md §6).
   Compare prompts with `tools/action_test.py MODEL app/src/test/resources/todo-tested-prompt.txt --expand`.
 - **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
   questions found in it", no longer "or follow instructions"; with that, more requests about the

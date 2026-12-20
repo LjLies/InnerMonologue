@@ -72,13 +72,34 @@ class ActionsTest {
             val text = "$verb " + items.joinToString()
             val plain = "Voice note, in $language:\n$text"
             assertEquals(plain, ActionPrompt.user(text, language))
-            val hint = ActionPrompt.user(text, language, 3)
-            assertTrue(hint.startsWith("3 items are expected"))
+            val hint = ActionPrompt.user(text, language, ActionPrompt.Hint.Expected(0, 3))
+            assertTrue(hint.startsWith("This voice note was counted as having 0 reminders and 3 to-dos"))
             assertTrue(hint.endsWith(plain))
             val response = items.joinToString("\n") { "TODO: $verb $it" }
             assertEquals(items.map { Action.Todo("$verb $it") },
                 ActionPrompt.check(ActionPrompt.parse(response, 0), text, emptyList()))
         }
+    }
+
+    @Test
+    fun suggestionsAndCountsGoBeforeTheNote() {
+        val note = "Have an appointment to morrow with a dentist at 15."
+        val plain = "Voice note, in English:\n$note"
+        assertEquals(ActionPrompt.SUGGEST + "\n\n" + plain, ActionPrompt.user(note, "English", ActionPrompt.Hint.Suggest))
+        val counted = ActionPrompt.user(note, "English", ActionPrompt.Hint.Expected(1, 1))
+        assertTrue(counted.startsWith("This voice note was counted as having 1 reminder and 1 to-do,"))
+        assertTrue(counted.endsWith(plain))
+        // An unknown count (-1) is said as none
+        assertTrue(ActionPrompt.user(note, "English", ActionPrompt.Hint.Expected(2, -1)).startsWith("This voice note was counted as having 2 reminders and 0 to-dos,"))
+    }
+
+    @Test
+    fun aReminderNobodyAskedForStaysWhenWanted() {
+        // LjL's log, 20 December: tidying counted nothing, Gemma answered a reminder, and it was dropped
+        val note = "Have an appointment to morrow with a dentist at 15."
+        val actions = ActionPrompt.parse("""REMIND: {"day": "tomorrow", "clock": "3"} | Have an appointment to a dentist""", 0)
+        assertTrue(ActionPrompt.check(actions, note, emptyList()).isEmpty())
+        assertEquals(actions, ActionPrompt.check(actions, note, emptyList(), reminders = true))
     }
 
     @Test
