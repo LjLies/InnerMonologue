@@ -1155,6 +1155,69 @@ E2B and EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU.*
   no harm (34). So the app shows: every word, then meaning, then some of the words; and uses
   Gemma's keywords only to pick the notes to answer from when there's no search model.
 
+### Questions about which notes are about something
+
+*2026-12-19, LjL's log of that day; `tools/ask_topic_test.py` (PR #65): 30 notes like LjL's
+(most of them App coding, some made up), 24 topic questions and the 10 above, Gemma 4 E2B and
+EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU, greedy. Output in
+`docs/results/ask/topic-2026-12-19.txt`.*
+
+- **What went wrong.** "Which notes are about Android applications?" and "…talk about computer
+  coding?" got NOT FOUND although the five notes sent were app notes: none says "Android" or
+  "coding", and the model never saw their category. "What's the next coding project I need to
+  do?" got short Italian test reminders: the search sent them.
+- **The search was half the fault.** The question as asked ("which notes are about X") is
+  closest in meaning to notes *about notes*, which most of LjL's are, since the app is a notes
+  app; short notes such as "Ricordami di fare la cosa A" sit close to any question. The search
+  model never saw the category either (the word index did, but "coding" is in more than half of
+  LjL's notes, so `searchSome` drops it as a common word). Right notes among the five sent, of
+  24: 15.6 as before; 17.9 with the category in the note's vector; 18.0 with the question's
+  frame left out (question words, `STOPWORDS`, "are", "about", "my"…); **21.9 with both**.
+  EmbeddingGemma's task prefixes did worse than leaving out the frame (17.4–18.3). On the 36
+  queries of `embedding_test.py` (with categories made up for them) nothing changed for the right
+  note first (34), and one fell out of the first three (35 → 34: "macchina" alone, for an English
+  note about a tyre).
+- **The prompt was the other half.** With the earlier prompt, on the log's very notes, both app
+  questions stay NOT FOUND; adding only the category doesn't fix it (19 of 37, more numbers in the
+  sentence). Saying that a question about which notes are about something asks for the notes on
+  that subject even in other words fixes them. Answers right, of 37: **29 → 33**; the 10 old
+  questions stay 10 of 10.
+- **Numbers inside the sentence** (LjL's earlier log: "found in notes 1, 2, 3…" read badly once
+  the numbers are taken out): the earlier prompt wrote them inside 13 times of 37 ("The notes
+  about cooking are [3] and [4]." → "The notes about cooking are and."). Asking for a few words on
+  what the notes are about, "without listing them", and the numbers "only at the very end" leaves
+  1. The parser now also takes "[1], [2] and [3]" out with its "and". Wordings that said only
+  "don't mention note numbers in the sentence" left 5–6.
+- **The earlier battery** (`tools/ask_test.py`, its notes without categories), before and after
+  (`docs/results/ask/ask_test-before-2026-12-20.txt`, `ask_test-2026-12-20.txt`): the 10 answers
+  stay right (sister's address still NOT FOUND); the app's search order stays first 34/36, in the
+  first 3 34/36; the order with Gemma's keywords after meaning, which the app doesn't use with a
+  search model, 34 → 33. TIDY and ACTIONS prompts are untouched, so the 183-note battery doesn't
+  apply.
+- **10 notes instead of 5** (LjL, 20 December; `topic-5-notes-2026-12-20.txt`,
+  `topic-10-notes-2026-12-20.txt`): right notes sent, scored against up to 10, 21.9 of 24 → 22.5;
+  answers right 33 of 37 either way; the prompt about 1.5 times as long (1144 → 1683 characters
+  on these short notes; up to 10 × 800 characters on long ones), 2.4 → 2.6 s each on the x86 CPU.
+  With 10, Gemma sometimes cites all of them for a broad question, or only two; with 5 it
+  misses right notes it was never sent. Adopted to try on the phone, where the longer prompt
+  costs more (roughly 1 s per 150 tokens of prefill).
+- **Rounds instead of 10 at once** (LjL, 20 December: 10 was slower on the phone;
+  `topic-rounds-2026-12-20.txt`): 5 notes, then 10, then 20 only while the answer cites every
+  note it was given. On the 25 topic questions that took 27 rounds: 2 questions went on to a
+  second one. Answers right 34 of 39 (35 counting "There are no notes about gardening. [NOT
+  FOUND]", which the app now reads as not found).
+- **Answers that end on "are:"** read aloud as "The notes about your dentist are", with the notes
+  only on screen (LjL). Seven wordings of the topic instruction on the 39 questions
+  (`docs/results/ask/prompts/`, c0 the one before): "begin with 'Here are the notes about…'" (c2)
+  answered every question that way, even "when is the dentist?", and in English; "makes sense
+  read aloud" (c1, c3) gave more Italian questions English answers; **"in a sentence that is
+  complete without the note numbers" (c5)** left no answer ending on "are:" and none with
+  numbers inside (c0: 2 and 1), right answers 34 against 35. Adopted. When one still ends on a
+  colon, the app reads the titles of its notes after it.
+- **Left over:** one Italian question ("Quali note parlano dell'app?") answered in Spanish, with
+  either prompt. A topic question can have more right notes than the five sent; the answer then
+  names only those.
+
 ## 8. Being the phone's assistant
 
 *2026-12-14, AOSP source (`PermissionController` `roles.xml` and `AssistantRoleBehavior`,

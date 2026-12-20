@@ -9,7 +9,8 @@ litert-lm numpy) on the notes of tools/embedding_test.py; results in docs/resear
 
 MODELS_DIR holds gemma-4-E2B-it.litertlm and embeddinggemma-2-text-270m.litertlm. It prints
 Gemma's answers to ten questions (checked by eye), then how often the right note comes first
-with the app's search orders, with and without Gemma's keywords.
+with the app's search orders, with and without Gemma's keywords. ASK here is the prompt as first
+tried; the current one, with notes' categories, is tried in tools/ask_topic_test.py.
 """
 import math
 import re

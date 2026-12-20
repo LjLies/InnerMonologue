@@ -5,6 +5,7 @@ package io.github.ljlies.innermonologue.data
 
 import android.content.Context
 import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.AskPrompt
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.ai.SearchModel
 import io.github.ljlies.innermonologue.store
@@ -36,8 +37,13 @@ object Search {
         val related: List<Long>,
         /** For a longer query, notes with some of its words that aren't above, best first. */
         val partial: List<Long> = emptyList(),
+        /** The next ones close in meaning, not shown, given to the model with the rest when asking. */
+        val alsoRelated: List<Long> = emptyList(),
     ) {
         val all: List<Long> get() = exact + related + partial
+
+        /** What a question is answered from, best first ([AskPrompt.MAX_NOTES] of them are sent). */
+        val forAsk: List<Long> get() = exact + related + alsoRelated + partial.filter { it !in alsoRelated }
     }
 
     /** What the search model's vector of [note] is made from, to know when it's outdated. */
@@ -49,8 +55,32 @@ object Search {
         val best = sorted.firstOrNull()?.second
         val related = if (best == null) emptyList() else sorted.asSequence()
             .filter { it.second >= FLOOR && it.second >= best - MARGIN && it.first !in exact }
-            .take(MAX_RELATED).map { it.first }.toList()
-        return Results(exact, related, partial.filter { it !in exact && it !in related })
+            .take(maxOf(MAX_RELATED, AskPrompt.MAX_NOTES)).map { it.first }.toList()
+        val shown = related.take(MAX_RELATED)
+        return Results(exact, shown, partial.filter { it !in exact && it !in shown }, related.drop(MAX_RELATED))
+    }
+
+    /** Words that frame a question about the notes ("which notes are about…") and say nothing of what. */
+    private val FRAME = setOf(
+        "are", "is", "do", "i", "me", "my", "need", "to", "of", "in", "on", "talks", "mention", "mentions",
+        "parlano", "parla", "di", "riguardano", "riguarda", "mi", "mente",
+    )
+
+    /**
+     * What the search model is given for [query]: the words without the frame of a question.
+     * "Which notes are about cooking?" is closest in meaning to notes about notes, which is most
+     * of LjL's (the app is a notes app); "cooking" finds the recipes (research.md §7). The query
+     * as typed if nothing is left.
+     */
+    fun meaningQuery(query: String): String {
+        val asked = AskPrompt.opener(query)?.let { query.trim().drop(it.length) } ?: query
+        val kept = Regex("""[\p{L}\p{N}'’-]+""").findAll(asked).map { it.value }
+            .filter { w ->
+                val l = w.lowercase().replace('’', '\'').removeSuffix("'s")
+                l !in NoteStore.STOPWORDS && l !in FRAME && l !in AskPrompt.QUESTION_WORDS
+            }
+            .toList()
+        return if (kept.isEmpty()) query.trim() else kept.joinToString(" ")
     }
 
     /** Searches the notes for [query]; null if it's blank. */
@@ -60,7 +90,7 @@ object Search {
         val exact = store.search(query)
         val partial = store.searchSome(query)
         val useMeaning = Settings(context).smartSearch && Model.SEARCH.installed(context)
-        val vector = if (useMeaning) SearchModel.embed(context, query) else null
+        val vector = if (useMeaning) SearchModel.embed(context, meaningQuery(query)) else null
         val scores = if (vector == null) emptyList() else store.vectors(::key).map { (id, v) -> id to SearchModel.similarity(vector, v) }
         combine(exact, scores, partial)
     }
