@@ -22,3 +22,5 @@ IMPLIED = ("You can also suggest to-dos the voice note implies, when they seem r
 S4 = S2.rstrip("\n").replace(" If nothing like that is in the voice note, answer NONE.", " " + IMPLIED + " If nothing like that is in the voice note, answer NONE.") + "\n\n"
 def E2(r, t):
     return E1(r, t).replace(" Never invent items to reach the counts.", " " + IMPLIED + " Never invent items only to reach the counts.")
+T1 = ("This voice note mentions a time to come. If the speaker means to do this at that time, answer it as a REMIND with that time; "
+      "if the time is only a deadline or a detail, keep it a TODO.\n\n")

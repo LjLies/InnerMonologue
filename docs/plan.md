@@ -381,9 +381,10 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
    "Suggestions and looking again", 2026-12-20): ACTIONS is asked for appointments of the
    speaker's own and for implied to-dos (a recipe's ingredients), and the reminder it suggests
    is kept. It also suggests other people's appointments and opening hours (fine for LjL).
-   A single counted to-do with one time to come ("Devo andare dal dentista domani alle 15",
-   "I need to buy shoes tomorrow") is now suggested as a reminder at that time too (LjL's ci486
-   log, 20 December).
+   A single counted to-do with one time to come becomes a reminder to check when ACTIONS,
+   told about the time, answers one (the dentist in both languages does; "I need to buy shoes
+   tomorrow" still doesn't). The language of very short Italian notes is taken for English
+   ("Domani devo andare a comprare delle scarpe" went as "in English").
 9. **Statements made into to-dos** (LjL's log, 19 December): "I am about to try CI358" →
    "Try CI358", "I must pay more attention", "I want to see the light theme" → "Switch to the
    light theme", "we need note editing, with a keyboard" → "Do note editing", "Get a keyboard".

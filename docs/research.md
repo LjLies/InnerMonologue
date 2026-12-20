@@ -1182,6 +1182,26 @@ E2 adds the implied to-dos sentence to E1: a little better (32 exact), "I need t
 pills, remind me at 18" no longer gives a to-do beside the reminder, and a shopping list asked
 for at a time becomes one reminder per item.
 
+**One to-do with a time (LjL's ci486 log, 20 December).** "I need to buy shoes tomorrow" and
+"Domani devo andare a comprare delle scarpe" were counted as one to-do, so the to-do was made at
+once; ACTIONS' answer only rewords it, and on the Italian note it answered a to-do and a
+reminder. Tried on 20 new notes (`timed.jsonl`: 10 meant as reminders, 10 to-dos with a deadline
+or a past time) with and without the line "This voice note mentions a time to come. If the
+speaker means to do this at that time, answer it as a REMIND with that time; if the time is only
+a deadline or a detail, keep it a TODO." (`out5.jsonl`), and on the battery's 20 one-to-do notes:
+
+| Request | Reminders answered (of 10 meant) | To-dos given a reminder too (of 8 with a time to come) |
+|---|---|---|
+| without the line | 2 | 3 |
+| with the line (adopted) | 6 | 2 |
+
+With the line the dentist in both languages, "Lunedì mattina devo chiamare la banca" and
+"Venerdì alle sei devo passare a prendere Luca" give a reminder; "I need to buy shoes
+tomorrow", "call the bank on Monday morning", "this weekend" still don't. The to-dos it adds a
+reminder to: "Mi serve il latte per domani", "Anna's birthday is on Saturday", and "the
+conference starts Friday at 9, I need to print the programme". On the 20 battery notes without
+a time it adds no reminder (the app sends the line only when InTime finds a time to come).
+
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
 - **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.

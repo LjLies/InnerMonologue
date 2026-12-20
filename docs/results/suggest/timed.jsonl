@@ -1,0 +1,20 @@
+{"id": "t01", "lang": "en", "note": "I need to buy shoes tomorrow.", "want": "R"}
+{"id": "t02", "lang": "it", "note": "Domani devo andare a comprare delle scarpe.", "want": "R"}
+{"id": "t03", "lang": "it", "note": "Devo andare dal dentista domani alle 15.", "want": "R"}
+{"id": "t04", "lang": "en", "note": "I must go to the dentist tomorrow at 15 hours.", "want": "R"}
+{"id": "t05", "lang": "en", "note": "I need to call the bank on Monday morning.", "want": "R"}
+{"id": "t06", "lang": "it", "note": "Lunedì mattina devo chiamare la banca.", "want": "R"}
+{"id": "t07", "lang": "en", "note": "I have to pick up the parcel at the post office tomorrow after work.", "want": "R"}
+{"id": "t08", "lang": "it", "note": "Venerdì alle sei devo passare a prendere Luca.", "want": "R"}
+{"id": "t09", "lang": "en", "note": "I need milk for tomorrow.", "want": "T"}
+{"id": "t10", "lang": "it", "note": "Mi serve il latte per domani.", "want": "T"}
+{"id": "t11", "lang": "en", "note": "I need to finish the report by Friday.", "want": "T"}
+{"id": "t12", "lang": "it", "note": "Devo finire la relazione entro venerdì.", "want": "T"}
+{"id": "t13", "lang": "en", "note": "I have to renew my passport before March.", "want": "T"}
+{"id": "t14", "lang": "it", "note": "Devo rinnovare il passaporto prima di marzo.", "want": "T"}
+{"id": "t15", "lang": "en", "note": "I need to buy a present for Anna, her birthday is on Saturday.", "want": "T"}
+{"id": "t16", "lang": "it", "note": "Devo comprare un regalo per Anna, sabato è il suo compleanno.", "want": "T"}
+{"id": "t17", "lang": "en", "note": "I need to fix the bike this weekend.", "want": "R"}
+{"id": "t18", "lang": "it", "note": "Questo fine settimana devo sistemare la bici.", "want": "R"}
+{"id": "t19", "lang": "en", "note": "I need to get batteries, the remote died yesterday at eight.", "want": "T"}
+{"id": "t20", "lang": "it", "note": "Devo comprare le pile, il telecomando si è spento ieri alle otto.", "want": "T"}

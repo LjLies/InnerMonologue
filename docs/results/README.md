@@ -83,4 +83,5 @@ suggested reminder in `sr`, and notes that should give nothing). `out2.jsonl`: t
 `hints.py` (S1–S4 on the notes counted 0 and 0, E0–E2 on those with fewer found than
 counted). `runjobs.py` runs a job list, `stage.py 2` builds the second one from the first answers,
 `report.py` scores them (`report.py s` or `e` prints each note); they import `score.py` from
-`codex-review/` and expect everything in `/tmp/exp`.
+`codex-review/` and expect everything in `/tmp/exp`. `timed.jsonl` and `out5.jsonl`: one
+to-do with a time, with and without hint T1.
