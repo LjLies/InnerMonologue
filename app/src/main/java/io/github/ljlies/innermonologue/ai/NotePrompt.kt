@@ -3,8 +3,6 @@
 
 package io.github.ljlies.innermonologue.ai
 
-import java.text.Normalizer
-
 /**
  * What the language model is asked, and how its answer is read. The wording was tried on
  * invented Italian and English notes (docs/research.md §2); keep changes there in step.
@@ -25,8 +23,8 @@ object NotePrompt {
     // LLM PROMPT: tidying: the instructions
     /**
      * The instructions for a note (or the first part of a long one), with [style] for the writing.
-     * [counts]: also how many reminders and to-dos the note asks for, so that one request per note
-     * is enough for most notes (docs/plan.md G8; the wording was tried on 83 notes, research.md
+     * [counts]: also how many reminders and to-dos the note asks for, to choose the initial pin and show
+     * placeholders during extraction (docs/plan.md G8; the wording was tried on 83 notes, research.md
      * §6). The counts come before the note: asked for after it, the model often stopped without
      * them.
      */
@@ -35,18 +33,18 @@ object NotePrompt {
         |
         |Answer in exactly this format, with these English labels:
         |TITLE: a short title in the language of the voice note, at most 8 words
-        |CATEGORY: one category
+        |CATEGORY: one subject category
         |TAGS: up to 4 short tags, separated by commas, or nothing
         |${if (counts) "REMINDERS: a number\nTODOS: a number\n" else ""}NOTE:
         |the note
         |
-        |Write the title, category, tags and note in the language of the voice note, even when the existing categories are in another language: for a voice note in Italian, the title and the note are in Italian. Only the labels are in English. For CATEGORY, reuse one of the existing categories when one fits; otherwise give a short new one, one or two words.
+        |Write the title, tags and note in the language of the voice note, even when the categories are in another language. Use a category for what the note is about, such as Health for calling a dentist or Home for fixing a leak. Having something to do or asking for a reminder does not make the subject Personal Planning. Use Personal Planning only when the subject is organising plans themselves. Prefer an existing category if its subject fits and copy its spelling exactly, even if it is in another language. If no existing category fits, use an appropriate starter topic when provided and copy its spelling exactly. Otherwise use a short reusable subject in the language of the note.
         |
         |How to write the note:
         |${style.trim()}${if (counts) "\n\n" + COUNTS else ""}
     """.trimMargin()
 
-    // LLM PROMPT: tidying: how to count reminders and to-dos (one request per note, G8)
+    // LLM PROMPT: tidying: how to count reminders and to-dos (G8)
     private val COUNTS = """
         |REMINDERS is how many different times the speaker asks to be reminded at. "Remind me at nine to water the plants and at noon to call the bank" is 2; "remind me tomorrow to buy milk and call Anna" is 1. A voice note may ask for no reminder, for one, or for several; when it asks for none, write 0. Count only when the speaker asks to be reminded or alerted, or to remember something at a given time ("remind me", "remember to … tomorrow", "ricordami", "avvisami"); a note that only mentions a time or a date asks for none.
         |TODOS is how many things the speaker says they themselves must, need or want to do, buy or get ("I need", "I have to", "devo", "mi serve"), each counted once: "I need batteries, a ladder and some glue" is 3. Not what goes in a reminder. When there are none, write 0. A list that only informs (a recipe, the steps of a job, what someone said or decided) has no to-dos. An idea, a fact, an opinion, something already done, what someone else has to do, or a request about how to write the note is not a to-do.
@@ -64,9 +62,13 @@ object NotePrompt {
 
     // LLM PROMPT: tidying: the request
     /** [language]: the note's language in English ("Italian"), named to the model if known. */
-    fun user(transcript: String, categories: List<String>, language: String? = null): String = buildString {
+    fun user(
+        transcript: String, categories: List<String>, language: String? = null, starterLanguage: String? = language,
+    ): String = buildString {
         append("Existing categories: ")
         append(if (categories.isEmpty()) "(none yet)" else categories.take(MAX_CATEGORIES).joinToString(", "))
+        val starters = StarterTopics.suggest(categories, starterLanguage)
+        if (starters.isNotEmpty()) append("\nStarter topics: ").append(starters.joinToString(", "))
         append(if (language != null) "\n\nVoice note, in $language:\n" else "\n\nVoice note:\n")
         append(transcript.trim())
     }
@@ -158,15 +160,14 @@ object NotePrompt {
         return c.replaceFirstChar { it.titlecase() }
     }
 
-    /** The existing spelling of [category] if it's one of [categories] (ignoring case and accents). */
+    /** Reuses an existing exact label or a known translation of a starter topic. */
     fun matchCategory(category: String, categories: List<String>): String {
         if (category.isEmpty()) return ""
-        val key = fold(category)
-        return categories.firstOrNull { fold(it) == key } ?: category
+        val key = categoryKey(category)
+        return categories.firstOrNull { categoryKey(it) == key }
+            ?: StarterTopics.findExisting(key, categories)
+            ?: category
     }
-
-    private fun fold(s: String) =
-        Normalizer.normalize(s.lowercase().trim(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "")
 
     /**
      * Bullets as "- ", no runs of blank lines, no stray markdown fences. Bullets the model ran

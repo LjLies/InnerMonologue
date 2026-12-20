@@ -67,7 +67,19 @@ data class Note(
      * making clear which: the note asks which.
      */
     val choices: List<String> = emptyList(),
+    /** The pin is shared by the items on this note's card. Older cards stay active. */
+    val pinned: Boolean = true,
+    /** Counts from tidying, or -1 when the answer didn't include a count. */
+    val expectedReminders: Int = -1,
+    val expectedTodos: Int = -1,
 ) {
+    val expectedItems: Int get() = expectedReminders.coerceAtLeast(0) + expectedTodos.coerceAtLeast(0)
+
+    fun counted(reminders: Int?, todos: Int?) = copy(
+        expectedReminders = reminders ?: -1, expectedTodos = todos ?: -1,
+        pinned = reminders != 0 || todos != 0,
+    )
+
     /** The title to show: the model's, or the first words of what was said. */
     val displayTitle: String
         get() = title.ifBlank { transcript.firstWords(7) }

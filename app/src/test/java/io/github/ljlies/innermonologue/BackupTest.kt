@@ -57,6 +57,19 @@ class BackupTest {
         assertEquals(1, to.todos.value.size)
     }
 
+    @Test
+    fun restoresThePinAndTheFirstPassCounts() {
+        val from = NoteStore(context, name = null)
+        val id = from.add(Note(0, 1000, stage = Stage.DONE, transcript = "Shopping", pinned = false, expectedTodos = 3))
+        from.addTodo(id, "Buy milk, bread, butter")
+        val bytes = ByteArrayOutputStream().also { Backup.export(from, it) }.toByteArray()
+        val to = NoteStore(context, name = null)
+        Backup.import(to, ByteArrayInputStream(bytes))
+        assertEquals(3, to.notes.value.single().expectedItems)
+        assertEquals(1, to.todos.value.size)
+        assertTrue(to.activeTodos.value.isEmpty())
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun refusesOtherFiles() {
         val zip = ByteArrayOutputStream().also { out ->

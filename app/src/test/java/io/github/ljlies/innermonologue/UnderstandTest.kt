@@ -3,6 +3,7 @@
 
 package io.github.ljlies.innermonologue
 
+import io.github.ljlies.innermonologue.ai.ActionPrompt
 import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
 import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Note
@@ -12,6 +13,12 @@ import io.github.ljlies.innermonologue.data.When
 import io.github.ljlies.innermonologue.data.Stage
 import io.github.ljlies.innermonologue.data.Night
 import io.github.ljlies.innermonologue.work.Understand
+import io.github.ljlies.innermonologue.work.whilePending
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -206,25 +213,215 @@ class UnderstandTest {
     }
 
     @Test
-    fun whatTheCountsCallFor() {
-        assertEquals(Understand.Plan.NOTHING, Understand.plan(0, 0, 0))
-        assertEquals(Understand.Plan.NOTHING, Understand.plan(0, 0, 2)) // times mentioned, nothing asked
-        assertEquals(Understand.Plan.ONE_REMINDER, Understand.plan(1, 0, 1))
-        assertEquals(Understand.Plan.ONE_REMINDER, Understand.plan(1, 0, 0)) // to be checked
-        assertEquals(Understand.Plan.ONE_TODO, Understand.plan(0, 1, 0))
-        assertEquals(Understand.Plan.ASK, Understand.plan(2, 0, 2))
-        assertEquals(Understand.Plan.ASK, Understand.plan(1, 1, 1))
-        assertEquals(Understand.Plan.ASK, Understand.plan(0, 3, 0))
-        // counted 1, but InTime finds two times to come: probably two reminders
-        assertEquals(Understand.Plan.ASK, Understand.plan(1, 0, 2))
+    fun suggestionsStayOffTheAgendaUntilPinned() {
+        val n = note("Remind me tomorrow to buy milk. I need bread.")
+        store.update(n.id) { it.counted(0, 0) }
+        Understand.apply(context, store, n, listOf(Action.Remind("tomorrow", "Buy milk"), Action.Todo("Buy bread")), emptyList())
+        assertEquals(1, store.reminders.value.size)
+        assertEquals(1, store.todos.value.size)
+        assertTrue(store.activeReminders.value.isEmpty())
+        assertTrue(store.openItems().isEmpty())
+        store.update(n.id) { it.copy(pinned = true) }
+        assertEquals(2, store.openItems().size)
+        assertEquals(false, store.dismissCard(n.id))
+        store.update(n.id) { it.copy(pinned = false) }
+        assertTrue(store.dismissCard(n.id))
+        assertTrue(store.reminders.value.isEmpty())
+        assertTrue(store.todos.value.isEmpty())
+        assertTrue(store.get(n.id)!!.understood)
     }
 
     @Test
-    fun timesToCome() {
-        val said = LocalDateTime.of(2026, 12, 13, 15, 0)
-        assertEquals(2, Understand.futureTimes("Ricordami alle 5 di chiamare Anna, e alle 7 di prendere le medicine.", "Italian", said))
-        assertEquals(1, Understand.futureTimes("Ieri alle 5 ho visto Marco, ricordami domani alle 10 di richiamarlo.", "Italian", said))
-        assertEquals(0, Understand.futureTimes("La riunione dura un'ora e mezza.", "Italian", said))
-        assertEquals(0, Understand.futureTimes("Lembra-me amanhã às seis.", "Portuguese", said))
+    fun dismissingASkeletonCancelsOnlyItsRequest() = runBlocking {
+        val n = note("Buy milk")
+        store.update(n.id) { it.counted(0, 0) }
+        val started = CompletableDeferred<Unit>()
+        var aborted = false
+        withTimeout(5000) {
+            launch {
+                started.await()
+                assertTrue(store.dismissCard(n.id))
+            }
+            whilePending(store, n.id) {
+                started.complete(Unit)
+                try {
+                    awaitCancellation()
+                } finally {
+                    aborted = true
+                }
+            }
+        }
+        assertTrue(aborted)
+        val next = note("Call Anna")
+        assertTrue(whilePending(store, next.id) { true })
+    }
+
+    @Test
+    fun dismissalWinsOverALateModelAnswer() {
+        val n = note("Buy milk")
+        assertTrue(n.counted(0, 1).pinned)
+        assertTrue(n.counted(1, 0).pinned)
+        assertTrue(n.counted(null, null).pinned)
+        store.update(n.id) { it.counted(0, 0) }
+        assertTrue(store.dismissCard(n.id))
+        Understand.apply(context, store, n, listOf(Action.Todo("Milk")), emptyList())
+        assertTrue(store.todos.value.isEmpty())
+    }
+
+    @Test
+    fun expansionKeepsCompletedItemsAndChangedTimes() {
+        val n = note("Remind me tomorrow to call Anna. Buy milk and bread.")
+        val id = store.addReminder(n.id, "Call Anna", said + 12345, "tomorrow")
+        val milk = store.addTodo(n.id, "Buy milk")
+        store.setTodoDone(milk, true)
+        Understand.apply(context, store, n, listOf(Action.Remind("tomorrow", "call Anna"),
+            Action.Todo("Buy milk"), Action.Todo("Buy bread")), emptyList(), expand = true)
+        assertEquals(said + 12345, store.reminder(id)!!.at)
+        assertTrue(store.todos.value.single { it.id == milk }.done != null)
+        assertEquals(2, store.todos.value.size)
+    }
+
+    @Test
+    fun expansionKeepsTheOriginalUntilMoreItemsAreFound() {
+        val n = note("Buy milk, bread, butter")
+        store.update(n.id) { it.counted(0, 3) }
+        store.addTodo(n.id, n.transcript)
+        Understand.apply(context, store, n, emptyList(), emptyList(), expand = true)
+        assertEquals(n.transcript, store.activeTodos.value.single().text)
+        store.update(n.id) { it.copy(understood = false, pinned = false) }
+        val split = listOf("Buy milk", "Buy bread", "Buy butter")
+        Understand.apply(context, store, n, split.map { Action.Todo(it) }, emptyList(), expand = true)
+        assertEquals(split, store.todos.value.map { it.text }.reversed())
+        assertEquals(3, store.get(n.id)!!.expectedItems)
+        assertTrue(store.activeTodos.value.isEmpty())
+    }
+
+    @Test
+    fun advanceRemindersUseTheAppointmentDateAndOffsetInEnglishAndItalian() {
+        val now = LocalDateTime.of(2026, 12, 1, 10, 0)
+        data class Case(val language: String, val text: String, val expected: LocalDateTime, val check: Boolean = false)
+        val cases = listOf(
+            Case("Italian", "Devo andare dal dentista il 10 Dicember. Ricordamelo un'ora prima",
+                LocalDateTime.of(2026, 12, 10, 9, 0), check = true),
+            Case("English", "I have a dentist appointment on December 10. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 10, 9, 0), check = true),
+            Case("Italian", "Devo andare dal dentista domani alle 3 del pomeriggio, ricordamelo un'ora prima",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("English", "I have a dentist appointment tomorrow at 3 PM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("English", "Remind me an hour before my dentist appointment tomorrow at 3 PM.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Italian", "Devo andare dal dentista alle 15 di domani, ricordamelo mezz'ora prima.",
+                LocalDateTime.of(2026, 12, 2, 14, 30)),
+            Case("French", "Rendez-vous chez le dentiste demain à 15h. Rappelle-moi une heure avant.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("German", "Morgen um 15 Uhr ist mein Zahnarzttermin. Erinnere mich eine Stunde vorher.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Spanish", "Tengo cita con el dentista mañana a las 15:00. Recuérdame una hora antes.",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Chinese", "明天下午三点看牙医。提前一小时提醒我。",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Chinese", "明天下午三點看牙醫，提醒我提早一小時。",
+                LocalDateTime.of(2026, 12, 2, 14, 0)),
+            Case("Chinese", "一个星期后去理发，提前一天提醒我。",
+                LocalDateTime.of(2026, 12, 7, 9, 0)),
+            Case("Chinese", "12月10日看牙医，提前一小时提醒我。",
+                LocalDateTime.of(2026, 12, 10, 9, 0), check = true),
+            Case("Italian", "Tra una settimana devo andare dal parrucchiere, ricordamelo il giorno prima",
+                LocalDateTime.of(2026, 12, 7, 9, 0)),
+            Case("English", "In a week I have a haircut. Remind me the day before.",
+                LocalDateTime.of(2026, 12, 7, 9, 0)),
+            Case("English", "The appointment is on December 10 at 12:30 AM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 9, 23, 30)),
+            Case("Italian", "L'appuntamento è il 10 dicembre alle 00:30. Ricordamelo un'ora prima.",
+                LocalDateTime.of(2026, 12, 9, 23, 30)),
+            Case("English", "The appointment is today at 10:30 AM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 2, 9, 0), check = true),
+            Case("English", "The dentist is tomorrow at 9. The haircut is on Friday at 11. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 2, 9, 0), check = true),
+            Case("English", "Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 2, 9, 0), check = true),
+        )
+        for (case in cases) {
+            val found = Understand.inTime(case.text, case.language, now)
+            assertEquals(case.text, true, found?.advance)
+            assertEquals(case.text, case.expected, found?.at)
+            assertEquals(case.text, case.check, found?.check)
+        }
+    }
+
+    @Test
+    fun advanceReminderIsCreatedFromTheFirstPassWithNightAndReviewRules() {
+        val cases = listOf(
+            Triple("The dentist is on December 12. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 12, 9, 0), Reminder.State.CHECK),
+            Triple("The dentist is on December 12 at 12:30 AM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 11, 23, 30), Reminder.State.CHECK),
+            Triple("The dentist is on December 12 at 3 PM. Remind me an hour before.",
+                LocalDateTime.of(2026, 12, 12, 14, 0), Reminder.State.PENDING),
+        )
+        for ((text, expected, state) in cases) {
+            val n = note(text)
+            val ready = store.update(n.id) { it.counted(1, 0).copy(title = "Dentist") }!!
+            val reminder = Understand.immediate(context, store, ready, "English") as Reminder
+            assertEquals(text, expected.atZone(zone).toInstant().toEpochMilli(), reminder.at)
+            assertEquals(text, state, reminder.state)
+            assertEquals("Dentist", reminder.text)
+            assertTrue(reminder.said.contains("an hour before"))
+            assertTrue(reminder.said.contains("December 12"))
+        }
+    }
+
+    @Test
+    fun explicitChineseReminderSurvivesExtractionAndUsesTheAdvanceTime() {
+        val n = note("明天下午三点看牙医。提前一小时提醒我。")
+        val response = """REMIND: {"day":"tomorrow","clock":"15"} | 看牙医"""
+        val actions = ActionPrompt.check(ActionPrompt.parse(response, 0), n.transcript, emptyList())
+        val action = actions.single() as Action.Remind
+        val found = Understand.inTime(n.transcript, "Chinese", LocalDateTime.of(2026, 12, 10, 15, 20))!!
+        Understand.apply(context, store, n, actions, emptyList(),
+            times = mapOf(action to When.fields(action.whenText)), found = mapOf(action to found))
+        val r = store.reminders.value.single()
+        assertEquals(LocalDateTime.of(2026, 12, 11, 14, 0).atZone(zone).toInstant().toEpochMilli(), r.at)
+        assertEquals(Reminder.State.PENDING, r.state)
+        assertTrue(ActionPrompt.check(actions, "明天下午三点看牙医。", emptyList()).isEmpty())
+    }
+
+    @Test
+    fun advanceReminderResolutionWinsOverTheModelsAppointmentTime() {
+        val n = note("I have a dentist appointment tomorrow at 3 PM. Remind me an hour before.")
+        val extracted = Action.Remind("""{"day":"tomorrow","clock":"15","part_of_day":"afternoon"}""", "Dentist appointment")
+        val found = Understand.inTime(n.transcript, "English", LocalDateTime.of(2026, 12, 10, 15, 20))!!
+        Understand.apply(context, store, n, listOf(extracted), emptyList(),
+            times = mapOf(extracted to When.fields(extracted.whenText)), found = mapOf(extracted to found))
+        val r = store.reminders.value.single()
+        assertEquals(LocalDateTime.of(2026, 12, 11, 14, 0).atZone(zone).toInstant().toEpochMilli(), r.at)
+        assertEquals(Reminder.State.PENDING, r.state)
+    }
+
+    @Test
+    fun immediateAlarmSurvivesRefinementAndEdits() {
+        val n = note("Remind me tomorrow at eleven to call Anna.")
+        val ready = store.update(n.id) { it.counted(1, 0).copy(title = "Phone call") }!!
+        val r = Understand.immediate(context, store, ready, "English") as Reminder
+        assertEquals(Reminder.State.PENDING, r.state)
+        assertEquals(r, store.activeReminders.value.single())
+        Understand.refine(store, r, emptyList())
+        assertEquals(r, store.reminder(r.id))
+        store.setReminderTime(r.id, r.at + 60000)
+        Understand.refine(store, r, listOf(Action.Remind("midnight", "Call Anna")))
+        assertEquals(r.copy(at = r.at + 60000, text = "Call Anna"), store.reminder(r.id))
+    }
+
+    @Test
+    fun immediateTodoKeepsEditsAndMultipleTimesStillNeedExtraction() {
+        val n = note("I need milk")
+        val ready = store.update(n.id) { it.counted(0, 1).copy(title = "Buy milk") }!!
+        val item = Understand.immediate(context, store, ready, "English")!!
+        store.setTodoText(item.id, "Buy oat milk")
+        Understand.refine(store, item, listOf(Action.Todo("Get milk")))
+        assertEquals("Buy oat milk", store.todos.value.single().text)
+        val two = note("Ricordami alle 5 di chiamare Anna, e alle 7 di prendere le medicine.")
+        assertNull(Understand.immediate(context, store, two.counted(1, 0), "Italian"))
     }
 }

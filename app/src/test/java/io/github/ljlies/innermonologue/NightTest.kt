@@ -50,6 +50,18 @@ class NightTest {
     }
 
     @Test
+    fun anHourTheAppChoseMovesAfterTheNight() {
+        val late = Night.Window(LocalTime.of(2, 0), LocalTime.of(10, 0))
+        // "domani" read as 9:00, still in a night that ends at 10: 10:30, ringing as set
+        assertEquals(Night.Outcome(at(16, 10, 30), false), Night.place(at(16, 9), Said.OTHER, late))
+        // the evening side of a long night stays as it is, to check
+        val long = Night.Window(LocalTime.of(18, 0), LocalTime.of(7, 0))
+        assertEquals(Night.Outcome(at(15, 19), true), Night.place(at(15, 19), Said.OTHER, long))
+        // the usual night (23 to 7) leaves 9:00 alone
+        assertEquals(Night.Outcome(at(16, 9), false), Night.place(at(16, 9), Said.OTHER, night))
+    }
+
+    @Test
     fun onANightLongerThanTwelveHoursBothReadingsAreAtNight() {
         val long = Night.Window(LocalTime.of(18, 0), LocalTime.of(7, 0))
         // "alle 6": 06:00 and 18:00 are both at night: as read, to check
@@ -79,6 +91,8 @@ class NightTest {
         assertTrue(night.notSleptYet(at(16, 1, 30)))
         assertFalse(night.notSleptYet(at(15, 23, 30))) // before midnight, tomorrow is tomorrow
         assertFalse(night.notSleptYet(at(16, 8)))
+        // a night that ends at noon: at 11:16 the speaker is up, tomorrow is tomorrow
+        assertFalse(Night.Window(LocalTime.of(2, 0), LocalTime.of(12, 0)).notSleptYet(at(16, 11, 16)))
         // A night that doesn't cross midnight but starts after it
         assertTrue(Night.Window(LocalTime.of(0, 30), LocalTime.of(6, 0)).notSleptYet(at(16, 2)))
         // nor one in the evening: "tomorrow" at 21:00 is tomorrow

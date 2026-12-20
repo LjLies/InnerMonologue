@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -34,6 +35,8 @@ fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -
     val rec by RecordingService.state.collectAsState()
     var screen by rememberSaveable { mutableStateOf(Screen.NOTES) }
     var noteId by rememberSaveable { mutableLongStateOf(0L) }
+    // Keeps the notes list's state (category, search, scroll) while another screen is open
+    val saved = rememberSaveableStateHolder()
     // A note just recorded opens by itself, so its title and text appear as they're ready
     LaunchedEffect(rec.finishedNoteId) {
         rec.finishedNoteId?.let {
@@ -61,11 +64,13 @@ fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -
     } else {
         AnimatedContent(screen, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "screen") { s ->
             when (s) {
-                Screen.NOTES -> NotesScreen(
-                    onRecord = onRecord,
-                    onOpen = { noteId = it; screen = Screen.NOTE },
-                    onSettings = { screen = Screen.SETTINGS },
-                )
+                Screen.NOTES -> saved.SaveableStateProvider(Screen.NOTES.name) {
+                    NotesScreen(
+                        onRecord = onRecord,
+                        onOpen = { noteId = it; screen = Screen.NOTE },
+                        onSettings = { screen = Screen.SETTINGS },
+                    )
+                }
                 Screen.NOTE -> NoteScreen(noteId, onBack = { screen = Screen.NOTES }, onSettings = { screen = Screen.SETTINGS })
                 Screen.SETTINGS -> SettingsScreen(
                     onBack = { screen = Screen.NOTES },

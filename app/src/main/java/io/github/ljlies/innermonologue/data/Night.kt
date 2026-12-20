@@ -23,11 +23,14 @@ object Night {
          */
         fun notSleptYet(said: LocalDateTime): Boolean {
             val t = said.toLocalTime()
-            return t in this && (start > end || start <= LocalTime.MIDNIGHT.plusHours(6)) && t < end
+            // Only before 6: later, someone speaking inside a long night is up for the day, and
+            // "tomorrow" is tomorrow (LjL's log, 20 December: said at 11:16, set for today)
+            return t in this && (start > end || start <= SLEPT_BY) && t < end && t < SLEPT_BY
         }
 
         companion object {
             val DEFAULT = Window(LocalTime.of(23, 0), LocalTime.of(7, 0))
+            private val SLEPT_BY: LocalTime = LocalTime.of(6, 0)
         }
     }
 
@@ -51,6 +54,9 @@ object Night {
      * - outside the night: as it is;
      * - a bare hour at night: the same hour 12 hours later ("alle 2" at 02:00 becomes 14:00);
      *   if that is at night too (a night longer than 12 hours), as it is, to be checked;
+     * - an hour the app chose (a day alone, "tomorrow", or "morning") that falls in the night before
+     *   it ends: half an hour after the night, ringing as set. "Tomorrow" means after waking up;
+     *   a "?" there would hold back a reminder that is almost always right (LjL, 20 December);
      * - anything else at night: as it is, to be checked.
      */
     fun place(at: LocalDateTime, said: Said, window: Window): Outcome {
@@ -59,8 +65,14 @@ object Night {
             val day = at.plusHours(12)
             if (day.toLocalTime() !in window) return Outcome(day, false)
         }
+        if (said == Said.OTHER && at.toLocalTime() < window.end) {
+            return Outcome(at.toLocalDate().atTime(window.end).plusMinutes(AFTER_NIGHT_MINUTES), false)
+        }
         return Outcome(at, true)
     }
+
+    /** How long after the night a reminder goes when the app picks its hour. */
+    const val AFTER_NIGHT_MINUTES = 30L
 
     /** How a time was said, from InTime's parts. */
     fun saidOf(inSpan: Boolean, day: String?, clock: String?, partOfDay: String?, sameTime: Boolean): Said = when {
