@@ -1194,6 +1194,13 @@ EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU, greedy. Output in
   first 3 34/36; the order with Gemma's keywords after meaning, which the app doesn't use with a
   search model, 34 → 33. TIDY and ACTIONS prompts are untouched, so the 183-note battery doesn't
   apply.
+- **10 notes instead of 5** (LjL, 20 December; `topic-5-notes-2026-12-20.txt`,
+  `topic-10-notes-2026-12-20.txt`): right notes sent, scored against up to 10, 21.9 of 24 → 22.5;
+  answers right 33 of 37 either way; the prompt about 1.5 times as long (1144 → 1683 characters
+  on these short notes; up to 10 × 800 characters on long ones), 2.4 → 2.6 s each on the x86 CPU.
+  With 10, Gemma sometimes cites all of them for a broad question, or only two; with 5 it
+  misses right notes it was never sent. Adopted to try on the phone, where the longer prompt
+  costs more (roughly 1 s per 150 tokens of prefill).
 - **Left over:** one Italian question ("Quali note parlano dell'app?") answered in Spanish, with
   either prompt. A topic question can have more right notes than the five sent; the answer then
   names only those.

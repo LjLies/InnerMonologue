@@ -405,7 +405,7 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
 13. **Questions about which notes are about something** (LjL's log, 19 December; research.md §7):
     PR #65 gives the search model each note's category and the question without its frame,
     and the prompt the categories. Left: such a question can have more right notes than the five
-    sent; when it names a category ("which notes are about cooking?") the app could list that
+    sent (now 10 notes, of 800 characters each, to try on the phone: is the answer slower?); when it names a category ("which notes are about cooking?") the app could list that
     category's notes itself, as search results, without the model. The answering indicator
     (item 5) still waits for the card redesign.
 
