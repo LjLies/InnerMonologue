@@ -396,7 +396,16 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
     "Jamma", "Jem"), keep it with its spelling, and use it to correct notes through Gemma's
     instructions, or as hint words for the speech recogniser if it accepts any. Check whether it
     does first (research.md).
-13. **Questions about which notes are about something** (LjL's log, 19 December; research.md §7):
+13. **An advance reminder whose appointment has no time in the note** ("an hour before the
+    dentist tomorrow"): today it waits to be checked, proposed at 9:00 of that day (the app
+    can't count back from an unknown time). Idea (LjL, 2026-12-20): look for the appointment in
+    other notes ("dentist tomorrow at 15" said earlier) with the search the app already has, and
+    offer that time in the check, never set it silently: two dentist notes, or an old one, would
+    give a wrong alarm. How (LjL): the embeddings model finds the 2 or 3 closest notes,
+    given to ACTIONS as context. Test against a known risk: open to-dos sent with the note made
+    the model copy them back (research.md §6), so the context notes must be marked as not to be
+    extracted from, and checked on the 183-note battery.
+14. **Questions about which notes are about something** (LjL's log, 19 December; research.md §7):
     PR #65 gives the search model each note's category and the question without its frame,
     and the prompt the categories. Left: such a question can have more right notes than the five
     sent (now in rounds of 5, 10 and 20 notes while every one is cited: to try on the phone); when it names a category ("which notes are about cooking?") the app could list that
