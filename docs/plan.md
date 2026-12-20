@@ -397,7 +397,7 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
     instructions, or as hint words for the speech recogniser if it accepts any. Check whether it
     does first (research.md).
 13. **An advance reminder whose appointment has no time in the note** ("an hour before the
-    dentist tomorrow"): today it waits to be checked, proposed at 9:00 minus nothing (the app
+    dentist tomorrow"): today it waits to be checked, proposed at 9:00 of that day (the app
     can't count back from an unknown time). Idea (LjL, 2026-12-20): look for the appointment in
     other notes ("dentist tomorrow at 15" said earlier) with the search the app already has, and
     offer that time in the check, never set it silently: two dentist notes, or an old one, would
