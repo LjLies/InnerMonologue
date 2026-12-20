@@ -402,9 +402,11 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
     other notes ("dentist tomorrow at 15" said earlier) with the search the app already has, and
     offer that time in the check, never set it silently: two dentist notes, or an old one, would
     give a wrong alarm. How (LjL): the embeddings model finds the 2 or 3 closest notes,
-    given to ACTIONS as context. Test against a known risk: open to-dos sent with the note made
-    the model copy them back (research.md §6), so the context notes must be marked as not to be
-    extracted from, and checked on the 183-note battery.
+    given to ACTIONS as context. **Before it ships, run the full test batteries** (the 183-note
+    ACTIONS battery and the TIDY ones), not a handful of notes (LjL): Gemma is likely not to
+    treat the other notes as context only. Open to-dos sent with the note were copied back as new
+    items (research.md §6), and the same can happen here: items and reminders taken from the
+    context notes instead of the note being processed.
 
 ## Later (parked)
 
