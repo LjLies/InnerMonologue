@@ -59,6 +59,20 @@ object AskPrompt {
         append("Question: ").append(question.trim())
     }
 
+    /**
+     * What the Timings log keeps of [user]'s request: the question and each note's number, day
+     * and title, not its text, which made the log very long once asking went in rounds (LjL).
+     */
+    fun logged(question: String, notes: List<Note>, zone: ZoneId = ZoneId.systemDefault()): String = buildString {
+        notes.forEachIndexed { i, n ->
+            val d = Instant.ofEpochMilli(n.created).atZone(zone).toLocalDate()
+            append('[').append(i + 1).append("] ").append(short.format(d)).append(": ").append(n.displayTitle).append('\n')
+        }
+        append("Question: ").append(question.trim())
+    }
+
+    private val short = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)
+
     data class Answer(val text: String, val cited: List<Int>, val found: Boolean)
 
     private val brackets = Regex("""\s*\[(\d+(?:\s*,\s*\d+)*)]""")

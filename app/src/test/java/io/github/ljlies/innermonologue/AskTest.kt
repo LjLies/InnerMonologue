@@ -94,6 +94,13 @@ class AskTest {
     }
 
     @Test
+    fun theLogKeepsTitlesNotTexts() {
+        val day = LocalDate.of(2026, 12, 9).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
+        val n = Note(1, day, title = "Dentista", body = "Martedì prossimo alle 10", stage = Stage.DONE)
+        assertEquals("[1] 9 Dec: Dentista\nQuestion: quando?", AskPrompt.logged("quando?", listOf(n), ZoneOffset.UTC))
+    }
+
+    @Test
     fun meaningSearchLeavesOutTheQuestionsFrame() {
         assertEquals("cooking", Search.meaningQuery("What notes are about cooking?"))
         assertEquals("Android applications", Search.meaningQuery("Which notes are about Android applications."))

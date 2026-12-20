@@ -110,7 +110,10 @@ object Asker {
                 val notes = candidates.take(size)
                 val first = answered == null
                 if (first) _state.value = State.Answering(question, "")
-                val out = m.generate(AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK) { text ->
+                val out = m.generate(
+                    AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK,
+                    logged = AskPrompt.logged(question, notes),
+                ) { text ->
                     // Later rounds write over the earlier answer only once they're done
                     if (first && !text.trimStart().uppercase().startsWith("NOT")) {
                         _state.value = State.Answering(question, AskPrompt.parse(text, notes.size).text)
