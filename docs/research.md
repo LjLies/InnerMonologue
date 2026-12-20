@@ -1188,6 +1188,12 @@ EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU, greedy. Output in
   what the notes are about, "without listing them", and the numbers "only at the very end" leaves
   1. The parser now also takes "[1], [2] and [3]" out with its "and". Wordings that said only
   "don't mention note numbers in the sentence" left 5–6.
+- **The earlier battery** (`tools/ask_test.py`, its notes without categories), before and after
+  (`docs/results/ask/ask_test-before-2026-12-20.txt`, `ask_test-2026-12-20.txt`): the 10 answers
+  stay right (sister's address still NOT FOUND); the app's search order stays first 34/36, in the
+  first 3 34/36; the order with Gemma's keywords after meaning, which the app doesn't use with a
+  search model, 34 → 33. TIDY and ACTIONS prompts are untouched, so the 183-note battery doesn't
+  apply.
 - **Left over:** one Italian question ("Quali note parlano dell'app?") answered in Spanish, with
   either prompt. A topic question can have more right notes than the five sent; the answer then
   names only those.
