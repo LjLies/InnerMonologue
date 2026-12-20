@@ -1193,7 +1193,7 @@ a deadline or a detail, keep it a TODO." (`out5.jsonl`), and on the battery's 20
 | Request | Reminders answered (of 10 meant) | To-dos given a reminder too (of 8 with a time to come) |
 |---|---|---|
 | without the line | 2 | 3 |
-| with the line (adopted) | 6 | 2 |
+| with the line (adopted) | 5 | 2 |
 
 With the line the dentist in both languages, "Lunedì mattina devo chiamare la banca" and
 "Venerdì alle sei devo passare a prendere Luca" give a reminder; "I need to buy shoes
