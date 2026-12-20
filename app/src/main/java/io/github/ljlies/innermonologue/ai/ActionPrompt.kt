@@ -105,17 +105,49 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             .replace("REMIND: saturday 10:00 | Take the bike in", """REMIND: {"day": "saturday", "clock": "10"} | Take the bike in""")
     }
 
+    /** What tidying counted in the note, to steer the request (docs/plan.md J8). */
+    sealed interface Hint {
+        /** It counted nothing: the answer's items are suggestions, on an unpinned card. */
+        data object Suggest : Hint
+
+        /** "Look for items again": it counted more than were found. */
+        data class Expected(val reminders: Int, val todos: Int) : Hint
+    }
+
+    // LLM PROMPT: to-dos and reminders: suggestions when tidying counted nothing
+    /**
+     * For a note tidying counted nothing in: a reminder for an appointment that was only mentioned
+     * ("Have an appointment to morrow with a dentist at 15", LjL's log, 20 December). Asking for
+     * to-dos as well brought back statements made into to-dos; asking only for appointments also
+     * cleared those (docs/research.md §6, "Suggestions and looking again").
+     */
+    val SUGGEST = "The speaker didn't ask for anything in this voice note. Still, if they mention an appointment or event of their own " +
+        "at a future day or time, suggest a reminder for it: a REMIND with that time. If nothing like that is in the voice note, answer NONE."
+
+    // LLM PROMPT: to-dos and reminders: looking again for the counted items
+    /** Looking again, with tidying's counts, reminders and to-dos apart. */
+    fun expected(reminders: Int, todos: Int): String =
+        "This voice note was counted as having ${count(reminders, "reminder", "reminders")} and ${count(todos, "to-do", "to-dos")}, " +
+            "more than were found. Look for them again. " +
+            "A reminder can be an appointment or something to do at a day or time the speaker gave, even without \"remind me\": write it as a REMIND with that time. " +
+            "Split lists into separate lines, repeating the shared verb and any shared reminder time. " +
+            "For example, 'Buy milk, bread, butter' gives 'TODO: Buy milk', 'TODO: Buy bread', 'TODO: Buy butter'. " +
+            "Keep the speaker's language. Never invent items to reach the counts."
+
+    private fun count(n: Int, one: String, many: String) = "$n ${if (n == 1) one else many}"
+
     // LLM PROMPT: to-dos and reminders: the request
     /**
-     * The request: the voice note alone. Open to-dos used to come with it, so that a note could
-     * cross them off; with 14 or more the model copied them all back (docs/research.md §6), and
-     * crossing off is an action better taken where it's meant (docs/plan.md G1).
+     * The request: the voice note, after the [hint] if there is one. Open to-dos used to come with
+     * it, so that a note could cross them off; with 14 or more the model copied them all back
+     * (docs/research.md §6), and crossing off is an action better taken where it's meant
+     * (docs/plan.md G1).
      */
-    fun user(transcript: String, language: String? = null, expected: Int = 0): String = buildString {
-        if (expected > 0) {
-            append("$expected items are expected. Split lists into separate lines, repeating the shared verb and any shared reminder time. ")
-            append("For example, 'Buy milk, bread, butter' gives 'TODO: Buy milk', 'TODO: Buy bread', 'TODO: Buy butter'. ")
-            append("Keep the speaker's language. Never invent items to reach the count.\n\n")
+    fun user(transcript: String, language: String? = null, hint: Hint? = null): String = buildString {
+        when (hint) {
+            Hint.Suggest -> append(SUGGEST).append("\n\n")
+            is Hint.Expected -> append(expected(hint.reminders.coerceAtLeast(0), hint.todos.coerceAtLeast(0))).append("\n\n")
+            null -> Unit
         }
         append(if (language != null) "Voice note, in $language:\n" else "Voice note:\n")
         append(transcript.trim())
@@ -251,11 +283,12 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
 
     /**
      * Drops what the model got wrong in ways the app can tell: a reminder in a note that asks for
-     * none, a to-do that is one of the open ones, the same as a reminder or the whole note
-     * repeated (the model's way of filing an idea as a to-do), and the same to-do twice.
+     * none (unless [reminders] says one is wanted all the same), a to-do that is one of the open
+     * ones, the same as a reminder or the whole note repeated (the model's way of filing an idea as
+     * a to-do), and the same to-do twice.
      */
-    fun check(actions: List<Action>, transcript: String, open: List<String>): List<Action> {
-        val asks = asksToRemind(transcript)
+    fun check(actions: List<Action>, transcript: String, open: List<String>, reminders: Boolean = false): List<Action> {
+        val asks = reminders || asksToRemind(transcript)
         val openKeys = open.map(::fold).toSet()
         // Only reminders that stay: one dropped (the note asks for none) mustn't take its to-do
         // twin with it, which left an empty card (LjL's log, 19 December)
