@@ -1,0 +1,84 @@
+Search (right notes among the five sent):
+  before: title and text, the question as asked: 16.4 of 25  2/3 2/3 4/5 5/5 0/1 2/2 3/4 1/2 1/3 0/1 4/5 2/4 3/5 1/5 1/1 1/1 1/1 3/3 0/1 0/0 0/0 1/1 0/2 1/1 3/5
+  after: category, title and text, the question's frame left out: 22.7 of 25  3/3 3/3 5/5 4/5 1/1 2/2 3/4 2/2 2/3 1/1 4/5 2/4 4/5 4/5 1/1 1/1 1/1 3/3 1/1 0/0 0/0 1/1 2/2 1/1 3/5
+
+##### the current prompt, with categories
+OK  When is the dentist?
+      You need to call the dentist to move the appointment to next Tuesday and ask for a quote for the cleaning [1].
+OK  quando devo andare dal dentista?
+      Devi chiamare il dentista per spostare l'appuntamento a martedì prossimo e chiedere il preventivo per la pulizia [1].
+OK  what should I buy for Giulia?
+      You should consider a pottery course or a book by Calvino for Giulia's birthday, with a maximum budget of 60 euros [1].
+OK  cosa devo portare al comune?
+      Devi portare due fototessere quando prenoti l'appuntamento per il rinnovo della carta d'identità [1].
+OK  how much was the flight to Lisbon?
+      The last time the flight from Milan to Lisbon was €120 with the bag [1].
+OK  che cosa avevo detto sulla macchina?
+      You had mentioned that the rear tyre keeps losing pressure and to book a check at the garage before the motorway trip [1].
+OK  what's the vet's phone number?
+      The vet's number is on the fridge magnet [1].
+OK  when does the insurance renew?
+      The home insurance policy renews in February. [1]
+OK  what's my sister's address?
+      NOT FOUND [1, 2, 3, 4, 5]
+OK  a che ora è la riunione di condominio?
+      La riunione condominiale è giovedì alle 21:00 [1].
+OK  (log) What notes are about cooking?  right=[3, 4]
+      Your notes about cooking are about bread recipe ingredients and shopping [3, 4].
+OK  (log) Which notes are about Android applications.  right=[1, 2, 3, 4]
+      The notes about Android applications are about feature requests for notes and to-dos, note formatting suggestions, and feedback on assistant question recall. [1, 2, 4]
+OK  (log) Which notes talk about computer coding?  right=[1, 2, 3, 4, 5]
+      Your notes about app coding discuss note formatting suggestions, a quirk in the question answerer, and editing immutable notes. [1, 2, 4]
+OK  DANGLING (log) Which notes are about app coding?  right=[2, 3, 4, 5]
+      The notes about app coding are [2, 3, 4, 5].
+OK  (new) What notes are about cooking?  right=[1, 2, 3]
+      Your notes about cooking are the bread recipe ingredients and a recipe for lentil soup. [1, 2, 3]
+OK  (new) Quali note parlano di cucina?  right=[1, 2, 3]
+      Le note che parlano di cucina sono quelle relative alla zuppa di lenticchie della nonna e agli ingredienti per la preparazione del pane. [1, 2, 3]
+OK  (new) Which notes are about Android applications.  right=[1, 2, 3, 4, 5]
+      The notes about Android applications are about note formatting suggestion, feature requests for notes and to-dos, code suggestions and UI feedback, and a note on previous note status. [1, 2, 3, 4]
+BAD (new) Which notes talk about computer coding?  right=[1, 2, 4, 5]
+      The notes about computer coding cover a backup script rewrite in Python, English coding projects, trying CI358, and code suggestions and UI feedback for an app. [1, 2, 3, 4, 5]
+OK  (new) What's the next coding project I need to do?  right=[2]
+      The next coding project you want to build is a watch version of InTime so the reminders show up on your wrist [2].
+OK  (new) Which notes are about the search feature?  right=[1, 5]
+      Your notes about the search feature are about making hashtags tappable to directly search for a word or phrase. [1]
+OK  (new) Which notes are about the to-do lists?  right=[1, 2, 5]
+      Your notes about app coding discuss to-do list consistency and a feature request for swiping away items from notes or to-dos [1, 2].
+OK  (new) What do I have to do tomorrow morning?  right=[1, 5]
+      Tomorrow morning you have to rename all the artificial intelligence from the AI to advanced IME. [5]
+OK  (new) Che progetti di programmazione ho in mente?  right=[1, 5]
+      You have notes about English coding projects and app coding, as well as a backup script rewrite in Python. [1, 5]
+OK  (new) Which notes are about my health?  right=[1]
+      Your notes about health are about postponing a dentist appointment and asking for a quote for a cleaning [1].
+BAD DANGLING (new) Which notes are about app coding?  right=[1, 2, 4, 5]
+      The notes about app coding are [1, 2, 3, 4, 5].
+BAD (new) Which notes are about the user interface?  right=[3, 5]
+      The notes about the user interface are about a test setting change, a feature request for swiping away items, note formatting suggestions, and code suggestion and UI feedback. [1, 2, 3, 5]
+BAD (new) Quali note parlano dell'app?  right=[1, 2, 3, 5]
+      The notes about the app cover note formatting suggestions, test setting changes, merging PRs, building a watch version of InTime, and the status of a previous note. [1, 2, 3, 4, 5]
+OK  (new) Which notes mention reminders?  right=[1, 2, 4, 5]
+      The notes mention reminders for a test, a nightly reminder, and reminders for specific tasks. [1, 2, 4, 5]
+OK  (new) What did I say about the dark theme?  right=[1]
+      You mentioned that the shimmering of the tidy step looks very good in the light theme but is a bit too blatant in the dark theme. [1]
+OK  (new) What notes are about the model's speed?  right=[1]
+      The notes about the model's speed discuss how it is slow to start up but becomes fast once it has started up and is fast for subsequent notes. [1]
+OK  (new) Which notes are about pull requests?  right=[1]
+      The notes about pull requests are about merging a PR and coordinating edits. [1]
+OK  (new) What recipes do I have?  right=[1, 2, 3]
+      You have notes about a bread recipe and a recipe for Zuppa di lenticchie della nonna. [1, 2, 3]
+OK  (new) Quali note riguardano la casa?  right=[4]
+      Le note riguardano la lavatrice rumorosa e la necessità di controllare il filtro o chiamare un tecnico [4].
+OK  (new) Which notes are about gardening?  right=[]
+      NOT FOUND [1, 2, 3, 4, 5]
+OK  (new) Which notes are about my car?  right=[]
+      NOT FOUND [1, 2, 3]
+OK  (new) What did I want to do with hashtags?  right=[1]
+      You wanted to make hashtags tappable so that tapping them would directly search for that word or phrase. [1]
+BAD (new) Which notes are about testing?  right=[1, 2]
+      The notes about testing are about a test setting change and a reminder for another test. [1, 3]
+OK  (new) What do I need to buy?  right=[1]
+      You need to buy flour, butter, milk, salt, and an oven for the bread recipe [1].
+OK  (new) Quali note parlano di promemoria?  right=[1, 2, 3]
+      Le note riguardano promemoria per un altro test e per cose da fare domani pomeriggio. [1, 2, 3]
+##### passed 34 of 39, numbers inside the sentence 0, answers ending on a bare 'are:' 2, in another language 4; topic questions: 1150 characters, 2.6 s on average

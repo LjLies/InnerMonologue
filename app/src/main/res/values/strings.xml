@@ -265,6 +265,7 @@
     <string name="ask_offer">The writing assistant can answer this from the notes found.</string>
     <string name="ask_button">Answer from my notes</string>
     <string name="ask_thinking">Reading your notes…</string>
+    <string name="ask_more">Reading more notes…</string>
     <string name="ask_caution">From these notes; the assistant can misread them.</string>
     <string name="ask_not_found">The notes found don\'t seem to say.</string>
     <string name="ask_failed">Couldn\'t answer: %1$s</string>

@@ -29,13 +29,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -44,6 +44,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -52,6 +53,8 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -65,30 +68,31 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.AskPrompt
 import io.github.ljlies.innermonologue.ai.Asker
-import io.github.ljlies.innermonologue.voice.Speaker
-import androidx.compose.runtime.LaunchedEffect
-import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.Model
 import io.github.ljlies.innermonologue.data.Kind
 import io.github.ljlies.innermonologue.data.Note
-import io.github.ljlies.innermonologue.data.Reminder
-import io.github.ljlies.innermonologue.data.Todo
 import io.github.ljlies.innermonologue.data.NoteStore
+import io.github.ljlies.innermonologue.data.Reminder
 import io.github.ljlies.innermonologue.data.Search
 import io.github.ljlies.innermonologue.data.Stage
+import io.github.ljlies.innermonologue.data.Todo
 import io.github.ljlies.innermonologue.record.RecordingService
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.Engines
 import io.github.ljlies.innermonologue.transcribe.Suggestions
-import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.ljlies.innermonologue.voice.Speaker
 import io.github.ljlies.innermonologue.work.ProcessingService
 import io.github.ljlies.innermonologue.work.Work
 import kotlinx.coroutines.delay
@@ -192,9 +196,12 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         todosOf = { id -> todos.filter { it.noteId == id } to reminders.filter { it.noteId == id } },
         answer = if (canAsk && query.isNotBlank() && AskPrompt.isQuestion(query)) {
             {
-                AnswerCard(askState?.takeIf { it.question == query }, notes, onAsk = { Asker.ask(context, query, found) }, onOpen = onOpen)
+                AnswerCard(askState?.takeIf { it.question == query }, notes, onAsk = { Asker.ask(context, query, found) }, onOpen = onOpen, showProgress = false)
             }
         } else null,
+        answering = askState?.takeIf { it.question == query }.let {
+            it is Asker.State.Preparing || it is Asker.State.Answering || (it is Asker.State.Answered && it.searching)
+        },
         onSearchKey = { if (canAsk && AskPrompt.isQuestion(query)) { if (found != null) Asker.ask(context, query, found) else autoAsk = true } },
         notes = shown,
         related = related,
@@ -230,6 +237,8 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
 fun NotesScaffold(
     /** The answer to a question, above the notes found. */
     answer: (@Composable () -> Unit)? = null,
+    /** Gemma is reading the notes to answer: a spinner in the search box. */
+    answering: Boolean = false,
     onSearchKey: () -> Unit = {},
     /** The to-do list, when it's shown instead of the notes. */
     todoView: (LazyListScope.() -> Unit)? = null,
@@ -291,7 +300,7 @@ fun NotesScaffold(
         ) {
             val gap = Modifier.padding(bottom = if (todoView != null) 12.dp else 0.dp)
             if (allNotes.isNotEmpty()) item {
-                Box(gap) { SearchField(query, onQuery, onVoiceSearch, onSearchKey) }
+                Box(gap) { SearchField(query, onQuery, onVoiceSearch, onSearchKey, answering = answering) }
             }
             if (categories.isNotEmpty() || todoCount > 0 || todoView != null) item {
                 LazyRow(gap, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -380,7 +389,9 @@ fun NotesScaffold(
 }
 
 @Composable
-private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch: (() -> Unit)?, onSearchKey: () -> Unit) {
+private fun SearchField(
+    query: String, onQuery: (String) -> Unit, onVoiceSearch: (() -> Unit)?, onSearchKey: () -> Unit, answering: Boolean = false,
+) {
     TextField(
         value = query,
         // A question is one line of text even when it wraps: a pasted line break becomes a space
@@ -389,8 +400,14 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, onVoiceSearch:
         placeholder = { Text(stringResource(R.string.search_hint)) },
         leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
         trailingIcon = {
-            Row {
-                if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // While Gemma reads the notes, a spinner where the clear button is (LjL, 20 December)
+                if (answering) {
+                    val reading = stringResource(R.string.ask_thinking)
+                    Box(Modifier.size(48.dp).semantics { contentDescription = reading }, contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                    }
+                } else if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) {
                     Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.search_clear))
                 }
                 if (onVoiceSearch != null) IconButton(onClick = onVoiceSearch) {
@@ -487,7 +504,11 @@ val Model.State.busy: Boolean get() = this is Model.State.Downloading || this is
 
 /** The answer to a question asked of the notes, with the notes it came from. */
 @Composable
-fun AnswerCard(state: Asker.State?, notes: List<Note>, onAsk: () -> Unit, onOpen: (Long) -> Unit) {
+fun AnswerCard(
+    state: Asker.State?, notes: List<Note>, onAsk: () -> Unit, onOpen: (Long) -> Unit,
+    /** Whether the card shows that Gemma is reading; not where the search box has its spinner. */
+    showProgress: Boolean = true,
+) {
     SoftCard(container = MaterialTheme.colorScheme.primaryContainer) {
         val on = MaterialTheme.colorScheme.onPrimaryContainer
         when (state) {
@@ -496,13 +517,16 @@ fun AnswerCard(state: Asker.State?, notes: List<Note>, onAsk: () -> Unit, onOpen
                 FilledTonalButton(onClick = onAsk) { Text(stringResource(R.string.ask_button)) }
             }
             is Asker.State.Preparing, is Asker.State.Answering -> {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                if (showProgress) Row(verticalAlignment = Alignment.CenterVertically) {
                     CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.ask_thinking), style = MaterialTheme.typography.labelLarge, color = on)
                 }
-                (state as? Asker.State.Answering)?.text?.takeIf { it.isNotBlank() }?.let {
-                    Text(it, style = MaterialTheme.typography.bodyLarge, color = on)
+                val text = (state as? Asker.State.Answering)?.text.orEmpty()
+                if (text.isNotBlank()) {
+                    Text(text, style = MaterialTheme.typography.bodyLarge, color = on)
+                } else if (!showProgress) {
+                    CompositionLocalProvider(LocalContentColor provides on) { PendingLines(2, stringResource(R.string.ask_thinking)) }
                 }
             }
             is Asker.State.Answered -> {
@@ -521,6 +545,10 @@ fun AnswerCard(state: Asker.State?, notes: List<Note>, onAsk: () -> Unit, onOpen
                 val byId = notes.associateBy { it.id }
                 for (id in state.notes) byId[id]?.let { n ->
                     Label(n.displayTitle + "  ·  " + formatWhen(n.created)) { onOpen(n.id) }
+                }
+                // It cited every note it was given: it's reading more of them
+                if (state.searching) CompositionLocalProvider(LocalContentColor provides on) {
+                    PendingLines(1, stringResource(R.string.ask_more), Modifier.width(180.dp))
                 }
                 Text(stringResource(R.string.ask_caution), style = MaterialTheme.typography.labelSmall, color = on)
             }

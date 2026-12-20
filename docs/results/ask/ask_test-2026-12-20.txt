@@ -1,0 +1,29 @@
+Answers:
+--- When is the dentist? (3.4 s)
+    You need to call the dentist to move the appointment to next Tuesday and ask for a quote for the cleaning [1].
+--- quando devo andare dal dentista? (2.3 s)
+    Devi chiamare il dentista per spostare l'appuntamento a martedì prossimo e chiedere il preventivo per la pulizia [1].
+--- what should I buy for Giulia? (2.4 s)
+    Ideas for Giulia's birthday include a pottery course or a book by Calvino, with a maximum budget of 60 euros [1].
+--- cosa devo portare al comune? (2.3 s)
+    Devi portare due fototessere quando prenoti l'appuntamento per il rinnovo della carta d'identità al comune [1].
+--- how much was the flight to Lisbon? (1.7 s)
+    The last time the flight from Milan to Lisbon was €120 with the bag [1].
+--- che cosa avevo detto sulla macchina? (2.2 s)
+    Avevi detto che la ruota posteriore perde pressione e che dovresti controllare al garage prima del viaggio in autostrada [1].
+--- what's the vet's phone number? (1.6 s)
+    The vet's number is on the fridge magnet [1].
+--- when does the insurance renew? (1.6 s)
+    The home insurance policy renews in February. [1]
+--- what's my sister's address? (1.7 s)
+    NOT FOUND [1, 2, 3, 4, 5]
+--- a che ora è la riunione di condominio? (1.9 s)
+    La riunione condominiale è giovedì alle 21:00 [1].
+
+Search:
+meaning only: first 34/36, in the first 3 35/36
+all words, some words, then meaning: first 31/36, in the first 3 34/36
+all words, meaning, then some words (the app): first 34/36, in the first 3 34/36
+all words, meaning, then Gemma's keywords: first 33/36, in the first 3 33/36
+no search model: some words: first 8/36, in the first 3 9/36
+no search model: some words and Gemma's keywords: first 17/36, in the first 3 21/36

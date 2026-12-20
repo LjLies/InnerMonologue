@@ -88,9 +88,13 @@ data class Note(
     val displayBody: String
         get() = body.ifBlank { transcript }
 
-    /** What search by meaning looks at: the title and the text. */
+    /**
+     * What search by meaning looks at: the category, the title and the text. The category lets
+     * "which notes are about coding?" find notes filed under it that never say the word
+     * (docs/research.md §7).
+     */
     val searchText: String
-        get() = (displayTitle + "\n" + displayBody).trim()
+        get() = ((if (category.isBlank()) "" else category.trim() + ": ") + displayTitle + "\n" + displayBody).trim()
 
     companion object {
         fun segmentsToJson(list: List<Segment>): String = JSONArray().apply {

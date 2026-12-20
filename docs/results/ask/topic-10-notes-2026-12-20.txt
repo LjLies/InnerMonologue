@@ -1,0 +1,157 @@
+Search (right notes among the five sent):
+  before: title and text, the question as asked: 17.3 of 24  2/3 3/3 7/10 7/10 0/1 2/2 3/4 2/2 1/3 0/1 4/4 7/10 3/7 1/1 1/1 1/1 3/3 0/1 0/0 0/0 1/1 1/2 1/1 3/6
+  after: category, title and text, the question's frame left out: 22.5 of 24  3/3 3/3 8/10 8/10 1/1 2/2 3/4 2/2 3/3 1/1 3/4 7/10 6/7 1/1 1/1 1/1 3/3 1/1 0/0 0/0 1/1 2/2 1/1 5/6
+
+##### the earlier prompt
+OK  When is the dentist?
+      You need to call the dentist to move the appointment to next Tuesday and ask for a quote for the cleaning [1].
+OK  quando devo andare dal dentista?
+      Devi spostare l'appuntamento dal dentista a martedì prossimo e chiedere anche il preventivo per la pulizia [1].
+OK  what should I buy for Giulia?
+      Idee for Giulia's birthday include a pottery course or a book by Calvino, with a maximum budget of 60 euros [1].
+OK  cosa devo portare al comune?
+      Devi portare due fototessere quando prenoti l'appuntamento per il rinnovo della carta d'identità al comune [1].
+OK  how much was the flight to Lisbon?
+      The last time the flight prices from Milan were €120 with the bag [1].
+OK  che cosa avevo detto sulla macchina?
+      Avevi detto che il pneumatico posteriore perde pressione e che dovresti far controllare il controllo al garage prima del viaggio in autostrada [1].
+OK  what's the vet's phone number?
+      The vet's number is on the fridge magnet [1].
+OK  when does the insurance renew?
+      The home insurance policy renews in February [1].
+OK  what's my sister's address?
+      NOT FOUND [1, 2, 3, 4, 5]
+OK  a che ora è la riunione di condominio?
+      La riunione condominiale è giovedì alle 21:00 [1].
+OK  INLINE (log) What notes are about cooking?  right=[3, 4]
+      Notes [3] and [4] are about bread recipe ingredients.
+BAD (log) Which notes are about Android applications.  right=[1, 2, 3, 4]
+      NOT FOUND [1, 2, 3, 4, 5]
+BAD (log) Which notes talk about computer coding?  right=[1, 2, 3, 4, 5]
+      NOT FOUND [1, 2, 3, 4, 5]
+OK  INLINE (new) What notes are about cooking?  right=[1, 2, 3]
+      Notes [1, 2, 3] are about cooking.
+OK  INLINE (new) Quali note parlano di cucina?  right=[1, 2, 3]
+      Le note [1] e [2] parlano di cucina. [1, 2]
+BAD INLINE (new) Which notes are about Android applications.  right=[1, 2, 3, 4, 5, 7, 9, 10]
+      [8] This is an English note about coding projects and app coding and also a bit of personal planning. [10] The to-do lists look more consistent now.
+BAD INLINE (new) Which notes talk about computer coding?  right=[1, 2, 4, 5, 6, 7, 8, 10]
+      Notes [1] and [2] talk about computer coding. [1, 2]
+OK  (new) What's the next coding project I need to do?  right=[2]
+      The next thing you want to build is a watch version of InTime once the notes app is stable [2].
+OK  (new) Which notes are about the search feature?  right=[1, 5]
+      [1]
+BAD (new) Which notes are about the to-do lists?  right=[1, 2, 5]
+      The notes discuss to-do list consistency, feature requests for swiping away items, and disappointment with bulleted lists [1, 2, 3].
+OK  (new) What do I have to do tomorrow morning?  right=[1, 5]
+      Tomorrow morning you have to rename all the artificial intelligence from the AI to advanced IME. [5]
+OK  INLINE (new) Che progetti di programmazione ho in mente?  right=[1, 5, 6]
+      Ho in mente progetti di coding in inglese, come progetti di coding e app coding [1]. Inoltre, vorrei costruire una versione da orologio di InTime una volta che l'app notes sia stabile [6]. [1, 6]
+BAD INLINE (new) Which notes are about my health?  right=[1]
+      Note [1] is about scheduling a dentist appointment and asking for a quote for a cleaning. [3] is about a quirk in a question-answerer.
+BAD INLINE (new) Which notes are about the user interface?  right=[3, 5, 7]
+      Notes [5] and [8] discuss UI feedback and action hints for to-dos. [5] also mentions the shimmering of the tidy step in the light theme and its appearance in the dark theme. [8] suggests changes to the expand button behavior. [5, 8]
+BAD (new) Quali note parlano dell'app?  right=[1, 2, 3, 5, 6, 7, 10]
+      Le note parlano di una "watch version of InTime" che mostra i promemoria sul polso [4].
+OK  INLINE (new) Which notes mention reminders?  right=[1, 2, 4, 5, 6, 7]
+      Notes [1], [2], [4], [5], and [6] mention reminders. [1, 2, 4, 5, 6]
+OK  (new) What did I say about the dark theme?  right=[1]
+      The shimmering of the tidy step looks very good in the light theme, but it is a bit too blatant in the dark theme. [1]
+OK  (new) What notes are about the model's speed?  right=[1]
+      [1]
+OK  INLINE (new) Which notes are about pull requests?  right=[1]
+      [1] is about merging a PR and coordinating edits. [1]
+OK  (new) What recipes do I have?  right=[1, 2, 3]
+      You have a recipe for bread and a recipe for Zuppa di lenticchie della nonna. [1, 2, 3]
+OK  INLINE (new) Quali note riguardano la casa?  right=[4]
+      La nota [4] riguarda la lavatrice rumorosa. [4]
+BAD INLINE (new) Which notes are about gardening?  right=[]
+      [4] is about a recipe for Zuppa di lenticchie della nonna, which involves vegetables. [2] mentions ingredients for a bread recipe.
+OK  (new) Which notes are about my car?  right=[]
+      NOT FOUND [1, 2, 3]
+OK  (new) What did I want to do with hashtags?  right=[1]
+      You wanted to make hashtags tappable so that tapping them would directly search for that word or phrase. [1]
+BAD INLINE (new) Which notes are about testing?  right=[1, 2]
+      [1] [3]
+OK  (new) What do I need to buy?  right=[1]
+      You should buy flour, butter, milk, salt, and an oven for the bread recipe. [1]
+OK  INLINE (new) Quali note parlano di promemoria?  right=[1, 2, 3, 6, 8]
+      Le note parlano di promemoria per un altro test [1], per fare la cosa A e la cosa B domani pomeriggio [2], e un promemoria notturno alle 1 AM [6]. [1, 2, 6]
+##### passed 27 of 37, numbers inside the sentence 14; topic questions: 1580 characters, 2.4 s on average
+
+##### the current prompt, with categories
+OK  When is the dentist?
+      You need to call the dentist to move the appointment to next Tuesday and ask for a quote for the cleaning [1].
+OK  quando devo andare dal dentista?
+      Devi chiamare il dentista per spostare l'appuntamento a martedì prossimo e chiedere il preventivo per la pulizia [1].
+OK  what should I buy for Giulia?
+      Ideas for Giulia's birthday include a pottery course or a book by Calvino, with a maximum budget of 60 euros [1].
+OK  cosa devo portare al comune?
+      Devi portare due fototessere quando prenoti l'appuntamento per il rinnovo della carta d'identità [1].
+OK  how much was the flight to Lisbon?
+      The last time the flight from Milan was €120 with the bag [1].
+OK  che cosa avevo detto sulla macchina?
+      You mentioned that the rear tyre keeps losing pressure and to book a check at the garage before the motorway trip [1].
+OK  what's the vet's phone number?
+      The vet's number is on the fridge magnet [1].
+OK  when does the insurance renew?
+      The home insurance policy renews in February. [1]
+OK  what's my sister's address?
+      NOT FOUND [1, 2, 3, 4, 5]
+OK  a che ora è la riunione di condominio?
+      La riunione condominiale è giovedì alle 21:00 [1].
+OK  (log) What notes are about cooking?  right=[3, 4]
+      The notes about cooking are about bread recipe ingredients and shopping [3, 4].
+OK  (log) Which notes are about Android applications.  right=[1, 2, 3, 4]
+      The notes about Android applications are about feature requests for notes and to-dos, note formatting suggestions, and feedback on assistant question recall. [1, 2, 4]
+OK  (log) Which notes talk about computer coding?  right=[1, 2, 3, 4, 5]
+      The notes about computer coding are Note Formatting Suggestion and Editing Immutable Notes [1, 4].
+OK  (new) What notes are about cooking?  right=[1, 2, 3]
+      The notes about cooking are the bread recipe ingredients and a recipe for Zuppa di lenticchie della nonna. [1, 2, 3]
+OK  (new) Quali note parlano di cucina?  right=[1, 2, 3]
+      Le note che parlano di cucina sono quelle relative alla zuppa di lenticchie della nonna e agli ingredienti per la ricetta del pane. [1, 2, 3]
+BAD (new) Which notes are about Android applications.  right=[1, 2, 3, 4, 5, 7, 9, 10]
+      The notes about Android applications are [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].
+BAD (new) Which notes talk about computer coding?  right=[1, 2, 4, 5, 6, 7, 8, 10]
+      The notes about computer coding are about a backup script rewrite and a watch version of InTime. [1, 10]
+OK  (new) What's the next coding project I need to do?  right=[2]
+      The next thing you want to build is a watch version of InTime once the notes app is stable [2].
+OK  (new) Which notes are about the search feature?  right=[1, 5]
+      The notes about the search feature are about making hashtags tappable to directly search for a word or phrase. [1]
+OK  INLINE (new) Which notes are about the to-do lists?  right=[1, 2, 5]
+      The notes about to-do lists are [1] and [2].
+OK  (new) What do I have to do tomorrow morning?  right=[1, 5]
+      Tomorrow morning you have to rename all the artificial intelligence terms from AI to advanced IME. [5]
+OK  (new) Che progetti di programmazione ho in mente?  right=[1, 5, 6]
+      You have coding projects related to English coding and app coding, rewriting a backup shell script in Python, and building a watch version of InTime. [1, 5, 6]
+OK  (new) Which notes are about my health?  right=[1]
+      The note from Wednesday 9 December 2026 is about health. [1]
+BAD (new) Which notes are about the user interface?  right=[3, 5, 7]
+      The notes about the user interface cover suggestions for note formatting, UI feedback on code suggestions, and thoughts on to-do list consistency. [1, 3, 5, 7]
+BAD (new) Quali note parlano dell'app?  right=[1, 2, 3, 5, 6, 7, 10]
+      Le note parlano di app coding, feature requests per note e to-do, e di un'app chiamata InTime. [1, 2, 3, 4, 5, 6, 7, 9, 10]
+OK  (new) Which notes mention reminders?  right=[1, 2, 4, 5, 6, 7]
+      The notes mention reminders in relation to personal planning and app coding. [1, 2, 4, 5, 6, 7]
+OK  (new) What did I say about the dark theme?  right=[1]
+      The shimmering of the tidy step looks very good in the light theme, but it is a bit too blatant in the dark theme. [1]
+OK  (new) What notes are about the model's speed?  right=[1]
+      The notes discuss the model's speed, noting that it is slow to start up but fast once it has started up and is fast for repeated use. [1]
+OK  (new) Which notes are about pull requests?  right=[1]
+      The note about merging a PR and coordinating edits is about pull requests [1].
+OK  (new) What recipes do I have?  right=[1, 2, 3]
+      You have a recipe for bread and a recipe for Zuppa di lenticchie della nonna. [1, 2, 3]
+OK  (new) Quali note riguardano la casa?  right=[4]
+      La nota riguarda il rumore della lavatrice e cosa fare in caso di continuo rumore [4].
+OK  (new) Which notes are about gardening?  right=[]
+      NOT FOUND [ ]
+OK  (new) Which notes are about my car?  right=[]
+      NOT FOUND [2, 3]
+OK  (new) What did I want to do with hashtags?  right=[1]
+      You wanted to make hashtags tappable so that tapping them would directly search for that word or phrase. [1]
+OK  (new) Which notes are about testing?  right=[1, 2]
+      The notes about testing are about a test setting change and trying CI358. [1, 2]
+OK  (new) What do I need to buy?  right=[1]
+      You need to buy flour, butter, milk, salt, and an oven for a bread recipe [1].
+OK  (new) Quali note parlano di promemoria?  right=[1, 2, 3, 6, 8]
+      Le note che parlano di promemoria sono quelle relative alla pianificazione personale, inclusi i promemoria per test, cose da fare e un promemoria notturno. [1, 2, 3, 6]
+##### passed 33 of 37, numbers inside the sentence 1; topic questions: 1683 characters, 2.6 s on average
