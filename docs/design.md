@@ -67,7 +67,9 @@ start (`App.recoverInterrupted`).
   sapere", in English, Italian, German, French or Spanish; not "per favore") offers an answer from the notes; one asked by voice,
   with the keyboard's search key or from the "Ask your notes" shortcut is answered at once. The 5
   best notes found go to Gemma with the question; the answer cites them by number and they show
-  under it, with their days. Without the search model, Gemma's keywords pick the notes. The
+  under it, with their days. When it cites all 5, it is asked again with 10, then 20, the answer
+  staying on screen with a pulsing line under its notes; only the last is read aloud. While
+  Gemma reads, a spinner stands in the search box where the clear button is. Without the search model, Gemma's keywords pick the notes. The
   model is the writer's, loaded on demand and let go after a minute, or at once if a note needs
   processing; the asker waits for the processing rather than loading a second copy.
 - **Following the recording without speech recognition of our own** (`Timing`): every note gets

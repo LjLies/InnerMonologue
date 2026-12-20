@@ -1201,6 +1201,19 @@ EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU, greedy. Output in
   With 10, Gemma sometimes cites all of them for a broad question, or only two; with 5 it
   misses right notes it was never sent. Adopted to try on the phone, where the longer prompt
   costs more (roughly 1 s per 150 tokens of prefill).
+- **Rounds instead of 10 at once** (LjL, 20 December: 10 was slower on the phone;
+  `topic-rounds-2026-12-20.txt`): 5 notes, then 10, then 20 only while the answer cites every
+  note it was given. On the 25 topic questions that took 27 rounds: 2 questions went on to a
+  second one. Answers right 34 of 39 (35 counting "There are no notes about gardening. [NOT
+  FOUND]", which the app now reads as not found).
+- **Answers that end on "are:"** read aloud as "The notes about your dentist are", with the notes
+  only on screen (LjL). Seven wordings of the topic instruction on the 39 questions
+  (`docs/results/ask/prompts/`, c0 the one before): "begin with 'Here are the notes about…'" (c2)
+  answered every question that way, even "when is the dentist?", and in English; "makes sense
+  read aloud" (c1, c3) gave more Italian questions English answers; **"in a sentence that is
+  complete without the note numbers" (c5)** left no answer ending on "are:" and none with
+  numbers inside (c0: 2 and 1), right answers 34 against 35. Adopted. When one still ends on a
+  colon, the app reads the titles of its notes after it.
 - **Left over:** one Italian question ("Quali note parlano dell'app?") answered in Spanish, with
   either prompt. A topic question can have more right notes than the five sent; the answer then
   names only those.
