@@ -40,6 +40,12 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
@@ -105,8 +111,23 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
     var dialog by rememberSaveable { mutableStateOf<String?>(null) }
     var menu by remember { mutableStateOf(false) }
     val audio = remember(note.audio) { store.audioFile(note)?.takeIf { it.exists() } }
+    val snackbars = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val removedText = stringResource(R.string.item_removed)
+    val undoText = stringResource(R.string.undo)
+    // A row swiped off a pinned card can be put back from the snackbar
+    val actions = remember {
+        StoreTodoActions(context, {}) { _, restore ->
+            scope.launch {
+                snackbars.currentSnackbarData?.dismiss()
+                val result = snackbars.showSnackbar(removedText, undoText, duration = SnackbarDuration.Short)
+                if (result == SnackbarResult.ActionPerformed) restore()
+            }
+        }
+    }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbars) },
         topBar = {
             BackTopBar("", onBack) {
                 IconButton(onClick = { editing = "text" }, enabled = idle) {
@@ -181,7 +202,7 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
                     todos.filter { it.doneBy == note.id } + reminders.filter { it.doneBy == note.id }
                 },
                 choices = note.choices.mapNotNull { items[it] }.filter { (it as? Todo)?.done == null && (it as? Reminder)?.open != false },
-                actions = remember { StoreTodoActions(context) {} },
+                actions = actions,
                 // While the next step writes the reminders and to-dos the tidy answer counted
                 expected = expected(note, work),
             )
@@ -193,13 +214,15 @@ fun NoteScreen(noteId: Long, onBack: () -> Unit, onSettings: () -> Unit) {
             // Playing shows what's being said
             LaunchedEffect(playback?.playing) { if (playback?.playing == true) transcriptOpen = true }
             if (playback != null) Player(playback)
-            if (live.liveBody) {
-                NoteText(live.body, Modifier.padding(vertical = 4.dp).fadeInWhen(true))
-            } else if (!note.tidied && playback != null && note.transcript.isNotBlank()) {
-                // The note is still what was said: it follows the recording itself
-                TimedText(note.transcript, pieces, playback, MaterialTheme.typography.bodyLarge, MaterialTheme.colorScheme.onSurface)
-            } else if (note.displayBody.isNotBlank()) {
-                NoteText(note.displayBody, Modifier.padding(vertical = 4.dp))
+            WritingText(live.writing) {
+                if (live.liveBody) {
+                    NoteText(live.body, Modifier.padding(vertical = 4.dp).fadeInWhen(true))
+                } else if (!note.tidied && playback != null && note.transcript.isNotBlank()) {
+                    // The note is still what was said: it follows the recording itself
+                    TimedText(note.transcript, pieces, playback, MaterialTheme.typography.bodyLarge, MaterialTheme.colorScheme.onSurface)
+                } else if (note.displayBody.isNotBlank()) {
+                    NoteText(note.displayBody, Modifier.padding(vertical = 4.dp))
+                }
             }
             if (note.tidied && note.transcript.isNotBlank()) Transcript(note.transcript, pieces, playback, transcriptOpen) { transcriptOpen = it }
             Spacer(Modifier.padding(bottom = 24.dp))

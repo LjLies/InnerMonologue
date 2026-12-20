@@ -111,8 +111,15 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
      * cross them off; with 14 or more the model copied them all back (docs/research.md §6), and
      * crossing off is an action better taken where it's meant (docs/plan.md G1).
      */
-    fun user(transcript: String, language: String? = null): String =
-        (if (language != null) "Voice note, in $language:\n" else "Voice note:\n") + transcript.trim()
+    fun user(transcript: String, language: String? = null, expected: Int = 0): String = buildString {
+        if (expected > 0) {
+            append("$expected items are expected. Split lists into separate lines, repeating the shared verb and any shared reminder time. ")
+            append("For example, 'Buy milk, bread, butter' gives 'TODO: Buy milk', 'TODO: Buy bread', 'TODO: Buy butter'. ")
+            append("Keep the speaker's language. Never invent items to reach the count.\n\n")
+        }
+        append(if (language != null) "Voice note, in $language:\n" else "Voice note:\n")
+        append(transcript.trim())
+    }
 
     sealed interface Action {
         data class Todo(val text: String) : Action
@@ -125,6 +132,20 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
 
     private val line = Regex("""^[\s*#>\-]*(TODO|TO-DO|REMIND|REMINDER|DONE|NONE)\b[\s*]*:?[\s*]*(.*)$""", RegexOption.IGNORE_CASE)
 
+    /**
+     * Gemma often copies the request itself into the item ("Ricordami di controllare il pin",
+     * "Remind me to call Anna"): the item is what to do, so the asking is left out.
+     */
+    private val asking = Regex(
+        """^(?:please\s+|per favore\s+)?(?:remind me|ricordami|ricordati|ricordarmi|avvisami|remember)\b[\s,]*(?:(?:to|that|about|di|che)\b\s*)?""",
+        RegexOption.IGNORE_CASE,
+    )
+
+    fun withoutAsking(text: String): String {
+        val rest = text.replaceFirst(asking, "").trim()
+        return if (rest.length >= 2 && rest != text.trim()) rest else text
+    }
+
     /** Reads the answer; [openCount] open to-dos were offered. */
     fun parse(output: String, openCount: Int): List<Action> {
         val actions = mutableListOf<Action>()
@@ -135,7 +156,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
                 "TODO", "TO-DO" -> {
                     val text = if (looksLikeJson(value)) jsonText(value)?.first else value
                     if (!text.isNullOrEmpty() && fold(text) !in NOTHING) {
-                        actions += Action.Todo(text.removeSuffix("."))
+                        actions += Action.Todo(withoutAsking(text.removeSuffix(".")))
                     }
                 }
                 "REMIND", "REMINDER" -> {
@@ -152,7 +173,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
                     val label = (if (looksLikeJson(written)) jsonText(written)?.first else written)?.removeSuffix(".")
                     if (label.isNullOrBlank()) continue
                     val sure = '?' !in whenText
-                    actions += Action.Remind(whenText.replace("?", "").trim(), label, sure)
+                    actions += Action.Remind(whenText.replace("?", "").trim(), withoutAsking(label), sure)
                 }
                 "DONE" -> {
                     val numbers = Regex("\\d+").findAll(value).map { it.value.toInt() }.filter { it in 1..openCount }.distinct().toList()
@@ -236,7 +257,9 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
     fun check(actions: List<Action>, transcript: String, open: List<String>): List<Action> {
         val asks = asksToRemind(transcript)
         val openKeys = open.map(::fold).toSet()
-        val remindKeys = actions.filterIsInstance<Action.Remind>().map { fold(it.what) }.toSet()
+        // Only reminders that stay: one dropped (the note asks for none) mustn't take its to-do
+        // twin with it, which left an empty card (LjL's log, 19 December)
+        val remindKeys = if (!asks) emptySet() else actions.filterIsInstance<Action.Remind>().map { fold(it.what) }.toSet()
         val seen = mutableSetOf<String>()
         val noteWords = words(transcript)
         return actions.filter { a ->
@@ -267,6 +290,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
         "remind", "reminder", "remember", "don't forget", "don’t forget", "dont forget", "alert me", "alarm", "wake me", "tell me", "let me know", "notify",
         "ricord", "promemoria", "non dimenticar", "non scordar", "avvis", "svegli", "dimmi", "allarme",
         "recuerd", "avisa", "rappelle", "rappel", "previens", "erinner", "wecke", "lembr", "avise",
+        "提醒", "通知我", "叫醒我",
     )
 
     private const val ECHO_MIN_WORDS = 5
