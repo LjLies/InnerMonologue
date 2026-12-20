@@ -6,7 +6,7 @@ Questions about which notes are about something ("which notes talk about coding?
 LjL's (most of them about the app itself), and the old questions of tools/ask_test.py; results
 in docs/research.md section 7. Needs the LiteRT-LM Python package (pip install litert-lm numpy).
 
-    python tools/ask_topic_test.py MODELS_DIR
+    python tools/ask_topic_test.py MODELS_DIR [NOTES_SENT]
 
 MODELS_DIR holds gemma-4-E2B-it.litertlm and embeddinggemma-2-text-270m.litertlm. It prints
 how many of the right notes the search sends to the model, the app's way before and after
@@ -17,6 +17,7 @@ NOT FOUND when none was sent); "INLINE" marks note numbers written inside the se
 import math
 import re
 import sys
+import time
 import unicodedata
 
 import litert_lm
@@ -162,8 +163,8 @@ def sent(q, v, vectors):
     """Search.combine, then the first five as Asker sends them."""
     sims = sorted(((float(v @ d), i) for i, d in enumerate(vectors)), reverse=True)
     exact = every_word(q)
-    related = [i for s, i in sims if s >= 0.68 and s >= sims[0][0] - 0.08 and i not in exact][:5]
-    return (exact + related + [i for i in some_words(q) if i not in exact and i not in related])[:5]
+    related = [i for s, i in sims if s >= 0.68 and s >= sims[0][0] - 0.08 and i not in exact][:SENT]
+    return (exact + related + [i for i in some_words(q) if i not in exact and i not in related])[:SENT]
 
 
 brackets = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)]")
@@ -193,8 +194,8 @@ def main(models):
             s = sent(q, vec(query(q)), docs)
             chosen[q] = s
             hit = sum(1 for i in s if i in want)
-            total += hit / min(len(want), 5) if want else 1
-            row.append(f"{hit}/{min(len(want), 5)}")
+            total += hit / min(len(want), SENT) if want else 1
+            row.append(f"{hit}/{min(len(want), SENT)}")
         print(f"  {name}: {total:.1f} of {len(TOPIC)}  {' '.join(row)}")
 
     gemma = litert_lm.Engine(f"{models}/gemma-4-E2B-it.litertlm", backend=litert_lm.Backend.CPU(), max_num_tokens=4096)
@@ -209,6 +210,7 @@ def main(models):
             finally:
                 c.close()
         passed = inline = total = 0
+        seconds = chars = 0.0
         print(f"\n##### {'the current prompt, with categories' if category else 'the earlier prompt'}")
         for q, idx, want in OLD:
             e = [(OLD_DAYS[k], OLD_CATEGORIES[i], OLD_NOTES[i][0], OLD_NOTES[i][1]) for k, i in enumerate(idx)]
@@ -222,7 +224,11 @@ def main(models):
         cases = [(q, [title[t] for t in LOG[q]], want, "log") for q, want in TOPIC if q in LOG] + [(q, chosen[q], want, "new") for q, want in TOPIC]
         for q, idx, want, source in cases:
             e = [(days[NOTES[i][4]], NOTES[i][1], NOTES[i][0], NOTES[i][3]) for i in idx]
-            a = generate(f"Today: Saturday 19 December 2026\n\nNotes:\n{block(e, category)}\n\nQuestion: {q}")
+            user = f"Today: Saturday 19 December 2026\n\nNotes:\n{block(e, category)}\n\nQuestion: {q}"
+            start = time.time()
+            a = generate(user)
+            seconds += time.time() - start
+            chars += len(user)
             right = {k + 1 for k, i in enumerate(idx) if i in want}
             cited = {int(x) for m in brackets.findall(a) for x in m.split(",")}
             nf = a.upper().startswith("NOT FOUND")
@@ -232,8 +238,9 @@ def main(models):
             inline += numbers_inside
             total += 1
             print(f"{'OK ' if ok else 'BAD'}{' INLINE' if numbers_inside else ''} ({source}) {q}  right={sorted(right)}\n      {a}")
-        print(f"##### passed {passed} of {total}, numbers inside the sentence {inline}")
+        print(f"##### passed {passed} of {total}, numbers inside the sentence {inline}; topic questions: {chars / len(cases):.0f} characters, {seconds / len(cases):.1f} s on average")
 
 
 if __name__ == "__main__":
+    SENT = int(sys.argv[2]) if len(sys.argv) > 2 else 5  # AskPrompt.MAX_NOTES, Search.MAX_RELATED
     main(sys.argv[1])

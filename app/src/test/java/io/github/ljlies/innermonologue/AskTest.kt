@@ -101,4 +101,13 @@ class AskTest {
         assertEquals(listOf(1L, 2L, 3L, 4L), r.all)
         assertEquals(listOf(3L, 4L), r.partial)
     }
+
+    @Test
+    fun askingTakesMoreOfTheCloseNotesThanAreShown() {
+        val scores = (1L..12L).map { it to 0.80f - it * 0.001f }
+        val r = Search.combine(exact = emptyList(), scores = scores, partial = listOf(9L, 20L))
+        assertEquals((1L..Search.MAX_RELATED.toLong()).toList(), r.related)
+        assertEquals(listOf(20L), r.partial.filter { it == 20L })
+        assertEquals((1L..AskPrompt.MAX_NOTES.toLong()).toList(), r.forAsk.take(AskPrompt.MAX_NOTES))
+    }
 }

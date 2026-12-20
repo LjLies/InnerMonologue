@@ -32,9 +32,13 @@ object AskPrompt {
         You help search a person's voice notes, written in Italian or English. Given what they are looking for, write the words most likely to appear in the note itself: the key nouns and verbs, with common synonyms, each in both Italian and English. Leave out question words and words like "note", "said", "find". Answer with one line of 6 to 10 single words, separated by commas, and nothing else.
     """.trimIndent()
 
-    /** How many notes are given to the model, and how much of each. */
-    const val MAX_NOTES = 5
-    private const val MAX_NOTE_CHARS = 1500
+    /**
+     * How many notes are given to the model, and how much of each. 10 rather than 5 (LjL, 20
+     * December): a question about which notes are about something often has more than 5 right
+     * ones. 10 notes of [MAX_NOTE_CHARS] stay well inside the model's 4096 tokens.
+     */
+    const val MAX_NOTES = 10
+    private const val MAX_NOTE_CHARS = 800
 
     private val day = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", Locale.ENGLISH)
 

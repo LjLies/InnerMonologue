@@ -37,8 +37,13 @@ object Search {
         val related: List<Long>,
         /** For a longer query, notes with some of its words that aren't above, best first. */
         val partial: List<Long> = emptyList(),
+        /** The next ones close in meaning, not shown, given to the model with the rest when asking. */
+        val alsoRelated: List<Long> = emptyList(),
     ) {
         val all: List<Long> get() = exact + related + partial
+
+        /** What a question is answered from, best first ([AskPrompt.MAX_NOTES] of them are sent). */
+        val forAsk: List<Long> get() = exact + related + alsoRelated + partial.filter { it !in alsoRelated }
     }
 
     /** What the search model's vector of [note] is made from, to know when it's outdated. */
@@ -50,8 +55,9 @@ object Search {
         val best = sorted.firstOrNull()?.second
         val related = if (best == null) emptyList() else sorted.asSequence()
             .filter { it.second >= FLOOR && it.second >= best - MARGIN && it.first !in exact }
-            .take(MAX_RELATED).map { it.first }.toList()
-        return Results(exact, related, partial.filter { it !in exact && it !in related })
+            .take(maxOf(MAX_RELATED, AskPrompt.MAX_NOTES)).map { it.first }.toList()
+        val shown = related.take(MAX_RELATED)
+        return Results(exact, shown, partial.filter { it !in exact && it !in shown }, related.drop(MAX_RELATED))
     }
 
     /** Words that frame a question about the notes ("which notes are about…") and say nothing of what. */

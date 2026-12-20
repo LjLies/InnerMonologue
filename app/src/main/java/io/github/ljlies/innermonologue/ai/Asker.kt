@@ -82,7 +82,7 @@ object Asker {
     private suspend fun answer(context: Context, question: String, results: Search.Results?) = lock.withLock {
         LoadedModel.use(context) { m ->
             val store = context.store
-            var ids = results?.all.orEmpty()
+            var ids = results?.forAsk.orEmpty()
             if (results == null || results.related.isEmpty() && ids.size < AskPrompt.MAX_NOTES) {
                 // No search by meaning: the model's words for what's asked find more by word
                 val keywords = AskPrompt.keywords(m.generate(AskPrompt.KEYWORDS, question, Timings.Kind.KEYWORDS))
