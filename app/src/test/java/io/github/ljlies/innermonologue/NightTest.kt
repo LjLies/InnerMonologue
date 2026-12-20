@@ -52,8 +52,8 @@ class NightTest {
     @Test
     fun anHourTheAppChoseMovesAfterTheNight() {
         val late = Night.Window(LocalTime.of(2, 0), LocalTime.of(10, 0))
-        // "domani" read as 9:00, still in a night that ends at 10: 10:30, to check
-        assertEquals(Night.Outcome(at(16, 10, 30), true), Night.place(at(16, 9), Said.OTHER, late))
+        // "domani" read as 9:00, still in a night that ends at 10: 10:30, ringing as set
+        assertEquals(Night.Outcome(at(16, 10, 30), false), Night.place(at(16, 9), Said.OTHER, late))
         // the evening side of a long night stays as it is, to check
         val long = Night.Window(LocalTime.of(18, 0), LocalTime.of(7, 0))
         assertEquals(Night.Outcome(at(15, 19), true), Night.place(at(15, 19), Said.OTHER, long))

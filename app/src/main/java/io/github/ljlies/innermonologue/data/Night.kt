@@ -52,8 +52,8 @@ object Night {
      * - a bare hour at night: the same hour 12 hours later ("alle 2" at 02:00 becomes 14:00);
      *   if that is at night too (a night longer than 12 hours), as it is, to be checked;
      * - an hour the app chose (a day alone, "tomorrow", or "morning") that falls in the night before
-     *   it ends: half an hour after the night, to be checked, as for a reminder with no time at all
-     *   (LjL, 20 December: "tomorrow" rang at 9:00, still in their night);
+     *   it ends: half an hour after the night, ringing as set. "Tomorrow" means after waking up;
+     *   a "?" there would hold back a reminder that is almost always right (LjL, 20 December);
      * - anything else at night: as it is, to be checked.
      */
     fun place(at: LocalDateTime, said: Said, window: Window): Outcome {
@@ -63,7 +63,7 @@ object Night {
             if (day.toLocalTime() !in window) return Outcome(day, false)
         }
         if (said == Said.OTHER && at.toLocalTime() < window.end) {
-            return Outcome(at.toLocalDate().atTime(window.end).plusMinutes(AFTER_NIGHT_MINUTES), true)
+            return Outcome(at.toLocalDate().atTime(window.end).plusMinutes(AFTER_NIGHT_MINUTES), false)
         }
         return Outcome(at, true)
     }
