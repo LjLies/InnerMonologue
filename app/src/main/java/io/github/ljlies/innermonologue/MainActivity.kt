@@ -108,5 +108,8 @@ class MainActivity : AppCompatActivity() {
 
         /** A note to show (from a notification), for the screens to pick up. */
         val openNote = MutableStateFlow<Long?>(null)
+
+        /** Words to search the notes for (a tag tapped in a note), for the notes screen to pick up. */
+        val search = MutableStateFlow<String?>(null)
     }
 }

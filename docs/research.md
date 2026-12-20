@@ -1470,3 +1470,22 @@ starters and a sparse list, the implemented prompt matched 8/11 categories and u
 Personal Planning on 0/10 action notes. All 38 generated answers included tags. The
 requests were checked against the compiled app's prompt builder.
 [Counted prompt fixture](../app/src/test/resources/topic-tested-prompt.txt).
+
+### Standalone action wording (#35, closed 2026-12-20)
+
+Codex's #35 tried to make each to-do understandable on its own ("Do something about it" →
+"Do something about my AI addiction"), by a selection of prompts for notes whose items share
+context. Its own results, kept in [results/standalone](results/standalone/README.md) and
+[results/context-actions](results/context-actions/README.md):
+
+- On its 24 development and 12 holdout notes, complete usable actions went from 6/24 and 2/12
+  to 15/24 and 6/12; action grouping on the 68-note battery from 55 to 58.
+- The screenshot's "it" stayed unresolved with the chosen prompt; the two of 16 prompts that
+  resolved it (C, J) lost other cases.
+- More examples moved errors around rather than removing them ("Hang the frames and prints"
+  became "Hang them").
+
+On the wide 183-note battery ("Codex's PRs on the wide battery" above) it was +12/−10 against
+main, within the noise of any rewording, so the code was not merged. The idea stays open: a
+pronoun that only makes sense with the rest of the note is still a real failure, to retry with
+a prompt judged on the wide battery.

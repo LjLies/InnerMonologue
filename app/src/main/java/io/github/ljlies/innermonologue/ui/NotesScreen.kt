@@ -3,6 +3,8 @@
 
 package io.github.ljlies.innermonologue.ui
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.LazyListScope
 import android.app.Activity
 import android.content.Intent
 import android.speech.RecognizerIntent
@@ -20,6 +22,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
@@ -155,6 +159,20 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     val canVoiceSearch = remember { searchIntent.resolveActivity(context.packageManager) != null }
     val searchPrompt = stringResource(R.string.search_voice_prompt)
     val askPrompt = stringResource(R.string.ask_voice_prompt)
+    // Kept while a note is open, so the list comes back where it was
+    val listState = rememberLazyListState()
+    // A tag tapped in a note: search all the notes for it, back at the top so the search shows
+    val searchRequested by MainActivity.search.collectAsState()
+    LaunchedEffect(searchRequested) {
+        searchRequested?.let {
+            MainActivity.search.value = null
+            query = it
+            category = null
+            todoView = false
+            askedByVoice = false
+            listState.scrollToItem(0)
+        }
+    }
     // The "Ask your notes" shortcut
     val askRequested by MainActivity.ask.collectAsState()
     LaunchedEffect(askRequested) {
@@ -164,9 +182,10 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         }
     }
 
+    val todoActions = remember { StoreTodoActions(context, onOpen) }
     NotesScaffold(
         todoView = if (todoView) {
-            { TodoList(notes, todos, reminders, remember { StoreTodoActions(context, onOpen) }) }
+            { todoItems(notes, todos, reminders, todoActions) }
         } else null,
         todoCount = remember(todos, reminders) { todos.count { it.done == null } + reminders.count { it.open } },
         onTodoView = { todoView = it },
@@ -202,6 +221,7 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         onRecord = onRecord,
         onOpen = onOpen,
         onSettings = onSettings,
+        listState = listState,
     )
 }
 
@@ -212,7 +232,7 @@ fun NotesScaffold(
     answer: (@Composable () -> Unit)? = null,
     onSearchKey: () -> Unit = {},
     /** The to-do list, when it's shown instead of the notes. */
-    todoView: (@Composable () -> Unit)? = null,
+    todoView: (LazyListScope.() -> Unit)? = null,
     todoCount: Int = 0,
     onTodoView: (Boolean) -> Unit = {},
     todosOf: (Long) -> Pair<List<Todo>, List<Reminder>> = { emptyList<Todo>() to emptyList() },
@@ -235,6 +255,7 @@ fun NotesScaffold(
     onRecord: () -> Unit,
     onOpen: (Long) -> Unit,
     onSettings: () -> Unit,
+    listState: LazyListState = rememberLazyListState(),
 ) {
     val categories = remember(allNotes) { NoteStore.categoriesOf(allNotes) }
     Scaffold(
@@ -262,14 +283,18 @@ fun NotesScaffold(
     ) { padding ->
         LazyColumn(
             Modifier.padding(padding).fillMaxSize(),
+            state = listState,
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 112.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            // The to-do view's cards are made of one item per row, so there the list puts no space
+            // between items, and the search and the chips keep theirs as padding
+            verticalArrangement = Arrangement.spacedBy(if (todoView != null) 0.dp else 12.dp),
         ) {
+            val gap = Modifier.padding(bottom = if (todoView != null) 12.dp else 0.dp)
             if (allNotes.isNotEmpty()) item {
-                SearchField(query, onQuery, onVoiceSearch, onSearchKey)
+                Box(gap) { SearchField(query, onQuery, onVoiceSearch, onSearchKey) }
             }
             if (categories.isNotEmpty() || todoCount > 0 || todoView != null) item {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                LazyRow(gap, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     item {
                         FilterChip(
                             selected = todoView != null, onClick = { onTodoView(todoView == null) },
@@ -293,7 +318,7 @@ fun NotesScaffold(
                 }
             }
             if (todoView != null) {
-                item { todoView() }
+                todoView()
                 return@LazyColumn
             }
             if (showEngineSetup) item {

@@ -27,7 +27,7 @@ import io.github.ljlies.innermonologue.ui.NotesScaffold
 import io.github.ljlies.innermonologue.ui.RecordScreen
 import io.github.ljlies.innermonologue.ui.SettingsScreen
 import io.github.ljlies.innermonologue.ui.StoreTodoActions
-import io.github.ljlies.innermonologue.ui.TodoList
+import io.github.ljlies.innermonologue.ui.todoItems
 import io.github.ljlies.innermonologue.work.Work
 import org.junit.Assume.assumeTrue
 import org.junit.Rule
@@ -218,7 +218,7 @@ class ScreenshotTest {
         val reminders = store.reminders.value
         shoot("9_todo") {
             NotesScaffold(
-                todoView = { TodoList(all, todos, reminders, StoreTodoActions(RuntimeEnvironment.getApplication(), {})) },
+                todoView = { todoItems(all, todos, reminders, StoreTodoActions(RuntimeEnvironment.getApplication(), {})) },
                 todoCount = 4, notes = emptyList(), allNotes = notes, work = null, query = "", onQuery = {},
                 category = null, onCategory = {}, showEngineSetup = false, showModelSetup = false, modelDownloading = false,
                 onVoiceSearch = {}, onRecord = {}, onOpen = {}, onSettings = {},
