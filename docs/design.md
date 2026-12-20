@@ -177,7 +177,8 @@ start (`App.recoverInterrupted`).
   the agenda, summary and alarms. Checking a guessed time is separate from activating a card.
   A swipe dismisses an unpinned card, cancels pending extraction and leaves tidying alone.
   If fewer items survived extraction than the total count, the footer offers another pass
-  with the counted reminders and to-dos named apart (2026-12-20). Keep the existing rows until a
+  with the counted reminders and to-dos named apart, and may suggest to-dos the note implies (a
+  recipe's ingredients) (2026-12-20). Keep the existing rows until a
   larger result is available.
 - **Suggestions when nothing was counted** (2026-12-20, LjL): after two zeroes the extraction
   request asks only for a reminder for an appointment or event of the speaker's own, and that

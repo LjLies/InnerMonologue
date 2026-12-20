@@ -1139,6 +1139,7 @@ The ordinary request (every other note) is unchanged, so those answers don't mov
 | S1: appointments and clear to-dos, at most 2 | 12 | 6 | 17 | 14 | 44 |
 | S2: appointments only (adopted) | 13 | 9 | 13 | 12 | 48 |
 | S3: S2 plus "not someone else's, not opening hours" | 12 | 6 | 13 | 11 | 48 |
+| S4: S2 plus implied to-dos, with a recipe example (LjL) | 12 | 7 | 27 | 15 | 44 |
 
 - S2 clears the statements made into to-dos (J9): "I am about to try CI358", "I want to see
   the light theme", the note text "thinner and smaller", and the timings musing that gave 7
@@ -1160,13 +1161,24 @@ The ordinary request (every other note) is unchanged, so those answers don't mov
 |---|---|---|---|---|---|
 | main, first answer | 29 | 19 | 35 | 25 | 3 |
 | E0: "N items are expected" (before) | 25 | 26 | 31 | 21 | 20 |
-| E1: reminders and to-dos counted apart (adopted) | 30 | 27 | 35 | 25 | 14 |
+| E1: reminders and to-dos counted apart | 30 | 27 | 35 | 25 | 14 |
+| E2: E1 plus implied to-dos, with a recipe example (LjL; adopted) | 32 | 27 | 35 | 27 | 13 |
+
+S4 (LjL's idea: "You can also suggest to-dos the voice note implies, when they seem relevant to
+it: for example, a recipe can give its ingredients to buy, such as 'TODO: Buy guanciale',
+'TODO: Buy pecorino'. Ideas, opinions and things already done are not to-dos.") makes the ragù
+and carbonara notes into shopping lists, which is what it is for, and most of its extra items
+are those. It also brings back one statement ("make the note text thinner") and adds "see Anna
+tomorrow at 15" from "yesterday at 15 I saw Anna", and an evening reminder for the carbonara.
 
 E1 finds what E0 found and loses fewer reminders: "don't let me forget to move the car before
 nine tomorrow" becomes a reminder, the two bin reminders both come back, and "finish the notes,
 and the slides too" stays one reminder instead of two to-dos and two reminders. Both still keep
 "Mi servono" as the verb of each split item, and both make the steps of "how to bleed the
 radiators" into to-dos, because TIDY counted them as 3: the count was wrong, not the prompt.
+E2 adds the implied to-dos sentence to E1: a little better (32 exact), "I need to take the
+pills, remind me at 18" no longer gives a to-do beside the reminder, and a shopping list asked
+for at a time becomes one reminder per item.
 
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 

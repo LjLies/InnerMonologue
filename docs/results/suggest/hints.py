@@ -17,3 +17,8 @@ S2 = ("The speaker didn't ask for anything in this voice note. Still, if they me
 S3 = ("The speaker didn't ask for anything in this voice note. Still, if they mention an appointment or event they themselves will go to at a future day or time, suggest a reminder for it: a REMIND with that time. "
       "Someone else's appointment, something that already happened, or when a place opens or closes is not one. "
       "If nothing like that is in the voice note, answer NONE.\n\n")
+IMPLIED = ("You can also suggest to-dos the voice note implies, when they seem relevant to it: for example, a recipe can give its ingredients to buy, "
+           "such as 'TODO: Buy guanciale', 'TODO: Buy pecorino'. Ideas, opinions and things already done are not to-dos.")
+S4 = S2.rstrip("\n").replace(" If nothing like that is in the voice note, answer NONE.", " " + IMPLIED + " If nothing like that is in the voice note, answer NONE.") + "\n\n"
+def E2(r, t):
+    return E1(r, t).replace(" Never invent items to reach the counts.", " " + IMPLIED + " Never invent items only to reach the counts.")
