@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardActions
@@ -157,6 +159,20 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
     val canVoiceSearch = remember { searchIntent.resolveActivity(context.packageManager) != null }
     val searchPrompt = stringResource(R.string.search_voice_prompt)
     val askPrompt = stringResource(R.string.ask_voice_prompt)
+    // Kept while a note is open, so the list comes back where it was
+    val listState = rememberLazyListState()
+    // A tag tapped in a note: search all the notes for it, back at the top so the search shows
+    val searchRequested by MainActivity.search.collectAsState()
+    LaunchedEffect(searchRequested) {
+        searchRequested?.let {
+            MainActivity.search.value = null
+            query = it
+            category = null
+            todoView = false
+            askedByVoice = false
+            listState.scrollToItem(0)
+        }
+    }
     // The "Ask your notes" shortcut
     val askRequested by MainActivity.ask.collectAsState()
     LaunchedEffect(askRequested) {
@@ -205,6 +221,7 @@ fun NotesScreen(onRecord: () -> Unit, onOpen: (Long) -> Unit, onSettings: () -> 
         onRecord = onRecord,
         onOpen = onOpen,
         onSettings = onSettings,
+        listState = listState,
     )
 }
 
@@ -238,6 +255,7 @@ fun NotesScaffold(
     onRecord: () -> Unit,
     onOpen: (Long) -> Unit,
     onSettings: () -> Unit,
+    listState: LazyListState = rememberLazyListState(),
 ) {
     val categories = remember(allNotes) { NoteStore.categoriesOf(allNotes) }
     Scaffold(
@@ -265,6 +283,7 @@ fun NotesScaffold(
     ) { padding ->
         LazyColumn(
             Modifier.padding(padding).fillMaxSize(),
+            state = listState,
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 112.dp),
             // The to-do view's cards are made of one item per row, so there the list puts no space
             // between items, and the search and the chips keep theirs as padding
