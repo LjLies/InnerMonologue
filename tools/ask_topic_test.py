@@ -6,7 +6,7 @@ Questions about which notes are about something ("which notes talk about coding?
 LjL's (most of them about the app itself), and the old questions of tools/ask_test.py; results
 in docs/research.md section 7. Needs the LiteRT-LM Python package (pip install litert-lm numpy).
 
-    python tools/ask_topic_test.py MODELS_DIR [NOTES_SENT]
+    python tools/ask_topic_test.py MODELS_DIR [NOTES_SENT|rounds [PROMPT_FILE…]]
 
 MODELS_DIR holds gemma-4-E2B-it.litertlm and embeddinggemma-2-text-270m.litertlm. It prints
 how many of the right notes the search sends to the model, the app's way before and after
@@ -74,6 +74,7 @@ TOPIC = [
  ("What do I have to do tomorrow morning?", [18, 14]),
  ("Che progetti di programmazione ho in mente?", [15, 16, 17]),
  ("Which notes are about my health?", [28]),
+ ("Which notes are about app coding?", APP),
 ]
 REM = [19, 20, 21, 22, 14, 18]
 TOPIC += [
@@ -105,12 +106,14 @@ LOG = {  # the notes the app sent in LjL's log, by title
  "Which notes are about Android applications.": ["Feature Request for Notes and To-dos", "Note Formatting Suggestion", "Note on previous note status", "Feedback on Assistant Question Recall", "Rename AI terms for friend"],
  "Which notes talk about computer coding?": ["Note Formatting Suggestion", "Question Answerer Note Quirk", "Note on previous note status", "Editing Immutable Notes", "To-do list consistency thoughts"],
  "What notes are about cooking?": ["Note Formatting Suggestion", "Question Answerer Note Quirk", "Bread Recipe Ingredients and Shopping", "Bread Recipe Ingredients", "To-do list consistency thoughts"],
+ # 20 December, without PR 65 on the phone
+ "Which notes are about app coding?": ["English Coding and Personal Planning Note", "Note Formatting Suggestion", "Feature Request for Notes and To-dos", "To-do list consistency thoughts", "Note on previous note status"],
 }
 
 ASK_BEFORE = """You answer a person's question from their own voice notes, given below with the day each was recorded. Use only what the notes say; don't add advice or anything else. Answer in one or two short sentences, in the language of the question. End with the numbers of the notes you used, in square brackets: [2] or [1, 3].
 If the notes don't answer the question, answer only: NOT FOUND"""
 
-ASK = """You answer a person's question from their own voice notes, given below with the day each was recorded and its category. Use only what the notes say; don't add advice or anything else. Answer in one or two short sentences, in the language of the question. If the question asks which notes are about something, the answer is the notes on that subject, even when they say it in other words: say in a few words what they are about, without listing them. Write no note numbers in your sentences: put them only at the very end, in square brackets: [2] or [1, 3].
+ASK = """You answer a person's question from their own voice notes, given below with the day each was recorded and its category. Use only what the notes say; don't add advice or anything else. Answer in one or two short sentences, in the language of the question. If the question asks which notes are about something, the answer is the notes on that subject, even when they say it in other words: say in a few words what they are about, in a sentence that is complete without the note numbers, without listing them. Write no note numbers in your sentences: put them only at the very end, in square brackets: [2] or [1, 3].
 If the notes don't answer the question, answer only: NOT FOUND"""
 
 # NoteStore.STOPWORDS, Search.FRAME and AskPrompt.QUESTION_WORDS
@@ -159,15 +162,36 @@ def some_words(q):
     return sorted([i for i in score if score[i] >= best / 2], key=lambda i: (-score[i], -i))[:20]
 
 
-def sent(q, v, vectors):
-    """Search.combine, then the first five as Asker sends them."""
+def sent(q, v, vectors, count=None):
+    """Search.combine, then the first ones as Asker sends them."""
+    count = count or SENT
     sims = sorted(((float(v @ d), i) for i, d in enumerate(vectors)), reverse=True)
     exact = every_word(q)
-    related = [i for s, i in sims if s >= 0.68 and s >= sims[0][0] - 0.08 and i not in exact][:SENT]
-    return (exact + related + [i for i in some_words(q) if i not in exact and i not in related])[:SENT]
+    related = [i for s, i in sims if s >= 0.68 and s >= sims[0][0] - 0.08 and i not in exact][:count]
+    return (exact + related + [i for i in some_words(q) if i not in exact and i not in related])[:count]
 
 
 brackets = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)]")
+
+
+EN_WORDS = set("the you your is are a of to and in about notes note".split())
+IT_WORDS = set("il la le di che sono è un una per hai devi nota note alla del della sulla".split())
+
+
+def wrong_language(q, a):
+    """An Italian question answered in another language, or an English one in Italian."""
+    if a.upper().startswith("NOT FOUND"):
+        return False
+    lang = lambda t: (lambda w: "it" if len(w & IT_WORDS) > len(w & EN_WORDS) else "en")(set(re.findall(r"[a-zà-ù']+", t.lower())))
+    asked = "it" if re.match(r"(?i)(quando|cosa|che|quali|quale|a che|come|dove|chi)\b", q) else "en"
+    return asked != lang(a)
+
+
+def parsed(a):
+    """AskPrompt.parse's text, roughly: the numbers taken out."""
+    t = re.sub(r"(?i)\s*\[\d+(?:\s*,\s*\d+)*](?:\s*,?\s*(?:and|or|e|o|ed)?\s*\[\d+(?:\s*,\s*\d+)*])+", "", a)
+    t = re.sub(r"\s*\[(\d+(?:\s*,\s*\d+)*)]", "", t)
+    return re.sub(r"\s+([.,;!?])", r"\1", t).strip()
 
 
 def block(entries, category):
@@ -185,7 +209,7 @@ def main(models):
 
     before = [vec(n[0] + "\n" + n[3]) for n in NOTES]
     after = [vec(n[1] + ": " + n[0] + "\n" + n[3]) for n in NOTES]
-    chosen = {}
+    chosen, search_pool = {}, {}
     print("Search (right notes among the five sent):")
     for name, docs, query in (("before: title and text, the question as asked", before, lambda q: q),
                               ("after: category, title and text, the question's frame left out", after, meaning_query)):
@@ -193,6 +217,8 @@ def main(models):
         for q, want in TOPIC:
             s = sent(q, vec(query(q)), docs)
             chosen[q] = s
+            if ROUNDS:
+                search_pool[q] = sent(q, vec(query(q)), docs, ROUNDS[-1])
             hit = sum(1 for i in s if i in want)
             total += hit / min(len(want), SENT) if want else 1
             row.append(f"{hit}/{min(len(want), SENT)}")
@@ -202,15 +228,17 @@ def main(models):
     greedy = litert_lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0)
     title = {n[0]: i for i, n in enumerate(NOTES)}
     days = {d: f"{['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][(d - 14) % 7]} {d} December 2026" for d in range(1, 32)}
-    for system, category in ((ASK_BEFORE, False), (ASK, True)):
+    prompts = [(open(f).read().strip(), True) for f in PROMPT_FILES] or [(ASK_BEFORE, False), (ASK, True)]
+    for system, category in prompts:
         def generate(user):
             c = gemma.create_conversation(system_message=system, sampler_config=greedy, max_output_tokens=200)
             try:
                 return "".join(getattr(x, "text", "") for x in c.send_message(user).contents).strip()
             finally:
                 c.close()
-        passed = inline = total = 0
+        passed = inline = total = dangle = wrong = 0
         seconds = chars = 0.0
+        rounds_run = 0
         print(f"\n##### {'the current prompt, with categories' if category else 'the earlier prompt'}")
         for q, idx, want in OLD:
             e = [(OLD_DAYS[k], OLD_CATEGORIES[i], OLD_NOTES[i][0], OLD_NOTES[i][1]) for k, i in enumerate(idx)]
@@ -218,29 +246,55 @@ def main(models):
             nf = a.upper().startswith("NOT FOUND")
             cited = {int(x) for m in brackets.findall(a) for x in m.split(",")}
             ok = nf if want is None else (not nf and idx.index(want) + 1 in cited)
+            wrong += wrong_language(q, a)
             passed += ok
             total += 1
             print(f"{'OK ' if ok else 'BAD'} {q}\n      {a}")
         cases = [(q, [title[t] for t in LOG[q]], want, "log") for q, want in TOPIC if q in LOG] + [(q, chosen[q], want, "new") for q, want in TOPIC]
         for q, idx, want, source in cases:
             e = [(days[NOTES[i][4]], NOTES[i][1], NOTES[i][0], NOTES[i][3]) for i in idx]
-            user = f"Today: Saturday 19 December 2026\n\nNotes:\n{block(e, category)}\n\nQuestion: {q}"
             start = time.time()
-            a = generate(user)
+            if ROUNDS and source == "new":
+                # AskPrompt.ROUNDS: again with more notes while the answer cites every one
+                pool, kept = search_pool[q], idx
+                for size in ROUNDS:
+                    idx = pool[:size]
+                    e = [(days[NOTES[i][4]], NOTES[i][1], NOTES[i][0], NOTES[i][3]) for i in idx]
+                    user = f"Today: Saturday 19 December 2026\n\nNotes:\n{block(e, category)}\n\nQuestion: {q}"
+                    b = generate(user)
+                    chars += len(user)
+                    if b.upper().startswith("NOT FOUND") and size > ROUNDS[0]:
+                        idx = kept  # the earlier answer stands
+                        break
+                    a, kept = b, idx
+                    rounds_run += 1
+                    c = {int(x) for m in brackets.findall(a) for x in m.split(",")}
+                    if len(c) < len(idx) or len(pool) <= len(idx):
+                        break
+            else:
+                user = f"Today: Saturday 19 December 2026\n\nNotes:\n{block(e, category)}\n\nQuestion: {q}"
+                a = generate(user)
+                chars += len(user)
             seconds += time.time() - start
-            chars += len(user)
             right = {k + 1 for k, i in enumerate(idx) if i in want}
             cited = {int(x) for m in brackets.findall(a) for x in m.split(",")}
             nf = a.upper().startswith("NOT FOUND")
             ok = (nf and not right) or bool(right and not nf and cited and cited <= right and len(cited) >= max(1, len(right) // 2))
             numbers_inside = bool(re.search(r"\[\d[^\]]*]\s*\S", a.rstrip(". ")) or re.search(r"\bnotes?\s+\d", a, re.I))
+            shown = parsed(a)
+            dangling = not nf and bool(re.search(r"(:|\b(are|is|include|includes|sono|è|riguardano)[.:]?)$", shown, re.I))
+            wrong += wrong_language(q, a)
             passed += ok
             inline += numbers_inside
+            dangle += dangling
             total += 1
-            print(f"{'OK ' if ok else 'BAD'}{' INLINE' if numbers_inside else ''} ({source}) {q}  right={sorted(right)}\n      {a}")
-        print(f"##### passed {passed} of {total}, numbers inside the sentence {inline}; topic questions: {chars / len(cases):.0f} characters, {seconds / len(cases):.1f} s on average")
+            print(f"{'OK ' if ok else 'BAD'}{' INLINE' if numbers_inside else ''}{' DANGLING' if dangling else ''} ({source}) {q}  right={sorted(right)}\n      {a}")
+        print(f"##### passed {passed} of {total}, numbers inside the sentence {inline}, answers ending on a bare 'are:' {dangle}, in another language {wrong}; topic questions: {chars / len(cases):.0f} characters, {seconds / len(cases):.1f} s on average" + (f", {rounds_run} rounds for {sum(1 for c in cases if c[3] == 'new')} questions" if ROUNDS else ""))
 
 
 if __name__ == "__main__":
-    SENT = int(sys.argv[2]) if len(sys.argv) > 2 else 5  # AskPrompt.MAX_NOTES, Search.MAX_RELATED
+    # notes sent at once, or "rounds": 5, then 10, then 20 while every one is cited (AskPrompt.ROUNDS)
+    ROUNDS = [5, 10, 20] if len(sys.argv) > 2 and sys.argv[2] == "rounds" else None
+    SENT = 5 if ROUNDS or len(sys.argv) <= 2 else int(sys.argv[2])
+    PROMPT_FILES = sys.argv[3:]  # instead of the earlier and current prompts
     main(sys.argv[1])

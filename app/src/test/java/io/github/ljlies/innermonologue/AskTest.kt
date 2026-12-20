@@ -24,6 +24,7 @@ class AskTest {
         // The first prompt's other way of citing
         assertEquals(AskPrompt.Answer("The vet's number is on the fridge magnet.", listOf(0), true), AskPrompt.parse("The vet's number is on the fridge magnet (note of 1).", 5))
         assertFalse(AskPrompt.parse("NOT FOUND [1, 2, 3, 4, 5]", 5).found)
+        assertFalse(AskPrompt.parse("There are no notes about gardening. [NOT FOUND]", 5).found)
         // A number beyond the notes given isn't a note
         assertEquals(emptyList<Int>(), AskPrompt.parse("Tuesday [7].", 5).cited)
     }
@@ -42,6 +43,21 @@ class AskTest {
             "It is about app coding projects. Mentions an attempt.",
             AskPrompt.parse("It is about app coding projects [1]. [2] mentions an attempt.", 5).text,
         )
+    }
+
+    @Test
+    fun aListIsReadAloudWithItsTitles() {
+        assertEquals("The notes about app coding are: Hashtags, Swipe.", AskPrompt.spoken("The notes about app coding are:", listOf("Hashtags", "Swipe")))
+        assertEquals("The bread needs flour.", AskPrompt.spoken("The bread needs flour.", listOf("Bread")))
+    }
+
+    @Test
+    fun manyNotesStayShort() {
+        val long = "x".repeat(2000)
+        val notes = (1L..20L).map { Note(it, 0, title = "T$it", body = long, stage = Stage.DONE) }
+        val u = AskPrompt.user("q?", notes, LocalDate.of(2026, 12, 11), ZoneOffset.UTC)
+        assertTrue(u.length < 20 * 450 + 200)
+        assertTrue(AskPrompt.user("q?", notes.take(5), LocalDate.of(2026, 12, 11), ZoneOffset.UTC).contains("x".repeat(800)))
     }
 
     @Test
@@ -104,7 +120,7 @@ class AskTest {
 
     @Test
     fun askingTakesMoreOfTheCloseNotesThanAreShown() {
-        val scores = (1L..12L).map { it to 0.80f - it * 0.001f }
+        val scores = (1L..25L).map { it to 0.80f - it * 0.001f }
         val r = Search.combine(exact = emptyList(), scores = scores, partial = listOf(9L, 20L))
         assertEquals((1L..Search.MAX_RELATED.toLong()).toList(), r.related)
         assertEquals(listOf(20L), r.partial.filter { it == 20L })

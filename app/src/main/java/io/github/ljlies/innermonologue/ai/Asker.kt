@@ -37,8 +37,13 @@ object Asker {
         data class Preparing(override val question: String) : State
         data class Answering(override val question: String, val text: String) : State
 
-        /** [notes] are the ids of the notes the answer came from. */
-        data class Answered(override val question: String, val text: String, val notes: List<Long>) : State
+        /**
+         * [notes] are the ids of the notes the answer came from. [searching]: it cited every note
+         * it was given, so it is being asked again with more ([AskPrompt.ROUNDS]).
+         */
+        data class Answered(
+            override val question: String, val text: String, val notes: List<Long>, val searching: Boolean = false,
+        ) : State
         data class NotFound(override val question: String) : State
         data class Failed(override val question: String, val message: String) : State
     }
@@ -59,8 +64,9 @@ object Asker {
         job = scope.launch {
             try {
                 answer(app, question, results)
+                // Only the last round's answer is read aloud
                 if (Speaker.wanted(app, byVoice)) when (val s = _state.value) {
-                    is State.Answered -> Speaker.speak(app, s.text)
+                    is State.Answered -> Speaker.speak(app, spoken(app, s))
                     is State.NotFound -> Speaker.speak(app, app.getString(R.string.ask_not_found))
                     else -> Unit
                 }
@@ -73,6 +79,11 @@ object Asker {
         }
     }
 
+    private fun spoken(context: Context, a: State.Answered): String {
+        val byId = context.store.notes.value.associateBy { it.id }
+        return AskPrompt.spoken(a.text, a.notes.mapNotNull { byId[it]?.displayTitle })
+    }
+
     fun clear() {
         job?.cancel()
         Speaker.stop()
@@ -83,25 +94,37 @@ object Asker {
         LoadedModel.use(context) { m ->
             val store = context.store
             var ids = results?.forAsk.orEmpty()
-            if (results == null || results.related.isEmpty() && ids.size < AskPrompt.MAX_NOTES) {
+            if (results == null || results.related.isEmpty() && ids.size < AskPrompt.ROUNDS.first()) {
                 // No search by meaning: the model's words for what's asked find more by word
                 val keywords = AskPrompt.keywords(m.generate(AskPrompt.KEYWORDS, question, Timings.Kind.KEYWORDS))
                 ids = (ids + store.searchSome(keywords.joinToString(" "), minWords = 1)).distinct()
             }
             val byId = store.notes.value.associateBy { it.id }
-            val notes = ids.mapNotNull { byId[it] }.take(AskPrompt.MAX_NOTES)
-            if (notes.isEmpty()) {
+            val candidates = ids.mapNotNull { byId[it] }.take(AskPrompt.MAX_NOTES)
+            if (candidates.isEmpty()) {
                 _state.value = State.NotFound(question)
                 return@use
             }
-            _state.value = State.Answering(question, "")
-            val out = m.generate(AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK) { text ->
-                if (!text.trimStart().uppercase().startsWith("NOT")) {
-                    _state.value = State.Answering(question, AskPrompt.parse(text, notes.size).text)
+            var answered: State.Answered? = null
+            for ((round, size) in AskPrompt.ROUNDS.withIndex()) {
+                val notes = candidates.take(size)
+                val first = answered == null
+                if (first) _state.value = State.Answering(question, "")
+                val out = m.generate(AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK) { text ->
+                    // Later rounds write over the earlier answer only once they're done
+                    if (first && !text.trimStart().uppercase().startsWith("NOT")) {
+                        _state.value = State.Answering(question, AskPrompt.parse(text, notes.size).text)
+                    }
                 }
+                val a = AskPrompt.parse(out, notes.size)
+                // A later round that finds nothing keeps the earlier answer
+                if (!a.found) break
+                val more = round < AskPrompt.ROUNDS.lastIndex && a.cited.size == notes.size && candidates.size > notes.size
+                answered = State.Answered(question, a.text, a.cited.map { notes[it].id }, searching = more)
+                _state.value = answered
+                if (!more) break
             }
-            val a = AskPrompt.parse(out, notes.size)
-            _state.value = if (a.found) State.Answered(question, a.text, a.cited.map { notes[it].id }) else State.NotFound(question)
+            _state.value = answered?.copy(searching = false) ?: State.NotFound(question)
         }
     }
 }
