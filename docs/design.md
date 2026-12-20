@@ -63,7 +63,8 @@ start (`App.recoverInterrupted`).
   and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
   GPU. The processing waits while a test runs, so two copies of the model are never loaded.
 - **Questions get an answer** (`AskPrompt`, `Asker`): a search that looks like a question (ends
-  with "?" or starts with a question word) offers an answer from the notes; one asked by voice,
+  with "?", or starts with a question word or an opener such as "please", "tell me", "vorrei
+  sapere", in English, Italian, German, French or Spanish; not "per favore") offers an answer from the notes; one asked by voice,
   with the keyboard's search key or from the "Ask your notes" shortcut is answered at once. The 5
   best notes found go to Gemma with the question; the answer cites them by number and they show
   under it, with their days. Without the search model, Gemma's keywords pick the notes. The
