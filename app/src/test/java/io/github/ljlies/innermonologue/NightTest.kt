@@ -91,6 +91,8 @@ class NightTest {
         assertTrue(night.notSleptYet(at(16, 1, 30)))
         assertFalse(night.notSleptYet(at(15, 23, 30))) // before midnight, tomorrow is tomorrow
         assertFalse(night.notSleptYet(at(16, 8)))
+        // a night that ends at noon: at 11:16 the speaker is up, tomorrow is tomorrow
+        assertFalse(Night.Window(LocalTime.of(2, 0), LocalTime.of(12, 0)).notSleptYet(at(16, 11, 16)))
         // A night that doesn't cross midnight but starts after it
         assertTrue(Night.Window(LocalTime.of(0, 30), LocalTime.of(6, 0)).notSleptYet(at(16, 2)))
         // nor one in the evening: "tomorrow" at 21:00 is tomorrow

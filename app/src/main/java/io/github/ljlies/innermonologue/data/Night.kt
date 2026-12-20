@@ -23,11 +23,14 @@ object Night {
          */
         fun notSleptYet(said: LocalDateTime): Boolean {
             val t = said.toLocalTime()
-            return t in this && (start > end || start <= LocalTime.MIDNIGHT.plusHours(6)) && t < end
+            // Only before 6: later, someone speaking inside a long night is up for the day, and
+            // "tomorrow" is tomorrow (LjL's log, 20 December: said at 11:16, set for today)
+            return t in this && (start > end || start <= SLEPT_BY) && t < end && t < SLEPT_BY
         }
 
         companion object {
             val DEFAULT = Window(LocalTime.of(23, 0), LocalTime.of(7, 0))
+            private val SLEPT_BY: LocalTime = LocalTime.of(6, 0)
         }
     }
 

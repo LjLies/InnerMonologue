@@ -50,6 +50,7 @@ object Understand {
         if (reading.advanceReminders.isEmpty() && futureTimes(reading, said) > 1) return null
         val reminder = Action.Remind("", text)
         val time = inTime(reading, note.transcript, said, Settings(context).night)
+            ?: inTidied(store, note, language, said, Settings(context).night)
         apply(context, store, note, listOf(reminder), emptyList(),
             found = if (time == null) emptyMap() else mapOf(reminder to time))
         return store.reminders.value.singleOrNull { it.noteId == note.id }
@@ -107,7 +108,10 @@ object Understand {
         // When InTime reads the note's language but finds no time, the model's reading is used, but
         // always waits for the person to check it (LjL, 2026-12-13)
         val one = reminders.singleOrNull()
-        val found = if (one != null && reading != null) inTime(reading, note.transcript, said, Settings(context).night) else null
+        val found = if (one != null && reading != null) {
+            inTime(reading, note.transcript, said, Settings(context).night)
+                ?: inTidied(store, note, language, said, Settings(context).night)
+        } else null
         val unsure = when {
             // With several extracted reminders the relationship between each action and time is unknown.
             advance && one == null -> reminders.toSet()
@@ -141,6 +145,18 @@ object Understand {
     private fun readTimes(transcript: String, language: String?, said: LocalDateTime): Reading? {
         val code = if (language == null) null else IN_TIME[language] ?: return null
         return InTime.analyse(transcript, code, said)
+    }
+
+    /**
+     * The time in the tidied text, when InTime found none in what was said: the speech app's
+     * slips ("to morrow") are often fixed there. Only second, since tidying can also change a
+     * time ("at 15 hours" became "3 hours") (LjL, 20 December).
+     */
+    private fun inTidied(store: NoteStore, note: Note, language: String?, said: LocalDateTime, night: Night.Window): Found? {
+        val tidied = store.get(note.id)?.takeIf { it.tidied }?.body?.takeIf { it.isNotBlank() && it != note.transcript } ?: return null
+        val reading = readTimes(tidied, language, said) ?: return null
+        if (reading.advanceReminders.isNotEmpty()) return null
+        return inTime(reading, tidied, said, night)
     }
 
     fun inTime(transcript: String, language: String?, said: LocalDateTime, night: Night.Window = Night.Window.DEFAULT): Found? =
