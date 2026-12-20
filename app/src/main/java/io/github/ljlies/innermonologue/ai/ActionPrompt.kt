@@ -114,6 +114,11 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
         data class Expected(val reminders: Int, val todos: Int) : Hint
     }
 
+    // LLM PROMPT: to-dos and reminders: to-dos a note implies (LjL, 20 December)
+    private val IMPLIED = "You can also suggest to-dos the voice note implies, when they seem relevant to it: for example, " +
+        "a recipe can give its ingredients to buy, such as 'TODO: Buy guanciale', 'TODO: Buy pecorino'. " +
+        "Ideas, opinions and things already done are not to-dos."
+
     // LLM PROMPT: to-dos and reminders: suggestions when tidying counted nothing
     /**
      * For a note tidying counted nothing in: a reminder for an appointment that was only mentioned
@@ -132,7 +137,7 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
             "A reminder can be an appointment or something to do at a day or time the speaker gave, even without \"remind me\": write it as a REMIND with that time. " +
             "Split lists into separate lines, repeating the shared verb and any shared reminder time. " +
             "For example, 'Buy milk, bread, butter' gives 'TODO: Buy milk', 'TODO: Buy bread', 'TODO: Buy butter'. " +
-            "Keep the speaker's language. Never invent items to reach the counts."
+            "Keep the speaker's language. $IMPLIED Never invent items only to reach the counts."
 
     private fun count(n: Int, one: String, many: String) = "$n ${if (n == 1) one else many}"
 
