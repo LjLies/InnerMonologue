@@ -308,7 +308,8 @@ Then the things that need a design first:
 5. **Categories by topic, tags for word search.** The writer picks one topic in the background
    and gets localized starter suggestions while the library has fewer than eight category
    names. A suggested topic joins the category list when a note uses it. Reusing an existing
-   label across languages keeps one filter for that topic.
+   label across languages keeps one filter for that topic. Tapping a tag in a note searches
+   the notes for it (#62).
 
    [Cloud trials](research.md#10-generated-tags-and-categories-2026-12-17) found useful
    keyword matches from tags and unreliable secondary category and project assignments.

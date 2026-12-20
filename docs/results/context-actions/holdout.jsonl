@@ -1,0 +1,12 @@
+{"id":"he1","lang":"en","note":"I need to cancel the old gym membership. Ask for a refund on that, too.","actions":["Cancel the old gym membership","Ask for a refund on the old gym membership"]}
+{"id":"he2","lang":"en","note":"Get the camping stove back from Omar. Check whether it still works.","actions":["Get the camping stove back from Omar","Check whether the camping stove still works"]}
+{"id":"he3","lang":"en","note":"I need to mark the loose floorboard and tell Vicky about the same issue.","actions":["Mark the loose floorboard","Tell Vicky about the loose floorboard"]}
+{"id":"he4","lang":"en","note":"Remind me Friday at nine to collect the repaired keyboard and at one to plug it in.","actions":["Friday 09:00 | Collect the repaired keyboard","Friday 13:00 | Plug in the repaired keyboard"]}
+{"id":"he5","lang":"en","note":"I need a pencil, a rubber and a ruler. I already bought paper.","actions":["Get a pencil","Get a rubber","Get a ruler"]}
+{"id":"he6","lang":"en","note":"The shop fixed my bicycle. They picked it up on Tuesday.","actions":[]}
+{"id":"hi1","lang":"it","note":"Devo disdire l’abbonamento in palestra e farmi rimborsare quello vecchio.","actions":["Disdire l’abbonamento in palestra","Chiedere il rimborso dell’abbonamento vecchio"]}
+{"id":"hi2","lang":"it","note":"Riprendere il fornello da Omar e controllare se funziona ancora.","actions":["Riprendere il fornello da Omar","Controllare se il fornello funziona ancora"]}
+{"id":"hi3","lang":"it","note":"Devo segnare l’asse del pavimento che balla e parlarne a Vicky.","actions":["Segnare l’asse del pavimento che balla","Parlare a Vicky dell’asse del pavimento che balla"]}
+{"id":"hi4","lang":"it","note":"Ricordami venerdì alle nove di ritirare la tastiera riparata e all’una di collegarla.","actions":["Venerdì 09:00 | Ritirare la tastiera riparata","Venerdì 13:00 | Collegare la tastiera riparata"]}
+{"id":"hi5","lang":"it","note":"Mi servono una matita, una gomma e un righello. La carta l’ho già comprata.","actions":["Comprare una matita","Comprare una gomma","Comprare un righello"]}
+{"id":"hi6","lang":"it","note":"Al negozio mi hanno riparato la bici. Sono passati a prenderla martedì.","actions":[]}
