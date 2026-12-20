@@ -41,11 +41,23 @@ object Understand {
     fun immediate(context: Context, store: NoteStore, note: Note, language: String?): Doable? {
         if (note.expectedItems != 1 || note.expectedTodos < 0 || note.expectedReminders < 0) return null
         val text = note.title.ifBlank { note.transcript.take(80) }
+        val said = saidAt(note)
         if (note.expectedTodos == 1) {
+            // A to-do said with one time to come ("I need to buy shoes tomorrow", "Devo andare dal
+            // dentista domani alle 15") is suggested as a reminder at that time instead: the card
+            // is unpinned, so it rings only once pinned (LjL, 20 December)
+            val timed = readTimes(note.transcript, language, said)
+                ?.takeIf { it.advanceReminders.isEmpty() && futureTimes(it, said) == 1 }
+                ?.let { inTime(it, note.transcript, said, Settings(context).night) }
+            if (timed != null) {
+                store.update(note.id) { it.copy(pinned = false) }
+                val reminder = Action.Remind("", text)
+                apply(context, store, store.get(note.id) ?: return null, listOf(reminder), emptyList(), found = mapOf(reminder to timed))
+                return store.reminders.value.singleOrNull { it.noteId == note.id }
+            }
             apply(context, store, note, listOf(Action.Todo(text)), emptyList())
             return store.todos.value.singleOrNull { it.noteId == note.id }
         }
-        val said = saidAt(note)
         val reading = readTimes(note.transcript, language, said) ?: return null
         if (reading.advanceReminders.isEmpty() && futureTimes(reading, said) > 1) return null
         val reminder = Action.Remind("", text)
@@ -56,13 +68,12 @@ object Understand {
         return store.reminders.value.singleOrNull { it.noteId == note.id }
     }
 
+    /** Rewords [item] with the one action of its kind among [actions] (a to-do beside it is ignored). */
     fun refine(store: NoteStore, item: Doable, actions: List<Action>) {
-        val action = actions.singleOrNull()
-        val text = when {
-            item is Todo && action is Action.Todo -> action.text
-            item is Reminder && action is Action.Remind -> action.what
-            else -> return
-        }
+        val text = when (item) {
+            is Todo -> actions.filterIsInstance<Action.Todo>().singleOrNull()?.text
+            is Reminder -> actions.filterIsInstance<Action.Remind>().singleOrNull()?.what
+        } ?: return
         if (text.isNotBlank()) store.refineText(item, text.capitalized())
     }
 
@@ -97,7 +108,7 @@ object Understand {
         val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
         // A reminder the note doesn't ask for in words stays when it is a suggestion, or when
         // tidying counted one ("I must go to the dentist tomorrow at 15", LjL, 20 December)
-        val remindersWanted = hint == ActionPrompt.Hint.Suggest || (counted && note.expectedReminders > 0)
+        val remindersWanted = hint == ActionPrompt.Hint.Suggest || initial is Reminder || (counted && note.expectedReminders > 0)
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text }, remindersWanted)
         val said = saidAt(note)
         val reminders = actions.filterIsInstance<Action.Remind>()

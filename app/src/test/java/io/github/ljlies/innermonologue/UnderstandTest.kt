@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -411,6 +412,21 @@ class UnderstandTest {
         store.setReminderTime(r.id, r.at + 60000)
         Understand.refine(store, r, listOf(Action.Remind("midnight", "Call Anna")))
         assertEquals(r.copy(at = r.at + 60000, text = "Call Anna"), store.reminder(r.id))
+    }
+
+    @Test
+    fun aToDoWithATimeIsSuggestedAsAReminder() {
+        // LjL's log, 20 December: counted as one to-do, it became a to-do with "tomorrow" in it
+        val n = note("Domani devo andare a comprare delle scarpe alle 10.")
+        val ready = store.update(n.id) { it.counted(0, 1).copy(title = "Comprare scarpe") }!!
+        val r = Understand.immediate(context, store, ready, "Italian") as Reminder
+        assertEquals(LocalDateTime.of(2026, 12, 11, 10, 0).atZone(zone).toInstant().toEpochMilli(), r.at)
+        assertFalse(store.get(n.id)!!.pinned)
+        assertTrue(store.todos.value.none { it.noteId == n.id })
+        assertTrue(store.activeReminders.value.none { it.id == r.id })
+        // The rewording takes the reminder beside a to-do
+        Understand.refine(store, r, listOf(Action.Todo("Buy shoes"), Action.Remind("{}", "Go buy shoes")))
+        assertEquals("Go buy shoes", store.reminder(r.id)!!.text)
     }
 
     @Test
