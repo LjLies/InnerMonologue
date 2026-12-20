@@ -380,10 +380,10 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
 8. **Suggestions when TIDY counted nothing:** ~~a prompt experiment~~ done (research.md §6,
    "Suggestions and looking again", 2026-12-20): ACTIONS is asked for appointments of the
    speaker's own and for implied to-dos (a recipe's ingredients), and the reminder it suggests
-   is kept. It also suggests other people's appointments and opening hours (fine for LjL). LjL to judge on the phone whether an appointment should
-   get a real (pinned) reminder rather than a suggestion. An Italian "Devo andare dal dentista
-   domani alle 15" is counted as one to-do, so it never reaches the suggestion; the single-item
-   path could take ACTIONS' reminder over TIDY's to-do.
+   is kept. It also suggests other people's appointments and opening hours (fine for LjL).
+   A single counted to-do with one time to come ("Devo andare dal dentista domani alle 15",
+   "I need to buy shoes tomorrow") is now suggested as a reminder at that time too (LjL's ci486
+   log, 20 December).
 9. **Statements made into to-dos** (LjL's log, 19 December): "I am about to try CI358" →
    "Try CI358", "I must pay more attention", "I want to see the light theme" → "Switch to the
    light theme", "we need note editing, with a keyboard" → "Do note editing", "Get a keyboard".

@@ -186,6 +186,8 @@ start (`App.recoverInterrupted`).
   "remind me": the card is unpinned, so nothing rings until it is pinned. A reminder is kept the
   same way when tidying counted one. Asking for any clear to-do brought back statements made
   into to-dos (research.md §6).
+  A single counted to-do said with one time to come ("I need to buy shoes tomorrow") is
+  suggested the same way: a reminder at InTime's time, on an unpinned card (LjL's ci486 log).
   Compare prompts with `tools/action_test.py MODEL app/src/test/resources/todo-tested-prompt.txt --expand`.
 - **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
   questions found in it", no longer "or follow instructions"; with that, more requests about the
