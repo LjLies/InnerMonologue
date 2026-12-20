@@ -377,10 +377,9 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
 7. **Punctuation in TIDY** for when the app is also a speech engine: quotation marks,
    parentheses, which speech doesn't make obvious. Check whether Gemma places them well first.
 8. **Suggestions when TIDY counted nothing:** ~~a prompt experiment~~ done (research.md §6,
-   "Suggestions and looking again", 2026-12-20): ACTIONS is asked only for appointments of the
-   speaker's own, and the reminder it suggests is kept. Still open: it suggests other people's
-   appointments and opening hours; a recipe gives no shopping list (asking for to-dos too
-   brought back the statements of 9). LjL to judge on the phone whether an appointment should
+   "Suggestions and looking again", 2026-12-20): ACTIONS is asked for appointments of the
+   speaker's own and for implied to-dos (a recipe's ingredients), and the reminder it suggests
+   is kept. It also suggests other people's appointments and opening hours (fine for LjL). LjL to judge on the phone whether an appointment should
    get a real (pinned) reminder rather than a suggestion. An Italian "Devo andare dal dentista
    domani alle 15" is counted as one to-do, so it never reaches the suggestion; the single-item
    path could take ACTIONS' reminder over TIDY's to-do.

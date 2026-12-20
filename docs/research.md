@@ -1137,9 +1137,9 @@ The ordinary request (every other note) is unchanged, so those answers don't mov
 | main (reminders dropped) | 0 | 0 | 28 | 9 | 38 |
 | main, reminders kept | 9 | 7 | 37 | 17 | 39 |
 | S1: appointments and clear to-dos, at most 2 | 12 | 6 | 17 | 14 | 44 |
-| S2: appointments only (adopted) | 13 | 9 | 13 | 12 | 48 |
+| S2: appointments only | 13 | 9 | 13 | 12 | 48 |
 | S3: S2 plus "not someone else's, not opening hours" | 12 | 6 | 13 | 11 | 48 |
-| S4: S2 plus implied to-dos, with a recipe example (LjL) | 12 | 7 | 27 | 15 | 44 |
+| S4: S2 plus implied to-dos, with a recipe example (LjL; adopted) | 12 | 7 | 27 | 15 | 44 |
 
 - S2 clears the statements made into to-dos (J9): "I am about to try CI358", "I want to see
   the light theme", the note text "thinner and smaller", and the timings musing that gave 7
@@ -1170,6 +1170,8 @@ it: for example, a recipe can give its ingredients to buy, such as 'TODO: Buy gu
 and carbonara notes into shopping lists, which is what it is for, and most of its extra items
 are those. It also brings back one statement ("make the note text thinner") and adds "see Anna
 tomorrow at 15" from "yesterday at 15 I saw Anna", and an evening reminder for the carbonara.
+LjL chose S4 (2026-12-20): the shopping lists are wanted, and the mistakes stay unpinned
+suggestions.
 
 E1 finds what E0 found and loses fewer reminders: "don't let me forget to move the car before
 nine tomorrow" becomes a reminder, the two bin reminders both come back, and "finish the notes,

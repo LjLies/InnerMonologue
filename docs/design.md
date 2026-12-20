@@ -181,10 +181,11 @@ start (`App.recoverInterrupted`).
   recipe's ingredients) (2026-12-20). Keep the existing rows until a
   larger result is available.
 - **Suggestions when nothing was counted** (2026-12-20, LjL): after two zeroes the extraction
-  request asks only for a reminder for an appointment or event of the speaker's own, and that
-  reminder is kept although the note doesn't say "remind me": the card is unpinned, so nothing
-  rings until it is pinned. A reminder is kept the same way when tidying counted one. Asking for
-  to-dos there too brought back statements made into to-dos (research.md §6).
+  request asks for a reminder for an appointment or event of the speaker's own, and for to-dos
+  the note implies (a recipe's ingredients); that reminder is kept although the note doesn't say
+  "remind me": the card is unpinned, so nothing rings until it is pinned. A reminder is kept the
+  same way when tidying counted one. Asking for any clear to-do brought back statements made
+  into to-dos (research.md §6).
   Compare prompts with `tools/action_test.py MODEL app/src/test/resources/todo-tested-prompt.txt --expand`.
 - **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
   questions found in it", no longer "or follow instructions"; with that, more requests about the
