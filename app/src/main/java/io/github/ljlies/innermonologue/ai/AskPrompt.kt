@@ -67,8 +67,15 @@ object AskPrompt {
             noteOf.findAll(t).map { it.groupValues[1].toInt() })
             .filter { it in 1..count }.map { it - 1 }.distinct().toList()
         val text = t.replace(bracketRun, "").replace(brackets, "").replace(noteOf, "").replace(Regex("\\s+([.,;!?])"), "$1").trim()
-        return Answer(text, cited, true)
+            // "The notes about app coding are [2, 3, 4, 5]." lost its list: the notes are shown below it
+            .replace(listEnd, "$1:")
+            // "… projects. [2] mentions …": a sentence that began with its number
+            .replace(Regex("""([.!?]\s+)(\p{Ll})""")) { it.groupValues[1] + it.groupValues[2].uppercase() }
+        return Answer(text.replaceFirstChar { it.uppercase() }, cited, true)
     }
+
+    /** A sentence that ends on "are" or "is" once its note numbers are gone, in English or Italian. */
+    private val listEnd = Regex("""(?<!\p{L})(are|is|include|includes|sono|è|riguardano)\s*\.$""", RegexOption.IGNORE_CASE)
 
     fun keywords(output: String): List<String> =
         output.split(',', '\n', ';').map { it.trim().trim('.', '"', '*') }.filter { it.isNotEmpty() }

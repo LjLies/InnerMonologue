@@ -35,6 +35,13 @@ class AskTest {
         assertEquals("Notes talk about computer coding projects and app coding.", a.text)
         assertEquals(listOf(0, 1, 2, 3), a.cited)
         assertEquals("Le note sulla cucina sono queste.", AskPrompt.parse("Le note sulla cucina sono queste [1] e [3].", 5).text)
+        // LjL's phone, 20 December: the notes are listed under the answer
+        assertEquals("The notes about app coding are:", AskPrompt.parse("The notes about app coding are [2, 3, 4, 5].", 5).text)
+        assertEquals("Le note sulla cucina sono:", AskPrompt.parse("Le note sulla cucina sono [1] e [3].", 5).text)
+        assertEquals(
+            "It is about app coding projects. Mentions an attempt.",
+            AskPrompt.parse("It is about app coding projects [1]. [2] mentions an attempt.", 5).text,
+        )
     }
 
     @Test
