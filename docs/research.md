@@ -1111,6 +1111,63 @@ Gemma as "Voice note:" and came back in Italian, filed under Giardinaggio. Fixed
 starter topics only for an empty library, in the app's language; a note whose words don't
 say takes the language of most other notes, then the phone's.
 
+### Suggestions and looking again (2026-12-20)
+
+*Gemma 4 E2B (the app's file), LiteRT-LM 0.21.0 Python package, x86 CPU, greedy, "now"
+2026-12-09 15:20. Raw outputs and scripts in `docs/results/suggest/`.*
+
+**The case (LjL's logs, 20 December):** "I must go to the dentist tomorrow at 15 hours" and "Have
+an appointment to morrow with a dentist at 15" got no reminder. TIDY counted 0 and 0, so the card
+was an unpinned suggestion; ACTIONS made a to-do the first time, and the second time answered a
+reminder that `check` dropped, because the note doesn't say "remind me". A suggestion can't ring
+until it is pinned, so dropping it there protected nothing.
+
+**The battery:** the 165 labelled notes of the wide battery (`trials46`, `older119`; the 18
+probes have no labels in the repository) and 36 new ones (`extra.jsonl`): appointments only
+mentioned, in English and Italian, with the suggested reminder labelled, and notes that should
+give nothing (past events, other people's appointments, opening hours, the statements and the
+musing of LjL's 19 and 20 December logs). TIDY with counts, then ACTIONS as the app runs it.
+61 notes were counted 0 and 0; 38 were counted more items than ACTIONS found ("look again").
+The ordinary request (every other note) is unchanged, so those answers don't move.
+
+**Counted nothing (61 notes):**
+
+| Request | Appointment reminders (of 14) | Times right (of 12) | Extra items | Notes that should give nothing but did | Exact |
+|---|---|---|---|---|---|
+| main (reminders dropped) | 0 | 0 | 28 | 9 | 38 |
+| main, reminders kept | 9 | 7 | 37 | 17 | 39 |
+| S1: appointments and clear to-dos, at most 2 | 12 | 6 | 17 | 14 | 44 |
+| S2: appointments only (adopted) | 13 | 9 | 13 | 12 | 48 |
+| S3: S2 plus "not someone else's, not opening hours" | 12 | 6 | 13 | 11 | 48 |
+
+- S2 clears the statements made into to-dos (J9): "I am about to try CI358", "I want to see
+  the light theme", the note text "thinner and smaller", and the timings musing that gave 7
+  to-dos (10 s on the phone) all answer NONE. Shopping lists that only inform (ragù
+  ingredients, what's in the car) no longer become to-dos either; "Paolo says we need glasses,
+  napkins and ice" still gives one.
+- What it still gets wrong: other people's appointments (Marco's interview, "my sister has to
+  see the doctor on Tuesday"), opening hours ("the shop opens at nine on Sundays"), "the
+  museum closes early on Friday at noon", and "the train was twenty minutes late" as a reminder
+  in 20 minutes. S3 named exactly these and fixed none of them. They stay unpinned suggestions.
+- Times: a single reminder takes its time from InTime, so the model's time matters little. In
+  LjL's log ACTIONS read "at 15" as `"clock": "3"` after TIDY wrote "3 PM"; S2 wrote 15.
+- About 0.25 s more per 0-and-0 note on the desktop (2.3 → 2.55 s) for the longer request; the
+  answers are shorter where it says NONE instead of a list.
+
+**Looking again (38 notes):**
+
+| Request | Exact | To-dos (of 27) | Reminders (of 39) | Times (of 38) | Extra items |
+|---|---|---|---|---|---|
+| main, first answer | 29 | 19 | 35 | 25 | 3 |
+| E0: "N items are expected" (before) | 25 | 26 | 31 | 21 | 20 |
+| E1: reminders and to-dos counted apart (adopted) | 30 | 27 | 35 | 25 | 14 |
+
+E1 finds what E0 found and loses fewer reminders: "don't let me forget to move the car before
+nine tomorrow" becomes a reminder, the two bin reminders both come back, and "finish the notes,
+and the slides too" stays one reminder instead of two to-dos and two reminders. Both still keep
+"Mi servono" as the verb of each split item, and both make the steps of "how to bleed the
+radiators" into to-dos, because TIDY counted them as 3: the count was wrong, not the prompt.
+
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
 - **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.

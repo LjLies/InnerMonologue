@@ -73,3 +73,14 @@ P3 on the 183 notes of `probes`, `trials46` and `older119` (`run.py`, `score.py`
 (`tidy.py`). `mix.jsonl`: T1 and T2 (#60) with mixed English and Italian categories, prompt
 names ending `-mix` (language named) or `-mixnl` (no language); `mixreport.py` counts titles
 and notes in the wrong language with a rough word list, so a few Italian flags are wrong.
+
+## suggest/ — suggestions when TIDY counted nothing, and looking again (research.md §6, 2026-12-20)
+
+Gemma 4 E2B, same setup. `out1.jsonl`: TIDY with counts (`tidy|`) and the ordinary ACTIONS
+request (`plain|`) on the 165 labelled notes of `multi-reminder-trials/cases.jsonl` and
+`regression/cases.jsonl` plus `extra.jsonl` (`mk_extra.py`: appointments only mentioned, with the
+suggested reminder in `sr`, and notes that should give nothing). `out2.jsonl`: the hints of
+`hints.py` (S1–S3 on the notes counted 0 and 0, E0 and E1 on those with fewer found than
+counted). `runjobs.py` runs a job list, `stage.py 2` builds the second one from the first answers,
+`report.py` scores them (`report.py s` or `e` prints each note); they import `score.py` from
+`codex-review/` and expect everything in `/tmp/exp`.
