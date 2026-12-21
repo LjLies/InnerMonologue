@@ -27,6 +27,7 @@
     <!-- Notification channels and notifications -->
     <string name="channel_recording">Recording</string>
     <string name="channel_work">Transcribing and tidying</string>
+    <string name="channel_work_away">Writing down notes, with the app closed</string>
     <string name="channel_download">Language model download</string>
     <string name="notify_recording">Listening</string>
     <string name="notify_recording_text">Tap to see the note as you speak</string>

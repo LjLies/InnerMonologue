@@ -25,6 +25,7 @@
     <!-- Notification channels and notifications -->
     <string name="channel_recording">Registrazione</string>
     <string name="channel_work">Trascrizione e riordino</string>
+    <string name="channel_work_away">Scrittura delle note, ad app chiusa</string>
     <string name="channel_download">Download del modello linguistico</string>
     <string name="notify_recording">In ascolto</string>
     <string name="notify_recording_text">Tocca per vedere la nota mentre parli</string>

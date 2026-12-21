@@ -131,6 +131,8 @@ class ProcessingService : Service() {
                 }
             } finally {
                 _work.value = null
+                // Not shown again by screenChanged() once it's gone
+                running = null
                 ServiceCompat.stopForeground(this@ProcessingService, ServiceCompat.STOP_FOREGROUND_REMOVE)
                 stopSelf()
             }
@@ -322,16 +324,27 @@ class ProcessingService : Service() {
         }
     }
 
+    /** What the notification says now: [R.string.notify_working] or [R.string.notify_ready]. */
+    @Volatile
+    private var showing = R.string.notify_working
+
     private fun notify(text: Int) {
         getSystemService(android.app.NotificationManager::class.java)?.notify(App.NOTIFY_WORK, notification(text))
     }
 
+    /**
+     * While notes are being written and the app isn't on screen (the assistant, the tile, the
+     * screen off), the notification goes on a low channel with a pen, so the status bar shows
+     * that something is still being written; otherwise it stays minimal, with no icon there.
+     */
     private fun notification(text: Int = R.string.notify_working): Notification {
+        showing = text
+        val away = text == R.string.notify_working && !MainActivity.shown
         val open = PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        return NotificationCompat.Builder(this, App.CHANNEL_WORK)
-            .setSmallIcon(R.drawable.ic_notification)
+        return NotificationCompat.Builder(this, if (away) App.CHANNEL_WORK_AWAY else App.CHANNEL_WORK)
+            .setSmallIcon(R.drawable.ic_notification_writing)
             .setContentTitle(getString(text))
             .setContentIntent(open)
             .setOngoing(true)
@@ -352,6 +365,11 @@ class ProcessingService : Service() {
         private const val TAG = "Processing"
         private val _work = MutableStateFlow<Work?>(null)
         val work: StateFlow<Work?> = _work.asStateFlow()
+
+        /** The app came on screen or left it: the notification's channel follows (see notification()). */
+        fun screenChanged() {
+            running?.let { it.notify(it.showing) }
+        }
 
         /** Whether notes are indexed for search by meaning. */
         private fun indexing(context: Context) = Settings(context).smartSearch && Model.SEARCH.installed(context)

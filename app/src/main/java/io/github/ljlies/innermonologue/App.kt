@@ -68,6 +68,9 @@ class App : Application() {
             listOf(
                 NotificationChannel(CHANNEL_RECORDING, getString(R.string.channel_recording), NotificationManager.IMPORTANCE_LOW),
                 NotificationChannel(CHANNEL_WORK, getString(R.string.channel_work), NotificationManager.IMPORTANCE_MIN),
+                // The same, while the app isn't on screen: low, so its icon shows in the status bar
+                // (a minimal one's doesn't), still without a sound or a pop-up
+                NotificationChannel(CHANNEL_WORK_AWAY, getString(R.string.channel_work_away), NotificationManager.IMPORTANCE_LOW),
                 NotificationChannel(CHANNEL_DOWNLOAD, getString(R.string.channel_download), NotificationManager.IMPORTANCE_LOW),
                 NotificationChannel(CHANNEL_REMINDERS, getString(R.string.channel_reminders), NotificationManager.IMPORTANCE_HIGH),
                 NotificationChannel(CHANNEL_UNDERSTOOD, getString(R.string.channel_understood), NotificationManager.IMPORTANCE_DEFAULT),
@@ -78,6 +81,7 @@ class App : Application() {
     companion object {
         const val CHANNEL_RECORDING = "recording"
         const val CHANNEL_WORK = "work"
+        const val CHANNEL_WORK_AWAY = "work_away"
         const val CHANNEL_DOWNLOAD = "download"
         const val CHANNEL_REMINDERS = "reminders"
         const val CHANNEL_UNDERSTOOD = "understood"

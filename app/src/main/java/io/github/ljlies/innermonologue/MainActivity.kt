@@ -56,6 +56,7 @@ class MainActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         shown = true
+        ProcessingService.screenChanged()
         // Anything left waiting (an engine chosen since, a recording saved after a crash…)
         ProcessingService.start(this)
     }
@@ -63,6 +64,7 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         shown = false
+        ProcessingService.screenChanged()
     }
 
     /** The launcher (with "record on open"), the shortcut and the tile start a note at once. */
