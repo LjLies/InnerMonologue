@@ -68,14 +68,21 @@ object Understand {
 
     /** Asks the model; returns whether the note was only a command (nothing to tidy). */
     /**
-     * The language to name for [note]: its own words' language; if they don't say, the speech
-     * setting's; then the language of most of the other notes; then the phone's. Never none.
+     * The language to name for [note]: its own words' language, as the identifier tells it
+     * leaning towards the person's languages; if it isn't sure, the speech setting's; then the
+     * language of most of the other notes; then the phone's. Never none.
      */
     fun languageOf(context: Context, store: NoteStore, note: Note): String {
         val setting = Settings(context).noteLanguage
-        return Language.of(note.transcript, setting)
-            ?: Language.usual(store.notes.value.filter { it.id != note.id }.sortedByDescending { it.created }.map { it.transcript }, setting)
-            ?: context.resources.configuration.locales[0].getDisplayLanguage(java.util.Locale.ENGLISH)
+        val locales = context.resources.configuration.locales
+        val phone = List(locales.size()) { locales[it] }
+        Language.load(context)
+        val others = store.notes.value.filter { it.id != note.id }.sortedByDescending { it.created }.map { it.transcript }
+        val known = Language.known(others, setting, phone)
+        return Language.of(note.transcript, known)
+            ?: Language.name(setting)
+            ?: Language.usual(others, known)
+            ?: phone[0].getDisplayLanguage(java.util.Locale.ENGLISH)
     }
 
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, expand: Boolean, initial: Doable? = null): Boolean {
