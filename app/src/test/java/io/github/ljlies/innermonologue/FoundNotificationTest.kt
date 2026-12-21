@@ -97,6 +97,7 @@ class FoundNotificationTest {
             shown.text.lines().toSet(),
         )
         assertEquals(listOf(context.getString(R.string.undo)), shown.buttons)
+        assertEquals(R.drawable.ic_notification_todo, shown.smallIcon.resId)
     }
 
     @Test
@@ -108,6 +109,7 @@ class FoundNotificationTest {
 
         val shown = posted().single()
         assertEquals(context.getString(R.string.understood_reminder), shown.title)
+        assertEquals(R.drawable.ic_notification_reminder, shown.smallIcon.resId)
         val lines = shown.text.lines()
         assertEquals(2, lines.size)
         assertTrue(lines[0], lines[0].endsWith("Call Anna"))

@@ -108,7 +108,7 @@ object Reminders {
         store.setReminderState(id, Reminder.State.RINGING)
         val note = store.get(r.noteId)
         val n = NotificationCompat.Builder(context, App.CHANNEL_REMINDERS)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(R.drawable.ic_notification_reminder)
             .setContentTitle(r.text)
             .apply { note?.displayTitle?.takeIf { it.isNotBlank() && it != r.text }?.let { setContentText(it) } }
             .setWhen(r.at)
@@ -158,7 +158,8 @@ object Reminders {
         }
         val text = lines.joinToString("\n")
         val b = NotificationCompat.Builder(context, App.CHANNEL_UNDERSTOOD)
-            .setSmallIcon(R.drawable.ic_notification)
+            // What it's about at a glance in the status bar: the microphone is the recording's
+            .setSmallIcon(if (reminders.isNotEmpty()) R.drawable.ic_notification_reminder else R.drawable.ic_notification_todo)
             .setContentTitle(context.getString(title))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
