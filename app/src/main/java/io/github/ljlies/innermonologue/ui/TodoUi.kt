@@ -90,6 +90,9 @@ interface TodoActions {
     /** Removes one item from a pinned card (it can be put back from the snackbar). */
     fun remove(item: Doable) {}
 
+    /** Makes a reminder waiting to be checked a to-do, with no time (LjL, 21 December). */
+    fun toTodo(reminder: Reminder) {}
+
     /** Undoes what the voice note [noteId] understood. */
     fun undo(noteId: Long)
 
@@ -255,6 +258,12 @@ private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable
         color = LocalContentColor.current.copy(alpha = 0.75f), modifier = Modifier.padding(start = HEADING_INSET + 32.dp),
     )
     for (r in group) Removable(r, removable, actions) { ItemRow(r, actions) }
+    // A time to check may not be meant at all ("I need milk for tomorrow" made a reminder of a
+    // to-do): it can go back to being a to-do
+    if (check) TextButton(
+        onClick = { group.filter { it.state == Reminder.State.CHECK }.forEach(actions::toTodo) },
+        modifier = Modifier.padding(start = HEADING_INSET),
+    ) { Text(stringResource(R.string.reminder_to_todo)) }
     // Confirming the time in the picker is what checking it means; it moves every item under it
     if (changing) ReminderTimeDialog(first.at) { at ->
         changing = false
@@ -550,6 +559,12 @@ class StoreTodoActions(
     override fun changeTime(reminder: Reminder, at: Long) {
         store.setReminderTime(reminder.id, at)
     }
+    override fun toTodo(reminder: Reminder) {
+        store.deleteReminder(reminder.id)
+        store.addTodo(reminder.noteId, reminder.text)
+        Reminders.clearUnderstood(context, reminder.noteId)
+    }
+
     override fun open(noteId: Long) = onOpen(noteId)
     override fun undo(noteId: Long) = Reminders.undo(context, noteId)
     override fun choose(note: Note, keys: Set<String>) = io.github.ljlies.innermonologue.work.Understand.choose(store, note, keys)
