@@ -1202,6 +1202,25 @@ reminder to: "Mi serve il latte per domani", "Anna's birthday is on Saturday", a
 conference starts Friday at 9, I need to print the programme". On the 20 battery notes without
 a time it adds no reminder (the app sends the line only when InTime finds a time to come).
 
+**LjL's ci499 test (GPU, 21 December).** Replaying the log's TIDY and ACTIONS requests on the
+desktop CPU (`ci499/`): 3 of 11 TIDY and 3 of 11 ACTIONS answers came out the same; the rest
+differ in wording and sometimes in substance (TIDY counted 2 reminders for "Dopo domani alle 14
+devo andare dal dentista…" on the CPU, 2 to-dos on the phone). The English items on Italian notes
+are not the GPU's: those notes went as "in English" (a language-detection miss, PR #76), and on
+the CPU they came back in English too.
+
+- **Several to-dos with times** ("Alle 14 devo andare dal dentista e alle 15 dal parrucchiere",
+  counted 0 reminders and 2 to-dos): the time line went only with one to-do. Sent for several
+  too, on 10 new notes (`multi.json`): 7 right against 5 without it (both appointments of that
+  note become reminders, "tomorrow at nine… at eleven" too); a wording for several items
+  ("something at a time they gave") gave the same answers. Those reminders wait to be checked.
+- **"Dent is tomorrow at five"**: TIDY wrote "Dentist", ACTIONS kept "Dent". A rule saying that
+  speech recognition splits or mishears words (`actions_asr.txt`) fixed that one of 10 misheard
+  notes (`asr.json`) and none of the others ("plum her", "but her", "denti sta"), and on the 201
+  notes it changed 100 answers and lost 11 exact (165 → 154). Not adopted.
+- **"Have a dentist tomorrow at 5"** got `REMIND: {"day": "tomorrow", "clock": "5", …}` with no
+  text, which was dropped; it is now kept with the note's title.
+
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
 - **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.

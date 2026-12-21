@@ -189,7 +189,9 @@ start (`App.recoverInterrupted`).
   A single counted to-do still shows at once. When InTime finds one time to come in the note,
   ACTIONS is told so and decides: if it answers a reminder, the to-do becomes a reminder at
   InTime's time waiting to be checked, on the same card; an edited or ticked to-do stays (LjL's
-  ci486 log, 20 December).
+  ci486 log, 20 December). Several counted to-dos and no reminder, with times to come, get the same line;
+  the reminders ACTIONS answers wait to be checked (ci499). A suggestion's pin shakes once when
+  it first appears, to say that pinning makes it stick.
   Compare prompts with `tools/action_test.py MODEL app/src/test/resources/todo-tested-prompt.txt --expand`.
 - **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
   questions found in it", no longer "or follow instructions"; with that, more requests about the

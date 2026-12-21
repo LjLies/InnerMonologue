@@ -85,3 +85,6 @@ counted). `runjobs.py` runs a job list, `stage.py 2` builds the second one from 
 `report.py` scores them (`report.py s` or `e` prints each note); they import `score.py` from
 `codex-review/` and expect everything in `/tmp/exp`. `timed.jsonl` and `out5.jsonl`: one
 to-do with a time, with and without hint T1.
+`multi.json` (several to-dos with times), `asr.json` (misheard words) with `out6.jsonl` (T1, T2 =
+`hints_t2.txt`, and N1 = `actions_asr.txt` on all notes); `ci499/`: LjL's phone requests
+(`jobs.jsonl`, phone answers in `phone.json`) replayed on the CPU (`cpu.jsonl`).

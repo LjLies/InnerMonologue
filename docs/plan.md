@@ -383,8 +383,10 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
    is kept. It also suggests other people's appointments and opening hours (fine for LjL).
    A single counted to-do with one time to come becomes a reminder to check when ACTIONS,
    told about the time, answers one (the dentist in both languages does; "I need to buy shoes
-   tomorrow" still doesn't). The language of very short Italian notes is taken for English
-   ("Domani devo andare a comprare delle scarpe" went as "in English").
+   tomorrow" still doesn't); so do several counted to-dos with times (ci499). Short Italian
+   notes taken for English: PR #76. Open (LjL, ci499): a to-do turned reminder ("I need milk for
+   tomorrow") may want a way back to a to-do; misheard words ACTIONS keeps ("Dent") need another
+   idea than a rule in the prompt, which made things worse.
 9. **Statements made into to-dos** (LjL's log, 19 December): "I am about to try CI358" →
    "Try CI358", "I must pay more attention", "I want to see the light theme" → "Switch to the
    light theme", "we need note editing, with a keyboard" → "Do note editing", "Get a keyboard".
