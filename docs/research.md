@@ -1111,6 +1111,15 @@ Gemma as "Voice note:" and came back in Italian, filed under Giardinaggio. Fixed
 starter topics only for an empty library, in the app's language; a note whose words don't
 say takes the language of most other notes, then the phone's.
 
+**Short Italian notes taken for English (LjL's ci499 log, 2026-12-21):** "Dovrei davvero andare
+dal medico tra una settimana al massimo" had one listed word ("una"), "Devo mettere a posto la
+stanza, fare il letto…" three Italian against two French ("il", "le"), so both went as "in
+English" and got English titles and items. Replayed on the desktop CPU with the same prompts,
+the answers were in English too: the language sent decides it, not the phone's GPU. The Italian
+list now has the words such notes are made of (dal, alle, mia, domani, dopo, tra, dovrei,
+andare…); "La mia ricetta include farina, lievito…" still has only "mia" and takes the usual
+language.
+
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
 - **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.
