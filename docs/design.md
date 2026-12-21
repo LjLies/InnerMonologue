@@ -167,7 +167,9 @@ start (`App.recoverInterrupted`).
   since in the app the card already shows them. A pinned card's has Undo and up to two Confirm
   buttons for times to check; a suggestion's has Pin, which makes its items active (reminders
   then ring). Reworded items update it silently; pinning or unpinning on the card clears it.
-  The assistant asks for the notification permission with the microphone's.
+  The assistant asks for the notification permission with the microphone's. Its status bar
+  icon says what it's about: an alarm clock with a reminder (as on a ringing reminder), a
+  ticked box with only to-dos; the microphone stays for recording and processing.
 - **Notes don't cross off to-dos** (LjL, 2026-12-12; was: the newest 30 open items numbered for
   the model with every note). With 14 or more, the model copied them all back into its answer,
   and a note that only mentioned "done" crossed off an unrelated to-do (research.md §6).
