@@ -17,8 +17,11 @@ import java.io.File
  * The last [KEEP] are kept in a small file, for the Timings screen.
  */
 object Timings {
-    /** TIME: InTime reading a reminder's time; BENCH: a speed test's result. */
-    enum class Kind { LOAD, PRIME, TIDY, TIDY_PART, ACTIONS, WHEN, ASK, KEYWORDS, TRANSCRIBE, INDEX, TIME, BENCH, OTHER }
+    /**
+     * TIME: InTime reading a reminder's time; BENCH: a speed test's result; COMPARE: a request
+     * sent again on the other processor, and whether the answer was the same ([Compare]).
+     */
+    enum class Kind { LOAD, PRIME, TIDY, TIDY_PART, ACTIONS, WHEN, ASK, KEYWORDS, TRANSCRIBE, INDEX, TIME, BENCH, COMPARE, OTHER }
 
     /**
      * One measurement. [firstMs]: until the first words of the answer (reading the instructions and
@@ -36,6 +39,8 @@ object Timings {
         val model: String? = null,
         val sent: String? = null,
         val answer: String? = null,
+        /** For a COMPARE entry: whether both processors gave the same answer. */
+        val same: Boolean? = null,
     )
 
     const val KEEP = 100
@@ -62,10 +67,10 @@ object Timings {
 
     fun record(
         kind: Kind, startedAt: Long, firstAt: Long? = null, chars: Int? = null, reused: Boolean? = null, gpu: Boolean? = null,
-        model: String? = null, sent: String? = null, answer: String? = null,
+        model: String? = null, sent: String? = null, answer: String? = null, same: Boolean? = null,
     ) {
         val now = System.currentTimeMillis()
-        record(Entry(now, kind, now - startedAt, firstAt?.let { it - startedAt }, chars, reused, gpu, model, sent, answer))
+        record(Entry(now, kind, now - startedAt, firstAt?.let { it - startedAt }, chars, reused, gpu, model, sent, answer, same))
     }
 
     fun clear() = synchronized(this) {
@@ -83,6 +88,7 @@ object Timings {
                 e.model?.let { put("model", it) }
                 e.sent?.let { put("sent", it) }
                 e.answer?.let { put("answer", it) }
+                e.same?.let { put("same", it) }
             },
         )
     }.toString()
@@ -102,6 +108,7 @@ object Timings {
                 model = o.optString("model").ifEmpty { null },
                 sent = if (o.has("sent")) o.getString("sent") else null,
                 answer = if (o.has("answer")) o.getString("answer") else null,
+                same = if (o.has("same")) o.getBoolean("same") else null,
             )
         }
     }
@@ -124,6 +131,7 @@ object Timings {
             e.model?.let { append("  ").append(it) }
             if (e.gpu == true) append("  GPU")
             e.reused?.let { append(if (it) "  instructions already read" else "  instructions read now") }
+            e.same?.let { append(if (it) "  same" else "  DIFFERENT") }
             e.sent?.let { append("\n--- sent:\n").append(it) }
             e.answer?.let { append("\n--- answer:\n").append(it) }
         }

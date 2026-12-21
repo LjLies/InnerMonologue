@@ -1,0 +1,70 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innermonologue.ai
+
+import android.content.Context
+import io.github.ljlies.innermonologue.Settings
+
+/**
+ * The debug mode that runs each request to the writing model on both processors (docs/plan.md,
+ * Later; docs/design.md "Comparing the processors"). The app keeps using the answers of the
+ * processor it runs on; once the model is idle, [LoadedModel] unloads it, loads it on the other
+ * processor, sends it the same requests and records a [Timings.Kind.COMPARE] entry for each,
+ * saying whether the answers were the same. Never both copies at once: the phones haven't the
+ * memory for two.
+ *
+ * Nothing here is tied to one runtime: it compares the text a [NoteModel] gave for a request.
+ */
+object Compare {
+    /** A request and the answer it got, kept to be sent again on the other processor. */
+    data class Asked(
+        val system: String,
+        val prompt: String,
+        val kind: Timings.Kind,
+        val logged: String,
+        val answer: String,
+        val onGpu: Boolean,
+    )
+
+    /** Requests kept at most until the comparison runs; older ones are dropped. */
+    const val MAX_PENDING = 20
+
+    fun enabled(context: Context) = Settings(context).compareProcessors
+
+    private fun processor(gpu: Boolean) = if (gpu) "GPU" else "CPU"
+
+    /** Where [a] and [b] first differ, or null if they're the same. */
+    fun firstDifference(a: String, b: String): Int? {
+        val n = a.commonPrefixWith(b).length
+        return if (n == a.length && n == b.length) null else n
+    }
+
+    /**
+     * The Timings entry's text for one request: same or different, and if different both answers
+     * and where they part.
+     */
+    fun report(asked: Asked, otherAnswer: String): Pair<Boolean, String> {
+        val at = firstDifference(asked.answer, otherAnswer)
+        val first = processor(asked.onGpu)
+        val second = processor(!asked.onGpu)
+        if (at == null) return true to "${asked.kind.name}: same answer on $first and $second"
+        val text = buildString {
+            append(asked.kind.name).append(": DIFFERENT answers, from character ").append(at)
+            append(" (").append(first).append(" «").append(around(asked.answer, at))
+            append("», ").append(second).append(" «").append(around(otherAnswer, at)).append("»)")
+            append("\n--- ").append(first).append(":\n").append(asked.answer)
+            append("\n--- ").append(second).append(":\n").append(otherAnswer)
+        }
+        return false to text
+    }
+
+    /** A few characters from where two answers part, to see the difference at a glance. */
+    private fun around(s: String, at: Int): String {
+        val from = (at - CONTEXT).coerceAtLeast(0)
+        val to = (at + CONTEXT).coerceAtMost(s.length)
+        return (if (from > 0) "…" else "") + s.substring(from, to).replace('\n', '⏎') + (if (to < s.length) "…" else "")
+    }
+
+    private const val CONTEXT = 20
+}

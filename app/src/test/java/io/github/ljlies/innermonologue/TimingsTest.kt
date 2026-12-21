@@ -19,6 +19,7 @@ class TimingsTest {
         Entry(3, Kind.ACTIONS, 900, firstMs = 300, chars = 40, reused = true),
         Entry(4, Kind.ACTIONS, 700, firstMs = 200, chars = 20, reused = true),
         Entry(5, Kind.TRANSCRIBE, 12000, chars = 300),
+        Entry(6, Kind.COMPARE, 3000, chars = 20, gpu = false, sent = "note", answer = "ACTIONS: same answer on GPU and CPU", same = true),
     )
 
     @Test
@@ -29,7 +30,7 @@ class TimingsTest {
     @Test
     fun averagesByKindAndByWhetherTheInstructionsWereRead() {
         val s = Timings.summary(entries)
-        assertEquals(listOf(Kind.LOAD, Kind.ACTIONS, Kind.ACTIONS, Kind.TRANSCRIBE), s.map { it.kind })
+        assertEquals(listOf(Kind.LOAD, Kind.ACTIONS, Kind.ACTIONS, Kind.TRANSCRIBE, Kind.COMPARE), s.map { it.kind })
         val reused = s.first { it.kind == Kind.ACTIONS && it.reused == true }
         assertEquals(2, reused.count)
         assertEquals(800L, reused.meanMs)
