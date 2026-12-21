@@ -22,7 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.Alarm
-import androidx.compose.material.icons.filled.AlarmOff
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
@@ -252,10 +252,11 @@ private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable
         iconDescription = if (check) stringResource(R.string.time_to_check) else null,
     ) {
         Text(timeLine(context, first), style = MaterialTheme.typography.titleSmall, color = color, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
-        // A time to check may not be meant at all ("I need milk for tomorrow" made a reminder of a
-        // to-do): a crossed-out alarm beside it makes them to-dos again (LjL: an icon, not words)
-        if (check) IconButton(onClick = { group.filter { it.state == Reminder.State.CHECK }.forEach(actions::toTodo) }) {
-            Icon(Icons.Filled.AlarmOff, contentDescription = stringResource(R.string.reminder_to_todo), tint = color)
+        // A time may not be meant at all ("I need milk for tomorrow" made a reminder of a to-do, a
+        // shop's opening hours suggested as one): an X in the time's colour takes the time away and
+        // leaves to-dos (LjL, 21 December: an icon, not words, and not a second alarm)
+        IconButton(onClick = { group.forEach(actions::toTodo) }) {
+            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.reminder_to_todo), tint = color)
         }
     }
     val said = first.said
@@ -560,9 +561,15 @@ class StoreTodoActions(
         store.setReminderTime(reminder.id, at)
     }
     override fun toTodo(reminder: Reminder) {
+        taken(reminder.noteId)
         store.deleteReminder(reminder.id)
-        store.addTodo(reminder.noteId, reminder.text)
+        val todo = store.addTodo(reminder.noteId, reminder.text)
         Reminders.clearUnderstood(context, reminder.noteId)
+        // A tap on a reminder that was right can be undone from the snackbar, as a removal can
+        onRemoved(reminder) {
+            store.deleteTodo(todo)
+            store.addReminder(reminder.noteId, reminder.text, reminder.at, reminder.said, reminder.state)
+        }
     }
 
     override fun open(noteId: Long) = onOpen(noteId)

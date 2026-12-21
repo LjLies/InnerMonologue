@@ -354,5 +354,5 @@
     <string name="unpin_items">Unpin</string>
     <string name="expand_items">Try splitting items</string>
     <string name="look_again">Look for items again</string>
-    <string name="reminder_to_todo">No time: make it a to-do again</string>
+    <string name="reminder_to_todo">Remove the time: make it a to-do</string>
 </resources>
