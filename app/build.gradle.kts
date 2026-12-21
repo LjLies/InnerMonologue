@@ -38,18 +38,18 @@ val appLanguages = listOf("en") + file("src/main/res").listFiles().orEmpty()
 val litertlm = "0.20.1"
 
 android {
-    namespace = "io.github.ljlies.innermonologue"
+    namespace = "io.github.ljlies.innerspeech"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "io.github.ljlies.innermonologue"
+        applicationId = "io.github.ljlies.innerspeech"
         minSdk = 26
         targetSdk = 35
         versionCode = 9
         versionName = "0.1.0-alpha9"
-        buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/InnerMonologue\"")
+        buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/InnerSpeech\"")
         buildConfigField("String", "LITERTLM_VERSION", "\"$litertlm\"")
         buildConfigField("String[]", "APP_LANGUAGES", appLanguages.joinToString(", ", "{", "}") { "\"$it\"" })
         // LiteRT-LM, the language model runtime, ships only these two
