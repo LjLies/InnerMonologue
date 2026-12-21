@@ -4,6 +4,7 @@
 package io.github.ljlies.innermonologue.ai
 
 import android.content.Context
+import java.io.File
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,7 @@ import kotlinx.coroutines.sync.withLock
  */
 object LoadedModel {
     const val KEEP_LOADED_MS = 10 * 60_000L
+    private const val PENDING_FILE = "compare-pending.json"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val lock = Mutex()
@@ -35,6 +37,7 @@ object LoadedModel {
 
     /** Requests waiting to be sent again on the other processor ([Compare]); under [lock]. */
     private val pending = mutableListOf<Compare.Asked>()
+    private var pendingFile: File? = null
 
     private val _waiting = MutableStateFlow(0)
     private val _comparing = MutableStateFlow(false)
@@ -42,6 +45,23 @@ object LoadedModel {
     /** How many requests wait to be compared, and whether a comparison is running (Timings screen). */
     val waiting: StateFlow<Int> = _waiting.asStateFlow()
     val comparing: StateFlow<Boolean> = _comparing.asStateFlow()
+
+    /** Reads the requests that were waiting to be compared when the app last stopped. */
+    fun init(context: Context) {
+        val f = File(context.filesDir, PENDING_FILE)
+        pendingFile = f
+        val kept = if (f.exists()) runCatching { Compare.fromJson(f.readText()) }.getOrDefault(emptyList()) else emptyList()
+        synchronized(pending) {
+            pending.clear()
+            pending += kept.takeLast(Compare.MAX_PENDING)
+            _waiting.value = pending.size
+        }
+    }
+
+    private fun savePending() {
+        val f = pendingFile ?: return
+        runCatching { if (pending.isEmpty()) f.delete() else f.writeText(Compare.toJson(pending)) }
+    }
 
     /**
      * Runs [block] with the model, loading it first if needed ([onLoading] is told), after any
@@ -60,9 +80,12 @@ object LoadedModel {
             NoteModel.load(app, gpu).also { model = it; loadedAs = wanted }
         }
         if (Compare.enabled(app)) m.onAnswer = { asked ->
-            if (pending.size >= Compare.MAX_PENDING) pending.removeAt(0)
-            pending += asked
-            _waiting.value = pending.size
+            synchronized(pending) {
+                if (pending.size >= Compare.MAX_PENDING) pending.removeAt(0)
+                pending += asked
+                _waiting.value = pending.size
+                savePending()
+            }
         }
         try {
             block(m)
@@ -85,9 +108,13 @@ object LoadedModel {
      */
     suspend fun comparePending(context: Context) = lock.withLock {
         val app = context.applicationContext
-        val asked = pending.toList()
-        pending.clear()
-        _waiting.value = 0
+        val asked = synchronized(pending) {
+            pending.toList().also {
+                pending.clear()
+                _waiting.value = 0
+                savePending()
+            }
+        }
         if (asked.isEmpty()) return@withLock
         _comparing.value = true
         try {

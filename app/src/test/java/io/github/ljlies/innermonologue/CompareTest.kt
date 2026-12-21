@@ -10,7 +10,10 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
+@RunWith(RobolectricTestRunner::class) // for org.json
 class CompareTest {
     private fun asked(answer: String, onGpu: Boolean = true) = Compare.Asked("system", "prompt", Kind.ACTIONS, "prompt", answer, onGpu)
 
@@ -44,5 +47,11 @@ class CompareTest {
         val b = "x".repeat(100) + "B" + "y".repeat(100)
         val first = Compare.report(asked(a), b).second.lines()[0]
         assertEquals("ACTIONS: DIFFERENT answers, from character 100 (GPU «…" + "x".repeat(20) + "A" + "y".repeat(19) + "…», CPU «…" + "x".repeat(20) + "B" + "y".repeat(19) + "…»)", first)
+    }
+
+    @Test
+    fun waitingRequestsAreKeptAndReadBack() {
+        val list = listOf(asked("TODO: Buy milk\n«ü»"), asked("NONE", onGpu = false).copy(kind = Kind.TIDY, logged = "short"))
+        assertEquals(list, Compare.fromJson(Compare.toJson(list)))
     }
 }

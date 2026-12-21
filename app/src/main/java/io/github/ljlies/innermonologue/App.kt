@@ -31,6 +31,7 @@ class App : Application() {
         if (!isMainProcess()) return
         store = NoteStore(this)
         io.github.ljlies.innermonologue.ai.Timings.init(this)
+        io.github.ljlies.innermonologue.ai.LoadedModel.init(this)
         // Caches half-written when the app was killed: they only take room
         Model.entries.forEach { it.deleteIncompleteCache(this) }
         createChannels()

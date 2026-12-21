@@ -5,6 +5,8 @@ package io.github.ljlies.innermonologue.ai
 
 import android.content.Context
 import io.github.ljlies.innermonologue.Settings
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * The debug mode that runs each request to the writing model on both processors (docs/plan.md,
@@ -31,6 +33,29 @@ object Compare {
     const val MAX_PENDING = 50
 
     fun enabled(context: Context) = Settings(context).compareProcessors
+
+    /**
+     * The waiting requests are kept in a file too: the app can be stopped before the model is
+     * unloaded (LjL's log of 21 December lost a batch so), and they'd be lost from memory.
+     */
+    fun toJson(list: List<Asked>): String = JSONArray().apply {
+        for (a in list) put(
+            JSONObject().put("system", a.system).put("prompt", a.prompt).put("kind", a.kind.name)
+                .put("logged", a.logged).put("answer", a.answer).put("gpu", a.onGpu),
+        )
+    }.toString()
+
+    fun fromJson(text: String): List<Asked> {
+        val a = JSONArray(text)
+        return (0 until a.length()).map { i ->
+            val o = a.getJSONObject(i)
+            Asked(
+                o.getString("system"), o.getString("prompt"),
+                runCatching { Timings.Kind.valueOf(o.getString("kind")) }.getOrDefault(Timings.Kind.OTHER),
+                o.getString("logged"), o.getString("answer"), o.getBoolean("gpu"),
+            )
+        }
+    }
 
     private fun processor(gpu: Boolean) = if (gpu) "GPU" else "CPU"
 
