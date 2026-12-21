@@ -362,15 +362,21 @@ tricks, in AGENTS.md).
   | Lingua, all languages | 278, 1 wrong | 39, 1 wrong | 265, 6 wrong | 238, 41 wrong |
   | Lingua, Parakeet's 25 | 279 | 39, 1 wrong | 268, 3 wrong | 251, 28 wrong |
   | MediaPipe | 279 | 40 | 270, 1 wrong | 252, 21 wrong, 6 unsure |
-  | App: MediaPipe, ≥0.7, leaning to en+it | 279 | 36, 4 unsure | 271 | 256, 3 wrong, 20 unsure |
+  | MediaPipe, ≥0.7, en+it at 1, others 0.1 | 279 | 36, 4 unsure | 271 | 256, 3 wrong, 20 unsure |
+  | App: MediaPipe, ≥0.6, en+it half each, others 0.02 | 279 | 36, 1 wrong, 3 unsure | 271 | 271, 4 wrong, 4 unsure |
 
   On three words alone the identifier sees Romanian, Latin or Spanish in Italian and English
-  ("Devo finire il" ro 0.72, "The dentist is" la 0.70). Weighing the languages the person uses
-  (speech setting, phone, notes it is sure of on their own) at 1 and the rest at 0.1 removed
-  most of these; an unsure answer goes to the usual fallbacks. Languages the person never used
-  still win when the text is clear (German, French and Spanish phrases: 11 of 15, 4 unsure and
-  none wrong, with
-  en+it known). 0.4 ms a note on the session's CPU.
+  ("Devo finire il" ro 0.72, "The dentist is" la 0.70). A first try weighed the languages the
+  person uses at 1 and the rest at 0.1; LjL's ci528 log showed its flaw: after one Spanish test
+  note, Spanish counted as fully as Italian, and "Comprare del pane." (it 0.39, es 0.27, ro 0.18)
+  went to Gemma as English (unsure, so the fallback) and "Non mi olvide de ver il doctor, al
+  massimo tra una settimana." (es 0.71, it 0.24) as Spanish. So each language now weighs as much
+  as the person uses it: its share of their last 30 notes the identifier is sure of on its own,
+  with the speech setting and each phone language counting as one note; a language never used
+  weighs 0.02. Named at 0.6 or more after weighing; otherwise the usual fallbacks. With en+it at
+  half each, a clear note in another language still wins, but not always on a few words: of the
+  15 German, French and Spanish phrases, "demain à midi" became Italian (0.73), 3 were unsure.
+  0.4 ms a note on the session's CPU.
 
 ## 3. Related apps
 

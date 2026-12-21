@@ -13,8 +13,14 @@ mediapipe 25     all: 841/869 (wrong 11, none 17)  full notes: 279/279 (wrong 0,
  mediapipe 25 wrong on full notes / phrases:
 
 The app's Language.of (data/LanguageId.kt, the same network in Kotlin; same answers as MediaPipe's
-Python package to 1e-6), named only when it's at least 0.7 sure after weighing; "none" goes to
+Python package to 1e-6), first version: named when at least 0.7 sure after weighing the person's languages at 1, others 0.1; "none" goes to
 the fallbacks (speech setting, most notes, phone):
   no languages known:               full 279/279 (wrong 0)  phrases 37/40 (none 3)  first5 263/271 (none 8)  first3 218/279 (wrong 7, none 54)
   person speaks en+it (others 0.1): full 279/279 (wrong 0)  phrases 36/40 (none 4)  first5 271/271           first3 256/279 (wrong 3, none 20)
 0.38 ms per note on the session's x86 CPU (JVM).
+
+Second version (after LjL's ci528 log): each language weighed by its share of the person's notes,
+0.02 if never used, named at 0.6 or more:
+  en+it half each:            full 279/279  phrases 36/40 (wrong 1: "demain à midi" → Italian, none 3)  first5 271/271  first3 271/279 (wrong 4, none 4)
+  en 0.6, it 0.35, es 0.05:   "Comprare del pane." Italian 0.83; "Non mi olvide de ver il doctor, al massimo tra una settimana." Italian 0.69;
+                              "No tengo que olvidarme de ver al doctor. En una semana" Spanish 1.00
