@@ -69,7 +69,9 @@ start (`App.recoverInterrupted`).
   unloaded, loaded on the other processor (its LOAD is logged as usual), sent the same requests
   one by one, and unloaded; the processing service stays up until that's done. A "Compare now"
   button under the switch (with how many requests wait, at most 50) does it at once, so that LjL
-  can compare a batch of notes and share the log right after. Each gets a
+  can compare a batch of notes and share the log right after. The waiting requests are also kept in a
+  file (`compare-pending.json`, removed once compared): in LjL's log of 21 December a batch was
+  never compared, most likely because the app was stopped before the 10 minutes were up. Each gets a
   COMPARE entry:
   same or different, and when different both answers and the first character where they part.
   Requests are compared one by one with the same input, so a later request that depended on an
