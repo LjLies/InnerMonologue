@@ -71,14 +71,9 @@ object Understand {
         val at = Night.place(found.at, found.how, Settings(context).night).at
         val millis = (found.instant ?: at.atZone(ZoneId.systemDefault()).toInstant()).toEpochMilli()
         val text = what.ifBlank { todo.text }.capitalized()
-        val id = store.addReminder(todo.noteId, text, millis, found.words, Reminder.State.CHECK)
-        if (store.get(todo.noteId)?.pinned == true) {
-            Reminders.understood(
-                context, todo.noteId, context.getString(R.string.understood_reminder),
-                context.getString(R.string.understood_reminder_check_line, Reminders.format(context, millis), text),
-                listOf(id to millis),
-            )
-        }
+        store.addReminder(todo.noteId, text, millis, found.words, Reminder.State.CHECK)
+        // The note's notification now tells the reminder, with its time to confirm
+        Reminders.found(context, todo.noteId, store = store)
     }
 
     /**
