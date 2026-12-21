@@ -67,7 +67,9 @@ start (`App.recoverInterrupted`).
   on; each request the writing model answers is kept (system text, request, answer; at most 20).
   When the model would be unloaded anyway (10 minutes after its last use), it is instead
   unloaded, loaded on the other processor (its LOAD is logged as usual), sent the same requests
-  one by one, and unloaded; the processing service stays up until that's done. Each gets a
+  one by one, and unloaded; the processing service stays up until that's done. A "Compare now"
+  button under the switch (with how many requests wait, at most 50) does it at once, so that LjL
+  can compare a batch of notes and share the log right after. Each gets a
   COMPARE entry:
   same or different, and when different both answers and the first character where they part.
   Requests are compared one by one with the same input, so a later request that depended on an
