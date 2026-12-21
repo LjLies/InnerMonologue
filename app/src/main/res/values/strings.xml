@@ -297,9 +297,15 @@
     <string name="timings_bench">Speed test</string>
     <string name="timings_compare">Comparing CPU and GPU</string>
     <string name="timings_compare_switch">Compare CPU and GPU</string>
-    <string name="timings_compare_desc">For testing. Each request to the writing assistant is sent again on the other processor when the assistant would be unloaded anyway, 10 minutes after its last use, and the list says whether the answers were the same. A note that comes in while that runs waits for it.</string>
+    <string name="timings_compare_desc">For testing. Each request to the writing assistant is sent again on the other processor when the assistant would be unloaded anyway, 10 minutes after its last use, or when you tap Compare now, and the list says whether the answers were the same. A note that comes in while that runs waits for it.</string>
     <string name="timings_same">same answer</string>
     <string name="timings_different">different answer</string>
+    <string name="timings_compare_now">Compare now</string>
+    <string name="timings_comparing">Comparing on the other processor…</string>
+    <plurals name="timings_compare_waiting">
+        <item quantity="one">%d request waiting to be compared</item>
+        <item quantity="other">%d requests waiting to be compared</item>
+    </plurals>
     <string name="timings_other">Other</string>
     <string name="timings_reused">instructions already read</string>
     <string name="timings_fresh">instructions read now</string>

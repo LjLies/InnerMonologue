@@ -10,6 +10,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -33,6 +36,13 @@ object LoadedModel {
     /** Requests waiting to be sent again on the other processor ([Compare]); under [lock]. */
     private val pending = mutableListOf<Compare.Asked>()
 
+    private val _waiting = MutableStateFlow(0)
+    private val _comparing = MutableStateFlow(false)
+
+    /** How many requests wait to be compared, and whether a comparison is running (Timings screen). */
+    val waiting: StateFlow<Int> = _waiting.asStateFlow()
+    val comparing: StateFlow<Boolean> = _comparing.asStateFlow()
+
     /**
      * Runs [block] with the model, loading it first if needed ([onLoading] is told), after any
      * other user is done with it. It stays loaded [KEEP_LOADED_MS] after the last use.
@@ -52,6 +62,7 @@ object LoadedModel {
         if (Compare.enabled(app)) m.onAnswer = { asked ->
             if (pending.size >= Compare.MAX_PENDING) pending.removeAt(0)
             pending += asked
+            _waiting.value = pending.size
         }
         try {
             block(m)
@@ -76,7 +87,26 @@ object LoadedModel {
         val app = context.applicationContext
         val asked = pending.toList()
         pending.clear()
+        _waiting.value = 0
         if (asked.isEmpty()) return@withLock
+        _comparing.value = true
+        try {
+            compare(app, asked)
+        } finally {
+            _comparing.value = false
+        }
+    }
+
+    /**
+     * Runs [comparePending] now (the Timings screen's button, so that a batch of notes is
+     * compared when LjL says, and the log shared): after whoever is using the model is done.
+     */
+    fun compareNow(context: Context) {
+        val app = context.applicationContext
+        scope.launch { comparePending(app) }
+    }
+
+    private suspend fun compare(app: Context, asked: List<Compare.Asked>) {
         closeModel()
         while (Bench.running(app)) delay(2000)
         for ((gpu, group) in asked.groupBy { it.onGpu }) {

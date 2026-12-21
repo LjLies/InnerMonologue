@@ -28,7 +28,7 @@ object Compare {
     )
 
     /** Requests kept at most until the comparison runs; older ones are dropped. */
-    const val MAX_PENDING = 20
+    const val MAX_PENDING = 50
 
     fun enabled(context: Context) = Settings(context).compareProcessors
 
