@@ -121,7 +121,12 @@ class ProcessingService : Service() {
                     if (again) continue
                     // The model itself is kept by LoadedModel; this keeps the app running as long
                     val woken = withTimeoutOrNull(LoadedModel.KEEP_LOADED_MS) { wake.receive() }
-                    if (woken == null || !again) break
+                    if (woken == null) {
+                        // The CPU/GPU comparison (a debug mode) runs now that the model would be
+                        // unloaded anyway, while this service keeps the app running
+                        LoadedModel.comparePending(this@ProcessingService)
+                        if (!again) break
+                    } else if (!again) break
                     notify(R.string.notify_working)
                 }
             } finally {

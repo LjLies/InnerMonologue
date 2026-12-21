@@ -32,10 +32,6 @@ object LoadedModel {
 
     /** Requests waiting to be sent again on the other processor ([Compare]); under [lock]. */
     private val pending = mutableListOf<Compare.Asked>()
-    private var compare: Job? = null
-
-    /** How long the model must be idle before a comparison takes it over. */
-    private const val COMPARE_AFTER_MS = 5_000L
 
     /**
      * Runs [block] with the model, loading it first if needed ([onLoading] is told), after any
@@ -43,7 +39,6 @@ object LoadedModel {
      */
     suspend fun <T> use(context: Context, onLoading: () -> Unit = {}, block: suspend (NoteModel) -> T): T = lock.withLock {
         unload?.cancel()
-        compare?.cancel() // waits until this user is done too
         val app = context.applicationContext
         val gpu = Bench.useGpu(app)
         val wanted = Model.writer(app).file(app).absolutePath + if (gpu) " gpu" else " cpu"
@@ -62,23 +57,23 @@ object LoadedModel {
             block(m)
         } finally {
             m.onAnswer = null
-            if (pending.isNotEmpty()) compare = scope.launch {
-                delay(COMPARE_AFTER_MS)
-                compareNow(app)
-            }
             unload = scope.launch {
                 delay(KEEP_LOADED_MS)
+                comparePending(app)
                 release()
             }
         }
     }
 
     /**
-     * [Compare]'s debug mode: unloads the model, loads it on the other processor, sends it the
-     * requests the first one answered and records whether the answers are the same. Holds the
-     * model while it runs (a minute or more): whoever needs it next waits, then loads it again.
+     * [Compare]'s debug mode, run when the model would be unloaded anyway ([KEEP_LOADED_MS] after
+     * its last use), so that notes in between keep the instructions it has read: unloads the
+     * model, loads it on the other processor, sends it the requests the first one answered and
+     * records whether the answers are the same. Holds the model while it runs (a minute or more):
+     * whoever needs it next waits. Nothing to do if no request is waiting.
      */
-    private suspend fun compareNow(app: Context) = lock.withLock {
+    suspend fun comparePending(context: Context) = lock.withLock {
+        val app = context.applicationContext
         val asked = pending.toList()
         pending.clear()
         if (asked.isEmpty()) return@withLock
