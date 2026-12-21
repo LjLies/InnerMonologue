@@ -300,7 +300,7 @@
     <string name="timings_bench">Test di velocità</string>
     <string name="timings_compare">Confronto tra CPU e GPU</string>
     <string name="timings_compare_switch">Confronta CPU e GPU</string>
-    <string name="timings_compare_desc">Per i test. Ogni richiesta all’assistente di scrittura viene rimandata sull’altro processore quando l’assistente è libero, e l’elenco dice se le risposte erano uguali. Molto più lento: una nota che arriva nel frattempo aspetta, e l’assistente si carica il doppio delle volte.</string>
+    <string name="timings_compare_desc">Per i test. Ogni richiesta all’assistente di scrittura viene rimandata sull’altro processore quando l’assistente verrebbe comunque scaricato, 10 minuti dopo l’ultimo uso, e l’elenco dice se le risposte erano uguali. Una nota che arriva mentre è in corso aspetta.</string>
     <string name="timings_same">stessa risposta</string>
     <string name="timings_different">risposta diversa</string>
     <string name="timings_other">Altro</string>
