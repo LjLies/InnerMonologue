@@ -37,7 +37,7 @@ start (`App.recoverInterrupted`).
 | `ai` | `Bench` + `BenchService` (the CPU/GPU speed test in its own process), `Model` (the pinned `.litertlm` files: Gemma 4 E2B, EmbeddingGemma 2; SHA-256), `ModelDownloadService` (queued, resumable), `NoteModel` (LiteRT-LM engine; fresh conversation per request, greedy, loop guard, timeout), `NotePrompt` (fixed format + editable writing rules, answer parser, chunking, loop detection), `SearchModel` (LiteRT-LM `EmbeddingEngine`, shared, closed when idle) |
 | `work` | `ProcessingService`: transcription from files, then the model's part (`Understand`: to-dos and reminders; then tidying), newest note first; then the search vectors of new or edited notes; the writing model is `ai/LoadedModel`'s, shared with questions |
 | `data` | `Note` (with timed `Segment`s and `Word`s), `Timing` (pieces of the transcript in the recording), `NoteStore` (SQLite + FTS4 unicode61 index + `vectors`, `todos`, `reminders` tables; StateFlows), `Search` (hybrid ranking), `When` (the reminder's time from the parts the model read), `Backup` (export/import zip) |
-| `remind` | `Reminders`: exact alarms kept in step with the `reminders` table, the ringing notification (Done, In 15 minutes), the "understood" notification with Undo |
+| `remind` | `Reminders`: exact alarms kept in step with the `reminders` table, the ringing notification (Done, In 15 minutes), the notification of what a note gave (Undo, Confirm, or Pin for suggestions) |
 | `ui` | Compose, Material 3, the family's look (soft cards, rounded shapes, own palette: teal) |
 
 ## Decisions
@@ -158,6 +158,16 @@ start (`App.recoverInterrupted`).
   crossings with Undo; "which one?" when the model wasn't sure), and as a notification with Undo.
   A note that only crossed things off is a *command* (`Kind.COMMAND`): not tidied, out of the
   list, reachable from what it crossed off.
+- **One notification for what a note gave** (LjL, 2026-12-21: a note saved from the assistant
+  is never shown, so a reminder suggested later went unseen). `Reminders.found` posts one
+  notification per note, built from the note's open reminders and to-dos as they are, on the
+  "What a voice note asked for" channel, whatever took the note. What differs is when:
+  reminders on a pinned card always (they will ring); to-dos, and an unpinned card's
+  suggestions, only while the app isn't on screen (the assistant, the tile, the screen off),
+  since in the app the card already shows them. A pinned card's has Undo and up to two Confirm
+  buttons for times to check; a suggestion's has Pin, which makes its items active (reminders
+  then ring). Reworded items update it silently; pinning or unpinning on the card clears it.
+  The assistant asks for the notification permission with the microphone's.
 - **Notes don't cross off to-dos** (LjL, 2026-12-12; was: the newest 30 open items numbered for
   the model with every note). With 14 or more, the model copied them all back into its answer,
   and a note that only mentioned "done" crossed off an unrelated to-do (research.md §6).
