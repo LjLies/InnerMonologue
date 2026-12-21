@@ -68,9 +68,13 @@ class App : Application() {
             listOf(
                 NotificationChannel(CHANNEL_RECORDING, getString(R.string.channel_recording), NotificationManager.IMPORTANCE_LOW),
                 NotificationChannel(CHANNEL_WORK, getString(R.string.channel_work), NotificationManager.IMPORTANCE_MIN),
-                // The same, while the app isn't on screen: low, so its icon shows in the status bar
-                // (a minimal one's doesn't), still without a sound or a pop-up
-                NotificationChannel(CHANNEL_WORK_AWAY, getString(R.string.channel_work_away), NotificationManager.IMPORTANCE_LOW),
+                // The same, while the app isn't on screen, with its icon in the status bar. Default,
+                // not low: phones can hide silent notifications' icons (Pixel does, LjL 21 December),
+                // but with no sound or vibration, and the notification itself is silent
+                NotificationChannel(CHANNEL_WORK_AWAY, getString(R.string.channel_work_away), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    setSound(null, null)
+                    enableVibration(false)
+                },
                 NotificationChannel(CHANNEL_DOWNLOAD, getString(R.string.channel_download), NotificationManager.IMPORTANCE_LOW),
                 NotificationChannel(CHANNEL_REMINDERS, getString(R.string.channel_reminders), NotificationManager.IMPORTANCE_HIGH),
                 NotificationChannel(CHANNEL_UNDERSTOOD, getString(R.string.channel_understood), NotificationManager.IMPORTANCE_DEFAULT),
