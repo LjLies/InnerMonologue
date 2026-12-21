@@ -62,6 +62,17 @@ start (`App.recoverInterrupted`).
   from before the second answer was timed counts as untested. The result is kept per model revision
   and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
   GPU. The processing waits while a test runs, so two copies of the model are never loaded.
+- **Comparing the processors** (debug mode, 2026-12-21; `Compare`, `LoadedModel`): a switch on
+  the Timings screen, off by default. The app keeps using the answers of the processor it runs
+  on; each request the writing model answers is kept (system text, request, answer; at most 20).
+  Once the model has been idle 5 s, it is unloaded, loaded on the other processor (its LOAD is
+  logged as usual), sent the same requests one by one, and unloaded; each gets a COMPARE entry:
+  same or different, and when different both answers and the first character where they part.
+  Requests are compared one by one with the same input, so a later request that depended on an
+  earlier answer is still a fair test. Never two copies of the model at once: the phones have
+  under 1 GB free with one loaded. A note that comes while a comparison runs waits for it (a
+  minute or more), then loads the model again. If the GPU won't start, the entry says so and
+  nothing is compared. Runtime-agnostic: it compares the text a `NoteModel` returned.
 - **Questions get an answer** (`AskPrompt`, `Asker`): a search that looks like a question (ends
   with "?", or starts with a question word or an opener such as "please", "tell me", "vorrei
   sapere", in English, Italian, German, French or Spanish; not "per favore") offers an answer from the notes; one asked by voice,

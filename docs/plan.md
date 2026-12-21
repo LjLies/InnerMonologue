@@ -17,7 +17,8 @@ Mechanical things first, which need little tweaking, and tests that take time bu
 3. **Only method F** (G2): remove B–E, `WhenPrompt` and the "Reminder times (test)" setting.
 4. **Spoken answers** (G5): every answer read aloud, not the notes it cites.
 5. **Compressed recordings** (H2).
-6. **The slow CPU-against-GPU debug mode** (Later).
+6. ~~**The slow CPU-against-GPU debug mode** (Later)~~: built (design.md, "Comparing the
+   processors"); LjL to turn it on and share a Timings log.
 
 Then the things that need a design first:
 - asking for a time (G10);
@@ -425,8 +426,8 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
   Timings (alpha7), and the setting sits under the models: load, an answer, then
   the same answer again already loaded; judged on all three. Each answer still reads its
   instructions, which the app's own cache would spare the second. It feeds H6.
-- A slow debug mode running each request on both CPU and GPU, flagging answers that differ.
-  Easy: sixth in order.
+- ~~A slow debug mode running each request on both CPU and GPU, flagging answers that differ~~ —
+  built (2026-12-21): the "Compare CPU and GPU" switch on the Timings screen (design.md).
 - ~~A translation model for time phrases (Bergamot/Marian)~~ — not needed now that InTime reads
   the times. It might one day let InTime serve more languages.
 - More downloadable models (Ministral 3 3B, Phi-4-mini): per-model entries and checksums, and
