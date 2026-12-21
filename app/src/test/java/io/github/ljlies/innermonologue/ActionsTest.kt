@@ -46,6 +46,7 @@ class ActionsTest {
                 Action.Remind("{}", "a | b"),
                 Action.Remind("{}", "Call the bank"),
                 Action.Todo("Buy milk"),
+                Action.Remind("""{"day":"tomorrow"}""", ""),
                 Action.Remind("{}", "Collect the parcel"),
                 Action.Todo("Buy stamps"),
             ),

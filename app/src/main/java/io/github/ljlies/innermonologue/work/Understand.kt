@@ -65,7 +65,9 @@ object Understand {
         val current = store.todos.value.firstOrNull { it.id == todo.id } ?: return
         if (current.text != todo.text || current.done != null) return
         store.deleteTodo(todo.id)
-        val millis = (found.instant ?: found.at.atZone(ZoneId.systemDefault()).toInstant()).toEpochMilli()
+        // A day alone ("for tomorrow") goes after the night, as any other reminder (G3)
+        val at = Night.place(found.at, found.how, Settings(context).night).at
+        val millis = (found.instant ?: at.atZone(ZoneId.systemDefault()).toInstant()).toEpochMilli()
         val text = what.ifBlank { todo.text }.capitalized()
         val id = store.addReminder(todo.noteId, text, millis, found.words, Reminder.State.CHECK)
         if (store.get(todo.noteId)?.pinned == true) {
@@ -113,8 +115,13 @@ object Understand {
         val timed = if (initial !is Todo) null else readTimes(note.transcript, language, said)
             ?.takeIf { it.advanceReminders.isEmpty() && futureTimes(it, said) == 1 }
             ?.let { inTime(it, note.transcript, said, Settings(context).night) }
+        // Several to-dos counted and no reminder, in a note with times to come ("Alle 14 devo
+        // andare dal dentista e alle 15 dal parrucchiere", LjL's ci499 log): told the same; a
+        // reminder it answers waits to be checked
+        val timedTodos = initial == null && !expand && counted && note.expectedReminders == 0 && note.expectedTodos > 1 &&
+            readTimes(note.transcript, language, said)?.let { futureTimes(it, said) > 0 } == true
         val hint = when {
-            timed != null -> ActionPrompt.Hint.Timed
+            timed != null || timedTodos -> ActionPrompt.Hint.Timed
             initial != null || !counted -> null
             expand -> ActionPrompt.Hint.Expected(note.expectedReminders, note.expectedTodos)
             note.expectedItems == 0 -> ActionPrompt.Hint.Suggest
@@ -126,7 +133,10 @@ object Understand {
         // tidying counted one ("I must go to the dentist tomorrow at 15", LjL, 20 December)
         val remindersWanted = hint == ActionPrompt.Hint.Suggest || hint == ActionPrompt.Hint.Timed || initial is Reminder ||
             (counted && note.expectedReminders > 0)
+        // A reminder written with its time alone ("REMIND: {"day": "tomorrow", "clock": "5"}") is
+        // named after the note
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text }, remindersWanted)
+            .map { if (it is Action.Remind && it.what.isBlank()) it.copy(what = note.title.ifBlank { note.transcript.take(80) }) else it }
         val reminders = actions.filterIsInstance<Action.Remind>()
         if (initial is Todo && timed != null) {
             val remind = reminders.firstOrNull()
@@ -157,6 +167,7 @@ object Understand {
                 ?: inTidied(store, note, language, said, Settings(context).night)
         } else null
         val unsure = when {
+            timedTodos -> reminders.toSet()
             // With several extracted reminders the relationship between each action and time is unknown.
             advance && one == null -> reminders.toSet()
             one != null && found == null && readsLanguage(language) -> setOf(one)

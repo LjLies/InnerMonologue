@@ -112,6 +112,15 @@ fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
     // Fewer items than the tidy answer counted: offer to look again, splitting lists
     val missing = note.understood && note.stage == Stage.DONE && note.expectedItems > todos.size + reminders.size
     var nudged by remember { mutableIntStateOf(0) }
+    // A suggestion that has just appeared: its pin shakes once, to say that pinning it makes it
+    // stick (LjL, 21 December). Once per card while the app runs; not for older cards.
+    LaunchedEffect(note.id, note.pinned, hasItems) {
+        if (note.pinned || !hasItems || System.currentTimeMillis() - note.created > FRESH_SUGGESTION_MS || !shaken.add(note.id)) {
+            return@LaunchedEffect
+        }
+        kotlinx.coroutines.delay(400)
+        nudged++
+    }
     TodoCardHost(
         note, expected, hasItems || missing,
         onDismiss = { actions.dismiss(note.id) },
@@ -155,6 +164,11 @@ fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
         if (choices.isNotEmpty()) Choices(note, choices, actions)
     }
 }
+
+/** Suggestions whose pin has already shaken. */
+private val shaken = mutableSetOf<Long>()
+
+private const val FRESH_SUGGESTION_MS = 10 * 60_000L
 
 /**
  * The card's pin, Material 3's "keep": solid in the theme's colour while the card is pinned (its

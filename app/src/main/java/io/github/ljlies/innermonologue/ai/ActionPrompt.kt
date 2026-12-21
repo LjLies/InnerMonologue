@@ -210,14 +210,16 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
                     // Gemma sometimes writes the whole reminder as one JSON object, reading the
                     // format line's label as a key: {"what to remind": "Ask about GitLab"}. The
                     // text is still there, and so are any parts of the time beside it.
+                    // Or only the time, with no text at all (LjL's ci499 log): kept with an empty
+                    // text, which the caller fills with the note's title
                     val (whenText, written) = if (separator < 0) {
-                        val (text, rest) = jsonText(value) ?: continue
-                        rest to text
+                        jsonText(value)?.let { (text, rest) -> rest to text } ?: timeOnly(value)?.let { it to "" } ?: continue
                     } else {
                         value.substring(0, separator).trim() to value.substring(separator + 1).trim()
                     }
-                    val label = (if (looksLikeJson(written)) jsonText(written)?.first else written)?.removeSuffix(".")
-                    if (label.isNullOrBlank()) continue
+                    val label = if (separator < 0 && written.isEmpty()) "" else
+                        (if (looksLikeJson(written)) jsonText(written)?.first else written)?.removeSuffix(".")
+                    if (label == null || (label.isBlank() && separator >= 0)) continue
                     val sure = '?' !in whenText
                     actions += Action.Remind(whenText.replace("?", "").trim(), withoutAsking(label), sure)
                 }
@@ -274,6 +276,14 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
         o.remove(key)
         return text to o.toString()
     }
+
+    /** [value] as a JSON object with some part of a time and nothing else, or null. */
+    private fun timeOnly(value: String): String? {
+        val o = runCatching { JSONObject(value.trim()) }.getOrNull() ?: return null
+        return if (o.length() > 0 && o.keys().asSequence().all { it in TIME_KEYS }) o.toString() else null
+    }
+
+    private val TIME_KEYS = setOf("in", "day", "clock", "part_of_day", "same_time")
 
     /** A pipe inside the JSON time is part of the field value. */
     private fun reminderSeparator(value: String): Int {
