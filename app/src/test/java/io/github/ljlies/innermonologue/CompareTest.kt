@@ -19,7 +19,7 @@ class CompareTest {
         assertNull(Compare.firstDifference("abc", "abc"))
         val (same, text) = Compare.report(asked("[]"), "[]")
         assertTrue(same)
-        assertEquals("ACTIONS: same answer on GPU and CPU", text)
+        assertEquals("ACTIONS: same answer on GPU and CPU\n--- both:\n[]", text)
     }
 
     @Test

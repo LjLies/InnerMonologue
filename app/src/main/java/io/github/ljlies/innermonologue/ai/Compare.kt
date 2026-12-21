@@ -48,7 +48,8 @@ object Compare {
         val at = firstDifference(asked.answer, otherAnswer)
         val first = processor(asked.onGpu)
         val second = processor(!asked.onGpu)
-        if (at == null) return true to "${asked.kind.name}: same answer on $first and $second"
+        // Each entry stands on its own: the original request's entry may be far back in the log
+        if (at == null) return true to "${asked.kind.name}: same answer on $first and $second\n--- both:\n${asked.answer}"
         val text = buildString {
             append(asked.kind.name).append(": DIFFERENT answers, from character ").append(at)
             append(" (").append(first).append(" «").append(around(asked.answer, at))
