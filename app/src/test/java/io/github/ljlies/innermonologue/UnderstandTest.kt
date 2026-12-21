@@ -450,6 +450,15 @@ class UnderstandTest {
     }
 
     @Test
+    fun aToDoShownAtOnceSplitsWhenActionsFindsSeveral() {
+        // LjL's ci542 log: counted 1 to-do, ACTIONS answered 2
+        val n = note("I need to go to the doctor e devo andare dal dentista.")
+        val todo = Understand.immediate(context, store, store.update(n.id) { it.counted(0, 1).copy(title = "Doctor and dentist") }!!, "English") as Todo
+        Understand.split(store, todo, listOf("Go to the doctor", "Go to the dentist"))
+        assertEquals(listOf("Go to the doctor", "Go to the dentist"), store.todos.value.filter { it.noteId == n.id }.sortedBy { it.id }.map { it.text })
+    }
+
+    @Test
     fun immediateTodoKeepsEditsAndMultipleTimesStillNeedExtraction() {
         val n = note("I need milk")
         val ready = store.update(n.id) { it.counted(0, 1).copy(title = "Buy milk") }!!

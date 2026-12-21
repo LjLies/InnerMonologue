@@ -91,6 +91,14 @@ object Understand {
         }
     }
 
+    /** [todo], shown at once and still untouched, as the first of [texts]; the others are added. */
+    internal fun split(store: NoteStore, todo: Todo, texts: List<String>) {
+        val current = store.todos.value.firstOrNull { it.id == todo.id } ?: return
+        if (current.text != todo.text || current.done != null) return
+        store.refineText(todo, texts.first().capitalized())
+        for (t in texts.drop(1)) store.addTodo(todo.noteId, t.capitalized())
+    }
+
     /** Rewords [item] with the one action of its kind among [actions] (a to-do beside it is ignored). */
     fun refine(store: NoteStore, item: Doable, actions: List<Action>) {
         val text = when (item) {
@@ -152,7 +160,7 @@ object Understand {
         // named after the note
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text }, remindersWanted)
             .map { if (it is Action.Remind && it.what.isBlank()) it.copy(what = note.title.ifBlank { note.transcript.take(80) }) else it }
-            .let { if (timedTodos) withoutTwins(it) else it }
+            .let(::withoutTwins)
         val reminders = actions.filterIsInstance<Action.Remind>()
         if (initial is Todo && timed != null) {
             val remind = reminders.firstOrNull()
@@ -163,7 +171,11 @@ object Understand {
         val advance = reading?.advanceReminders?.isNotEmpty() == true
         if (initial != null) {
             // Keep the appointment title. The model's standalone action may only say "an hour before".
-            if (initial !is Reminder || !advance) refine(store, initial, actions)
+            val todos = actions.filterIsInstance<Action.Todo>()
+            // Counted as one, answered as several ("I need to go to the doctor e devo andare dal
+            // dentista", LjL's ci542 log): the one shown at once becomes the first, the rest are added
+            if (initial is Todo && todos.size > 1) split(store, initial, todos.map { it.text })
+            else if (initial !is Reminder || !advance) refine(store, initial, actions)
             return false
         }
         // The parts of each reminder's time: in the answer itself (E), or from a second, narrow
@@ -327,7 +339,9 @@ object Understand {
         if (current.understood) return@actionTransaction false
         val additions = if (expand) {
             val previous = (store.todos.value + store.reminders.value).filter { it.noteId == note.id }.toMutableList()
-            if (actions.size <= previous.size) {
+            // A better answer has more items, or more reminders (two to-dos with their times in the
+            // text that come back as two reminders)
+            if (actions.size <= previous.size && actions.count { it is Action.Remind } <= previous.count { it is Reminder }) {
                 store.update(note.id) { it.copy(understood = true) }
                 return@actionTransaction false
             }

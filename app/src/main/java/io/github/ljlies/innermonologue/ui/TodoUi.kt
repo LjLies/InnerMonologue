@@ -114,7 +114,10 @@ fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
 ) {
     val hasItems = todos.isNotEmpty() || reminders.isNotEmpty() || crossed.isNotEmpty() || choices.isNotEmpty()
     // Fewer items than the tidy answer counted: offer to look again, splitting lists
-    val missing = note.understood && note.stage == Stage.DONE && note.expectedItems > todos.size + reminders.size
+    // Fewer items than counted, or fewer reminders: "dal dentista fra una settimana e dal
+    // cardiologo fra due" was counted 2 reminders and answered as 2 to-dos (LjL's ci542 log)
+    val missing = note.understood && note.stage == Stage.DONE &&
+        (note.expectedItems > todos.size + reminders.size || note.expectedReminders > reminders.size)
     var nudged by remember { mutableIntStateOf(0) }
     // A suggestion that has just appeared: its pin shakes once, to say that pinning it makes it
     // stick (LjL, 21 December). Once per card while the app runs; not for older cards.
