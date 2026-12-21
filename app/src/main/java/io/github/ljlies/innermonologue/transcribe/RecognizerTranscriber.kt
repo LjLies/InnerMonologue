@@ -17,6 +17,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.speech.RecognitionListener
+import android.speech.RecognitionSupport
+import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.system.Os
@@ -24,6 +26,8 @@ import android.system.OsConstants
 import androidx.annotation.RequiresApi
 import io.github.ljlies.innermonologue.audio.Wav
 import kotlinx.coroutines.CancellableContinuation
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.File
 import java.io.OutputStream
@@ -248,6 +252,29 @@ class RecognizerTranscriber(context: Context, private val component: ComponentNa
         override fun onBufferReceived(buffer: ByteArray?) = Unit
         override fun onEndOfSpeech() = Unit
         override fun onEvent(eventType: Int, params: Bundle?) = Unit
+    }
+
+    /** What the service says it can recognise, offline and online (Android 13+). */
+    override suspend fun languages(): List<String>? = withContext(Dispatchers.Main) {
+        suspendCancellableCoroutine { cont ->
+            val r = recognizer()
+            var destroyed = false
+            fun done(result: List<String>?) {
+                if (!destroyed) r.destroy()
+                destroyed = true
+                if (cont.isActive) cont.resume(result)
+            }
+            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            r.checkRecognitionSupport(intent, context.mainExecutor, object : RecognitionSupportCallback {
+                override fun onSupportResult(s: RecognitionSupport) = done(
+                    (s.installedOnDeviceLanguages + s.pendingOnDeviceLanguages + s.supportedOnDeviceLanguages + s.onlineLanguages).distinct(),
+                )
+
+                override fun onError(error: Int) = done(null)
+            })
+            cont.invokeOnCancellation { main.post { done(null) } }
+        }
     }
 
     companion object {

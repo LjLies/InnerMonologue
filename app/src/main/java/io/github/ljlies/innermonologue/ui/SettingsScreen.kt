@@ -29,6 +29,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.ljlies.innermonologue.BuildConfig
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.Bench
@@ -56,6 +59,7 @@ import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.transcribe.EngineInfo
 import io.github.ljlies.innermonologue.transcribe.EngineTest
 import io.github.ljlies.innermonologue.transcribe.Engines
+import io.github.ljlies.innermonologue.transcribe.NoteLanguages
 import io.github.ljlies.innermonologue.transcribe.Suggestions
 import io.github.ljlies.innermonologue.assist.Assistant
 import io.github.ljlies.innermonologue.work.ProcessingService
@@ -265,10 +269,18 @@ fun SettingsScreen(
             }
         }
         "processor" -> ProcessorDialog(processor, onChoice = { processor = it; s.processor = it }, onDismiss = { dialog = null })
-        "language" -> ChoiceDialog(stringResource(R.string.settings_note_language), Settings.NOTE_LANGUAGES, language, { noteLanguageName(it) }) {
-            language = it
-            s.noteLanguage = it
-            dialog = null
+        "language" -> {
+            // What the chosen engine says it knows; every language when it doesn't say
+            val offered by produceState<List<String>?>(null, engineId) { value = NoteLanguages.offered(context, engine) }
+            val locales = LocalConfiguration.current.locales
+            offered?.let { tags ->
+                val (ordered, chosen) = NoteLanguages.arrange(tags, language, List(locales.size()) { locales[it] }, locales[0])
+                ChoiceDialog(stringResource(R.string.settings_note_language), listOf("") + ordered, chosen, { noteLanguageName(it, ordered) }) {
+                    language = it
+                    s.noteLanguage = it
+                    dialog = null
+                }
+            }
         }
         "speak_answers" -> ChoiceDialog(stringResource(R.string.settings_speak_answers), Settings.SPEAK_CHOICES, speakAnswers, { speakLabel(it) }) {
             speakAnswers = it
@@ -276,8 +288,7 @@ fun SettingsScreen(
             dialog = null
         }
         "app_language" -> {
-            val current = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
-            ChoiceDialog(stringResource(R.string.settings_language), listOf("", "en", "it"), current, { appLanguageName(it) }) {
+            ChoiceDialog(stringResource(R.string.settings_language), listOf("") + BuildConfig.APP_LANGUAGES, appLanguage(), { appLanguageName(it) }) {
                 dialog = null
                 AppCompatDelegate.setApplicationLocales(
                     if (it.isEmpty()) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it),
@@ -461,19 +472,23 @@ private fun speakLabel(choice: String): String = stringResource(
 )
 
 @Composable
-private fun noteLanguageName(tag: String): String =
-    if (tag.isEmpty()) stringResource(R.string.note_language_auto)
-    else Locale.forLanguageTag(tag).let { it.getDisplayLanguage(it).replaceFirstChar { c -> c.titlecase(it) } }
+private fun noteLanguageName(tag: String, among: List<String> = emptyList()): String =
+    if (tag.isEmpty()) stringResource(R.string.note_language_auto) else NoteLanguages.label(tag, among)
 
 @Composable
-private fun appLanguageName(tag: String): String = when (tag) {
-    "en" -> "English"
-    "it" -> "Italiano"
-    else -> stringResource(R.string.language_system)
+private fun appLanguageName(tag: String): String =
+    if (tag.isEmpty()) stringResource(R.string.language_system) else NoteLanguages.label(tag, BuildConfig.APP_LANGUAGES.toList())
+
+/** The app language picked, one of [BuildConfig.APP_LANGUAGES], or "" to follow the phone. */
+private fun appLanguage(): String {
+    val picked = AppCompatDelegate.getApplicationLocales()[0] ?: return ""
+    return BuildConfig.APP_LANGUAGES.firstOrNull { it == picked.toLanguageTag() }
+        ?: BuildConfig.APP_LANGUAGES.firstOrNull { Locale.forLanguageTag(it).language == picked.language }
+        ?: ""
 }
 
 @Composable
-private fun languageLabel(): String = appLanguageName(AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2))
+private fun languageLabel(): String = appLanguageName(appLanguage())
 
 /** A time of day, given as minutes from midnight, as the phone writes times ("23:00", "11:00 PM"). */
 private fun clockText(context: android.content.Context, minutes: Int): String =
