@@ -1,22 +1,17 @@
-Speak a note from a home screen shortcut or a Quick Settings tile, and it starts recording at once; or open the app to read and search your notes, and tap Speak. While you talk, your words appear on screen; when you tap Done, the note is saved with its recording.
+The flow goes from your spoken voice, to a written-down note, which is then optionally titled, categorized and tidied up by a language model, which then finally extracts to-do items and reminders to keep track of. You can always go back to each previous step, and listen to the original audio.
 
-Then a language model running on the phone gives the note a title and a category, and turns what you said into tidy text: filler words and false starts go, self-corrections are applied, lists become bullet points. What you actually said stays with the note, and so does the recording: tap a word in it to play from there, and see the words being said as it plays.
+Notes can be searched by their topic or content, and filtered by category. With the language model installed, a question like "when is the dentist?" can be directly answered from the referenced notes.
 
-The same model picks out what a note asks for: things to do, which go on a to-do list; and reminders ("remind me tomorrow at eleven to call the dentist"), which ring at that time. What it understood shows on the note, with a way to change or undo it.
+Inner Speech can also be used as the phone's assistant, to quickly dictate a note without reaching for the app or even unlocking the screen (or to ask a question, but then you do need to unlock the screen for privacy).
 
-Notes can be searched by their words or by what they're about ("pet injections" finds the note about the cat's vaccination), typing or speaking, and filtered by category. A question ("when is the dentist?") is answered from the notes found, showing which notes the answer came from. Notes can be exported to a file and imported back.
-
-The app can also be the phone's assistant, opened by holding the home or power button: it listens at once, takes a note, or answers a question about your notes and reads the answer aloud. On the lock screen it takes notes, and asks you to unlock before showing an answer.
-
-<b>What it needs</b>
-• A speech app on the phone to write the notes down, working offline: on Android 13 and later, a speech recognition service that accepts recordings (such as Marmalade STT), or an app offering the Open Transcribe interface (such as Scrib, or Anti-Vocale with that option turned on). The app lists them with a link to their F-Droid pages, and a test in Settings checks that the chosen one works. Without one, notes are recorded and written down later, once one is set up.
-• For titles, categories, tidy text, to-dos, reminders and answers: the Gemma 4 E2B language model (2.6 GB), downloaded on request from Hugging Face. While it works it uses about 1.6 GB of memory, so a phone with 6 GB or more is recommended. A speed test in Settings decides whether it runs on the processor or the graphics processor.
-• For search by meaning: the EmbeddingGemma 2 model (165 MB), downloaded the same way.
-• For answers read aloud: a text-to-speech voice on the phone (on F-Droid, for example SherpaTTS, RHVoice or eSpeak NG).
+<b>Requirements</b>
+• A speech recognition engine on the phone to write the notes down, which must accept recordings on Android 13 and later, or support the Open Transcribe standard (open source examples are Marmalade STT, Scrib, or Anti-Vocale). Without one, notes can still be recorded, but will only be written down later once one is set up.
+• For titles, categories, tidy text, to-dos, reminders and answers: the Gemma 4 E2B language model (2.6 GB, a phone with 6 GB of memory or more is recommended), and the EmbeddingGemma 2 model (165 MB) to search by meaning (both downloaded on request from Hugging Face).
+• For answers read aloud: a text-to-speech voice on the phone (on F-Droid, for example Supertonic TTS, SherpaTTS, RHVoice or eSpeak NG).
 • A 64-bit phone with Android 8 or later.
 
 <b>Privacy</b>
 Recordings and notes stay on the phone. The only network use is the download of the models, when you ask for it.
 
 <b>Limitations</b>
-This is an early version. The tidy text, the to-dos, the reminders and the answers come from a small model and can be wrong: what you said and the recording are kept next to them, and every reminder shows the words its time was worked out from. Recordings are stored uncompressed, about 2 MB per minute.
+This is an early version. The tidy text, the to-dos, the reminders and the answers come from a small model and can be wrong: what you said and the recording are kept next to them, and every reminder shows the words its time was worked out from.

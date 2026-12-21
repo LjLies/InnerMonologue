@@ -1,1 +1,1 @@
-First release: speak a note at once (shortcut, Quick Settings tile) while a speech app on the phone writes it down. A language model on the phone gives it a title, a category and tidy text, and picks out to-dos and reminders; those it isn't sure of wait for you to check them. Notes can be edited, searched by words or meaning, asked questions, played back from any word, exported and imported. The app can also be the phone's assistant: say a note, or ask your notes something and hear the answer.
+First public release.
