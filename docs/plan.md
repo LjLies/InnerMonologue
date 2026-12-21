@@ -415,6 +415,17 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
     treat the other notes as context only. Open to-dos sent with the note were copied back as new
     items (research.md §6), and the same can happen here: items and reminders taken from the
     context notes instead of the note being processed.
+14. **Questions about which notes are about something** (LjL's log, 19 December; research.md §7):
+    PR #65 gives the search model each note's category and the question without its frame,
+    and the prompt the categories. Left: such a question can have more right notes than the five
+    sent (now in rounds of 5, 10 and 20 notes while every one is cited: to try on the phone); when it names a category ("which notes are about cooking?") the app could list that
+    category's notes itself, as search results, without the model. The answering indicator
+    (item 5): a spinner in the search box, in PR #65.
+    From LjL's phone test (ci486, 20 December): a round of 20 took 19 s (38 s for all three, on
+    "which notes concern app coding?"), so a cap at 10 or a time limit may be better; a later
+    round can drop a note an earlier one cited (recipes: [5]); notes that are only a question
+    ("A che ora devo andare dal dentista?") get cited as answers. Questions with a time range
+    ("between tomorrow and next week", "before now") are the item in G above, for later.
 
 ## Later (parked)
 

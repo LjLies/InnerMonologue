@@ -59,21 +59,23 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
         system: String,
         prompt: String,
         kind: Timings.Kind = Timings.Kind.OTHER,
+        /** What the Timings log shows as sent, when the request itself is too long to keep. */
+        logged: String = prompt,
         onText: (String) -> Unit = {},
     ): String = withContext(Dispatchers.IO) {
         if (sessionsWork) {
             try {
-                return@withContext generateReusing(system, prompt, kind, onText)
+                return@withContext generateReusing(system, prompt, kind, logged, onText)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Log.w(TAG, "Reusing the instructions failed; reading them each time from now on", e)
-                Timings.record(Timings.Kind.OTHER, System.currentTimeMillis(), model = name, sent = prompt, answer = "Reusing the instructions failed: $e")
+                Timings.record(Timings.Kind.OTHER, System.currentTimeMillis(), model = name, sent = logged, answer = "Reusing the instructions failed: $e")
                 sessionsWork = false
                 dropPrimed()
             }
         }
-        generateFresh(system, prompt, kind, onText)
+        generateFresh(system, prompt, kind, logged, onText)
     }
 
     private fun primedFor(system: String): Pair<Primed, Boolean> {
@@ -105,7 +107,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
         }
     }
 
-    private suspend fun generateReusing(system: String, prompt: String, kind: Timings.Kind, onText: (String) -> Unit): String {
+    private suspend fun generateReusing(system: String, prompt: String, kind: Timings.Kind, logged: String, onText: (String) -> Unit): String {
         val (p, reused) = primedFor(system)
         val full = p.renderer.renderMessageIntoString(Message.user(prompt), emptyMap())
         check(full.startsWith(p.preface)) { "The request doesn't follow the instructions" }
@@ -148,11 +150,11 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             runCatching { session.close() }
         }
         val text = (looped ?: out.toString()).trim()
-        Timings.record(kind, startedAt, firstAt, text.length, reused = reused, gpu = onGpu, model = name, sent = prompt, answer = text)
+        Timings.record(kind, startedAt, firstAt, text.length, reused = reused, gpu = onGpu, model = name, sent = logged, answer = text)
         return text
     }
 
-    private suspend fun generateFresh(system: String, prompt: String, kind: Timings.Kind, onText: (String) -> Unit): String {
+    private suspend fun generateFresh(system: String, prompt: String, kind: Timings.Kind, logged: String, onText: (String) -> Unit): String {
         val startedAt = System.currentTimeMillis()
         var firstAt: Long? = null
         val conversation = engine.createConversation(
@@ -184,7 +186,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             runCatching { conversation.close() }
         }
         val text = (looped ?: out.toString()).trim()
-        Timings.record(kind, startedAt, firstAt, text.length, reused = false, gpu = onGpu, model = name, sent = prompt, answer = text)
+        Timings.record(kind, startedAt, firstAt, text.length, reused = false, gpu = onGpu, model = name, sent = logged, answer = text)
         return text
     }
 

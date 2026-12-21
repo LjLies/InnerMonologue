@@ -226,5 +226,21 @@ fun SkeletonSummary(reminders: Int, todos: Int) {
     }
 }
 
+/**
+ * Lines of text still to come, pulsing: an answer being written, or more notes being looked
+ * through under an answer ([description] for screen readers).
+ */
+@Composable
+fun PendingLines(lines: Int, description: String, modifier: Modifier = Modifier) {
+    val alpha = pulse()
+    val bar = LocalContentColor.current.copy(alpha = 0.2f)
+    Column(
+        modifier.semantics { contentDescription = description }.graphicsLayer { this.alpha = alpha },
+        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+    ) {
+        repeat(lines) { i -> Bar(WIDTHS[i % WIDTHS.size], 14.dp, bar) }
+    }
+}
+
 private const val PULSE_MS = 800
 private const val FADE_MS = 400
