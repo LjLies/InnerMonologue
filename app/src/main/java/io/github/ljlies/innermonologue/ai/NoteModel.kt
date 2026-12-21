@@ -41,7 +41,18 @@ import kotlinx.coroutines.withTimeout
  * to-do request instead of 2.1 s (docs/research.md §6). If that way fails, a plain conversation.
  */
 @OptIn(ExperimentalApi::class) // renderMessageIntoString, Session.clone: checked at run time, with a fallback
-class NoteModel private constructor(private val engine: Engine, val onGpu: Boolean, val name: String) : AutoCloseable {
+class NoteModel private constructor(
+    private val engine: Engine,
+    val onGpu: Boolean,
+    val name: String,
+    /** Records no PRIME or request timings: a copy that only checks answers ([Compare]). */
+    private val quiet: Boolean = false,
+) : AutoCloseable {
+
+    /** Told each request and its answer, for [Compare]'s debug mode; null when it's off. */
+    @Volatile
+    var onAnswer: ((Compare.Asked) -> Unit)? = null
+
 
     private class Primed(val session: Session, val preface: String, val renderer: Conversation)
 
@@ -62,7 +73,11 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
         /** What the Timings log shows as sent, when the request itself is too long to keep. */
         logged: String = prompt,
         onText: (String) -> Unit = {},
-    ): String = withContext(Dispatchers.IO) {
+    ): String = answer(system, prompt, kind, logged, onText).also { text ->
+        onAnswer?.invoke(Compare.Asked(system, prompt, kind, logged, text, onGpu))
+    }
+
+    private suspend fun answer(system: String, prompt: String, kind: Timings.Kind, logged: String, onText: (String) -> Unit): String = withContext(Dispatchers.IO) {
         if (sessionsWork) {
             try {
                 return@withContext generateReusing(system, prompt, kind, logged, onText)
@@ -99,7 +114,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             val p = Primed(session, preface, renderer)
             primed[system] = p
             while (primed.size > PRIMED) primed.remove(primed.keys.first())?.let { close(it) }
-            Timings.record(Timings.Kind.PRIME, startedAt, gpu = onGpu, model = name)
+            if (!quiet) Timings.record(Timings.Kind.PRIME, startedAt, gpu = onGpu, model = name)
             return p to false
         } catch (e: Exception) {
             runCatching { renderer.close() }
@@ -150,7 +165,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             runCatching { session.close() }
         }
         val text = (looped ?: out.toString()).trim()
-        Timings.record(kind, startedAt, firstAt, text.length, reused = reused, gpu = onGpu, model = name, sent = logged, answer = text)
+        if (!quiet) Timings.record(kind, startedAt, firstAt, text.length, reused = reused, gpu = onGpu, model = name, sent = logged, answer = text)
         return text
     }
 
@@ -186,7 +201,7 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             runCatching { conversation.close() }
         }
         val text = (looped ?: out.toString()).trim()
-        Timings.record(kind, startedAt, firstAt, text.length, reused = false, gpu = onGpu, model = name, sent = logged, answer = text)
+        if (!quiet) Timings.record(kind, startedAt, firstAt, text.length, reused = false, gpu = onGpu, model = name, sent = logged, answer = text)
         return text
     }
 
@@ -225,17 +240,18 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
          * Loads the model (takes seconds; not on the main thread). On the GPU if [gpu], falling
          * back to the CPU if the GPU won't start. The Timings entry says whether the cache was
          * used, made or left out (and why), and whether the GPU failed: a load without the cache
-         * takes several times as long, and LjL's shared Timings are how that shows.
+         * takes several times as long, and LjL's shared Timings are how that shows. [quiet]: see
+         * the constructor (the LOAD entry is still recorded).
          */
-        fun load(context: Context, gpu: Boolean): NoteModel {
+        fun load(context: Context, gpu: Boolean, quiet: Boolean = false): NoteModel {
             val startedAt = System.currentTimeMillis()
             val how = mutableListOf<String>()
-            val model = loadEngine(context, gpu, how)
+            val model = loadEngine(context, gpu, how, quiet)
             Timings.record(Timings.Kind.LOAD, startedAt, gpu = model.onGpu, model = model.name, answer = how.joinToString("\n"))
             return model
         }
 
-        private fun loadEngine(context: Context, gpu: Boolean, how: MutableList<String>): NoteModel {
+        private fun loadEngine(context: Context, gpu: Boolean, how: MutableList<String>, quiet: Boolean): NoteModel {
             val model = Model.writer(context)
             val path = model.file(context).absolutePath
             fun engine(backend: Backend): Engine {
@@ -254,13 +270,13 @@ class NoteModel private constructor(private val engine: Engine, val onGpu: Boole
             }
             if (gpu) {
                 try {
-                    return NoteModel(engine(Backend.GPU()), onGpu = true, name = model.title)
+                    return NoteModel(engine(Backend.GPU()), onGpu = true, name = model.title, quiet = quiet)
                 } catch (e: Exception) {
                     Log.w(TAG, "The GPU backend didn't start; using the CPU", e)
                     how += "GPU didn't start, CPU used: ${e.message ?: e}"
                 }
             }
-            return NoteModel(engine(Backend.CPU()), onGpu = false, name = model.title)
+            return NoteModel(engine(Backend.CPU()), onGpu = false, name = model.title, quiet = quiet)
         }
 
         /** A load without the cache is several times slower: say why, and what would help. */
