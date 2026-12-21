@@ -5,12 +5,40 @@ package io.github.ljlies.innermonologue
 
 import io.github.ljlies.innermonologue.ai.NotePrompt
 import io.github.ljlies.innermonologue.data.Language
+import io.github.ljlies.innermonologue.data.LanguageId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.BeforeClass
 import org.junit.Test
+import java.io.File
+import java.util.Locale
 
 class LanguageTest {
+    companion object {
+        lateinit var id: LanguageId
+
+        @BeforeClass @JvmStatic
+        fun load() {
+            id = File("src/main/assets/${LanguageId.ASSET}").inputStream().use { LanguageId.read(it) }
+            Language.use(id)
+        }
+    }
+
+    @Test
+    fun theSameHashAsMediaPipe() {
+        // Python's reimplementation of MediaPipe's MurmurHash64WithSeed gave 0x0d46e6f41c350a9f
+        assertEquals(0x0d46e6f41c350a9fL, LanguageId.murmur("^ciao".toByteArray(), 10911))
+    }
+
+    @Test
+    fun theSameAnswersAsMediaPipe() {
+        // MediaPipe's own language detector, through its Python package: it 0.9993, de 0.998
+        val p = id.probabilities("Dovrei davvero andare dal medico tra una settimana al massimo")
+        assertEquals(0.9993f, p[id.labels.indexOf("it")], 0.001f)
+        assertEquals(0.998f, id.probabilities("erinnere mich morgen um halb neun an die Sitzung")[id.labels.indexOf("de")], 0.001f)
+    }
+
     @Test
     fun fromTheNotesWords() {
         assertEquals("Italian", Language.of("allora devo comprare il latte, le uova, e poi la carta igienica"))
@@ -21,9 +49,50 @@ class LanguageTest {
     }
 
     @Test
-    fun otherwiseTheSpeechLanguageSet() {
-        assertEquals("Italian", Language.of("Marco Bianchi", "it-IT"))
-        assertNull(Language.of("Marco Bianchi"))
+    fun shortItalianNotesFromLjLsLog() {
+        // ci499: these went to Gemma as English with the common-word list
+        val usage = mapOf("en" to 0.5f, "it" to 0.5f)
+        assertEquals("Italian", Language.of("Devo mettere a posto la stanza, fare il letto", usage))
+        assertEquals("Italian", Language.of("Dovrei davvero andare dal medico tra una settimana al massimo", usage))
+        assertEquals("Italian", Language.of("Ti spiacerebbe ricordarmi di andare dal parrucchiere dopo domani alle tre?", usage))
+        assertEquals("Italian", Language.of("La mia ricetta include farina, lievito, sale e zucchero", usage))
+    }
+
+    @Test
+    fun aFewWordsLeanTowardsThePersonsLanguages() {
+        // On its own the identifier sees Latin here (0.70, English 0.10)
+        assertEquals("Latin", Language.of("The dentist is"))
+        assertEquals("English", Language.of("The dentist is", mapOf("en" to 0.5f, "it" to 0.5f)))
+    }
+
+    @Test
+    fun oneSpanishNoteDoesntMakeSpanishAsLikely() {
+        // LjL's ci528 log: after one Spanish test note, these went to Gemma as English and Spanish
+        val usage = mapOf("en" to 0.6f, "it" to 0.35f, "es" to 0.05f)
+        assertEquals("Italian", Language.of("Comprare del pane.", usage))
+        assertEquals("Italian", Language.of("Non mi olvide de ver il doctor, al massimo tra una settimana.", usage))
+        assertEquals("Spanish", Language.of("No tengo que olvidarme de ver al doctor. En una semana", usage))
+    }
+
+    @Test
+    fun notSureIsNone() {
+        assertNull(Language.of("ok"))
+    }
+
+    @Test
+    fun howMuchThePersonUsesEachLanguage() {
+        val others = listOf(
+            "Remind me to call the dentist about the appointment next week", "I need to fix the bike and the car before Sunday",
+            "Devo comprare il pane e il latte per domani", "ok",
+        )
+        assertEquals(mapOf("en" to 0.5f, "it" to 0.25f, "de" to 0.25f), Language.usage(others, "de-DE"))
+        assertEquals(mapOf("en" to 0.5f, "it" to 0.5f), Language.usage(others, phone = listOf(Locale.ITALY)))
+    }
+
+    @Test
+    fun theSpeechSettingsName() {
+        assertEquals("Italian", Language.name("it-IT"))
+        assertNull(Language.name(""))
     }
 
     @Test
@@ -34,10 +103,8 @@ class LanguageTest {
 
     @Test
     fun aNoteThatDoesntSayTakesTheUsualLanguage() {
-        val recipe = "My recipe includes bread, butter, salt, pepper, onions, garlic, cinnamon."
-        assertNull(Language.of(recipe))
-        val others = listOf("Remind me to call the dentist", "Devo comprare il pane", "I need to fix the bike and the car", "Unclear")
-        assertEquals("English", Language.usual(others))
-        assertNull(Language.usual(listOf("Unclear", "Nothing")))
+        val others = listOf("Remind me to call the dentist", "Devo comprare il pane", "I need to fix the bike and the car", "ok")
+        assertEquals("English", Language.usual(others, mapOf("en" to 0.5f, "it" to 0.5f)))
+        assertNull(Language.usual(listOf("ok")))
     }
 }

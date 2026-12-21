@@ -330,6 +330,54 @@ whole prompt translated into Italian, 0 of 5, but one self-correction was left i
 integrale. No, aspetta, il pane normale"). The app now names the language (`Language`: common
 words of the transcript, else the speech language set); translated prompts are in plan.md E.
 
+*2026-12-21, telling the note's language* (LjL's ci499 log: short Italian notes sent as
+"in English", with English titles and items back). The common-word list above was never weighed
+against anything; LjL asked for a real identifier instead (and a rule against such word-list
+tricks, in AGENTS.md).
+- **The speech engine doesn't say.** Open Transcribe (v5) results carry only text and timings;
+  Android's `SpeechRecognizer` can report a detected language since Android 14
+  (`EXTRA_ENABLE_LANGUAGE_DETECTION`), but the engine must support it, and passing a language
+  could be taken as binding by some engines; Parakeet v3 picks a language internally and prints
+  only text ([model card](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)).
+- **Candidates**, for Kotlin on Android with a GPL-compatible licence:
+  MediaPipe's language detector (Google, Apache-2.0, 111 languages, 0.3 MB; a CLD3-like network:
+  hashed character 1–4-grams, three dense layers);
+  [Lingua](https://github.com/pemistahl/lingua) (Apache-2.0, Kotlin, n-gram statistics, not
+  neural; an 80 MB jar, >1 GB of memory with all languages; LjL's Brainstorm bot uses it);
+  GlotLID v4 (fastText, Apache-2.0, 781 MB, or 131 MB "small", weaker on short text);
+  fastText lid.176 (CC-BY-SA-3.0, not GPL-compatible); transformer classifiers such as
+  Horizon-Labs/language-detection-small (141M parameters): too big next to Gemma.
+  MediaPipe's own Android library (`tasks-text` 7 MB + `tasks-core` 19 MB) depends on Google's
+  `datatransport` telemetry and its own LiteRT-LM, so the app runs the network itself
+  (`LanguageId.kt`, weights converted by `tools/language_model.py`); its answers match MediaPipe's
+  Python package to 1e-6.
+- **Measured** (`tools/language_test.py`, `docs/results/language/`) on 279 labelled notes from
+  earlier batteries (Italian and English), the time test's 40 phrases in five languages, and the
+  first 5 and first 3 words of every note:
+
+  | | Full notes | Phrases | First 5 words | First 3 words |
+  |---|---|---|---|---|
+  | Word list (main) | 255 right, 24 unsure | 5, 35 unsure | 177, 94 unsure | 107, 172 unsure |
+  | Word list (#76) | 263, 16 unsure | 9, 31 unsure | 205, 66 unsure | 157, 122 unsure |
+  | Lingua, all languages | 278, 1 wrong | 39, 1 wrong | 265, 6 wrong | 238, 41 wrong |
+  | Lingua, Parakeet's 25 | 279 | 39, 1 wrong | 268, 3 wrong | 251, 28 wrong |
+  | MediaPipe | 279 | 40 | 270, 1 wrong | 252, 21 wrong, 6 unsure |
+  | MediaPipe, ≥0.7, en+it at 1, others 0.1 | 279 | 36, 4 unsure | 271 | 256, 3 wrong, 20 unsure |
+  | App: MediaPipe, ≥0.6, en+it half each, others 0.02 | 279 | 36, 1 wrong, 3 unsure | 271 | 271, 4 wrong, 4 unsure |
+
+  On three words alone the identifier sees Romanian, Latin or Spanish in Italian and English
+  ("Devo finire il" ro 0.72, "The dentist is" la 0.70). A first try weighed the languages the
+  person uses at 1 and the rest at 0.1; LjL's ci528 log showed its flaw: after one Spanish test
+  note, Spanish counted as fully as Italian, and "Comprare del pane." (it 0.39, es 0.27, ro 0.18)
+  went to Gemma as English (unsure, so the fallback) and "Non mi olvide de ver il doctor, al
+  massimo tra una settimana." (es 0.71, it 0.24) as Spanish. So each language now weighs as much
+  as the person uses it: its share of their last 30 notes the identifier is sure of on its own,
+  with the speech setting and each phone language counting as one note; a language never used
+  weighs 0.02. Named at 0.6 or more after weighing; otherwise the usual fallbacks. With en+it at
+  half each, a clear note in another language still wins, but not always on a few words: of the
+  15 German, French and Spanish phrases, "demain à midi" became Italian (0.73), 3 were unsure.
+  0.4 ms a note on the session's CPU.
+
 ## 3. Related apps
 
 - **Anti-Vocale** (Apache-2.0): transcription app with Gemma 4 E2B/E4B on LiteRT-LM for
@@ -1110,6 +1158,27 @@ includes bread, butter, salt…", had too few common words for its language to b
 Gemma as "Voice note:" and came back in Italian, filed under Giardinaggio. Fixed on top of #49:
 starter topics only for an empty library, in the app's language; a note whose words don't
 say takes the language of most other notes, then the phone's.
+
+### CPU against GPU on LjL's phone (2026-12-21, ci542, compare mode)
+
+LjL's Timings log with the comparison debug mode (design.md, "Comparing the processors"); the
+app ran on the CPU and 16 notes were sent again on the GPU in one batch (31 requests).
+
+- **Speed: the CPU is faster here.** LOAD: CPU 1.2–1.4 s, GPU 6.2 s (both with their cache).
+  With the instructions already read, median TIDY CPU 4.5 s against GPU 7.8 s, ACTIONS CPU
+  1.2 s against GPU 4.2 s. A GPU ACTIONS answering only NONE still took 4.2 s, against 0.85 s
+  on the CPU: about 3.3 s per request on the GPU that isn't the answer. Reading the
+  instructions isn't it (the first request of each kind, which read them, took no longer than
+  the rest), so the likely cost is copying the read session for each request on the GPU
+  (`Session.clone`); to check with first-word times on COMPARE entries. The GPU entries time
+  the whole request, so they match the CPU's.
+- **Same answers:** ACTIONS 15 of 16, TIDY 2 of 15. Most TIDY differences are wording (titles,
+  tags, "- " bullets). Where the meaning differs, the GPU was worse: 0 reminders counted
+  where the CPU counted 2 ("on the first day of the month… on the second day…"), 1 to-do
+  where the CPU counted 2 (doctor, then dentist), "devon" (a misheard "devo") read as Devon,
+  German tags translated to English.
+- **Both** read "on the first day of the month" as `{"day": "today"}` when asked again for the
+  missing reminder (18:17:40); not a processor difference.
 
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 

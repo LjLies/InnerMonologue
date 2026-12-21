@@ -22,3 +22,11 @@ path = "app/src/main/aidl/org/opentranscribe/api/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 The Scrib authors"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# The language identifier's weights, converted by tools/language_model.py from MediaPipe's
+# language detector model
+[[annotations]]
+path = "app/src/main/assets/language_id.bin"
+precedence = "override"
+SPDX-FileCopyrightText = "2023 Google LLC"
+SPDX-License-Identifier = "Apache-2.0"
