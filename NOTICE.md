@@ -19,6 +19,9 @@ AI Edge LiteRT-LM (`com.google.ai.edge.litertlm:litertlm-android`, which bundles
 third-party notices) are under the Apache License 2.0 and are fetched at build time, not included
 here.
 
+The app shows these licences, with the notices of the software inside LiteRT-LM and LiteRT, in
+Settings → About → Licences.
+
 The microphone icons are drawn after Material Icons (Apache License 2.0).
 
 ## The models
