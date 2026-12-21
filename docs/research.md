@@ -1213,12 +1213,12 @@ time to come plus the doctor note in both languages (all now meant as reminders;
 past time don't get the line, since InTime finds no time to come), and the 10 of `multi.json`
 (`mk_t3.py`, `out7.jsonl`):
 
-| Request | Single notes with a reminder (of 20) | Several to-dos: right kinds (of 10) |
+| Request | Single notes with a reminder (of 20) | Several items: right number of reminders, deadlines counted (of 10) |
 |---|---|---|
-| without the line | 4 | 5 |
-| T1 (before) | 7 | 7 |
-| T3 (adopted) | 15 | 7 |
-| T4 | 15 | 6 |
+| without the line | 5 | 4 |
+| T1 (before) | 7 | 5 |
+| T3 (adopted) | 15 | 8 |
+| T4 | 15 | 7 |
 
 T3 still misses "I need to buy shoes tomorrow", "this weekend" (both languages) and "finish
 the report by Friday" (alone; with printer paper beside it, it gives one). It often answers the
