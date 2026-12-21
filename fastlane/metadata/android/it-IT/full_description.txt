@@ -1,8 +1,8 @@
-Si parte dalla tua voce e si arriva a una nota scritta, a cui poi un modello linguistico, se vuoi, dà un titolo e una categoria e mette in ordine il testo, per ricavarne infine cose da fare e promemoria da tenere d'occhio. Puoi sempre tornare a ciascuno dei passaggi precedenti e riascoltare l'audio originale.
+Il flusso di coscienza va dalla tua voce a una nota scritta, a cui poi un modello linguistico, se vuoi, dà un titolo e una categoria e mette in ordine il testo, per ricavarne infine cose da fare e promemoria da tenere d'occhio. Puoi sempre tornare a ciascuno dei passaggi precedenti e riascoltare l'audio originale.
 
 Le note si possono cercare per argomento o contenuto e filtrare per categoria. Con il modello linguistico installato, una domanda come «quando è il dentista?» può ricevere una risposta diretta, con le note da cui viene.
 
-Inner Speech si può usare anche come assistente del telefono, per dettare al volo una nota senza cercare l'app e nemmeno sbloccare lo schermo (o per fare una domanda, ma in quel caso lo schermo va sbloccato, per privacy).
+Inner Speech si può usare anche come assistente di Android, per dettare al volo una nota senza cercare l'app e nemmeno sbloccare lo schermo (o per fare una domanda, ma in quel caso lo schermo va sbloccato, per privacy).
 
 <b>Requisiti</b>
 • Un motore di riconoscimento vocale sul telefono che trascriva le note: deve accettare registrazioni (da Android 13 in poi) oppure supportare lo standard Open Transcribe (esempi open source sono Marmalade STT, Scrib o Anti-Vocale). Senza, le note si possono comunque registrare, ma verranno trascritte solo quando ce ne sarà uno.
