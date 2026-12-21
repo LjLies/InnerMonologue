@@ -11,9 +11,9 @@ import java.util.Locale
  * told only "the same language as the voice note", Gemma 4 E2B wrote Italian notes' titles in
  * English, more so with English category names around (docs/research.md §2).
  *
- * It is told by [LanguageId], a small neural identifier, weighed towards the languages the
- * person uses: on a few words the identifier alone often sees Romanian or Latin in Italian or
- * English, and a language the person speaks is likelier than one they never used
+ * It is told by [LanguageId], a small neural identifier, weighed by how much the person uses
+ * each language: on a few words the identifier alone often sees Romanian or Latin in Italian or
+ * English, and one note in Spanish doesn't make Spanish as likely as Italian
  * (docs/research.md, "Telling the note's language").
  */
 object Language {
@@ -30,10 +30,11 @@ object Language {
 
     /**
      * The language of [text] in English ("Italian"), or null if the identifier isn't sure.
-     * [known] are the codes of the person's languages ("it", "en"): any other language counts
-     * [OTHER_WEIGHT] times as likely as the identifier says, so it wins only when it's clear.
+     * [usage] is how much the person uses each language (codes such as "it", shares adding up
+     * to 1, from [usage]): each language counts as likely as its share, and one they never used
+     * as [NEVER_USED], so a rarely used language wins only when the text is clear.
      */
-    fun of(text: String, known: Set<String> = emptySet()): String? {
+    fun of(text: String, usage: Map<String, Float> = emptyMap()): String? {
         val id = model ?: return null
         val p = id.probabilities(text)
         var best = -1
@@ -42,8 +43,8 @@ object Language {
             val code = id.labels[i]
             val w = when {
                 code == "unknown" -> 0f
-                known.isEmpty() || base(code) in known -> 1f
-                else -> OTHER_WEIGHT
+                usage.isEmpty() -> 1f
+                else -> maxOf(NEVER_USED, usage[base(code)] ?: 0f)
             }
             (p[i] * w).also { total += it }
         }
@@ -53,21 +54,27 @@ object Language {
     }
 
     /**
-     * The codes of the languages the person uses: the speech language set ([setting], a tag like
-     * "it-IT"), the phone's languages ([phone]), and those of [others] (other notes' texts,
-     * newest first) that the identifier is sure of on its own.
+     * How much the person uses each language, as shares adding up to 1: the languages of
+     * [others] (other notes' texts, newest first) that the identifier is sure of on its own, with
+     * the speech language set ([setting], a tag like "it-IT") and the phone's languages ([phone])
+     * counting as one note each.
      */
-    fun known(others: List<String>, setting: String = "", phone: List<Locale> = emptyList()): Set<String> {
-        val codes = mutableSetOf<String>()
-        setting.takeIf { it.isNotBlank() }?.let { codes += Locale.forLanguageTag(it).language }
-        phone.forEach { codes += it.language }
-        val id = model ?: return codes
-        for (text in others.take(USUAL_FROM)) {
-            val p = id.probabilities(text)
-            val best = p.indices.maxBy { p[it] }
-            if (p[best] >= ON_ITS_OWN && id.labels[best] != "unknown") codes += base(id.labels[best])
+    fun usage(others: List<String>, setting: String = "", phone: List<Locale> = emptyList()): Map<String, Float> {
+        val counts = mutableMapOf<String, Int>()
+        fun add(code: String) {
+            if (code.isNotBlank()) counts[code] = (counts[code] ?: 0) + 1
         }
-        return codes.filter { it.isNotBlank() }.toSet()
+        setting.takeIf { it.isNotBlank() }?.let { add(Locale.forLanguageTag(it).language) }
+        phone.forEach { add(it.language) }
+        model?.let { id ->
+            for (text in others.take(USUAL_FROM)) {
+                val p = id.probabilities(text)
+                val best = p.indices.maxBy { p[it] }
+                if (p[best] >= ON_ITS_OWN && id.labels[best] != "unknown") add(base(id.labels[best]))
+            }
+        }
+        val total = counts.values.sum().toFloat()
+        return counts.mapValues { it.value / total }
     }
 
     /**
@@ -75,8 +82,8 @@ object Language {
      * own words don't say: sent with no language, Gemma 4 E2B followed the categories around it
      * and wrote an English note in Italian (docs/research.md §2).
      */
-    fun usual(others: List<String>, known: Set<String> = emptySet()): String? =
-        others.take(USUAL_FROM).mapNotNull { of(it, known) }.groupingBy { it }.eachCount()
+    fun usual(others: List<String>, usage: Map<String, Float> = emptyMap()): String? =
+        others.take(USUAL_FROM).mapNotNull { of(it, usage) }.groupingBy { it }.eachCount()
             .maxByOrNull { it.value }?.key
 
     /** The English name of a language tag ("it-IT" → "Italian"), or null. */
@@ -89,11 +96,11 @@ object Language {
     private const val USUAL_FROM = 30
 
     /** How sure the identifier must be, after weighing, to name a language. */
-    private const val SURE = 0.7f
+    private const val SURE = 0.6f
 
     /** How sure it must be, unweighed, for a note to show that the person uses a language. */
     private const val ON_ITS_OWN = 0.9f
 
-    /** How much likelier than the identifier says a language the person doesn't use is. */
-    private const val OTHER_WEIGHT = 0.1f
+    /** The weight of a language the person hasn't used: as if 2% of their notes were in it. */
+    private const val NEVER_USED = 0.02f
 }

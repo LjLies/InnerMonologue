@@ -51,19 +51,27 @@ class LanguageTest {
     @Test
     fun shortItalianNotesFromLjLsLog() {
         // ci499: these went to Gemma as English with the common-word list
-        val known = setOf("en", "it")
-        assertEquals("Italian", Language.of("Devo mettere a posto la stanza, fare il letto", known))
-        assertEquals("Italian", Language.of("Dovrei davvero andare dal medico tra una settimana al massimo", known))
-        assertEquals("Italian", Language.of("Ti spiacerebbe ricordarmi di andare dal parrucchiere dopo domani alle tre?", known))
-        assertEquals("Italian", Language.of("La mia ricetta include farina, lievito, sale e zucchero", known))
+        val usage = mapOf("en" to 0.5f, "it" to 0.5f)
+        assertEquals("Italian", Language.of("Devo mettere a posto la stanza, fare il letto", usage))
+        assertEquals("Italian", Language.of("Dovrei davvero andare dal medico tra una settimana al massimo", usage))
+        assertEquals("Italian", Language.of("Ti spiacerebbe ricordarmi di andare dal parrucchiere dopo domani alle tre?", usage))
+        assertEquals("Italian", Language.of("La mia ricetta include farina, lievito, sale e zucchero", usage))
     }
 
     @Test
     fun aFewWordsLeanTowardsThePersonsLanguages() {
-        // On its own the identifier sees Latin here (0.70, English 0.10); for someone who speaks
-        // English and Italian, that's too unsure to name, so the note takes their usual language
+        // On its own the identifier sees Latin here (0.70, English 0.10)
         assertEquals("Latin", Language.of("The dentist is"))
-        assertNull(Language.of("The dentist is", setOf("en", "it")))
+        assertEquals("English", Language.of("The dentist is", mapOf("en" to 0.5f, "it" to 0.5f)))
+    }
+
+    @Test
+    fun oneSpanishNoteDoesntMakeSpanishAsLikely() {
+        // LjL's ci528 log: after one Spanish test note, these went to Gemma as English and Spanish
+        val usage = mapOf("en" to 0.6f, "it" to 0.35f, "es" to 0.05f)
+        assertEquals("Italian", Language.of("Comprare del pane.", usage))
+        assertEquals("Italian", Language.of("Non mi olvide de ver il doctor, al massimo tra una settimana.", usage))
+        assertEquals("Spanish", Language.of("No tengo que olvidarme de ver al doctor. En una semana", usage))
     }
 
     @Test
@@ -72,10 +80,13 @@ class LanguageTest {
     }
 
     @Test
-    fun theLanguagesThePersonUses() {
-        val others = listOf("Remind me to call the dentist about the appointment next week", "Devo comprare il pane e il latte per domani", "ok")
-        assertEquals(setOf("en", "it", "de"), Language.known(others, "de-DE"))
-        assertEquals(setOf("en", "it", "fr"), Language.known(others, phone = listOf(Locale.FRANCE)))
+    fun howMuchThePersonUsesEachLanguage() {
+        val others = listOf(
+            "Remind me to call the dentist about the appointment next week", "I need to fix the bike and the car before Sunday",
+            "Devo comprare il pane e il latte per domani", "ok",
+        )
+        assertEquals(mapOf("en" to 0.5f, "it" to 0.25f, "de" to 0.25f), Language.usage(others, "de-DE"))
+        assertEquals(mapOf("en" to 0.5f, "it" to 0.5f), Language.usage(others, phone = listOf(Locale.ITALY)))
     }
 
     @Test
@@ -93,7 +104,7 @@ class LanguageTest {
     @Test
     fun aNoteThatDoesntSayTakesTheUsualLanguage() {
         val others = listOf("Remind me to call the dentist", "Devo comprare il pane", "I need to fix the bike and the car", "ok")
-        assertEquals("English", Language.usual(others, setOf("en", "it")))
+        assertEquals("English", Language.usual(others, mapOf("en" to 0.5f, "it" to 0.5f)))
         assertNull(Language.usual(listOf("ok")))
     }
 }
