@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -26,13 +27,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.innermonologue.R
 import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.LoadedModel
 import io.github.ljlies.innermonologue.ai.Timings
 import java.text.DateFormat
 import java.util.Date
@@ -44,7 +48,14 @@ fun TimingsScreen(onBack: () -> Unit) {
     val entries by Timings.entries.collectAsState()
     val settings = Settings(LocalContext.current)
     var compare by remember { mutableStateOf(settings.compareProcessors) }
-    TimingsContent(entries, onBack, onClear = { Timings.clear() }, compare = compare, onCompare = { compare = it; settings.compareProcessors = it })
+    val waiting by LoadedModel.waiting.collectAsState()
+    val comparing by LoadedModel.comparing.collectAsState()
+    val context = LocalContext.current
+    TimingsContent(
+        entries, onBack, onClear = { Timings.clear() },
+        compare = compare, onCompare = { compare = it; settings.compareProcessors = it },
+        waiting = waiting, comparing = comparing, onCompareNow = { LoadedModel.compareNow(context) },
+    )
 }
 
 @Composable
@@ -54,6 +65,9 @@ fun TimingsContent(
     onClear: () -> Unit,
     compare: Boolean = false,
     onCompare: (Boolean) -> Unit = {},
+    waiting: Int = 0,
+    comparing: Boolean = false,
+    onCompareNow: () -> Unit = {},
 ) {
     val locale = LocalConfiguration.current.locales[0]
     Scaffold(topBar = {
@@ -74,6 +88,21 @@ fun TimingsContent(
         ) {
             Text(stringResource(R.string.timings_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             SwitchRow(stringResource(R.string.timings_compare_switch), stringResource(R.string.timings_compare_desc), compare, onCompare)
+            if (compare || waiting > 0 || comparing) Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    if (comparing) stringResource(R.string.timings_comparing)
+                    else pluralStringResource(R.plurals.timings_compare_waiting, waiting, waiting),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                FilledTonalButton(onClick = onCompareNow, enabled = waiting > 0 && !comparing) {
+                    Text(stringResource(R.string.timings_compare_now))
+                }
+            }
             if (entries.isEmpty()) {
                 Text(stringResource(R.string.timings_none), style = MaterialTheme.typography.bodyLarge)
                 return@Column

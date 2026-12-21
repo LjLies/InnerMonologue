@@ -10,6 +10,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -32,10 +35,13 @@ object LoadedModel {
 
     /** Requests waiting to be sent again on the other processor ([Compare]); under [lock]. */
     private val pending = mutableListOf<Compare.Asked>()
-    private var compare: Job? = null
 
-    /** How long the model must be idle before a comparison takes it over. */
-    private const val COMPARE_AFTER_MS = 5_000L
+    private val _waiting = MutableStateFlow(0)
+    private val _comparing = MutableStateFlow(false)
+
+    /** How many requests wait to be compared, and whether a comparison is running (Timings screen). */
+    val waiting: StateFlow<Int> = _waiting.asStateFlow()
+    val comparing: StateFlow<Boolean> = _comparing.asStateFlow()
 
     /**
      * Runs [block] with the model, loading it first if needed ([onLoading] is told), after any
@@ -43,7 +49,6 @@ object LoadedModel {
      */
     suspend fun <T> use(context: Context, onLoading: () -> Unit = {}, block: suspend (NoteModel) -> T): T = lock.withLock {
         unload?.cancel()
-        compare?.cancel() // waits until this user is done too
         val app = context.applicationContext
         val gpu = Bench.useGpu(app)
         val wanted = Model.writer(app).file(app).absolutePath + if (gpu) " gpu" else " cpu"
@@ -57,31 +62,51 @@ object LoadedModel {
         if (Compare.enabled(app)) m.onAnswer = { asked ->
             if (pending.size >= Compare.MAX_PENDING) pending.removeAt(0)
             pending += asked
+            _waiting.value = pending.size
         }
         try {
             block(m)
         } finally {
             m.onAnswer = null
-            if (pending.isNotEmpty()) compare = scope.launch {
-                delay(COMPARE_AFTER_MS)
-                compareNow(app)
-            }
             unload = scope.launch {
                 delay(KEEP_LOADED_MS)
+                comparePending(app)
                 release()
             }
         }
     }
 
     /**
-     * [Compare]'s debug mode: unloads the model, loads it on the other processor, sends it the
-     * requests the first one answered and records whether the answers are the same. Holds the
-     * model while it runs (a minute or more): whoever needs it next waits, then loads it again.
+     * [Compare]'s debug mode, run when the model would be unloaded anyway ([KEEP_LOADED_MS] after
+     * its last use), so that notes in between keep the instructions it has read: unloads the
+     * model, loads it on the other processor, sends it the requests the first one answered and
+     * records whether the answers are the same. Holds the model while it runs (a minute or more):
+     * whoever needs it next waits. Nothing to do if no request is waiting.
      */
-    private suspend fun compareNow(app: Context) = lock.withLock {
+    suspend fun comparePending(context: Context) = lock.withLock {
+        val app = context.applicationContext
         val asked = pending.toList()
         pending.clear()
+        _waiting.value = 0
         if (asked.isEmpty()) return@withLock
+        _comparing.value = true
+        try {
+            compare(app, asked)
+        } finally {
+            _comparing.value = false
+        }
+    }
+
+    /**
+     * Runs [comparePending] now (the Timings screen's button, so that a batch of notes is
+     * compared when LjL says, and the log shared): after whoever is using the model is done.
+     */
+    fun compareNow(context: Context) {
+        val app = context.applicationContext
+        scope.launch { comparePending(app) }
+    }
+
+    private suspend fun compare(app: Context, asked: List<Compare.Asked>) {
         closeModel()
         while (Bench.running(app)) delay(2000)
         for ((gpu, group) in asked.groupBy { it.onGpu }) {
