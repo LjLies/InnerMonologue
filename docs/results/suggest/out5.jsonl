@@ -1,0 +1,60 @@
+{"key": "plain|t01", "answer": "TODO: Buy shoes tomorrow", "s": 3.9}
+{"key": "T1|t01", "answer": "TODO: Buy shoes tomorrow", "s": 2.3}
+{"key": "plain|t02", "answer": "TODO: Comprare delle scarpe\nREMIND: {\"day\": \"tomorrow\"} | Andare a comprare delle scarpe", "s": 3.0}
+{"key": "T1|t02", "answer": "TODO: Comprare delle scarpe\nREMIND: {\"day\": \"tomorrow\"} | Andare a comprare delle scarpe", "s": 3.2}
+{"key": "plain|t03", "answer": "TODO: Andare dal dentista domani alle 15", "s": 2.4}
+{"key": "T1|t03", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\"} | Andare dal dentista", "s": 3.0}
+{"key": "plain|t04", "answer": "TODO: Go to the dentist tomorrow at 15:00", "s": 2.4}
+{"key": "T1|t04", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\"} | Go to the dentist", "s": 3.0}
+{"key": "plain|t05", "answer": "TODO: Call the bank on Monday morning", "s": 2.1}
+{"key": "T1|t05", "answer": "TODO: Call the bank on Monday morning", "s": 2.5}
+{"key": "plain|t06", "answer": "TODO: Chiamare la banca", "s": 2.2}
+{"key": "T1|t06", "answer": "TODO: chiamare la banca\nREMIND: {\"day\": \"lunedì\", \"part_of_day\": \"morning\"} | chiamare la banca", "s": 3.6}
+{"key": "plain|t07", "answer": "TODO: Pick up the parcel at the post office tomorrow after work", "s": 2.4}
+{"key": "T1|t07", "answer": "TODO: Pick up the parcel at the post office tomorrow after work", "s": 2.7}
+{"key": "plain|t08", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"6\", \"part_of_day\": \"afternoon\"} | Passa a prendere Luca", "s": 3.3}
+{"key": "T1|t08", "answer": "REMIND: {\"day\": \"venfriedi\", \"clock\": \"6\", \"part_of_day\": \"afternoon\"} | Passare a prendere Luca", "s": 3.5}
+{"key": "plain|t09", "answer": "TODO: Get milk for tomorrow", "s": 2.1}
+{"key": "T1|t09", "answer": "TODO: Get milk for tomorrow", "s": 2.4}
+{"key": "plain|t10", "answer": "TODO: Compra il latte\nREMIND: {\"day\": \"tomorrow\"} | Latte", "s": 2.7}
+{"key": "T1|t10", "answer": "TODO: Mi serve il latte per domani\nREMIND: {\"day\": \"tomorrow\"} | Latte", "s": 3.0}
+{"key": "plain|t11", "answer": "TODO: Finish the report by Friday", "s": 2.1}
+{"key": "T1|t11", "answer": "TODO: finish the report by Friday", "s": 2.1}
+{"key": "plain|t12", "answer": "TODO: Finire la relazione entro venerdì", "s": 2.1}
+{"key": "T1|t12", "answer": "TODO: Finire la relazione entro venerdì", "s": 2.5}
+{"key": "plain|t13", "answer": "TODO: Renew my passport before March", "s": 2.0}
+{"key": "T1|t13", "answer": "TODO: Renew my passport before March", "s": 2.4}
+{"key": "plain|t14", "answer": "TODO: Rinnovare il passaporto prima di marzo", "s": 2.4}
+{"key": "T1|t14", "answer": "TODO: Rinnovare il passaporto prima di marzo", "s": 2.7}
+{"key": "plain|t15", "answer": "TODO: Buy a present for Anna\nREMIND: {\"day\": \"saturday\"} | Buy a present for Anna", "s": 2.9}
+{"key": "T1|t15", "answer": "TODO: Buy a present for Anna", "s": 2.4}
+{"key": "plain|t16", "answer": "TODO: Compra un regalo per Anna\nREMIND: {\"day\": \"saturday\"} | Regalo per Anna", "s": 2.7}
+{"key": "T1|t16", "answer": "TODO: Compra un regalo per Anna\nREMIND: {\"day\": \"saturday\"} | Compra un regalo per Anna", "s": 3.2}
+{"key": "plain|t17", "answer": "TODO: Fix the bike this weekend", "s": 2.1}
+{"key": "T1|t17", "answer": "TODO: Fix the bike this weekend", "s": 2.2}
+{"key": "plain|t18", "answer": "TODO: Sistemare la bici", "s": 1.9}
+{"key": "T1|t18", "answer": "TODO: Sistemare la bici", "s": 2.4}
+{"key": "plain|t19", "answer": "TODO: get batteries\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Remind me about the remote battery", "s": 3.1}
+{"key": "T1|t19", "answer": "TODO: get batteries\nREMIND: {\"clock\": \"8\"} | Get batteries", "s": 2.4}
+{"key": "plain|t20", "answer": "TODO: Comprare le pile\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Ricordati il telecomando", "s": 2.9}
+{"key": "T1|t20", "answer": "TODO: comprare le pile\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | telecomando spento", "s": 3.3}
+{"key": "T1|e15", "answer": "TODO: Print the programme\nREMIND: {\"day\": \"Friday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Print the programme", "s": 3.6}
+{"key": "T1|i15", "answer": "TODO: Stampare il programma", "s": 2.4}
+{"key": "T1|lists-n6", "answer": "TODO: Paul has to renew his passport before August", "s": 2.4}
+{"key": "T1|lists-t1", "answer": "TODO: Call the bank about the card", "s": 2.3}
+{"key": "T1|lists-t2", "answer": "TODO: Return the library book", "s": 2.3}
+{"key": "T1|lists-t4", "answer": "TODO: Need stamps", "s": 2.2}
+{"key": "T1|lists-t5", "answer": "TODO: Book the car service", "s": 2.3}
+{"key": "T1|lists-t6", "answer": "TODO: Chiamare il commercialista", "s": 2.3}
+{"key": "T1|lists-t7", "answer": "TODO: Mi serve una lampadina per il bagno", "s": 2.5}
+{"key": "T1|lists-t9", "answer": "TODO: Compra le crocchette per il gatto", "s": 2.5}
+{"key": "T1|lists-t10", "answer": "TODO: Restituire il trapano a Luigi", "s": 2.5}
+{"key": "T1|lists-a7", "answer": "TODO: Finish the report and send it to Clara", "s": 2.5}
+{"key": "T1|context-he3", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 2.7}
+{"key": "T1|context-hi1", "answer": "TODO: Disdire l’abbonamento in palestra e farmi rimborsare quello vecchio", "s": 2.8}
+{"key": "T1|context-hi2", "answer": "TODO: Riprendere il fornello da Omar e controllare se funziona ancora", "s": 2.8}
+{"key": "T1|context-hi3", "answer": "TODO: Segnare l’asse del pavimento che balla e parlarne a Vicky", "s": 2.6}
+{"key": "T1|context-hi6", "answer": "TODO: Prendi la bici martedì", "s": 2.4}
+{"key": "T1|s02", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\"} | Andare dal dentista", "s": 2.9}
+{"key": "T1|s17", "answer": "TODO: Prenderle qualcosa per il compleanno di Anna", "s": 2.6}
+{"key": "T1|z10", "answer": "TODO: Need note editing with a keyboard", "s": 2.4}

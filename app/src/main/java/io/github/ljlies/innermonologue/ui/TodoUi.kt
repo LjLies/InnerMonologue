@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
@@ -90,6 +91,9 @@ interface TodoActions {
     /** Removes one item from a pinned card (it can be put back from the snackbar). */
     fun remove(item: Doable) {}
 
+    /** Makes a reminder waiting to be checked a to-do, with no time (LjL, 21 December). */
+    fun toTodo(reminder: Reminder) {}
+
     /** Undoes what the voice note [noteId] understood. */
     fun undo(noteId: Long)
 
@@ -112,6 +116,15 @@ fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
     // Fewer items than the tidy answer counted: offer to look again, splitting lists
     val missing = note.understood && note.stage == Stage.DONE && note.expectedItems > todos.size + reminders.size
     var nudged by remember { mutableIntStateOf(0) }
+    // A suggestion that has just appeared: its pin shakes once, to say that pinning it makes it
+    // stick (LjL, 21 December). Once per card while the app runs; not for older cards.
+    LaunchedEffect(note.id, note.pinned, hasItems) {
+        if (note.pinned || !hasItems || System.currentTimeMillis() - note.created > FRESH_SUGGESTION_MS || !shaken.add(note.id)) {
+            return@LaunchedEffect
+        }
+        kotlinx.coroutines.delay(400)
+        nudged++
+    }
     TodoCardHost(
         note, expected, hasItems || missing,
         onDismiss = { actions.dismiss(note.id) },
@@ -155,6 +168,11 @@ fun androidx.compose.foundation.layout.ColumnScope.UnderstoodCard(
         if (choices.isNotEmpty()) Choices(note, choices, actions)
     }
 }
+
+/** Suggestions whose pin has already shaken. */
+private val shaken = mutableSetOf<Long>()
+
+private const val FRESH_SUGGESTION_MS = 10 * 60_000L
 
 /**
  * The card's pin, Material 3's "keep": solid in the theme's colour while the card is pinned (its
@@ -234,6 +252,12 @@ private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable
         iconDescription = if (check) stringResource(R.string.time_to_check) else null,
     ) {
         Text(timeLine(context, first), style = MaterialTheme.typography.titleSmall, color = color, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+        // A time to check may not be meant at all ("I need milk for tomorrow" made a reminder of a
+        // to-do): checking it confirms it, and an X in the time's colour says "no time", leaving
+        // to-dos (LjL, 21 December: an icon, not words; not on times that are sure)
+        if (check) IconButton(onClick = { group.filter { it.state == Reminder.State.CHECK }.forEach(actions::toTodo) }) {
+            Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.reminder_to_todo), tint = color)
+        }
     }
     val said = first.said
     if (said.isNotBlank() && !looksLikeJson(said)) Text(
@@ -536,6 +560,18 @@ class StoreTodoActions(
     override fun changeTime(reminder: Reminder, at: Long) {
         store.setReminderTime(reminder.id, at)
     }
+    override fun toTodo(reminder: Reminder) {
+        taken(reminder.noteId)
+        store.deleteReminder(reminder.id)
+        val todo = store.addTodo(reminder.noteId, reminder.text)
+        Reminders.clearUnderstood(context, reminder.noteId)
+        // A tap on a reminder that was right can be undone from the snackbar, as a removal can
+        onRemoved(reminder) {
+            store.deleteTodo(todo)
+            store.addReminder(reminder.noteId, reminder.text, reminder.at, reminder.said, reminder.state)
+        }
+    }
+
     override fun open(noteId: Long) = onOpen(noteId)
     override fun undo(noteId: Long) = Reminders.undo(context, noteId)
     override fun choose(note: Note, keys: Set<String>) = io.github.ljlies.innermonologue.work.Understand.choose(store, note, keys)

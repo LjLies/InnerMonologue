@@ -1111,6 +1111,143 @@ Gemma as "Voice note:" and came back in Italian, filed under Giardinaggio. Fixed
 starter topics only for an empty library, in the app's language; a note whose words don't
 say takes the language of most other notes, then the phone's.
 
+### Suggestions and looking again (2026-12-20)
+
+*Gemma 4 E2B (the app's file), LiteRT-LM 0.21.0 Python package, x86 CPU, greedy, "now"
+2026-12-09 15:20. Raw outputs and scripts in `docs/results/suggest/`.*
+
+**The case (LjL's logs, 20 December):** "I must go to the dentist tomorrow at 15 hours" and "Have
+an appointment to morrow with a dentist at 15" got no reminder. TIDY counted 0 and 0, so the card
+was an unpinned suggestion; ACTIONS made a to-do the first time, and the second time answered a
+reminder that `check` dropped, because the note doesn't say "remind me". A suggestion can't ring
+until it is pinned, so dropping it there protected nothing.
+
+**The battery:** the 165 labelled notes of the wide battery (`trials46`, `older119`; the 18
+probes have no labels in the repository) and 36 new ones (`extra.jsonl`): appointments only
+mentioned, in English and Italian, with the suggested reminder labelled, and notes that should
+give nothing (past events, other people's appointments, opening hours, the statements and the
+musing of LjL's 19 and 20 December logs). TIDY with counts, then ACTIONS as the app runs it.
+61 notes were counted 0 and 0; 38 were counted more items than ACTIONS found ("look again").
+The ordinary request (every other note) is unchanged, so those answers don't move.
+
+**Counted nothing (61 notes):**
+
+| Request | Appointment reminders (of 14) | Times right (of 12) | Extra items | Notes that should give nothing but did | Exact |
+|---|---|---|---|---|---|
+| main (reminders dropped) | 0 | 0 | 28 | 9 | 38 |
+| main, reminders kept | 9 | 7 | 37 | 17 | 39 |
+| S1: appointments and clear to-dos, at most 2 | 12 | 6 | 17 | 14 | 44 |
+| S2: appointments only | 13 | 9 | 13 | 12 | 48 |
+| S3: S2 plus "not someone else's, not opening hours" | 12 | 6 | 13 | 11 | 48 |
+| S4: S2 plus implied to-dos, with a recipe example (LjL; adopted) | 12 | 7 | 27 | 15 | 44 |
+
+- S2 clears the statements made into to-dos (J9): "I am about to try CI358", "I want to see
+  the light theme", the note text "thinner and smaller", and the timings musing that gave 7
+  to-dos (10 s on the phone) all answer NONE. Shopping lists that only inform (ragù
+  ingredients, what's in the car) no longer become to-dos either; "Paolo says we need glasses,
+  napkins and ice" still gives one.
+- What it still gets wrong: other people's appointments (Marco's interview, "my sister has to
+  see the doctor on Tuesday"), opening hours ("the shop opens at nine on Sundays"), "the
+  museum closes early on Friday at noon", and "the train was twenty minutes late" as a reminder
+  in 20 minutes. S3 named exactly these and fixed none of them. They stay unpinned suggestions.
+- Times: a single reminder takes its time from InTime, so the model's time matters little. In
+  LjL's log ACTIONS read "at 15" as `"clock": "3"` after TIDY wrote "3 PM"; S2 wrote 15.
+- About 0.25 s more per 0-and-0 note on the desktop (2.3 → 2.55 s) for the longer request; the
+  answers are shorter where it says NONE instead of a list.
+
+**Looking again (38 notes):**
+
+| Request | Exact | To-dos (of 27) | Reminders (of 39) | Times (of 38) | Extra items |
+|---|---|---|---|---|---|
+| main, first answer | 29 | 19 | 35 | 25 | 3 |
+| E0: "N items are expected" (before) | 25 | 26 | 31 | 21 | 20 |
+| E1: reminders and to-dos counted apart | 30 | 27 | 35 | 25 | 14 |
+| E2: E1 plus implied to-dos, with a recipe example (LjL; adopted) | 32 | 27 | 35 | 27 | 13 |
+
+S4 (LjL's idea: "You can also suggest to-dos the voice note implies, when they seem relevant to
+it: for example, a recipe can give its ingredients to buy, such as 'TODO: Buy guanciale',
+'TODO: Buy pecorino'. Ideas, opinions and things already done are not to-dos.") makes the ragù
+and carbonara notes into shopping lists, which is what it is for, and most of its extra items
+are those. It also brings back one statement ("make the note text thinner") and adds "see Anna
+tomorrow at 15" from "yesterday at 15 I saw Anna", and an evening reminder for the carbonara.
+LjL chose S4 (2026-12-20): the shopping lists are wanted, and the mistakes stay unpinned
+suggestions.
+
+E1 finds what E0 found and loses fewer reminders: "don't let me forget to move the car before
+nine tomorrow" becomes a reminder, the two bin reminders both come back, and "finish the notes,
+and the slides too" stays one reminder instead of two to-dos and two reminders. Both still keep
+"Mi servono" as the verb of each split item, and both make the steps of "how to bleed the
+radiators" into to-dos, because TIDY counted them as 3: the count was wrong, not the prompt.
+E2 adds the implied to-dos sentence to E1: a little better (32 exact), "I need to take the
+pills, remind me at 18" no longer gives a to-do beside the reminder, and a shopping list asked
+for at a time becomes one reminder per item.
+
+**One to-do with a time (LjL's ci486 log, 20 December).** "I need to buy shoes tomorrow" and
+"Domani devo andare a comprare delle scarpe" were counted as one to-do, so the to-do was made at
+once; ACTIONS' answer only rewords it, and on the Italian note it answered a to-do and a
+reminder. Tried on 20 new notes (`timed.jsonl`: 10 meant as reminders, 10 to-dos with a deadline
+or a past time) with and without the line "This voice note mentions a time to come. If the
+speaker means to do this at that time, answer it as a REMIND with that time; if the time is only
+a deadline or a detail, keep it a TODO." (`out5.jsonl`), and on the battery's 20 one-to-do notes:
+
+| Request | Reminders answered (of 10 meant) | To-dos given a reminder too (of 8 with a time to come) |
+|---|---|---|
+| without the line | 2 | 3 |
+| with the line (adopted) | 5 | 2 |
+
+With the line the dentist in both languages, "Lunedì mattina devo chiamare la banca" and
+"Venerdì alle sei devo passare a prendere Luca" give a reminder; "I need to buy shoes
+tomorrow", "call the bank on Monday morning", "this weekend" still don't. The to-dos it adds a
+reminder to: "Mi serve il latte per domani", "Anna's birthday is on Saturday", and "the
+conference starts Friday at 9, I need to print the programme". On the 20 battery notes without
+a time it adds no reminder (the app sends the line only when InTime finds a time to come).
+
+**Deadlines are reminders too (LjL, 21 December).** "Devo davvero andare dal medico tra una
+settimana al massimo" stayed a to-do because the line said to keep deadlines as to-dos; LjL:
+a deadline is very much what a reminder is about. New line (T3, adopted): "This voice note
+mentions a time to come. Answer what the speaker has to do by then as a REMIND with that time,
+also when the time is a deadline ("for tomorrow", "by Friday", "within a week"). Keep it a TODO
+only when the time isn't when it is due, such as something that already happened." T4 dropped
+the deadline examples ("…has to do then, or by then…"). On the 20 notes of `timed.jsonl` with a
+time to come plus the doctor note in both languages (all now meant as reminders; the two with a
+past time don't get the line, since InTime finds no time to come), and the 10 of `multi.json`
+(`mk_t3.py`, `out7.jsonl`):
+
+| Request | Single notes with a reminder (of 20) | Several items: right number of reminders, deadlines counted (of 10) |
+|---|---|---|
+| without the line | 5 | 4 |
+| T1 (before) | 7 | 5 |
+| T3 (adopted) | 15 | 8 |
+| T4 | 15 | 7 |
+
+T3 still misses "I need to buy shoes tomorrow", "this weekend" (both languages) and "finish
+the report by Friday" (alone; with printer paper beside it, it gives one). It often answers the
+to-do and the reminder both ("TODO: Get milk", "REMIND: tomorrow | Get milk"): a single to-do
+becomes the reminder; with several, the to-do a reminder repeats is dropped. "Tonight I need to
+water the plants and take out the bins" lost its reminder (T1 had one). A reminder ahead of a
+deadline (a day before "within a week") is left for later: it would need ACTIONS to mark
+deadlines.
+
+**LjL's ci499 test (GPU, 21 December).** Replaying the log's TIDY and ACTIONS requests on the
+desktop CPU (`ci499/`): 2 of 11 TIDY and 3 of 11 ACTIONS answers came out the same (both TIDY
+ones and one ACTIONS from the two requests the phone still ran on its CPU); the rest
+differ in wording and sometimes in substance (TIDY counted 2 reminders for "Dopo domani alle 14
+devo andare dal dentista…" on the CPU, 2 to-dos on the phone). The English items on Italian notes
+are not the GPU's: those notes went as "in English" (a language-detection miss, PR #76), and on
+the CPU they came back in English too.
+
+- **Several to-dos with times** ("Alle 14 devo andare dal dentista e alle 15 dal parrucchiere",
+  counted 0 reminders and 2 to-dos): the time line went only with one to-do. Sent for several
+  too, on 10 new notes (`multi.json`): 7 right against 5 without it (both appointments of that
+  note become reminders, "tomorrow at nine… at eleven" too); a wording for several items
+  ("something at a time they gave") gave the same answers. Those reminders wait to be checked.
+- **"Dent is tomorrow at five"**: TIDY wrote "Dentist", ACTIONS kept "Dent". A rule saying that
+  speech recognition splits or mishears words (`actions_asr.txt`) fixed that one of 10 misheard
+  notes (`asr.json`) and none of the others ("plum her", "but her", "denti sta"), and on the 201
+  notes it changed 100 answers and lost 11 exact (165 → 154). Not adopted.
+- **"Have a dentist tomorrow at 5"** got `REMIND: {"day": "tomorrow", "clock": "5", …}` with no
+  text, which was dropped; it is now kept with the note's title.
+
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
 - **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.

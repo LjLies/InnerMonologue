@@ -1,0 +1,2 @@
+This voice note mentions a time to come. If the speaker means to do something at a time they gave, answer it as a REMIND with that time; if a time is only a deadline or a detail, keep it a TODO.
+

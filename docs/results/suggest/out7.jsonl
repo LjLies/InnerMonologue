@@ -1,0 +1,68 @@
+{"key": "T3|t01", "answer": "TODO: Buy shoes tomorrow", "s": 5.0}
+{"key": "T3|t02", "answer": "TODO: Comprare delle scarpe\nREMIND: {\"day\": \"tomorrow\"} | Andare a comprare delle scarpe", "s": 4.1}
+{"key": "T3|t03", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\"} | Andare dal dentista", "s": 3.1}
+{"key": "T3|t04", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\"} | Go to the dentist", "s": 3.0}
+{"key": "T3|t05", "answer": "REMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | Call the bank", "s": 3.2}
+{"key": "T3|t06", "answer": "TODO: Chiamare la banca\nREMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | Chiamare la banca", "s": 3.3}
+{"key": "T3|t07", "answer": "TODO: Pick up the parcel at the post office tomorrow after work\nREMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"after work\"} | Pick up the parcel at the post office", "s": 3.8}
+{"key": "T3|t08", "answer": "REMIND: {\"day\": \"vendredi\", \"clock\": \"6\", \"part_of_day\": \"afternoon\"} | Passare a prendere Luca", "s": 3.8}
+{"key": "T3|t09", "answer": "TODO: Get milk\nREMIND: {\"day\": \"tomorrow\"} | Get milk", "s": 3.0}
+{"key": "T3|t10", "answer": "TODO: Compra il latte\nREMIND: {\"day\": \"tomorrow\"} | Compra il latte", "s": 3.4}
+{"key": "T3|t11", "answer": "TODO: Finish the report by Friday", "s": 2.8}
+{"key": "T3|t12", "answer": "TODO: Finire la relazione entro venerdì", "s": 2.8}
+{"key": "T3|t13", "answer": "TODO: Renew my passport\nREMIND: {\"day\": \"March\"} | Renew my passport", "s": 3.3}
+{"key": "T3|t14", "answer": "TODO: Rinnovare il passaporto\nREMIND: {\"day\": \"marzo\"} | Rinnovare il passaporto", "s": 3.6}
+{"key": "T3|t15", "answer": "TODO: Buy a present for Anna\nREMIND: {\"day\": \"saturday\"} | Buy a present for Anna", "s": 3.2}
+{"key": "T3|t16", "answer": "TODO: Comprare un regalo per Anna\nREMIND: {\"day\": \"saturday\", \"part_of_day\": \"afternoon\"} | Comprare un regalo per Anna", "s": 3.9}
+{"key": "T3|t17", "answer": "TODO: Fix the bike this weekend", "s": 2.5}
+{"key": "T3|t18", "answer": "TODO: Sistemare la bici", "s": 2.7}
+{"key": "T3|t19", "answer": "TODO: Get batteries\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Get batteries", "s": 3.7}
+{"key": "T3|t20", "answer": "TODO: Compra le pile\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Ricordati che il telecomando si è spento ieri alle otto", "s": 4.5}
+{"key": "T3|t21", "answer": "REMIND: {\"day\": \"next week\"} | Andare dal medico", "s": 3.1}
+{"key": "T3|t22", "answer": "REMIND: {\"in\": {\"weeks\": 1}} | See the doctor", "s": 3.1}
+{"key": "T3|m01", "answer": "REMIND: {\"day\": \"the day after tomorrow\", \"clock\": \"14\"} | Andare dal dentista", "s": 3.8}
+{"key": "T3|m02", "answer": "REMIND: {\"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Andare dal dentista\nREMIND: {\"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Andare dal parrucchiere", "s": 4.7}
+{"key": "T3|m03", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Call the bank\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Pick up the car", "s": 5.5}
+{"key": "T3|m04", "answer": "TODO: Buy milk and eggs\nREMIND: {\"day\": \"Friday\"} | Return the books", "s": 3.3}
+{"key": "T3|m05", "answer": "TODO: comprare il pane\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | chiamare Marco", "s": 4.7}
+{"key": "T3|m06", "answer": "TODO: finish the report\nTODO: buy printer paper\nREMIND: {\"day\": \"Friday\"} | finish the report", "s": 3.6}
+{"key": "T3|m07", "answer": "TODO: Finire la relazione\nTODO: Comprare la carta per la stampante\nREMIND: {\"day\": \"venerdì\"} | Finire la relazione", "s": 3.9}
+{"key": "T3|m08", "answer": "TODO: Water the plants\nTODO: Take out the bins", "s": 2.9}
+{"key": "T3|m09", "answer": "TODO: Buy dental floss\nREMIND: {\"day\": \"monday\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Buy dental floss", "s": 4.2}
+{"key": "T3|m10", "answer": "TODO: Comprare il filo interdentale\nREMIND: {\"day\": \"lunedì\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Comprare il filo interdentale", "s": 5.0}
+{"key": "T4|t01", "answer": "TODO: Buy shoes tomorrow", "s": 2.6}
+{"key": "T4|t02", "answer": "TODO: Comprare delle scarpe\nREMIND: {\"day\": \"tomorrow\"} | Andare a comprare delle scarpe", "s": 3.7}
+{"key": "T4|t03", "answer": "TODO: Andare dal dentista domani alle 15\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Andare dal dentista", "s": 4.4}
+{"key": "T4|t04", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\"} | Go to the dentist", "s": 3.7}
+{"key": "T4|t05", "answer": "TODO: Call the bank on Monday morning\nREMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | Call the bank", "s": 3.8}
+{"key": "T4|t06", "answer": "TODO: Chiamare la banca\nREMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\", \"clock\": \"morning\"} | Chiamare la banca", "s": 3.9}
+{"key": "T4|t07", "answer": "TODO: Pick up the parcel at the post office tomorrow after work\nREMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"after work\"} | Pick up the parcel at the post office", "s": 3.8}
+{"key": "T4|t08", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"6\", \"part_of_day\": \"afternoon\"} | Passare a prendere Luca", "s": 3.7}
+{"key": "T4|t09", "answer": "TODO: Get milk\nREMIND: {\"day\": \"tomorrow\"} | Get milk", "s": 2.8}
+{"key": "T4|t10", "answer": "TODO: Compra il latte\nREMIND: {\"day\": \"tomorrow\"} | Latte", "s": 3.0}
+{"key": "T4|t11", "answer": "TODO: Finish the report by Friday", "s": 2.5}
+{"key": "T4|t12", "answer": "TODO: Finire la relazione entro venerdì", "s": 2.6}
+{"key": "T4|t13", "answer": "TODO: Renew my passport\nREMIND: {\"day\": \"March\"} | Renew my passport", "s": 3.0}
+{"key": "T4|t14", "answer": "TODO: Rinnovare il passaporto\nREMIND: {\"day\": \"marzo\"} | Rinnovare il passaporto", "s": 3.7}
+{"key": "T4|t15", "answer": "TODO: Buy a present for Anna\nREMIND: {\"day\": \"saturday\"} | Buy a present for Anna", "s": 3.4}
+{"key": "T4|t16", "answer": "TODO: Comprare un regalo per Anna\nREMIND: {\"day\": \"saturday\", \"part_of_day\": \"afternoon\"} | Comprare un regalo per Anna", "s": 4.5}
+{"key": "T4|t17", "answer": "TODO: Fix the bike this weekend", "s": 2.5}
+{"key": "T4|t18", "answer": "TODO: Sistemare la bici", "s": 2.5}
+{"key": "T4|t19", "answer": "TODO: Get batteries\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Get batteries", "s": 3.6}
+{"key": "T4|t20", "answer": "TODO: Compra le pile\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Telecomando", "s": 3.6}
+{"key": "T4|t21", "answer": "REMIND: {\"day\": \"next week\"} | Andare dal medico", "s": 3.0}
+{"key": "T4|t22", "answer": "TODO: See the doctor within a week\nREMIND: {\"in\": {\"weeks\": 1}} | See the doctor", "s": 3.9}
+{"key": "T4|m01", "answer": "REMIND: {\"day\": \"the day after tomorrow\", \"clock\": \"14\"} | Andare dal dentista", "s": 3.4}
+{"key": "T4|m02", "answer": "TODO: Andare dal dentista alle 14\nTODO: Andare dal parrucchiere alle 15\nREMIND: {\"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Andare dal dentista\nREMIND: {\"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Andare dal parrucchiere", "s": 6.4}
+{"key": "T4|m03", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Call the bank\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Pick up the car", "s": 4.4}
+{"key": "T4|m04", "answer": "TODO: Buy milk and eggs\nREMIND: {\"day\": \"friday\"} | Return the books", "s": 3.7}
+{"key": "T4|m05", "answer": "TODO: comprare il pane\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | chiamare Marco", "s": 4.5}
+{"key": "T4|m06", "answer": "TODO: Finish the report\nTODO: Buy printer paper\nREMIND: {\"day\": \"Friday\"} | Finish the report", "s": 3.9}
+{"key": "T4|m07", "answer": "TODO: Finire la relazione entro venerdì\nTODO: Comprare la carta per la stampante", "s": 3.7}
+{"key": "T4|m08", "answer": "TODO: Water the plants and take out the bins\nREMIND: {\"part_of_day\": \"evening\"} | Water the plants and take out the bins", "s": 4.6}
+{"key": "T4|m09", "answer": "TODO: Buy dental floss\nREMIND: {\"day\": \"monday\", \"clock\": \"10\"} | Dentist", "s": 4.0}
+{"key": "T4|m10", "answer": "TODO: Comprare il filo interdentale\nREMIND: {\"day\": \"lunedì\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Comprare il filo interdentale", "s": 5.4}
+{"key": "T1|t21", "answer": "TODO: Andare dal medico tra una settimana al massimo", "s": 3.3}
+{"key": "plain|t21", "answer": "TODO: Andare dal medico tra una settimana al massimo", "s": 2.9}
+{"key": "T1|t22", "answer": "TODO: See the doctor within a week at most", "s": 3.1}
+{"key": "plain|t22", "answer": "TODO: See the doctor within a week", "s": 3.1}

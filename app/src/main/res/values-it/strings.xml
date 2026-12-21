@@ -364,4 +364,5 @@
     <string name="unpin_items">Non fissare più</string>
     <string name="expand_items">Prova a dividere gli elementi</string>
     <string name="look_again">Cerca di nuovo</string>
+    <string name="reminder_to_todo">Togli l\'ora: rendilo da fare</string>
 </resources>
