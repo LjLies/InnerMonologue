@@ -1228,6 +1228,19 @@ water the plants and take out the bins" lost its reminder (T1 had one). A remind
 deadline (a day before "within a week") is left for later: it would need ACTIONS to mark
 deadlines.
 
+**A day of the month alone (LjL's ci542 log, 21 December).** "On the first day of the month I
+need to go to the doctor…" gave two to-dos with the days in their text; looking again gave
+{"day": "today"}, and InTime reads no day of the month. The time format already takes "15/12"
+or "15" (the next 15th). Adding to it "or a day of the month alone as its number ("on the 1st",
+"the first day of the month", "il primo del mese" are 1)" (`jobs8.jsonl`, `out8.jsonl`,
+`dom.py`): of 8 day-of-month notes it fixed 2 ("first of the month" → 1) and still left the
+doctor/dentist note as to-dos; on the 199 battery notes exact went 162 → 151, with 89 answers
+changed. Rejected. Better places: InTime reading "the first of the month", "il primo del mese",
+and the app reading "first of the month" or "1st" when Gemma writes them.
+On the same battery, always dropping a to-do that a reminder of the same answer repeats
+(`twins.py`) changes one answer and no exact score; 16 of the 61 suggestion answers have a
+reminder nobody asked for, about 6 of them plainly wrong (`spur.py`).
+
 **LjL's ci499 test (GPU, 21 December).** Replaying the log's TIDY and ACTIONS requests on the
 desktop CPU (`ci499/`): 2 of 11 TIDY and 3 of 11 ACTIONS answers came out the same (both TIDY
 ones and one ACTIONS from the two requests the phone still ran on its CPU); the rest
