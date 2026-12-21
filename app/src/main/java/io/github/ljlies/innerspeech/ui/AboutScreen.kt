@@ -24,7 +24,7 @@ import io.github.ljlies.innerspeech.BuildConfig
 import io.github.ljlies.innerspeech.R
 
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onLicences: () -> Unit = {}) {
     val context = LocalContext.current
     Scaffold(topBar = { BackTopBar(stringResource(R.string.about_title), onBack) }) { padding ->
         Column(
@@ -48,6 +48,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 FilledTonalButton(onClick = {
                     context.startActivity(Intent(Intent.ACTION_VIEW, BuildConfig.SOURCE_URL.toUri()))
                 }) { Text(stringResource(R.string.about_source)) }
+                FilledTonalButton(onClick = onLicences) { Text(stringResource(R.string.licences_title)) }
             }
         }
     }
