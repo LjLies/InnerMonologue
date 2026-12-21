@@ -283,6 +283,15 @@ start (`App.recoverInterrupted`).
   for one never used). Named when it is at least 0.6 sure; otherwise the
   speech setting's language, then most notes', then the phone's. No word lists or other
   per-language tricks (AGENTS.md).
+- **No language lists of our own** (LjL, 2026-12-21). Each list of languages comes from what
+  decides it: the app language from the translations in the APK (the `values-xx` folders, which
+  also make Android's per-app language list); the notes' language from the speech engine
+  (Open Transcribe's `supportedLanguages`, Android's `checkRecognitionSupport`), or every
+  language when the engine doesn't say, the phone's own first; the languages whose reminder
+  times InTime reads, from InTime's `Lang`. They are different lists on purpose: the app is
+  translated into fewer languages than the notes can be spoken in. Still fixed per language,
+  for now: the engine test's sentence (`EngineTest`), the starter topics, and the question
+  words and openers in `AskPrompt`.
 
 ## The assistant (planned, 2026-12-14)
 
