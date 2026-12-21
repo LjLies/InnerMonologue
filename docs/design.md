@@ -209,7 +209,30 @@ start (`App.recoverInterrupted`).
   the agenda, summary and alarms. Checking a guessed time is separate from activating a card.
   A swipe dismisses an unpinned card, cancels pending extraction and leaves tidying alone.
   If fewer items survived extraction than the total count, the footer offers another pass
-  with the expected number. Keep the existing rows until a larger result is available.
+  with the counted reminders and to-dos named apart, and may suggest to-dos the note implies (a
+  recipe's ingredients) (2026-12-20). Keep the existing rows until a
+  larger result is available.
+- **Suggestions when nothing was counted** (2026-12-20, LjL): after two zeroes the extraction
+  request asks for a reminder for an appointment or event of the speaker's own, and for to-dos
+  the note implies (a recipe's ingredients); that reminder is kept although the note doesn't say
+  "remind me": the card is unpinned, so nothing rings until it is pinned. A reminder is kept the
+  same way when tidying counted one. Asking for any clear to-do brought back statements made
+  into to-dos (research.md §6).
+  A single counted to-do still shows at once. When InTime finds one time to come in the note,
+  ACTIONS is told so and decides (a deadline counts as a time to remind at, LjL 21 December): if it answers a reminder, the to-do becomes a reminder at
+  InTime's time waiting to be checked, on the same card; an edited or ticked to-do stays (LjL's
+  ci486 log, 20 December). Several counted to-dos and no reminder, with times to come, get the same line;
+  the reminders ACTIONS answers wait to be checked (ci499). An X in the time's colour beside a time waiting to be
+  checked says "no time": its reminders become to-dos (LjL, 21 December: an icon, not words, not
+  a second alarm; checking confirms a time, the X is the other answer). The snackbar can undo it.
+  Not on sure times. From LjL's ci542 log: a to-do that repeats a reminder of the same answer is
+  always dropped (on the 201 battery notes it changes one answer and no exact score); a to-do
+  shown at once becomes several when ACTIONS answers several; the card offers to look again
+  when it has fewer reminders than tidying counted, and looking again keeps an answer with more
+  reminders even if it has no more items. Looking again at
+  a short note without counts gets the time line too, and a to-do that repeats a reminder ACTIONS
+  answered beside it is dropped ("TODO: milk" and "REMIND: tomorrow | milk"). A suggestion's pin shakes once when
+  it first appears, to say that pinning makes it stick.
   Compare prompts with `tools/action_test.py MODEL app/src/test/resources/todo-tested-prompt.txt --expand`.
 - **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
   questions found in it", no longer "or follow instructions"; with that, more requests about the
@@ -275,6 +298,15 @@ start (`App.recoverInterrupted`).
 - **Categories are labels, one set whatever the note's language** (LjL, 2026-12-19, for people
   who speak two languages). Starter topics only for an empty library, in the app's language;
   a note is always sent with a language (its own, else most notes', else the phone's).
+- **No language lists of our own** (LjL, 2026-12-21). Each list of languages comes from what
+  decides it: the app language from the translations in the APK (the `values-xx` folders, which
+  also make Android's per-app language list); the notes' language from the speech engine
+  (Open Transcribe's `supportedLanguages`, Android's `checkRecognitionSupport`), or every
+  language when the engine doesn't say, the phone's own first; the languages whose reminder
+  times InTime reads, from InTime's `Lang`. They are different lists on purpose: the app is
+  translated into fewer languages than the notes can be spoken in. Still fixed per language,
+  for now: the engine test's sentence (`EngineTest`), the starter topics, and the question
+  words and openers in `AskPrompt`.
 - **A note's language is told by a small neural identifier** (2026-12-21, after LjL found the
   common-word list had never been decided): MediaPipe's language detector, run in Kotlin
   (`LanguageId`), each language weighed by how much the person uses it (its share of their

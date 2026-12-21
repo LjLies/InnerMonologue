@@ -106,8 +106,5 @@ class Settings(context: Context) {
         const val PROCESSOR_AUTO = "auto"
         const val PROCESSOR_CPU = "cpu"
         const val PROCESSOR_GPU = "gpu"
-
-        /** Note languages offered; "" is "let the engine decide". */
-        val NOTE_LANGUAGES = listOf("", "en-US", "it-IT", "es-ES", "fr-FR", "de-DE", "pt-PT")
     }
 }

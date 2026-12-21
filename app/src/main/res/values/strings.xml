@@ -101,7 +101,7 @@
     <string name="settings_engine_none_installed">None installed</string>
     <string name="engine_suggest">Speech apps that work with Inner Monologue, offline, the best fit first:</string>
     <string name="engine_about_scrib">Writes down while you speak and transcribes saved recordings; marks where each sentence is in the recording.</string>
-    <string name="engine_about_marmalade">Writes down while you speak and transcribes saved recordings.</string>
+    <string name="engine_about_marmalade">Writes down while you speak, correcting earlier words as it goes, and transcribes saved recordings. It can also be the voice input for asking your notes by voice.</string>
     <string name="engine_about_antivocale">Writes down once you\'ve finished speaking. Turn on its Open Transcribe service in its settings.</string>
     <string name="engine_installed">Installed</string>
     <string name="engine_get">Get</string>
@@ -368,4 +368,5 @@
     <string name="unpin_items">Unpin</string>
     <string name="expand_items">Try splitting items</string>
     <string name="look_again">Look for items again</string>
+    <string name="reminder_to_todo">Remove the time: make it a to-do</string>
 </resources>
