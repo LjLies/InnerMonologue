@@ -1,11 +1,11 @@
-The flow goes from your spoken voice, to a written-down note, which is then optionally titled, categorized and tidied up by a language model, which then finally extracts to-do items and reminders to keep track of. You can always go back to each previous step, and listen to the original audio.
+The flow goes from your spoken voice to a written-down note, which is then optionally titled, categorized and tidied up by a language model, which finally extracts to-do items and reminders to keep track of. You can always go back to each previous step, and listen to the original audio.
 
 Notes can be searched by their topic or content, and filtered by category. With the language model installed, a question like "when is the dentist?" can be directly answered from the referenced notes.
 
 Inner Speech can also be used as the phone's assistant, to quickly dictate a note without reaching for the app or even unlocking the screen (or to ask a question, but then you do need to unlock the screen for privacy).
 
 <b>Requirements</b>
-• A speech recognition engine on the phone to write the notes down, which must accept recordings on Android 13 and later, or support the Open Transcribe standard (open source examples are Marmalade STT, Scrib, or Anti-Vocale). Without one, notes can still be recorded, but will only be written down later once one is set up.
+• A speech recognition engine on the phone to write the notes down, which must either accept recordings (Android 13 and later) or support the Open Transcribe standard (open source examples are Marmalade STT, Scrib and Anti-Vocale). Without one, notes can still be recorded, but will only be written down later once one is set up.
 • For titles, categories, tidy text, to-dos, reminders and answers: the Gemma 4 E2B language model (2.6 GB, a phone with 6 GB of memory or more is recommended), and the EmbeddingGemma 2 model (165 MB) to search by meaning (both downloaded on request from Hugging Face).
 • For answers read aloud: a text-to-speech voice on the phone (on F-Droid, for example Supertonic TTS, SherpaTTS, RHVoice or eSpeak NG).
 • A 64-bit phone with Android 8 or later.

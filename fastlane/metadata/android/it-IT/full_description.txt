@@ -5,7 +5,7 @@ Le note si possono cercare per argomento o contenuto e filtrare per categoria. C
 Inner Speech si può usare anche come assistente del telefono, per dettare al volo una nota senza cercare l'app e nemmeno sbloccare lo schermo (o per fare una domanda, ma in quel caso lo schermo va sbloccato, per privacy).
 
 <b>Requisiti</b>
-• Un motore di riconoscimento vocale sul telefono che trascriva le note: deve accettare registrazioni su Android 13 e successivi, oppure supportare lo standard Open Transcribe (esempi open source sono Marmalade STT, Scrib o Anti-Vocale). Senza, le note si possono comunque registrare, ma verranno trascritte solo quando ce ne sarà uno.
+• Un motore di riconoscimento vocale sul telefono che trascriva le note: deve accettare registrazioni (da Android 13 in poi) oppure supportare lo standard Open Transcribe (esempi open source sono Marmalade STT, Scrib o Anti-Vocale). Senza, le note si possono comunque registrare, ma verranno trascritte solo quando ce ne sarà uno.
 • Per titoli, categorie, testo in ordine, cose da fare, promemoria e risposte: il modello linguistico Gemma 4 E2B (2,6 GB, consigliato un telefono con almeno 6 GB di memoria), e il modello EmbeddingGemma 2 (165 MB) per cercare per significato (entrambi scaricati su richiesta da Hugging Face).
 • Per le risposte lette ad alta voce: una voce di sintesi vocale sul telefono (su F-Droid, per esempio Supertonic TTS, SherpaTTS, RHVoice o eSpeak NG).
 • Un telefono a 64 bit con Android 8 o successivo.
