@@ -252,10 +252,10 @@ private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable
         iconDescription = if (check) stringResource(R.string.time_to_check) else null,
     ) {
         Text(timeLine(context, first), style = MaterialTheme.typography.titleSmall, color = color, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
-        // A time may not be meant at all ("I need milk for tomorrow" made a reminder of a to-do, a
-        // shop's opening hours suggested as one): an X in the time's colour takes the time away and
-        // leaves to-dos (LjL, 21 December: an icon, not words, and not a second alarm)
-        IconButton(onClick = { group.forEach(actions::toTodo) }) {
+        // A time to check may not be meant at all ("I need milk for tomorrow" made a reminder of a
+        // to-do): checking it confirms it, and an X in the time's colour says "no time", leaving
+        // to-dos (LjL, 21 December: an icon, not words; not on times that are sure)
+        if (check) IconButton(onClick = { group.filter { it.state == Reminder.State.CHECK }.forEach(actions::toTodo) }) {
             Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.reminder_to_todo), tint = color)
         }
     }
