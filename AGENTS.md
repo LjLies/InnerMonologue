@@ -1,4 +1,4 @@
-# Notes for working on InnerMonologue
+# Notes for working on Inner Speech
 
 - Findings (things checked online, measured, tried) go in `docs/research.md`, dated, with sources;
   design decisions in `docs/design.md`; the plan of what's next in `docs/plan.md` (update it as

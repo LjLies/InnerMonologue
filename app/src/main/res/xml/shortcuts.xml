@@ -7,9 +7,9 @@
         android:shortcutLongLabel="@string/shortcut_record_long"
         android:shortcutShortLabel="@string/shortcut_record">
         <intent
-            android:action="io.github.ljlies.innermonologue.RECORD"
-            android:targetClass="io.github.ljlies.innermonologue.MainActivity"
-            android:targetPackage="io.github.ljlies.innermonologue" />
+            android:action="io.github.ljlies.innerspeech.RECORD"
+            android:targetClass="io.github.ljlies.innerspeech.MainActivity"
+            android:targetPackage="io.github.ljlies.innerspeech" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -18,8 +18,8 @@
         android:shortcutLongLabel="@string/shortcut_ask_long"
         android:shortcutShortLabel="@string/shortcut_ask">
         <intent
-            android:action="io.github.ljlies.innermonologue.ASK"
-            android:targetClass="io.github.ljlies.innermonologue.MainActivity"
-            android:targetPackage="io.github.ljlies.innermonologue" />
+            android:action="io.github.ljlies.innerspeech.ASK"
+            android:targetClass="io.github.ljlies.innerspeech.MainActivity"
+            android:targetPackage="io.github.ljlies.innerspeech" />
     </shortcut>
 </shortcuts>

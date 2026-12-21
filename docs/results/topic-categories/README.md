@@ -1,7 +1,7 @@
 # Note categorization and tag trials
 
 These are the source transcripts, full model replies, prompt settings, and retrieval results
-behind the [topic-first category proposal](https://github.com/LjLies/InnerMonologue/pull/41).
+behind the [topic-first category proposal](https://github.com/LjLies/InnerSpeech/pull/41).
 The transcripts come from the repository's [lists](../lists/new68/cases.py),
 [timing](../time/battery/battery.py), and [G8](../g8/README.md) batteries, plus short invented
 notes for the project probe and one four-subject challenge. The data below contains **314

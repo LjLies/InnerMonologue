@@ -55,7 +55,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.InnerMonologue"
+        android:theme="@style/Theme.InnerSpeech"
         tools:targetApi="34">
 
         <!-- The language model's GPU backend uses OpenCL where the phone has it -->
@@ -73,12 +73,12 @@
             </intent-filter>
             <!-- From the launcher shortcut and the Quick Settings tile: start a note -->
             <intent-filter>
-                <action android:name="io.github.ljlies.innermonologue.RECORD" />
+                <action android:name="io.github.ljlies.innerspeech.RECORD" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <!-- From the launcher shortcut: ask the notes a question by voice -->
             <intent-filter>
-                <action android:name="io.github.ljlies.innermonologue.ASK" />
+                <action android:name="io.github.ljlies.innerspeech.ASK" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
             <meta-data

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Inner Monologue</string>
+    <string name="app_name" translatable="false">Inner Speech</string>
 
     <!-- Common -->
     <string name="ok">OK</string>
@@ -71,7 +71,7 @@
     <string name="record_audio_only">Recording only: choose a speech engine in Settings to have notes written down.</string>
     <string name="record_finishing_hint">The speech engine is finishing the last words…</string>
     <string name="discard_confirm">Throw this recording away?</string>
-    <string name="error_no_mic_permission">Inner Monologue needs the microphone to record notes. You can allow it in the app\'s settings.</string>
+    <string name="error_no_mic_permission">Inner Speech needs the microphone to record notes. You can allow it in the app\'s settings.</string>
     <string name="error_mic_busy">The microphone couldn\'t be used. Is another app recording?</string>
     <string name="error_mic_stopped">The microphone stopped working. What was recorded until then is saved.</string>
     <string name="error_cannot_save">There\'s no room to save the recording.</string>
@@ -100,7 +100,7 @@
     <string name="settings_engine">Speech engine</string>
     <string name="settings_engine_none">None chosen</string>
     <string name="settings_engine_none_installed">None installed</string>
-    <string name="engine_suggest">Speech apps that work with Inner Monologue, offline, the best fit first:</string>
+    <string name="engine_suggest">Speech apps that work with Inner Speech, offline, the best fit first:</string>
     <string name="engine_about_scrib">Writes down while you speak and transcribes saved recordings; marks where each sentence is in the recording.</string>
     <string name="engine_about_marmalade">Writes down while you speak, correcting earlier words as it goes, and transcribes saved recordings. It can also be the voice input for asking your notes by voice.</string>
     <string name="engine_about_antivocale">Writes down once you\'ve finished speaking. Turn on its Open Transcribe service in its settings.</string>
@@ -148,7 +148,7 @@
     </plurals>
     <string name="settings_general">General</string>
     <string name="settings_record_on_open">Record when the app opens</string>
-    <string name="settings_record_on_open_desc">Opening Inner Monologue from the launcher starts a note straight away</string>
+    <string name="settings_record_on_open_desc">Opening Inner Speech from the launcher starts a note straight away</string>
     <string name="settings_language">App language</string>
     <string name="language_system">System default</string>
     <string name="settings_about_desc">Version, privacy and licence</string>
@@ -199,12 +199,12 @@
 
     <!-- About -->
     <string name="about_title">About</string>
-    <string name="about_body">Speak a thought and Inner Monologue keeps it: the recording, the text of what you said, and a tidy note with a title and a category, so you can find it again later.</string>
+    <string name="about_body">Speak a thought and Inner Speech keeps it: the recording, the text of what you said, and a tidy note with a title and a category, so you can find it again later.</string>
     <string name="about_privacy_title">Your notes stay on the phone</string>
-    <string name="about_privacy">Recordings and notes are kept on the phone only. The text is written by the speech app you choose, tidied by a language model that runs on the phone, and searched with another small model on the phone. Inner Monologue goes online only to download those models, when you ask, from Hugging Face.</string>
+    <string name="about_privacy">Recordings and notes are kept on the phone only. The text is written by the speech app you choose, tidied by a language model that runs on the phone, and searched with another small model on the phone. Inner Speech goes online only to download those models, when you ask, from Hugging Face.</string>
     <string name="about_how_title">How it works</string>
     <string name="about_how">While you speak, the recording is saved and the speech app writes it down. When you\'re done, the language model (Gemma 4 E2B) gives the note a title and a category, and tidies the text. If the speech app or the model isn\'t ready, the recording waits and is processed later.</string>
-    <string name="about_license">Inner Monologue is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B and EmbeddingGemma 2 models, all under the Apache License 2.0, and InTime, under the GPL like Inner Monologue, to read reminder times.</string>
+    <string name="about_license">Inner Speech is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B and EmbeddingGemma 2 models, all under the Apache License 2.0, and InTime, under the GPL like Inner Speech, to read reminder times.</string>
     <string name="about_source">Source code</string>
     <!-- To-dos and reminders -->
     <string name="tomorrow_at">Tomorrow, %1$s</string>
@@ -259,7 +259,7 @@
         <item quantity="one">%1$d was already here.</item>
         <item quantity="other">%1$d were already here.</item>
     </plurals>
-    <string name="backup_not_ours">This isn\'t a file exported by Inner Monologue.</string>
+    <string name="backup_not_ours">This isn\'t a file exported by Inner Speech.</string>
     <string name="backup_failed">That didn\'t work: %1$s</string>
     <string name="tap_to_play">Tap a word to play from there.</string>
     <!-- Asking the notes -->
@@ -322,7 +322,7 @@
     <string name="settings_night_end">Night ends at</string>
     <string name="reminder_confirm_at">Confirm %1$s</string>
     <!-- The phone's assistant (docs/design.md, "The assistant") -->
-    <string name="assist_label">Inner Monologue assistant</string>
+    <string name="assist_label">Inner Speech assistant</string>
     <string name="assist_kind_note">Note</string>
     <string name="assist_kind_question">Question</string>
     <string name="assist_kind_search">Search</string>
@@ -346,7 +346,7 @@
     <string name="settings_phone_assistant_off">Off</string>
     <string name="settings_phone_assistant_on">On</string>
     <string name="settings_phone_assistant_not_chosen">On, but not chosen in the system settings yet</string>
-    <string name="assistant_intro">Inner Monologue can be the app your phone opens when you hold the home or power button, or swipe up from a bottom corner. It listens at once: say a note, or ask your notes something (“when is the dentist?”, “find the plumber’s number”). A question ends by itself when you stop talking, and the answer is read aloud; a note goes on until you press Done. The label at the top shows which it thinks you’re saying: tap it to change.</string>
+    <string name="assistant_intro">Inner Speech can be the app your phone opens when you hold the home or power button, or swipe up from a bottom corner. It listens at once: say a note, or ask your notes something (“when is the dentist?”, “find the plumber’s number”). A question ends by itself when you stop talking, and the answer is read aloud; a note goes on until you press Done. The label at the top shows which it thinks you’re saying: tap it to change.</string>
     <string name="assistant_switch">Use as the phone’s assistant</string>
     <string name="assistant_step_mic">Microphone</string>
     <string name="assistant_step_mic_ok">Allowed</string>
@@ -354,7 +354,7 @@
     <string name="assistant_step_mic_button">Allow</string>
     <string name="assistant_step_role">Chosen as the assistant app</string>
     <string name="assistant_step_role_ok">Yes</string>
-    <string name="assistant_step_role_no">Not yet: choose Inner Monologue under “Digital assistant app”.</string>
+    <string name="assistant_step_role_no">Not yet: choose Inner Speech under “Digital assistant app”.</string>
     <string name="assistant_step_role_button">Open settings</string>
     <string name="assistant_step_voice">A voice for answers</string>
     <string name="assistant_step_voice_desc">Answers are read with the phone’s text-to-speech. If you hear nothing, install a voice (on F-Droid: SherpaTTS, RHVoice or eSpeak NG) and choose it in the text-to-speech settings.</string>
@@ -362,7 +362,7 @@
     <string name="assistant_step_voice_settings">Text-to-speech settings</string>
     <string name="assistant_voice_sample">This is how answers will sound.</string>
     <string name="assistant_lock_note">On the lock screen it takes notes; a question or a search asks you to unlock first.</string>
-    <string name="assistant_off_note">Turning this off removes Inner Monologue from the system’s list; the system then goes back to its default assistant, or none.</string>
+    <string name="assistant_off_note">Turning this off removes Inner Speech from the system’s list; the system then goes back to its default assistant, or none.</string>
     <string name="pin_items">Pin</string>
     <string name="item_removed">Removed</string>
     <string name="time_to_check">Time to check</string>

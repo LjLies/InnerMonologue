@@ -20,7 +20,7 @@ EXTRA = [
     ('question','Dove devo portare l’auto giovedì?', 'a16'),
     ('question','À qui dois-je téléphoner au sujet du chauffage ?', 'battery-62'),
 ]
-APP = HERE.parents[2]/'app/src/main/java/io/github/ljlies/innermonologue'
+APP = HERE.parents[2]/'app/src/main/java/io/github/ljlies/innerspeech'
 store_code = (APP/'data/NoteStore.kt').read_text()
 search_code = (APP/'data/Search.kt').read_text()
 stop = set(re.findall(r'"([^"]+)"',store_code.split('val STOPWORDS = setOf(')[1].split(')')[0]))

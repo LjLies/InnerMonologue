@@ -8,7 +8,7 @@ date. For December 10 at 00:30, “an hour before” consequently resolved to
 December 10 at 23:30, nearly a day late.
 
 InTime now exposes the unshifted event, the signed offset and the two
-source spans for a detached offset in a reminder request. InnerMonologue
+source spans for a detached offset in a reminder request. Inner Speech
 resolves the event, subtracts the offset, and applies its night rules to the
 resulting alarm. An hourly offset with no stated event clock leaves a
 reminder to check. The appointment date stays visible and the editing

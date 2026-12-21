@@ -3,7 +3,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Collections;
-import io.github.ljlies.innermonologue.ai.ActionPrompt;
+import io.github.ljlies.innerspeech.ai.ActionPrompt;
 
 class Check {
     static String decode(String encoded) {

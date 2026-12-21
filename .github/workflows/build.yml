@@ -1,4 +1,4 @@
-# Builds InnerMonologue the way F-Droid's build server does, so F-Droid can reproduce the release APK
+# Builds Inner Speech the way F-Droid's build server does, so F-Droid can reproduce the release APK
 # and publish it with this signature: Google's SDK platform and build-tools installed by F-Droid's
 # sdkmanager (from Google's servers, as on F-Droid's build server), and JDK 21. The runner's
 # preinstalled SDK is deleted first, so its package revisions can't leak in.
@@ -107,12 +107,12 @@ jobs:
         run: |
           version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
           # the run number tells debug builds apart: it is also their versionCode (app/build.gradle.kts)
-          cp app/build/outputs/apk/debug/app-debug.apk "InnerMonologue-$version-ci$GITHUB_RUN_NUMBER-debug.apk"
-          echo "APK=InnerMonologue-$version-ci$GITHUB_RUN_NUMBER-debug.apk" >> "$GITHUB_ENV"
+          cp app/build/outputs/apk/debug/app-debug.apk "InnerSpeech-$version-ci$GITHUB_RUN_NUMBER-debug.apk"
+          echo "APK=InnerSpeech-$version-ci$GITHUB_RUN_NUMBER-debug.apk" >> "$GITHUB_ENV"
           "$ANDROID_HOME"/build-tools/36.0.0/aapt2 dump badging app/build/outputs/apk/debug/app-debug.apk | head -1
           if [ -f app/build/outputs/apk/release/app-release.apk ]; then
-            cp app/build/outputs/apk/release/app-release.apk "InnerMonologue-$version.apk"
-            echo "RELEASE_APK=InnerMonologue-$version.apk" >> "$GITHUB_ENV"
+            cp app/build/outputs/apk/release/app-release.apk "InnerSpeech-$version.apk"
+            echo "RELEASE_APK=InnerSpeech-$version.apk" >> "$GITHUB_ENV"
           fi
       - name: Show the release signing certificate
         if: env.RELEASE_APK != ''
@@ -137,7 +137,7 @@ jobs:
           (github.event_name == 'workflow_dispatch' && inputs.publish)
         env:
           GH_TOKEN: ${{ github.token }}
-          APP_NAME: InnerMonologue
+          APP_NAME: Inner Speech
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)

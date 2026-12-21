@@ -1,6 +1,6 @@
 # Interim full-battery checkpoint
 
-All 731 InnerMonologue notes have completed every prompt. The additional InTime fixture cohort is still running. This snapshot includes all 174 app notes with answer keys.
+All 731 Inner Speech notes have completed every prompt. The additional InTime fixture cohort is still running. This snapshot includes all 174 app notes with answer keys.
 
 Frozen inputs: 2063. Complete across all prompts: 1307.
 

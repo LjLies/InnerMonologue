@@ -43,7 +43,7 @@ Review the cloud results before proposing a phone trial.
 
 ## Starting point
 
-When ACTIONS yields one accepted reminder, InnerMonologue can use InTime's
+When ACTIONS yields one accepted reminder, Inner Speech can use InTime's
 reading of the original transcript even if the note also contains to-dos.
 With multiple reminders the existing app uses the model's time fields.
 TIDY's count can help choose a path, but it can miss reminders or count the
