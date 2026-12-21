@@ -1202,6 +1202,32 @@ reminder to: "Mi serve il latte per domani", "Anna's birthday is on Saturday", a
 conference starts Friday at 9, I need to print the programme". On the 20 battery notes without
 a time it adds no reminder (the app sends the line only when InTime finds a time to come).
 
+**Deadlines are reminders too (LjL, 21 December).** "Devo davvero andare dal medico tra una
+settimana al massimo" stayed a to-do because the line said to keep deadlines as to-dos; LjL:
+a deadline is very much what a reminder is about. New line (T3, adopted): "This voice note
+mentions a time to come. Answer what the speaker has to do by then as a REMIND with that time,
+also when the time is a deadline ("for tomorrow", "by Friday", "within a week"). Keep it a TODO
+only when the time isn't when it is due, such as something that already happened." T4 dropped
+the deadline examples ("…has to do then, or by then…"). On the 20 notes of `timed.jsonl` with a
+time to come plus the doctor note in both languages (all now meant as reminders; the two with a
+past time don't get the line, since InTime finds no time to come), and the 10 of `multi.json`
+(`mk_t3.py`, `out7.jsonl`):
+
+| Request | Single notes with a reminder (of 20) | Several to-dos: right kinds (of 10) |
+|---|---|---|
+| without the line | 4 | 5 |
+| T1 (before) | 7 | 7 |
+| T3 (adopted) | 15 | 7 |
+| T4 | 15 | 6 |
+
+T3 still misses "I need to buy shoes tomorrow", "this weekend" (both languages) and "finish
+the report by Friday" (alone; with printer paper beside it, it gives one). It often answers the
+to-do and the reminder both ("TODO: Get milk", "REMIND: tomorrow | Get milk"): a single to-do
+becomes the reminder; with several, the to-do a reminder repeats is dropped. "Tonight I need to
+water the plants and take out the bins" lost its reminder (T1 had one). A reminder ahead of a
+deadline (a day before "within a week") is left for later: it would need ACTIONS to mark
+deadlines.
+
 **LjL's ci499 test (GPU, 21 December).** Replaying the log's TIDY and ACTIONS requests on the
 desktop CPU (`ci499/`): 2 of 11 TIDY and 3 of 11 ACTIONS answers came out the same (both TIDY
 ones and one ACTIONS from the two requests the phone still ran on its CPU); the rest

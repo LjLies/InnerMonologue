@@ -190,7 +190,7 @@ start (`App.recoverInterrupted`).
   same way when tidying counted one. Asking for any clear to-do brought back statements made
   into to-dos (research.md §6).
   A single counted to-do still shows at once. When InTime finds one time to come in the note,
-  ACTIONS is told so and decides: if it answers a reminder, the to-do becomes a reminder at
+  ACTIONS is told so and decides (a deadline counts as a time to remind at, LjL 21 December): if it answers a reminder, the to-do becomes a reminder at
   InTime's time waiting to be checked, on the same card; an edited or ticked to-do stays (LjL's
   ci486 log, 20 December). Several counted to-dos and no reminder, with times to come, get the same line;
   the reminders ACTIONS answers wait to be checked (ci499). A crossed-out alarm beside a time waiting to be checked

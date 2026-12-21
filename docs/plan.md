@@ -384,8 +384,10 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
    A single counted to-do with one time to come becomes a reminder to check when ACTIONS,
    told about the time, answers one (the dentist in both languages does; "I need to buy shoes
    tomorrow" still doesn't); so do several counted to-dos with times (ci499). Short Italian
-   notes taken for English: PR #76. Open (LjL, ci499): a to-do turned reminder ("I need milk for
-   tomorrow") may want a way back to a to-do; misheard words ACTIONS keeps ("Dent") need another
+   notes taken for English: PR #76. A deadline counts as the time to remind at (LjL, 21 December);
+   a crossed-out alarm turns a reminder to check back into a to-do. Later, maybe: remind ahead of
+   a deadline (a day before "within a week", an hour before "in 3 hours"), which needs ACTIONS
+   to mark deadlines. Open (LjL, ci499): misheard words ACTIONS keeps ("Dent") need another
    idea than a rule in the prompt, which made things worse.
 9. **Statements made into to-dos** (LjL's log, 19 December): "I am about to try CI358" →
    "Try CI358", "I must pay more attention", "I want to see the light theme" → "Switch to the
