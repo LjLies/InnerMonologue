@@ -12,5 +12,8 @@
 - InTime (the time parser, `InTime/`, a git submodule) lives in LjLies/InTime: change it there,
   never by copying its code here, since LjL may be extending it in parallel; then move the
   submodule to the new commit.
+- No fragile, ad hoc handling of language: no hardcoded word lists, keyword tricks or rules that
+  only work for some languages in some cases. Use a model (the language model, embeddings, the
+  language identifier) or ask LjL. InTime, the time parser, is the deliberate exception.
 - When LjL asks for "embeddings before the model", say plainly that asking already does it (the
   5 best search results go to the model), and what is still missing (docs/plan.md G1).

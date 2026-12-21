@@ -23,6 +23,12 @@ The microphone icons are drawn after Material Icons (Apache License 2.0).
 
 ## The models
 
+The language identifier (`app/src/main/assets/language_id.bin`) holds the weights of Google's
+MediaPipe language detector model (Apache License 2.0), published at
+[MediaPipe's Language Detector](https://ai.google.dev/edge/mediapipe/solutions/text/language_detector)
+and converted by `tools/language_model.py`; `LanguageId.kt` runs it, after MediaPipe's own
+operators (Apache License 2.0).
+
 Gemma 4 E2B and EmbeddingGemma 2 text 270M (Google DeepMind, Apache License 2.0), in the
 LiteRT-LM format published by Google at
 [litert-community/gemma-4-E2B-it-litert-lm](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm)
