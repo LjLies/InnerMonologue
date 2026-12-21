@@ -134,8 +134,9 @@ Examples: "domani alle sei di sera" -> {"day": "tomorrow", "clock": "6", "part_o
 
     // LLM PROMPT: to-dos and reminders: a to-do with a time
     /** For a note counted as one to-do in which InTime found a time to come (docs/research.md §6). */
-    val TIMED = "This voice note mentions a time to come. If the speaker means to do this at that time, answer it as a REMIND with that time; " +
-        "if the time is only a deadline or a detail, keep it a TODO."
+    val TIMED = "This voice note mentions a time to come. Answer what the speaker has to do by then as a REMIND with that time, " +
+        "also when the time is a deadline (\"for tomorrow\", \"by Friday\", \"within a week\"). " +
+        "Keep it a TODO only when the time isn't when it is due, such as something that already happened."
 
     // LLM PROMPT: to-dos and reminders: looking again for the counted items
     /** Looking again, with tidying's counts, reminders and to-dos apart. */
