@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -23,12 +24,19 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.Settings
+import io.github.ljlies.innermonologue.ai.LoadedModel
 import io.github.ljlies.innermonologue.ai.Timings
 import java.text.DateFormat
 import java.util.Date
@@ -38,11 +46,29 @@ import java.util.Locale
 @Composable
 fun TimingsScreen(onBack: () -> Unit) {
     val entries by Timings.entries.collectAsState()
-    TimingsContent(entries, onBack, onClear = { Timings.clear() })
+    val settings = Settings(LocalContext.current)
+    var compare by remember { mutableStateOf(settings.compareProcessors) }
+    val waiting by LoadedModel.waiting.collectAsState()
+    val comparing by LoadedModel.comparing.collectAsState()
+    val context = LocalContext.current
+    TimingsContent(
+        entries, onBack, onClear = { Timings.clear() },
+        compare = compare, onCompare = { compare = it; settings.compareProcessors = it },
+        waiting = waiting, comparing = comparing, onCompareNow = { LoadedModel.compareNow(context) },
+    )
 }
 
 @Composable
-fun TimingsContent(entries: List<Timings.Entry>, onBack: () -> Unit, onClear: () -> Unit) {
+fun TimingsContent(
+    entries: List<Timings.Entry>,
+    onBack: () -> Unit,
+    onClear: () -> Unit,
+    compare: Boolean = false,
+    onCompare: (Boolean) -> Unit = {},
+    waiting: Int = 0,
+    comparing: Boolean = false,
+    onCompareNow: () -> Unit = {},
+) {
     val locale = LocalConfiguration.current.locales[0]
     Scaffold(topBar = {
         BackTopBar(stringResource(R.string.timings_title), onBack) {
@@ -61,6 +87,22 @@ fun TimingsContent(entries: List<Timings.Entry>, onBack: () -> Unit, onClear: ()
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(R.string.timings_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SwitchRow(stringResource(R.string.timings_compare_switch), stringResource(R.string.timings_compare_desc), compare, onCompare)
+            if (compare || waiting > 0 || comparing) Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    if (comparing) stringResource(R.string.timings_comparing)
+                    else pluralStringResource(R.plurals.timings_compare_waiting, waiting, waiting),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                FilledTonalButton(onClick = onCompareNow, enabled = waiting > 0 && !comparing) {
+                    Text(stringResource(R.string.timings_compare_now))
+                }
+            }
             if (entries.isEmpty()) {
                 Text(stringResource(R.string.timings_none), style = MaterialTheme.typography.bodyLarge)
                 return@Column
@@ -76,7 +118,12 @@ fun TimingsContent(entries: List<Timings.Entry>, onBack: () -> Unit, onClear: ()
                 Text(stringResource(R.string.timings_recent), style = MaterialTheme.typography.titleSmall)
                 val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale)
                 for (e in entries.asReversed()) TimingLine(
-                    time.format(Date(e.at)) + "  " + kindName(e.kind, e.reused) + (e.model?.let { " · $it" } ?: "") + (if (e.gpu == true) " · GPU" else ""),
+                    time.format(Date(e.at)) + "  " + kindName(e.kind, e.reused) + (e.model?.let { " · $it" } ?: "") + (if (e.gpu == true) " · GPU" else "") +
+                        when (e.same) {
+                            true -> " · " + stringResource(R.string.timings_same)
+                            false -> " · " + stringResource(R.string.timings_different)
+                            null -> ""
+                        },
                     seconds(e.ms, locale) + (e.firstMs?.let { " · " + stringResource(R.string.timings_first, seconds(it, locale)) } ?: ""),
                 )
             }
@@ -110,6 +157,7 @@ private fun kindName(kind: Timings.Kind, reused: Boolean?): String {
             Timings.Kind.INDEX -> R.string.timings_index
             Timings.Kind.TIME -> R.string.timings_time
             Timings.Kind.BENCH -> R.string.timings_bench
+            Timings.Kind.COMPARE -> R.string.timings_compare
             Timings.Kind.OTHER -> R.string.timings_other
         },
     )

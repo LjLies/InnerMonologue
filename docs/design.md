@@ -62,6 +62,25 @@ start (`App.recoverInterrupted`).
   from before the second answer was timed counts as untested. The result is kept per model revision
   and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
   GPU. The processing waits while a test runs, so two copies of the model are never loaded.
+- **Comparing the processors** (debug mode, 2026-12-21; `Compare`, `LoadedModel`): a switch on
+  the Timings screen, off by default. The app keeps using the answers of the processor it runs
+  on; each request the writing model answers is kept (system text, request, answer; at most 20).
+  When the model would be unloaded anyway (10 minutes after its last use), it is instead
+  unloaded, loaded on the other processor (its LOAD is logged as usual), sent the same requests
+  one by one, and unloaded; the processing service stays up until that's done. A "Compare now"
+  button under the switch (with how many requests wait, at most 50) does it at once, so that LjL
+  can compare a batch of notes and share the log right after. The waiting requests are also kept in a
+  file (`compare-pending.json`, removed once compared): in LjL's log of 21 December a batch was
+  never compared, most likely because the app was stopped before the 10 minutes were up. Each gets a
+  COMPARE entry:
+  same or different, and when different both answers and the first character where they part.
+  Requests are compared one by one with the same input, so a later request that depended on an
+  earlier answer is still a fair test. Never two copies of the model at once: the phones have
+  under 1 GB free with one loaded. A note that comes while a comparison runs waits for it (a
+  minute or more), then loads the model again. The first version compared 5 s after each use:
+  LjL's log of 21 December showed every note then reloading and reading both sets of
+  instructions again (two PRIMEs of 5–8 s, ~11 s a note), which waiting for the unload avoids. If the GPU won't start, the entry says so and
+  nothing is compared. Runtime-agnostic: it compares the text a `NoteModel` returned.
 - **Questions get an answer** (`AskPrompt`, `Asker`): a search that looks like a question (ends
   with "?", or starts with a question word or an opener such as "please", "tell me", "vorrei
   sapere", in English, Italian, German, French or Spanish; not "per favore") offers an answer from the notes; one asked by voice,
@@ -269,6 +288,22 @@ start (`App.recoverInterrupted`).
 - **Categories are labels, one set whatever the note's language** (LjL, 2026-12-19, for people
   who speak two languages). Starter topics only for an empty library, in the app's language;
   a note is always sent with a language (its own, else most notes', else the phone's).
+- **No language lists of our own** (LjL, 2026-12-21). Each list of languages comes from what
+  decides it: the app language from the translations in the APK (the `values-xx` folders, which
+  also make Android's per-app language list); the notes' language from the speech engine
+  (Open Transcribe's `supportedLanguages`, Android's `checkRecognitionSupport`), or every
+  language when the engine doesn't say, the phone's own first; the languages whose reminder
+  times InTime reads, from InTime's `Lang`. They are different lists on purpose: the app is
+  translated into fewer languages than the notes can be spoken in. Still fixed per language,
+  for now: the engine test's sentence (`EngineTest`), the starter topics, and the question
+  words and openers in `AskPrompt`.
+- **A note's language is told by a small neural identifier** (2026-12-21, after LjL found the
+  common-word list had never been decided): MediaPipe's language detector, run in Kotlin
+  (`LanguageId`), each language weighed by how much the person uses it (its share of their
+  notes it is sure of, the speech setting and phone languages counting as one note each; 0.02
+  for one never used). Named when it is at least 0.6 sure; otherwise the
+  speech setting's language, then most notes', then the phone's. No word lists or other
+  per-language tricks (AGENTS.md).
 
 ## The assistant (planned, 2026-12-14)
 

@@ -24,6 +24,16 @@ val releaseStoreFile = signingSetting("releaseStoreFile", "RELEASE_STORE_FILE")
 // builds keep the plain versionCode. 100000 runs per versionCode step before they would overlap.
 val ciRunNumber = providers.environmentVariable("GITHUB_RUN_NUMBER").orNull?.toIntOrNull()
 
+/**
+ * The languages the app is translated into: English, in the default resources, and each
+ * values-xx folder with a strings.xml. The language setting, the locale config Android shows in
+ * its own per-app language setting, and the resources kept in the APK all come from this.
+ */
+val appLanguages = listOf("en") + file("src/main/res").listFiles().orEmpty()
+    .filter { Regex("values-[a-z]{2,3}(-r[A-Z]{2})?").matches(it.name) && File(it, "strings.xml").exists() }
+    .map { it.name.removePrefix("values-").replace("-r", "-") }
+    .sorted()
+
 /** LiteRT-LM, the language model runtime: a new version calls for a new CPU/GPU speed test. */
 val litertlm = "0.20.1"
 
@@ -41,12 +51,14 @@ android {
         versionName = "0.1.0-alpha9"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/InnerMonologue\"")
         buildConfigField("String", "LITERTLM_VERSION", "\"$litertlm\"")
+        buildConfigField("String[]", "APP_LANGUAGES", appLanguages.joinToString(", ", "{", "}") { "\"$it\"" })
         // LiteRT-LM, the language model runtime, ships only these two
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 
     androidResources {
-        localeFilters += listOf("en", "it")
+        localeFilters += appLanguages
+        generateLocaleConfig = true
     }
 
     signingConfigs {

@@ -13,6 +13,7 @@ import android.os.SystemClock
 import io.github.ljlies.innermonologue.data.Segment
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.withContext
 import org.opentranscribe.api.ErrorType
 import org.opentranscribe.api.ITranscriptionCallback
@@ -189,6 +190,15 @@ class OpenTranscribeTranscriber(context: Context, private val component: Compone
                 connection.close()
             }
         }
+
+    override suspend fun languages(): List<String>? = runInterruptible(Dispatchers.IO) {
+        val connection = Connection()
+        try {
+            connection.connect().capabilities?.supportedLanguages?.toList()
+        } finally {
+            connection.close()
+        }
+    }
 
     companion object {
         const val ACTION = "org.opentranscribe.api.ITranscriptionService"

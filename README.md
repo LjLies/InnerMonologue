@@ -39,12 +39,14 @@ Italian).
 ## What it needs
 
 - A speech app that works offline and takes recordings:
-  - an **Open Transcribe** app: [Scrib](https://f-droid.org/packages/org.scrib.transcriber/), or
+  - on Android 13+, a **speech recognition service** that honours `EXTRA_AUDIO_SOURCE`, such as
+    [Marmalade STT](https://f-droid.org/packages/app.marmalade.stt/), the best fit: it corrects
+    earlier words as it goes, and can also be the voice input for asking by voice. Many services
+    don't take recordings (they listen to the microphone instead): **Settings → Test the speech
+    engine** checks;
+  - or an **Open Transcribe** app: [Scrib](https://f-droid.org/packages/org.scrib.transcriber/), or
     [Anti-Vocale](https://f-droid.org/packages/com.antivocale.app/) with its Open Transcribe option
-    turned on;
-  - or, on Android 13+, a **speech recognition service** that honours `EXTRA_AUDIO_SOURCE`, such
-    as [Marmalade STT](https://f-droid.org/packages/app.marmalade.stt/). Many don't (they listen to
-    the microphone instead): **Settings → Test the speech engine** checks.
+    turned on.
 - For tidying: the Gemma 4 E2B model, 2.6 GB, downloaded on request from Hugging Face (pinned
   revision, SHA-256 checked); about 1.6 GB of memory while it works. The instructions it follows
   can be changed in Settings.

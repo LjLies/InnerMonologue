@@ -23,7 +23,10 @@ data class EngineInfo(val kind: Kind, val component: ComponentName?, val label: 
 }
 
 object Engines {
-    /** The engines on the phone: Open Transcribe apps first, then Android speech services (Android 13+). */
+    /**
+     * The engines on the phone: those of the suggested apps first, in [Suggestions.APPS]'s order,
+     * then other Open Transcribe apps, then other Android speech services (Android 13+).
+     */
     fun list(context: Context): List<EngineInfo> {
         val pm = context.packageManager
         val own = context.packageName
@@ -44,7 +47,9 @@ object Engines {
                     )
                 }
         }
-        return open.sortedBy { it.label.lowercase() } + recognizers
+        val all = open.sortedBy { it.label.lowercase() } + recognizers
+        val rank = { e: EngineInfo -> Suggestions.APPS.indexOfFirst { it.pkg == e.component?.packageName }.let { if (it < 0) Int.MAX_VALUE else it } }
+        return all.sortedBy(rank)
     }
 
     /** The engine stored as [id], if it's still installed. */

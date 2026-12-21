@@ -13,16 +13,18 @@ import io.github.ljlies.innermonologue.R
 
 /**
  * Speech apps on F-Droid known to work with InnerMonologue (docs/research.md §1), best fit
- * first: Scrib writes down while you speak and gives each sentence's time; Marmalade writes down
- * while you speak (Android 13 and newer), without times; Anti-Vocale only once you've finished,
- * and its service must be turned on in its settings first.
+ * first: Marmalade (Android 13 and newer) writes down while you speak, correcting earlier words
+ * as it goes, and is also the phone's voice input that asking by voice uses; it was faster and
+ * better than Scrib on LjL's phone (2026-12-21). Scrib writes down while you speak, adding only,
+ * and gives each sentence's time; Anti-Vocale only once you've finished, and its service must be
+ * turned on in its settings first.
  */
 object Suggestions {
     data class App(val pkg: String, val name: String, val about: Int, val minSdk: Int = 0)
 
     val APPS = listOf(
-        App("org.scrib.transcriber", "Scrib", R.string.engine_about_scrib),
         App("app.marmalade.stt", "Marmalade STT", R.string.engine_about_marmalade, minSdk = 33),
+        App("org.scrib.transcriber", "Scrib", R.string.engine_about_scrib),
         App("com.antivocale.app", "Anti-Vocale", R.string.engine_about_antivocale),
     )
 

@@ -47,6 +47,9 @@ interface Transcriber {
 
     /** Transcribes a recording (one of our WAV files). [onText] gets the text so far, when the engine gives it. */
     suspend fun transcribeFile(file: File, language: String?, onText: (String) -> Unit = {}): TranscriptResult
+
+    /** The languages the engine says it knows (tags like "it" or "it-IT"); null if it doesn't say. */
+    suspend fun languages(): List<String>? = null
 }
 
 class TranscriptionException(message: String) : Exception(message)

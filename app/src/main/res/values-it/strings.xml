@@ -99,7 +99,7 @@
     <string name="settings_engine_none_installed">Nessuno installato</string>
     <string name="engine_suggest">App vocali che funzionano con Inner Monologue, senza connessione, a partire dalla più adatta:</string>
     <string name="engine_about_scrib">Trascrive mentre parli e trascrive le registrazioni salvate; segna dove si trova ogni frase nella registrazione.</string>
-    <string name="engine_about_marmalade">Trascrive mentre parli e trascrive le registrazioni salvate.</string>
+    <string name="engine_about_marmalade">Trascrive mentre parli, correggendo le parole precedenti man mano, e trascrive le registrazioni salvate. Può anche fare da input vocale per chiedere alle note a voce.</string>
     <string name="engine_about_antivocale">Trascrive quando hai finito di parlare. Attiva il suo servizio Open Transcribe nelle sue impostazioni.</string>
     <string name="engine_installed">Installata</string>
     <string name="engine_get">Scarica</string>
@@ -298,6 +298,17 @@
     <string name="timings_index">Indicizzazione di una nota</string>
     <string name="timings_time">Lettura dell\'ora di un promemoria</string>
     <string name="timings_bench">Test di velocità</string>
+    <string name="timings_compare">Confronto tra CPU e GPU</string>
+    <string name="timings_compare_switch">Confronta CPU e GPU</string>
+    <string name="timings_compare_desc">Per i test. Ogni richiesta all’assistente di scrittura viene rimandata sull’altro processore quando l’assistente verrebbe comunque scaricato, 10 minuti dopo l’ultimo uso, o quando tocchi Confronta ora, e l’elenco dice se le risposte erano uguali. Una nota che arriva mentre è in corso aspetta.</string>
+    <string name="timings_same">stessa risposta</string>
+    <string name="timings_different">risposta diversa</string>
+    <string name="timings_compare_now">Confronta ora</string>
+    <string name="timings_comparing">Confronto sull’altro processore…</string>
+    <plurals name="timings_compare_waiting">
+        <item quantity="one">%d richiesta da confrontare</item>
+        <item quantity="other">%d richieste da confrontare</item>
+    </plurals>
     <string name="timings_other">Altro</string>
     <string name="timings_reused">istruzioni già lette</string>
     <string name="timings_fresh">istruzioni lette ora</string>

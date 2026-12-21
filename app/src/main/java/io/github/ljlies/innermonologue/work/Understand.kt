@@ -23,6 +23,7 @@ import io.github.ljlies.innermonologue.data.Todo
 import io.github.ljlies.innermonologue.data.When
 import io.github.ljlies.innermonologue.remind.Reminders
 import intime.InTime
+import intime.Lang
 import intime.Parts
 import intime.Reading
 import java.time.Instant
@@ -110,14 +111,21 @@ object Understand {
 
     /** Asks the model; returns whether the note was only a command (nothing to tidy). */
     /**
-     * The language to name for [note]: its own words' language; if they don't say, the speech
-     * setting's; then the language of most of the other notes; then the phone's. Never none.
+     * The language to name for [note]: its own words' language, as the identifier tells it,
+     * weighed by how much the person uses each language; if it isn't sure, the speech setting's; then the
+     * language of most of the other notes; then the phone's. Never none.
      */
     fun languageOf(context: Context, store: NoteStore, note: Note): String {
         val setting = Settings(context).noteLanguage
-        return Language.of(note.transcript, setting)
-            ?: Language.usual(store.notes.value.filter { it.id != note.id }.sortedByDescending { it.created }.map { it.transcript }, setting)
-            ?: context.resources.configuration.locales[0].getDisplayLanguage(java.util.Locale.ENGLISH)
+        val locales = context.resources.configuration.locales
+        val phone = List(locales.size()) { locales[it] }
+        Language.load(context)
+        val others = store.notes.value.filter { it.id != note.id }.sortedByDescending { it.created }.map { it.transcript }
+        val usage = Language.usage(others, setting, phone)
+        return Language.of(note.transcript, usage)
+            ?: Language.name(setting)
+            ?: Language.usual(others, usage)
+            ?: phone[0].getDisplayLanguage(java.util.Locale.ENGLISH)
     }
 
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, expand: Boolean, initial: Doable? = null): Boolean {
@@ -215,8 +223,8 @@ object Understand {
         val check: Boolean = false, val advance: Boolean = false, val instant: Instant? = null,
     )
 
-    /** The languages InTime reads, by the names [Language] gives them. */
-    private val IN_TIME = mapOf("English" to "en", "Italian" to "it", "German" to "de", "French" to "fr", "Spanish" to "es", "Chinese" to "zh")
+    /** The languages InTime reads, by the names [Language] gives them ("Italian" to "it"), from InTime itself. */
+    private val IN_TIME = Lang.values().associate { java.util.Locale.forLanguageTag(it.code).getDisplayLanguage(java.util.Locale.ENGLISH) to it.code }
 
     /**
      * The time in [transcript] as InTime reads it, said at [said]; null in a language it doesn't

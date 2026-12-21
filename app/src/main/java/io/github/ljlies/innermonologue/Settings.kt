@@ -46,6 +46,14 @@ class Settings(context: Context) {
             ?: if (prefs.getBoolean("gpu", false)) PROCESSOR_GPU else PROCESSOR_AUTO // the old switch
         set(v) = prefs.edit { putString("processor", v) }
 
+    /**
+     * Debug mode: each request to the writing model is sent again on the other processor, and the
+     * Timings say whether the answers differ ([io.github.ljlies.innermonologue.ai.Compare]).
+     */
+    var compareProcessors: Boolean
+        get() = prefs.getBoolean("compare_processors", false)
+        set(v) = prefs.edit { putBoolean("compare_processors", v) }
+
     /** The last speed test's result ([io.github.ljlies.innermonologue.ai.Bench.Result], as JSON). */
     var benchResult: String?
         get() = prefs.getString("bench_result", null)
@@ -98,8 +106,5 @@ class Settings(context: Context) {
         const val PROCESSOR_AUTO = "auto"
         const val PROCESSOR_CPU = "cpu"
         const val PROCESSOR_GPU = "gpu"
-
-        /** Note languages offered; "" is "let the engine decide". */
-        val NOTE_LANGUAGES = listOf("", "en-US", "it-IT", "es-ES", "fr-FR", "de-DE", "pt-PT")
     }
 }
