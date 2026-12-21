@@ -196,7 +196,11 @@ start (`App.recoverInterrupted`).
   the reminders ACTIONS answers wait to be checked (ci499). An X in the time's colour beside a time waiting to be
   checked says "no time": its reminders become to-dos (LjL, 21 December: an icon, not words, not
   a second alarm; checking confirms a time, the X is the other answer). The snackbar can undo it.
-  Not on sure times. Looking again at
+  Not on sure times. From LjL's ci542 log: a to-do that repeats a reminder of the same answer is
+  always dropped (on the 201 battery notes it changes one answer and no exact score); a to-do
+  shown at once becomes several when ACTIONS answers several; the card offers to look again
+  when it has fewer reminders than tidying counted, and looking again keeps an answer with more
+  reminders even if it has no more items. Looking again at
   a short note without counts gets the time line too, and a to-do that repeats a reminder ACTIONS
   answered beside it is dropped ("TODO: milk" and "REMIND: tomorrow | milk"). A suggestion's pin shakes once when
   it first appears, to say that pinning makes it stick.
