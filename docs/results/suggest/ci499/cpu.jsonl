@@ -1,0 +1,22 @@
+{"key": "TIDY|2026-12-21 13:38:43|CPU", "answer": "TITLE: Dental Appointment Tomorrow\nCATEGORY: Health\nTAGS: dentist, appointment, tomorrow\nREMINDERS: 0\nTODOS: 0\nNOTE:\nDentist is tomorrow at five.", "s": 80.0}
+{"key": "ACTIONS|2026-12-21 13:38:51|CPU", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"5\"} | Dent", "s": 12.9}
+{"key": "TIDY|2026-12-21 13:39:22|CPU", "answer": "TITLE: Dentist Appointment Tomorrow\nCATEGORY: Health\nTAGS: dentist, appointment, tomorrow\nREMINDERS: 0\nTODOS: 0\nNOTE:\nDentist is tomorrow at five.", "s": 5.4}
+{"key": "ACTIONS|2026-12-21 13:39:23|CPU", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"5\"} | Dentist appointment", "s": 3.2}
+{"key": "TIDY|2026-12-21 13:40:43|GPU", "answer": "TITLE: Dentist appointment tomorrow\nCATEGORY: Health\nTAGS: dentist, appointment, tomorrow\nREMINDERS: 1\nTODOS: 0\nNOTE:\nHave a dentist appointment tomorrow at 5.", "s": 4.9}
+{"key": "ACTIONS|2026-12-21 13:40:49|GPU", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"5\"} | Dentist", "s": 3.7}
+{"key": "TIDY|2026-12-21 13:43:58|GPU", "answer": "TITLE: Appuntamento dal dentista domani\nCATEGORY: Health\nTAGS: dentista, appuntamento, domani\nREMINDERS: 0\nTODOS: 0\nNOTE:\nHo il dentista domani alle 5.", "s": 6.6}
+{"key": "ACTIONS|2026-12-21 13:44:04|GPU", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"5\"} | Appointment with the dentist", "s": 3.9}
+{"key": "TIDY|2026-12-21 13:44:49|GPU", "answer": "TITLE: Ricetta per dolci semplici\nCATEGORY: Cooking\nTAGS: ricetta, ingredienti, dolci\nREMINDERS: 0\nTODOS: 0\nNOTE:\nLa mia ricetta include farina, lievito, zucchero, burro, latte, miele.", "s": 5.5}
+{"key": "ACTIONS|2026-12-21 13:44:56|GPU", "answer": "TODO: Buy flour\nTODO: Buy yeast\nTODO: Buy sugar\nTODO: Buy butter\nTODO: Buy milk\nTODO: Buy honey", "s": 3.5}
+{"key": "TIDY|2026-12-21 13:45:27|GPU", "answer": "TITLE: Room tidying and bed making\nCATEGORY: Home\nTAGS: cleaning, tidying, bedroom\nREMINDERS: 0\nTODOS: 3\nNOTE:\n- I need to tidy the room.\n- I need to make the bed.\n- I need to put the pillows and the pillowcases back.", "s": 6.9}
+{"key": "ACTIONS|2026-12-21 13:45:32|GPU", "answer": "TODO: Make the room tidy\nTODO: Make the bed\nTODO: Put the pillows and pillowcases back", "s": 3.5}
+{"key": "TIDY|2026-12-21 13:46:53|GPU", "answer": "TITLE: Appuntamenti dentista e parrucchiere\nCATEGORY: Personal Planning\nTAGS: appuntamenti, salute, tempo\nREMINDERS: 2\nTODOS: 0\nNOTE:\nDopo domani alle 14 devo andare dal dentista e poi il giorno dopo dal parrucchiere.", "s": 7.2}
+{"key": "ACTIONS|2026-12-21 13:46:59|GPU", "answer": "TODO: Andare dal dentista dopo domani alle 14\nREMIND: {\"day\": \"the day after tomorrow\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Andare dal parrucchiere", "s": 5.0}
+{"key": "TIDY|2026-12-21 13:48:10|GPU", "answer": "TITLE: Appuntamenti dentista e parrucchiere\nCATEGORY: Personal Planning\nTAGS: appuntamenti, salute, tempo\nREMINDERS: 0\nTODOS: 0\nNOTE:\nAlle 14 devo andare dal dentista e alle 15 dal parrucchiere.", "s": 6.0}
+{"key": "ACTIONS|2026-12-21 13:48:16|GPU", "answer": "TODO: Andare dal dentista alle 14\nTODO: Andare dal parrucchiere alle 15", "s": 3.2}
+{"key": "TIDY|2026-12-21 13:49:07|GPU", "answer": "TITLE: Ricordare appuntamento dal parrucchiere\nCATEGORY: Personal Planning\nTAGS: appointment, reminder, hair, tomorrow\nREMINDERS: 1\nTODOS: 0\nNOTE:\nTi spiacerebbe ricordarmi di andare dal parrucchiere dopo domani alle tre?", "s": 5.8}
+{"key": "ACTIONS|2026-12-21 13:49:14|GPU", "answer": "REMIND: {\"day\": \"the day after tomorrow\", \"clock\": \"3\", \"part_of_day\": \"afternoon\"} | Go to the hairdresser", "s": 3.7}
+{"key": "TIDY|2026-12-21 13:49:58|GPU", "answer": "TITLE: Visita medica imminente\nCATEGORY: Health\nTAGS: medical, appointment, health check\nREMINDERS: 1\nTODOS: 1\nNOTE:\nDevo andare dal medico tra una settimana al massimo.", "s": 5.6}
+{"key": "ACTIONS|2026-12-21 13:50:02|GPU", "answer": "REMIND: {\"day\": \"next week\"} | Go to the doctor", "s": 3.4}
+{"key": "TIDY|2026-12-21 13:51:53|GPU", "answer": "TITLE: Milk for Tomorrow\nCATEGORY: Shopping\nTAGS: grocery, dairy, need\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- I need milk for tomorrow.", "s": 4.5}
+{"key": "ACTIONS|2026-12-21 13:51:58|GPU", "answer": "TODO: Get milk for tomorrow", "s": 2.6}

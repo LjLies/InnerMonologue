@@ -1,0 +1,215 @@
+{"key": "plain|d01", "system": "/tmp/exp/actions.txt", "user": "Voice note, in English:\nOn the first day of the month I need to go to the doctor, and on the second day of the month I need to go to the dentist."}
+{"key": "plain|d02", "system": "/tmp/exp/actions.txt", "user": "Voice note, in Italian:\nIl primo del mese devo pagare l'affitto."}
+{"key": "plain|d03", "system": "/tmp/exp/actions.txt", "user": "Voice note, in English:\nRemind me on the 15th to pay the electricity bill."}
+{"key": "plain|d04", "system": "/tmp/exp/actions.txt", "user": "Voice note, in Italian:\nRicordami il 3 di chiamare il commercialista."}
+{"key": "plain|d05", "system": "/tmp/exp/actions.txt", "user": "Voice note, in English:\nRemind me on the first of the month to change the water filter."}
+{"key": "plain|d06", "system": "/tmp/exp/actions.txt", "user": "Voice note, in Italian:\nRicordami il primo giorno del mese di cambiare il filtro dell'acqua."}
+{"key": "plain|d07", "system": "/tmp/exp/actions.txt", "user": "Voice note, in English:\nThe rent is due on the 5th, remind me the day before."}
+{"key": "plain|d08", "system": "/tmp/exp/actions.txt", "user": "Voice note, in Italian:\nIl 20 ho la visita dal cardiologo alle 9."}
+{"key": "DOM|d01", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nOn the first day of the month I need to go to the doctor, and on the second day of the month I need to go to the dentist."}
+{"key": "DOM|d02", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIl primo del mese devo pagare l'affitto."}
+{"key": "DOM|d03", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me on the 15th to pay the electricity bill."}
+{"key": "DOM|d04", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami il 3 di chiamare il commercialista."}
+{"key": "DOM|d05", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me on the first of the month to change the water filter."}
+{"key": "DOM|d06", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami il primo giorno del mese di cambiare il filtro dell'acqua."}
+{"key": "DOM|d07", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe rent is due on the 5th, remind me the day before."}
+{"key": "DOM|d08", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIl 20 ho la visita dal cardiologo alle 9."}
+{"key": "DOM|p01e", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tomorrow at ten to call Anna and at eleven to feed the cat."}
+{"key": "DOM|p02i", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDomani alle dieci ricordami di chiamare Anna e alle undici di dare da mangiare al gatto."}
+{"key": "DOM|p03e", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI saw Marco yesterday at ten. Remind me Friday at nine to call him and in twenty minutes to send the photo."}
+{"key": "DOM|p04i", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIeri alle dieci ho visto Marco. Ricordami venerdì alle nove di chiamarlo e tra venti minuti di mandargli la foto."}
+{"key": "DOM|p05e", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me at ten to call Anna and on Friday at ten to send the parcel."}
+{"key": "DOM|p06i", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami domani alle cinque meno un quarto di chiamare Anna e sabato alle otto e mezza di pagare il bollo."}
+{"key": "DOM|e01", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nAt 4:15 PM today remind me to take the bread out. Tomorrow at 9 AM remind me to renew my library card."}
+{"key": "DOM|i01", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nOggi alle 16:15 ricordami di sfornare il pane. Domani alle 09:00 ricordami di rinnovare la tessera della biblioteca."}
+{"key": "DOM|e02", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nTomorrow, remind me at 8 AM to put out the bins, and at 6 PM to water the basil."}
+{"key": "DOM|i02", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nVenerdì ricordami alle 09:30 di chiamare il medico e alle 17:45 di ritirare il pacco."}
+{"key": "DOM|e03", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nYesterday at 5 PM I dropped off the boots. Remind me Friday at 5 PM to collect them, and remind me Saturday at 5 PM to polish them."}
+{"key": "DOM|i03", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIeri alle 18:00 ho lasciato gli scarponi dal calzolaio. Ricordami venerdì alle 18:00 di ritirarli e sabato alle 18:00 di lucidare gli scarponi."}
+{"key": "DOM|e04", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me in twenty minutes to flip the potatoes and in an hour and a half to turn off the oven."}
+{"key": "DOM|i04", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami tra venti minuti di girare le patate e fra un'ora e mezza di spegnere il forno."}
+{"key": "DOM|e05", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me at quarter to six this evening to call Rosa. Then at half past eight this evening remind me to lock the gate."}
+{"key": "DOM|i05", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nStasera alle sei meno un quarto ricordami di chiamare Rosa. Poi stasera alle otto e mezza ricordami di chiudere il cancello."}
+{"key": "DOM|e06", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nFirst remind me Friday at 5 PM to mail the forms. Earlier that day, at 8 AM, remind me to print the labels."}
+{"key": "DOM|i06", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami prima di tutto di pagare la bolletta sabato alle 18:00. Quello stesso sabato alle 10:00 ricordami di stampare la fattura."}
+{"key": "DOM|e07", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI need to buy stamps. Remind me tomorrow at 9 AM to mail the package and Friday at noon to pick up the keys."}
+{"key": "DOM|i07", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo comprare i francobolli. Ricordami domani alle 09:00 di spedire il pacco e venerdì a mezzogiorno di ritirare le chiavi."}
+{"key": "DOM|e08", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me to check the boiler when the technician arrives. At 6 PM today remind me to feed the dog."}
+{"key": "DOM|i08", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami di controllare la caldaia quando arriva il tecnico. Oggi alle 18:00 ricordami di dare da mangiare al cane."}
+{"key": "DOM|e09", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe dentist is tomorrow at 3 PM, remind me an hour before. Separately, remind me Friday at noon to buy pet food."}
+{"key": "DOM|i09", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDomani alle 15:00 ho il dentista, ricordami un'ora prima. Venerdì a mezzogiorno ricordami di comprare le crocchette."}
+{"key": "DOM|e10", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me Christmas Eve at 10 AM to buy flowers, and then on December 27 at 2 PM to collect my coat."}
+{"key": "DOM|i10", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami la vigilia di Natale alle 10:00 di comprare i fiori e il 27 dicembre alle 14:00 di ritirare il cappotto."}
+{"key": "DOM|e11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tomorrow at 7 AM to take the morning tablet. At 7 PM tomorrow, remind me to take the evening tablet."}
+{"key": "DOM|i11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami domani alle 07:00 la pastiglia del mattino e domani alle 19:00 la pastiglia della sera."}
+{"key": "DOM|e12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tomorrow at 8 AM to take the bin out. Actually make that 9 AM. At 7 PM tomorrow remind me to bring it back in."}
+{"key": "DOM|i12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami domani alle 08:00 di portare fuori il bidone. No, alle 09:00. Alle 19:00 di domani ricordami di riportarlo dentro."}
+{"key": "DOM|e13", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nTomorrow at 10 AM remind me to call the bank and pay the bill together. Friday at 2 PM remind me to hand over the lease."}
+{"key": "DOM|i13", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDomani alle 10:00 ricordami in un solo promemoria di chiamare la banca e pagare la bolletta. Venerdì alle 14:00 ricordami di consegnare il contratto di affitto."}
+{"key": "DOM|e14", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tonight at 10 PM to switch off the outside lights. Tomorrow at 8 AM remind me to open the garage."}
+{"key": "DOM|i14", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nStasera alle 22:00 ricordami di spegnere le luci esterne. Domattina alle 08:00 ricordami di aprire il garage."}
+{"key": "DOM|e15", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe conference starts Friday at 9 AM. I need to print the programme."}
+{"key": "DOM|i15", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIl convegno inizia venerdì alle 09:00. Devo stampare il programma."}
+{"key": "DOM|e16", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nYesterday at 3 PM I saw Anna, and Friday at noon the museum closes early."}
+{"key": "DOM|i16", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIeri alle 15:00 ho visto Anna e venerdì a mezzogiorno il museo chiude in anticipo."}
+{"key": "DOM|e17", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me Friday at 8 AM to collect the repaired bike. I need to buy a pump, too."}
+{"key": "DOM|i17", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami venerdì alle 08:00 di ritirare la bicicletta riparata. Devo comprare anche una pompa."}
+{"key": "DOM|e18", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI need to buy milk. Remind me at 5 PM today to get eggs."}
+{"key": "DOM|i18", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo comprare il latte. Oggi alle 17:00 ricordami di prendere le uova."}
+{"key": "DOM|e19", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me when the replacement filter arrives to fit it."}
+{"key": "DOM|i19", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nQuando arriva il filtro di ricambio, ricordami di montarlo."}
+{"key": "DOM|e20", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI need to buy notebook paper and call the plumber."}
+{"key": "DOM|i20", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo comprare la carta per la stampante e chiamare l'idraulico."}
+{"key": "DOM|lists-n1", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nHad lunch with my sister today, she's thinking of moving to Lisbon next year."}
+{"key": "DOM|lists-n2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nIdea for the app: the record button could pulse while it's listening."}
+{"key": "DOM|lists-n3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe wifi password at my parents' house is the dog's name followed by 1987."}
+{"key": "DOM|lists-n4", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI think the new Dune film is better than the first one, the sound especially."}
+{"key": "DOM|lists-n5", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nWhy do cats knock things off tables? I wonder if it's about attention."}
+{"key": "DOM|lists-n6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nPaul has to renew his passport before August, he told me twice."}
+{"key": "DOM|lists-n7", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe meeting yesterday went on until seven, nobody agreed on anything."}
+{"key": "DOM|lists-n8", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSo um, the train was late again this morning, twenty minutes, uh, third time this week."}
+{"key": "DOM|lists-n9", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe pharmacy on Via Roma is open on Sundays from nine to one."}
+{"key": "DOM|lists-n10", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThings I liked about the hotel. The view. The breakfast. The quiet room at the back."}
+{"key": "DOM|lists-n11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nMy favourite pasta sauce. Tomatoes, garlic, a bit of chilli. Olive oil at the end."}
+{"key": "DOM|lists-n12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSarah said the kids need new shoes, a winter coat and gloves before school starts."}
+{"key": "DOM|lists-n13", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nFinally fixed the leaking tap, it was just the washer."}
+{"key": "DOM|lists-n14", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nHow to bleed the radiators. Turn off the heating. Open the valve with the key. Close it when water comes out."}
+{"key": "DOM|lists-n15", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nOggi pomeriggio ho visto Giorgio, è tornato dal Giappone e dice che Kyoto è bellissima."}
+{"key": "DOM|lists-n16", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIdea per un racconto: un faro che si accende solo quando nessuno guarda."}
+{"key": "DOM|lists-n17", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIl codice del garage è sette tre otto due."}
+{"key": "DOM|lists-n18", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nSecondo me il nuovo ristorante in piazza è troppo caro per quello che offre."}
+{"key": "DOM|lists-n19", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nMia madre deve fare le analisi del sangue giovedì mattina."}
+{"key": "DOM|lists-n20", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIeri alle otto è venuto l'idraulico e ha cambiato il sifone."}
+{"key": "DOM|lists-n21", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAllora, gli ingredienti del ragù. Carne macinata. Sedano, carota, cipolla. Vino rosso, passata."}
+{"key": "DOM|lists-n22", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nCose che ho in macchina. Il triangolo, il giubbotto. Le catene da neve. Un ombrello."}
+{"key": "DOM|lists-n23", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nCome si cambia la lettiera: si toglie tutto, si lava con acqua calda, si asciuga e si rimette la sabbia."}
+{"key": "DOM|lists-n24", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nMi chiedo perché il pane fatto in casa venga sempre così basso."}
+{"key": "DOM|lists-n25", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nPaolo dice che per la festa servono bicchieri, tovaglioli e ghiaccio."}
+{"key": "DOM|lists-n26", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nEhm allora, la riunione è andata bene, il cliente ha approvato, ehm, il preventivo."}
+{"key": "DOM|lists-n27", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nNote to self, the Lisbon flight is on the twelfth at six in the morning."}
+{"key": "DOM|lists-n28", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIl concerto è sabato alle nove, all'Arena."}
+{"key": "DOM|lists-r1", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tomorrow at eight to call the dentist."}
+{"key": "DOM|lists-r2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nIn twenty minutes remind me to take the bread out of the oven."}
+{"key": "DOM|lists-r3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me on Friday to send Marco the photos."}
+{"key": "DOM|lists-r4", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSo uh remind me this evening to, um, water the tomatoes."}
+{"key": "DOM|lists-r5", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me at six to buy milk, eggs and bread."}
+{"key": "DOM|lists-r6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nDon't let me forget to move the car before nine tomorrow, street cleaning."}
+{"key": "DOM|lists-r7", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami domani alle sette di portare fuori la spazzatura."}
+{"key": "DOM|lists-r8", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nFra mezz'ora ricordami di spegnere il forno."}
+{"key": "DOM|lists-r9", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami lunedì di pagare l'affitto."}
+{"key": "DOM|lists-r10", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAvvisami stasera alle nove che inizia la partita."}
+{"key": "DOM|lists-r11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami sabato mattina di comprare il pane, il latte e le uova."}
+{"key": "DOM|lists-r12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAllora ehm ricordami tra un'ora di chiamare la nonna."}
+{"key": "DOM|lists-t1", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI need to call the bank about the card."}
+{"key": "DOM|lists-t2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI have to return the library book."}
+{"key": "DOM|lists-t3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nMust remember to buy a birthday present for Anna."}
+{"key": "DOM|lists-t4", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nOh and I need stamps."}
+{"key": "DOM|lists-t5", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI should really book the car service."}
+{"key": "DOM|lists-t6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo chiamare il commercialista."}
+{"key": "DOM|lists-t7", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nMi serve una lampadina per il bagno."}
+{"key": "DOM|lists-t8", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo ricordarmi di rinnovare l'abbonamento della palestra."}
+{"key": "DOM|lists-t9", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nBisogna che compri le crocchette per il gatto."}
+{"key": "DOM|lists-t10", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo restituire il trapano a Luigi."}
+{"key": "DOM|lists-a1", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me at nine to call Anna and at noon to pick up the parcel."}
+{"key": "DOM|lists-a2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI need to buy paint, brushes and masking tape."}
+{"key": "DOM|lists-a3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nTomorrow at ten remind me about the vet, and I need to buy cat food."}
+{"key": "DOM|lists-a4", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nToday: call the plumber, email the landlord, pick up the kids at four."}
+{"key": "DOM|lists-a5", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nShopping. Apples. Coffee. Toilet paper. Dish soap."}
+{"key": "DOM|lists-a6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me on Monday to pay the rent, and on Wednesday to renew the insurance."}
+{"key": "DOM|lists-a7", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI have to finish the report and then send it to Clara."}
+{"key": "DOM|lists-a8", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nNeed to get. Screws. A drill bit. Wood glue."}
+{"key": "DOM|lists-a9", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSo I need to, uh, book the hotel, and also the train, and remind me tonight to pack."}
+{"key": "DOM|lists-a10", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami alle tre di chiamare Marta e alle cinque di andare in posta."}
+{"key": "DOM|lists-a11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo comprare il detersivo, la carta da forno e il caffè."}
+{"key": "DOM|lists-a12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDomani devo andare in banca e poi passare dal meccanico."}
+{"key": "DOM|lists-a13", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami stasera di innaffiare le piante, e devo anche comprare il terriccio."}
+{"key": "DOM|lists-a14", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAllora la spesa. Pomodori. Basilico. Mozzarella. Pane."}
+{"key": "DOM|lists-a15", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDa fare: rinnovare la carta d'identità, prenotare il dentista, pagare il bollo."}
+{"key": "DOM|lists-a16", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami giovedì di portare la macchina dal gommista e venerdì di ritirarla."}
+{"key": "DOM|lists-a17", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nMi servono le viti, i tasselli e una punta da sei."}
+{"key": "DOM|lists-a18", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nPer la cena di sabato devo comprare il pesce, il vino bianco e i limoni."}
+{"key": "DOM|actions-0", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tomorrow at eleven o'clock that I have to go to the dentist the next day"}
+{"key": "DOM|actions-2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami venerdì alle cinque di chiamare la mamma"}
+{"key": "DOM|actions-3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAllora devo comprare il latte, ehm, le uova no quelle ce le ho, e il pane"}
+{"key": "DOM|actions-4", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nOggi ho pensato che il film di ieri sera era bellissimo, soprattutto la parte finale con la nave"}
+{"key": "DOM|actions-6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me in twenty minutes to take the pizza out of the oven"}
+{"key": "DOM|actions-7", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSo the meeting with Marco is on Thursday, I need to prepare the slides before then, and remind me on Wednesday evening to print them"}
+{"key": "DOM|actions-9", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nMia sorella deve andare dal medico martedì, poverina"}
+{"key": "DOM|actions-11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami il 15 dicembre di pagare la bolletta della luce"}
+{"key": "DOM|actions-12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAvvisami dopodomani mattina che devo portare la macchina dal meccanico"}
+{"key": "DOM|actions-13", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nOkay so let's see, I need to find the notes, okay here they are, the books to buy are The Name of the Rose, uhm, Dune, and the new one by Zadie Smith"}
+{"key": "DOM|actions-15", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me at 7 tonight to water the plants"}
+{"key": "DOM|actions-16", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDomani alle 8 e mezza ricordami la riunione"}
+{"key": "DOM|actions-17", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIdea per il libro: il protagonista potrebbe essere un faro che parla"}
+{"key": "DOM|time-en-0", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me in a couple of hours to call the plumber about the boiler."}
+{"key": "DOM|time-en-3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe meeting notes aren't finished, remind me at ten to six to finish them, and the slides too."}
+{"key": "DOM|time-en-5", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nUhm, okay, at twelve hundred tomorrow remind me that I have to send the photos to Marta."}
+{"key": "DOM|time-en-6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSo I need to take the pills, remind me at eighteen hundred, yeah."}
+{"key": "DOM|time-en-8", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me in half an hour to call the plumber about the boiler."}
+{"key": "DOM|time-en-12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tomorrow morning to call the plumber about the boiler."}
+{"key": "DOM|time-en-14", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSo I need to take the pills, remind me tonight at nine, yeah."}
+{"key": "DOM|time-en-24", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tomorrow at 6 PM to call the plumber about the boiler."}
+{"key": "DOM|time-it-0", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami fra un paio d'ore di chiamare l'idraulico per la caldaia."}
+{"key": "DOM|time-it-3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nGli appunti della riunione non sono finiti, ricordami alle sei meno dieci di finirli, e anche le slide."}
+{"key": "DOM|time-it-5", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAllora, ehm, domani a mezzogiorno ricordami che devo mandare le foto a Marta."}
+{"key": "DOM|time-it-8", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami fra tre quarti d'ora di chiamare l'idraulico per la caldaia."}
+{"key": "DOM|time-it-9", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAllora, ehm, domattina ricordami che devo mandare le foto a Marta."}
+{"key": "DOM|time-it-12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami oggi pomeriggio alle quattro di chiamare l'idraulico per la caldaia."}
+{"key": "DOM|time-it-16", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami alle diciotto di chiamare l'idraulico per la caldaia."}
+{"key": "DOM|time-it-23", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nGli appunti della riunione non sono finiti, ricordami domani alle 6 del pomeriggio di finirli, e anche le slide."}
+{"key": "DOM|context-he1", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI need to cancel the old gym membership. Ask for a refund on that, too."}
+{"key": "DOM|context-he2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nGet the camping stove back from Omar. Check whether it still works."}
+{"key": "DOM|context-he3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI need to mark the loose floorboard and tell Vicky about the same issue."}
+{"key": "DOM|context-he4", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me Friday at nine to collect the repaired keyboard and at one to plug it in."}
+{"key": "DOM|context-he5", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI need a pencil, a rubber and a ruler. I already bought paper."}
+{"key": "DOM|context-he6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe shop fixed my bicycle. They picked it up on Tuesday."}
+{"key": "DOM|context-hi1", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo disdire l’abbonamento in palestra e farmi rimborsare quello vecchio."}
+{"key": "DOM|context-hi2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRiprendere il fornello da Omar e controllare se funziona ancora."}
+{"key": "DOM|context-hi3", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo segnare l’asse del pavimento che balla e parlarne a Vicky."}
+{"key": "DOM|context-hi4", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami venerdì alle nove di ritirare la tastiera riparata e all’una di collegarla."}
+{"key": "DOM|context-hi5", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nMi servono una matita, una gomma e un righello. La carta l’ho già comprata."}
+{"key": "DOM|context-hi6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nAl negozio mi hanno riparato la bici. Sono passati a prenderla martedì."}
+{"key": "DOM|g8-multi-0", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami alle 5 di chiamare Anna, e alle 7 di prendere le medicine."}
+{"key": "DOM|g8-multi-1", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me tomorrow at 9 to call the bank, and on Friday to pay the rent. Oh and I need to buy stamps."}
+{"key": "DOM|g8-multi-2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDomani alle 8 c'è la riunione, ricordamelo mezz'ora prima. E ricordami anche stasera di stirare la camicia."}
+{"key": "DOM|g8-multi2-0", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami domani alle 9 di chiamare la banca, alle 11 di andare dal dentista e la sera di comprare il pane."}
+{"key": "DOM|g8-multi2-2", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami stasera di stirare la camicia. Ah, e venerdì mattina ricordami di portare la macchina dal meccanico."}
+{"key": "DOM|g8-multi2-4", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami tra mezz'ora di spegnere il forno e tra un'ora di ritirare il bucato."}
+{"key": "DOM|g8-multi2-6", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me at 7 to take the pills, at noon to call mum and at 6 to pick up the kids."}
+{"key": "DOM|g8-multi2-8", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nRemind me on Monday to send the invoice and on Wednesday to chase the payment."}
+{"key": "DOM|g8-multi2-11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSo, reminders: Friday at 10 the car service, Saturday at 9 the farmers market, Sunday lunch at my sister's."}
+{"key": "DOM|g8-multi2-18", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nRicordami fra dieci minuti di girare l'arrosto, fra venti di toglierlo, e stasera alle nove di chiamare Luca."}
+{"key": "DOM|s01", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI must go to the dentist tomorrow at 15 hours."}
+{"key": "DOM|s02", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nDevo andare dal dentista domani alle 15."}
+{"key": "DOM|s03", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI must go to the dentist to morrow at 15 hours."}
+{"key": "DOM|s04", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe plumber is coming on Friday at ten, so I'll have to be home."}
+{"key": "DOM|s05", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nVenerdì alle dieci viene l'idraulico, devo essere a casa."}
+{"key": "DOM|s06", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nMeeting with Giulia on Monday at 9 about the budget."}
+{"key": "DOM|s07", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nLunedì alle 9 riunione con Giulia per il budget."}
+{"key": "DOM|s08", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nMy train leaves tomorrow at 7:40 from the central station."}
+{"key": "DOM|s09", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIl mio treno parte domani alle 7 e 40 dalla stazione centrale."}
+{"key": "DOM|s10", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nTonight at eight there's the parents' meeting at school."}
+{"key": "DOM|s11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nStasera alle otto c'è la riunione dei genitori a scuola."}
+{"key": "DOM|s12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe car inspection is booked for the 15th of December."}
+{"key": "DOM|s13", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nLa revisione della macchina è prenotata per il 15 dicembre."}
+{"key": "DOM|s14", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI have a haircut appointment on Thursday at half past five."}
+{"key": "DOM|s15", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nHo l'appuntamento dal parrucchiere giovedì alle cinque e mezza."}
+{"key": "DOM|s16", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nAnna's birthday is on Saturday, I should get her something."}
+{"key": "DOM|s17", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nSabato è il compleanno di Anna, dovrei prenderle qualcosa."}
+{"key": "DOM|z01", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nYesterday I went to the dentist at three, it went fine."}
+{"key": "DOM|z02", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nIeri alle tre sono stato dal dentista, è andato tutto bene."}
+{"key": "DOM|z03", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nMarco has a job interview on Thursday at ten, fingers crossed for him."}
+{"key": "DOM|z04", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nGiovedì alle dieci Marco ha un colloquio di lavoro, speriamo bene."}
+{"key": "DOM|z05", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe shop opens at nine on Sundays, which is nice."}
+{"key": "DOM|z06", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nLa domenica il negozio apre alle nove, comodo."}
+{"key": "DOM|z07", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI am about to try CI358."}
+{"key": "DOM|z08", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI must pay more attention."}
+{"key": "DOM|z09", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI want to see the light theme."}
+{"key": "DOM|z10", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nWe need note editing, with a keyboard."}
+{"key": "DOM|z11", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI would make the note text thinner and smaller in the note itself, I think."}
+{"key": "DOM|z12", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe to-do lists look more consistent now. I still think the text might be a bit too big and should be more consistent with the note text in the categories rather than the title text of the notes themselves. I'm not sure. I just might have too many to-do's."}
+{"key": "DOM|z13", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nSo I don't know whether we have the new search working in the in this build. If we do the previous attempt to get a decent set of app coding nodes failed miserably. On the plus side, the search bar box did get bigger as I spoke a longer note, so that's a good way to show it all. Instead of scrolling, that didn't work well. I think I approve of that."}
+{"key": "DOM|z14", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nThe previous note wrote tomorrow as separate words, so I guess that's why in time didn't understand it. I wouldn't take this specific example and make in time understand it specifically in a da manner. Ad hoc manner. Ad hoc. Yes, that's what I said. But I would consider maybe if in time doesn't get the initial time validly. To provide it with a tidied up note text. Because if we do that right away, that's a problem because sometimes the tidied up text changes a lot of things too many. But other times we have speech recognition flaws like this. So I would still use the raw text if possible, but if we don't get something from there, I would run a second check on the tidied up text."}
+{"key": "DOM|z15", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nI think I would want to exclude specific notes from the timings for privacy and This might require a overhaul of the timings interface, which is a debug thing, so the end user won't perhaps even have it in the end. However, while we're testing this, it is difficult to copy and paste the content into the computer because sometimes it's too long for KDE Connect to carry it over, so I have to save it or I have to delete notes. That contain private things and that's not easy either because from the logs it's not entirely solidly clear which part of the log pertains to a node so I end up leaving bits and pieces. I think The solution might involve storing timings and such benchmarking stuff inside of the node itself in the database and build a timings log from there. Instead of just dumping it into the log. So that way we could remove individual notes from the log. More easily, even though that might require a dedicated button that makes no sense o outside of the bug builds yet. Or we could swipe them off in the timings screen. If we don't do that because it's too much and too much interface change, we could perhaps just let me as the debugging user select and copy specific portions of the timings screen because right now I can only share it all, but then I have a huge file which has problems transferring. I could select specific notes to submit to you all."}
+{"key": "DOM|z16", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in Italian:\nHo sognato che ero su una barca in mezzo al mare e c'era mia nonna che cucinava le lasagne."}
+{"key": "DOM|z17", "system": "/tmp/exp/actions_dom.txt", "user": "Voice note, in English:\nCarbonara the proper way: guanciale, egg yolks, pecorino, black pepper, no cream. Cook the guanciale slowly, then mix the yolks with the cheese off the heat."}

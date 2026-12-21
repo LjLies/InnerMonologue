@@ -1,0 +1,402 @@
+{"key": "tidy|p01e", "answer": "TITLE: Tomorrow's Reminders\nCATEGORY: Personal Planning\nTAGS: reminder, to-do, schedule\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me tomorrow at ten to call Anna.\n- Remind me tomorrow at eleven to feed the cat.", "s": 4.4}
+{"key": "plain|p01e", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Feed the cat", "s": 3.3}
+{"key": "tidy|p02i", "answer": "TITLE: Ricordi per domani\nCATEGORY: Personal Planning\nTAGS: reminder, Anna, gatto\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRicordami domani alle dieci di chiamare Anna e alle undici di dare da mangiare al gatto.", "s": 3.9}
+{"key": "plain|p02i", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Chiamare Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Dare da mangiare al gatto", "s": 4.0}
+{"key": "tidy|p03e", "answer": "TITLE: Marco Call and Photo\nCATEGORY: Personal Planning\nTAGS: social, reminder, call, photo\nREMINDERS: 2\nTODOS: 0\nNOTE:\nI saw Marco yesterday at ten.\nRemind me Friday at nine to call him and in twenty minutes to send the photo.", "s": 4.5}
+{"key": "plain|p03e", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Call Marco\nREMIND: {\"in\": {\"minutes\": 20}} | Send the photo", "s": 3.9}
+{"key": "tidy|p04i", "answer": "TITLE: Ricordati di chiamare Marco\nCATEGORY: Personal Planning\nTAGS: Marco, chiamata, foto, promemoria\nREMINDERS: 1\nTODOS: 1\nNOTE:\nIeri alle dieci ho visto Marco.\nRicordami venerdì alle nove di chiamarlo e tra venti minuti di mandargli la foto.", "s": 4.4}
+{"key": "plain|p04i", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Chiamare Marco e mandargli la foto tra venti minuti", "s": 3.8}
+{"key": "tidy|p05e", "answer": "TITLE: Call Anna and send parcel\nCATEGORY: Personal Planning\nTAGS: reminder, task, call, parcel\nREMINDERS: 2\nTODOS: 2\nNOTE:\n- Remind me at ten to call Anna.\n- On Friday at ten to send the parcel.", "s": 4.3}
+{"key": "plain|p05e", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"friday\", \"clock\": \"10\"} | Send the parcel", "s": 3.3}
+{"key": "tidy|p06i", "answer": "TITLE: Ricordi e impegni futuri\nCATEGORY: Personal Planning\nTAGS: ricordi, impegni, Anna, bollo\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami domani alle cinque meno un quarto di chiamare Anna.\n- Ricordami sabato alle otto e mezza di pagare il bollo.", "s": 4.9}
+{"key": "plain|p06i", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"5:45\"} | chiamare Anna\nREMIND: {\"day\": \"saturday\", \"clock\": \"8:30\"} | pagare il bollo", "s": 4.0}
+{"key": "tidy|e01", "answer": "TITLE: Daily Reminders\nCATEGORY: Personal Planning\nTAGS: reminder, to-do, shopping\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me at 4:15 PM to take the bread out.\n- Remind me tomorrow at 9 AM to renew my library card.", "s": 4.7}
+{"key": "plain|e01", "answer": "REMIND: {\"clock\": \"16:15\", \"part_of_day\": \"afternoon\"} | take the bread out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | renew my library card", "s": 5.0}
+{"key": "tidy|i01", "answer": "TITLE: Ricordi per oggi e domani\nCATEGORY: Personal Planning\nTAGS: ricordi, pane, biblioteca\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRicordami di sfornare il pane oggi alle 16:15.\nRicordami di rinnovare la tessera della biblioteca domani alle 09:00.", "s": 5.9}
+{"key": "plain|i01", "answer": "REMIND: {\"clock\": \"16:15\", \"part_of_day\": \"afternoon\"} | sfornare il pane\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | rinnovare la tessera della biblioteca", "s": 5.1}
+{"key": "tidy|e02", "answer": "TITLE: Tomorrow's Reminders\nCATEGORY: Personal Planning\nTAGS: reminder, chores, basil, bins\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me at 8 AM to put out the bins.\n- Remind me at 6 PM to water the basil.", "s": 4.7}
+{"key": "plain|e02", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | put out the bins\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"evening\"} | water the basil", "s": 4.7}
+{"key": "tidy|i02", "answer": "TITLE: Promemoria per venerdì\nCATEGORY: Personal Planning\nTAGS: promemoria, medico, pacco\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRicordami di chiamare il medico alle 09:30 di venerdì.\nRicordami di ritirare il pacco alle 17:45 di venerdì.", "s": 5.0}
+{"key": "plain|i02", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9:30\", \"part_of_day\": \"morning\"} | chiamare il medico\nREMIND: {\"day\": \"venerdì\", \"clock\": \"17:45\", \"part_of_day\": \"afternoon\"} | ritirare il pacco", "s": 6.0}
+{"key": "tidy|e03", "answer": "TITLE: Boots Collection and Polishing\nCATEGORY: Shopping\nTAGS: boots, reminder, collection, polishing\nREMINDERS: 2\nTODOS: 0\nNOTE:\nI dropped off the boots yesterday at 5 PM.\n- Remind me Friday at 5 PM to collect them.\n- Remind me Saturday at 5 PM to polish them.", "s": 4.5}
+{"key": "plain|e03", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Collect the boots\nREMIND: {\"day\": \"saturday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Polish the boots", "s": 4.5}
+{"key": "tidy|i03", "answer": "TITLE: Scarpe e manutenzione\nCATEGORY: Shopping\nTAGS: scarpe, calzolaio, ricordi\nREMINDERS: 2\nTODOS: 0\nNOTE:\nIeri alle 18:00 ho lasciato gli scarponi dal calzolaio.\nRicordami venerdì alle 18:00 di ritirarli e sabato alle 18:00 di lucidare gli scarponi.", "s": 5.4}
+{"key": "plain|i03", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"18\"} | Ritirare gli scarponi\nREMIND: {\"day\": \"sabato\", \"clock\": \"18\"} | Lucidare gli scarponi", "s": 4.3}
+{"key": "tidy|e04", "answer": "TITLE: Cooking Schedule Reminders\nCATEGORY: Cooking\nTAGS: cooking, reminders, food\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me in twenty minutes to flip the potatoes.\n- Remind me in an hour and a half to turn off the oven.", "s": 4.8}
+{"key": "plain|e04", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | flip the potatoes\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | turn off the oven", "s": 3.4}
+{"key": "tidy|i04", "answer": "TITLE: Ricordi per patate e forno\nCATEGORY: Cooking\nTAGS: ricette, tempo, cucina\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRicordami tra venti minuti di girare le patate e fra un'ora e mezza di spegnere il forno.", "s": 4.2}
+{"key": "plain|i04", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | girare le patate\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | spegnere il forno", "s": 3.6}
+{"key": "tidy|e05", "answer": "TITLE: Evening Reminders\nCATEGORY: Personal Planning\nTAGS: reminder, call, lock gate\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me at quarter to six this evening to call Rosa.\n- Remind me at half past eight this evening to lock the gate.", "s": 4.1}
+{"key": "plain|e05", "answer": "REMIND: {\"clock\": \"6:15\", \"part_of_day\": \"evening\"} | Call Rosa\nREMIND: {\"clock\": \"8:30\", \"part_of_day\": \"evening\"} | Lock the gate", "s": 3.3}
+{"key": "tidy|i05", "answer": "TITLE: Ricordi per stasera\nCATEGORY: Personal Planning\nTAGS: promemoria, azioni, chiamate\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRicordami di chiamare Rosa stasera alle sei meno un quarto.\nRicordami di chiudere il cancello stasera alle otto e mezza.", "s": 5.1}
+{"key": "plain|i05", "answer": "REMIND: {\"clock\": \"6:45\", \"part_of_day\": \"evening\"} | Ricordami di chiamare Rosa\nREMIND: {\"clock\": \"8:30\", \"part_of_day\": \"evening\"} | Ricordami di chiudere il cancello", "s": 5.0}
+{"key": "tidy|e06", "answer": "TITLE: Reminders for Mailing Forms\nCATEGORY: Personal Planning\nTAGS: reminder, mailing, forms, labels\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me Friday at 5 PM to mail the forms.\n- Remind me at 8 AM earlier that day to print the labels.", "s": 5.3}
+{"key": "plain|e06", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | mail the forms\nREMIND: {\"day\": \"Friday\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | print the labels", "s": 4.3}
+{"key": "tidy|i06", "answer": "TITLE: Pagamenti e Stampa Fattura\nCATEGORY: Personal Planning\nTAGS: pagamento, bolletta, fattura, promemoria\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRicordami prima di tutto di pagare la bolletta sabato alle 18:00.\nQuello stesso sabato alle 10:00 ricordami di stampare la fattura.", "s": 4.9}
+{"key": "plain|i06", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"18\"} | Pagare la bolletta\nREMIND: {\"day\": \"saturday\", \"clock\": \"10\"} | Stampare la fattura", "s": 3.8}
+{"key": "tidy|e07", "answer": "TITLE: Buying Stamps and Mail/Keys\nCATEGORY: Shopping\nTAGS: stamps, mail, keys\nREMINDERS: 2\nTODOS: 2\nNOTE:\n- I need to buy stamps.\n- Remind me tomorrow at 9 AM to mail the package.\n- Remind me Friday at noon to pick up the keys.", "s": 4.8}
+{"key": "plain|e07", "answer": "TODO: Buy stamps\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Mail the package\nREMIND: {\"day\": \"Friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Pick up the keys", "s": 4.9}
+{"key": "tidy|i07", "answer": "TITLE: Compra francobolli e ritirare chiavi\nCATEGORY: Shopping\nTAGS: francobolli, spedizione, ritirare chiavi\nREMINDERS: 2\nTODOS: 2\nNOTE:\nDevo comprare i francobolli.\nRicordami domani alle 09:00 di spedire il pacco e venerdì a mezzogiorno di ritirare le chiavi.", "s": 6.0}
+{"key": "plain|i07", "answer": "TODO: comprare i francobolli\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | spedire il pacco\nREMIND: {\"day\": \"venerdì\", \"clock\": \"12\"} | ritirare le chiavi", "s": 4.6}
+{"key": "tidy|e08", "answer": "TITLE: Boiler check and dog feeding reminder\nCATEGORY: Home\nTAGS: maintenance, reminder, home care\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me to check the boiler when the technician arrives.\n- Remind me at 6 PM today to feed the dog.", "s": 4.9}
+{"key": "plain|e08", "answer": "REMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Feed the dog\nREMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Check the boiler when the technician arrives", "s": 4.3}
+{"key": "tidy|i08", "answer": "TITLE: Ricordi per tecnico e cane\nCATEGORY: Home\nTAGS: caldaia, tecnico, cane\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami di controllare la caldaia quando arriva il tecnico.\n- Oggi alle 18:00 ricordami di dare da mangiare al cane.", "s": 4.8}
+{"key": "plain|i08", "answer": "REMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Dare da mangiare al cane\nREMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Controllare la caldaia quando arriva il tecnico", "s": 4.7}
+{"key": "tidy|e09", "answer": "TITLE: Dentist Appointment and Pet Food Reminder\nCATEGORY: Health, Shopping\nTAGS: dentist, reminder, pet food\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Dentist is tomorrow at 3 PM. Remind me an hour before.\n- Remind me Friday at noon to buy pet food.", "s": 4.7}
+{"key": "plain|e09", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Remind me an hour before the dentist appointment\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Buy pet food", "s": 4.8}
+{"key": "tidy|i09", "answer": "TITLE: Appuntamenti e Ricordi\nCATEGORY: Personal Planning\nTAGS: dentista, crocchette, promemoria\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Domani alle 15:00 ho il dentista, ricordami un'ora prima.\n- Venerdì a mezzogiorno ricordami di comprare le crocchette.", "s": 5.4}
+{"key": "plain|i09", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Ricordami un'ora prima\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Comprare le crocchette", "s": 4.7}
+{"key": "tidy|e10", "answer": "TITLE: Christmas Eve and Coat Collection\nCATEGORY: Personal Planning\nTAGS: reminders, shopping, coat\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRemind me on Christmas Eve at 10 AM to buy flowers.\nRemind me on December 27 at 2 PM to collect my coat.", "s": 4.8}
+{"key": "plain|e10", "answer": "REMIND: {\"day\": \"christmas eve\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | buy flowers\nREMIND: {\"day\": \"december 27\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | collect my coat", "s": 5.0}
+{"key": "tidy|i10", "answer": "TITLE: Ricordi per Natale\nCATEGORY: Personal Planning\nTAGS: Natale, Ricordi, Shopping\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRicordami di comprare i fiori la vigilia di Natale alle 10:00.\nRicordami di ritirare il cappotto il 27 dicembre alle 14:00.", "s": 5.1}
+{"key": "plain|i10", "answer": "REMIND: {\"day\": \"christmas\", \"clock\": \"10\", \"part_of_day\": \"evening\"} | Comprare i fiori\nREMIND: {\"day\": \"27/12\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Ritirare il cappotto", "s": 4.6}
+{"key": "tidy|e11", "answer": "TITLE: Tablet Reminders\nCATEGORY: Health\nTAGS: reminder, medication, health\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me tomorrow at 7 AM to take the morning tablet.\n- Remind me tomorrow at 7 PM to take the evening tablet.", "s": 4.4}
+{"key": "plain|e11", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | take the morning tablet\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | take the evening tablet", "s": 4.9}
+{"key": "tidy|i11", "answer": "TITLE: Ricordi per le pastiglie\nCATEGORY: Health\nTAGS: farmaci, ricordi, salute\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami domani alle 07:00 la pastiglia del mattino.\n- Ricordami domani alle 19:00 la pastiglia della sera.", "s": 5.0}
+{"key": "plain|i11", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | la pastiglia del mattino\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | la pastiglia della sera", "s": 4.7}
+{"key": "tidy|e12", "answer": "TITLE: Bin Collection Reminder\nCATEGORY: Home\nTAGS: reminder, chore, bin\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me tomorrow at 9 AM to take the bin out.\n- Remind me tomorrow at 7 PM to bring it back in.", "s": 4.3}
+{"key": "plain|e12", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Take the bin out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | Bring it back in", "s": 4.4}
+{"key": "tidy|i12", "answer": "TITLE: Ricordo per la gestione dei rifiuti\nCATEGORY: Home\nTAGS: gestione rifiuti, promemoria, orari\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami domani alle 09:00 di portare fuori il bidone.\n- Ricordami alle 19:00 di domani di riportarlo dentro.", "s": 5.1}
+{"key": "plain|i12", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Ricordami di riportarlo dentro", "s": 3.7}
+{"key": "tidy|e13", "answer": "TITLE: Tomorrow's Reminders\nCATEGORY: Personal Planning\nTAGS: reminder, bank, bill, lease\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Tomorrow at 10 AM remind me to call the bank and pay the bill together.\n- Friday at 2 PM remind me to hand over the lease.", "s": 5.3}
+{"key": "plain|e13", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Call the bank and pay the bill together\nREMIND: {\"day\": \"friday\", \"clock\": \"2\", \"part_of_day\": \"afternoon\"} | Hand over the lease", "s": 5.3}
+{"key": "tidy|i13", "answer": "TITLE: Promemoria per domani e venerdì\nCATEGORY: Personal Planning\nTAGS: promemoria, banca, bolletta, affitto\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Domani alle 10:00 ricordami in un solo promemoria di chiamare la banca e pagare la bolletta.\n- Venerdì alle 14:00 ricordami di consegnare il contratto di affitto.", "s": 6.1}
+{"key": "plain|i13", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Chiamare la banca e pagare la bolletta\nREMIND: {\"day\": \"friday\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Consegnare il contratto di affitto", "s": 4.9}
+{"key": "tidy|e14", "answer": "TITLE: Lights and Garage Reminders\nCATEGORY: Personal Planning\nTAGS: reminder, schedule, home\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me tonight at 10 PM to switch off the outside lights.\n- Tomorrow at 8 AM remind me to open the garage.", "s": 4.4}
+{"key": "plain|e14", "answer": "REMIND: {\"part_of_day\": \"night\", \"clock\": \"10\"} | switch off the outside lights\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | open the garage", "s": 4.5}
+{"key": "tidy|i14", "answer": "TITLE: Ricordi per stasera e domani\nCATEGORY: Personal Planning\nTAGS: promemoria, casa, orari\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami di spegnere le luci esterne stasera alle 22:00.\n- Ricordami di aprire il garage domattina alle 08:00.", "s": 5.0}
+{"key": "plain|i14", "answer": "REMIND: {\"clock\": \"22\", \"part_of_day\": \"evening\"} | Spegnere le luci esterne\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"morning\"} | Aprire il garage", "s": 3.9}
+{"key": "tidy|e15", "answer": "TITLE: Conference Printing Task\nCATEGORY: Personal Planning\nTAGS: conference, printing, task\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- The conference starts Friday at 9 AM.\n- I need to print the programme.", "s": 3.8}
+{"key": "plain|e15", "answer": "TODO: Print the programme", "s": 1.9}
+{"key": "tidy|i15", "answer": "TITLE: Convegno venerdì mattina\nCATEGORY: Personal Planning\nTAGS: convegno, programma, stampa\nREMINDERS: 0\nTODOS: 1\nNOTE:\nIl convegno inizia venerdì alle 09:00. Devo stampare il programma.", "s": 3.9}
+{"key": "plain|i15", "answer": "TODO: Stampare il programma", "s": 1.7}
+{"key": "tidy|e16", "answer": "TITLE: Yesterday and Museum Closing Time\nCATEGORY: Personal Planning\nTAGS: meeting, museum, time\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI saw Anna yesterday at 3 PM.\nThe museum closes early on Friday at noon.", "s": 3.2}
+{"key": "plain|e16", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Museum closes early", "s": 2.7}
+{"key": "tidy|i16", "answer": "TITLE: Eventi e Museo\nCATEGORY: Personal Planning\nTAGS: Anna, Museo, Eventi\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIeri alle 15:00 ho visto Anna. Venerdì a mezzogiorno il museo chiude in anticipo.", "s": 3.9}
+{"key": "plain|i16", "answer": "NONE", "s": 1.7}
+{"key": "tidy|e17", "answer": "TITLE: Bike Collection and Pump Purchase\nCATEGORY: Shopping\nTAGS: bike, repair, pump\nREMINDERS: 1\nTODOS: 2\nNOTE:\n- Remind me Friday at 8 AM to collect the repaired bike.\n- I need to buy a pump, too.", "s": 4.2}
+{"key": "plain|e17", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Collect the repaired bike\nTODO: Buy a pump", "s": 3.4}
+{"key": "tidy|i17", "answer": "TITLE: Ricordo per venerdì e acquisti\nCATEGORY: Shopping\nTAGS: bicicletta, pompa, promemoria\nREMINDERS: 1\nTODOS: 2\nNOTE:\n- Ricordami venerdì alle 08:00 di ritirare la bicicletta riparata.\n- Devo comprare anche una pompa.", "s": 4.6}
+{"key": "plain|i17", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"8\"} | Ritirare la bicicletta riparata\nTODO: Comprare una pompa", "s": 2.9}
+{"key": "tidy|e18", "answer": "TITLE: Shopping and Reminders\nCATEGORY: Shopping\nTAGS: milk, eggs, reminder\nREMINDERS: 1\nTODOS: 2\nNOTE:\n- I need to buy milk.\n- Remind me at 5 PM today to get eggs.", "s": 3.3}
+{"key": "plain|e18", "answer": "TODO: Buy milk\nREMIND: {\"clock\": \"17\", \"part_of_day\": \"afternoon\"} | Get eggs", "s": 2.5}
+{"key": "tidy|i18", "answer": "TITLE: Compra latte e uova\nCATEGORY: Shopping\nTAGS: latte, uova, acquisto\nREMINDERS: 1\nTODOS: 2\nNOTE:\nDevo comprare il latte.\nOggi alle 17:00 ricordami di prendere le uova.", "s": 3.6}
+{"key": "plain|i18", "answer": "TODO: Compra il latte\nREMIND: {\"day\": \"today\", \"clock\": \"17\", \"part_of_day\": \"afternoon\"} | Prendi le uova", "s": 2.9}
+{"key": "tidy|e19", "answer": "TITLE: Filter Replacement Reminder\nCATEGORY: Shopping\nTAGS: filter, replacement, reminder\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRemind me when the replacement filter arrives to fit it.", "s": 3.6}
+{"key": "plain|e19", "answer": "REMIND: {\"what to remind\": \"when the replacement filter arrives to fit it\"}", "s": 2.5}
+{"key": "tidy|i19", "answer": "TITLE: Ricambio filtro da montare\nCATEGORY: Home\nTAGS: filtro, ricambio, montaggio\nREMINDERS: 1\nTODOS: 1\nNOTE:\nRicordami di montare il filtro di ricambio quando arriva.", "s": 3.7}
+{"key": "plain|i19", "answer": "REMIND: {\"what to remind\": \"montare il filtro di ricambio\"}", "s": 2.5}
+{"key": "tidy|e20", "answer": "TITLE: Buy paper and call plumber\nCATEGORY: Shopping\nTAGS: supplies, repair, task\nREMINDERS: 0\nTODOS: 2\nNOTE:\n- I need to buy notebook paper.\n- I need to call the plumber.", "s": 3.9}
+{"key": "plain|e20", "answer": "TODO: buy notebook paper\nTODO: call the plumber", "s": 2.1}
+{"key": "tidy|i20", "answer": "TITLE: Compra carta stampante e idraulico\nCATEGORY: Shopping\nTAGS: stampante, idraulico, acquisti\nREMINDERS: 0\nTODOS: 2\nNOTE:\nDevo comprare la carta per la stampante.\nDevo chiamare l'idraulico.", "s": 4.1}
+{"key": "plain|i20", "answer": "TODO: Comprare la carta per la stampante\nTODO: Chiamare l'idraulico", "s": 2.5}
+{"key": "tidy|lists-n1", "answer": "TITLE: Sister Moving to Lisbon\nCATEGORY: Personal Planning\nTAGS: travel, family, Lisbon\nREMINDERS: 0\nTODOS: 0\nNOTE:\nHad lunch with my sister today. She is thinking of moving to Lisbon next year.", "s": 3.9}
+{"key": "plain|lists-n1", "answer": "NONE", "s": 1.9}
+{"key": "tidy|lists-n2", "answer": "TITLE: App Idea for Record Button\nCATEGORY: App coding\nTAGS: app idea, feature, recording, pulse\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIdea for the app: the record button could pulse while it's listening.", "s": 3.8}
+{"key": "plain|lists-n2", "answer": "TODO: Idea for the app: the record button could pulse while it's listening", "s": 2.1}
+{"key": "tidy|lists-n3", "answer": "TITLE: WiFi Password at Parents' House\nCATEGORY: Home\nTAGS: wifi, password, home\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe wifi password at my parents' house is the dog's name followed by 1987.", "s": 3.7}
+{"key": "plain|lists-n3", "answer": "TODO: Find the wifi password", "s": 1.8}
+{"key": "tidy|lists-n4", "answer": "TITLE: Dune Film Review\nCATEGORY: Dreams\nTAGS: movie, film, sound\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI think the new Dune film is better than the first one, especially the sound.", "s": 3.6}
+{"key": "plain|lists-n4", "answer": "NONE", "s": 1.8}
+{"key": "tidy|lists-n5", "answer": "TITLE: Cats Knocking Things Off Tables\nCATEGORY: Home\nTAGS: cats, behavior, attention\nREMINDERS: 0\nTODOS: 0\nNOTE:\nWhy do cats knock things off tables? I wonder if it's about attention.", "s": 3.4}
+{"key": "plain|lists-n5", "answer": "NONE", "s": 1.6}
+{"key": "tidy|lists-n6", "answer": "TITLE: Passport Renewal Deadline\nCATEGORY: Personal Planning\nTAGS: passport, deadline, travel\nREMINDERS: 0\nTODOS: 1\nNOTE:\nPaul has to renew his passport before August, he told me twice.", "s": 3.3}
+{"key": "plain|lists-n6", "answer": "TODO: Paul has to renew his passport before August", "s": 1.8}
+{"key": "tidy|lists-n7", "answer": "TITLE: Meeting Yesterday Outcome\nCATEGORY: Technical Discussion\nTAGS: meeting, disagreement, outcome\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe meeting yesterday went on until seven. Nobody agreed on anything.", "s": 3.0}
+{"key": "plain|lists-n7", "answer": "NONE", "s": 1.6}
+{"key": "tidy|lists-n8", "answer": "TITLE: Train Late Again\nCATEGORY: Health\nTAGS: travel,delay,train\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe train was late again this morning, twenty minutes, the third time this week.", "s": 3.6}
+{"key": "plain|lists-n8", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Train late this morning", "s": 2.1}
+{"key": "tidy|lists-n9", "answer": "TITLE: Pharmacy Opening Hours\nCATEGORY: Shopping\nTAGS: pharmacy, opening hours, sunday\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe pharmacy on Via Roma is open on Sundays from nine to one.", "s": 3.7}
+{"key": "plain|lists-n9", "answer": "NONE", "s": 1.7}
+{"key": "tidy|lists-n10", "answer": "TITLE: Hotel Likes\nCATEGORY: Travel\nTAGS: hotel, view, breakfast, quiet\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI liked the view at the hotel.\nI liked the breakfast.\nI liked the quiet room at the back.", "s": 4.0}
+{"key": "plain|lists-n10", "answer": "NONE", "s": 1.7}
+{"key": "tidy|lists-n11", "answer": "TITLE: Favourite Pasta Sauce Ingredients\nCATEGORY: Cooking\nTAGS: pasta, sauce, ingredients, food\nREMINDERS: 0\nTODOS: 0\nNOTE:\nMy favourite pasta sauce has tomatoes, garlic, a bit of chilli, and olive oil at the end.", "s": 3.9}
+{"key": "plain|lists-n11", "answer": "NONE", "s": 1.7}
+{"key": "tidy|lists-n12", "answer": "TITLE: New Items for Kids Before School\nCATEGORY: Shopping\nTAGS: kids, shoes, coat, gloves\nREMINDERS: 0\nTODOS: 3\nNOTE:\nSarah said the kids need new shoes, a winter coat, and gloves before school starts.", "s": 3.8}
+{"key": "plain|lists-n12", "answer": "TODO: Get new shoes\nTODO: Get a winter coat\nTODO: Get gloves", "s": 2.5}
+{"key": "tidy|lists-n13", "answer": "TITLE: Fixed Leaking Tap\nCATEGORY: Home\nTAGS: plumbing, repair, tap\nREMINDERS: 0\nTODOS: 0\nNOTE:\nFinally fixed the leaking tap. It was just the washer.", "s": 4.1}
+{"key": "plain|lists-n13", "answer": "NONE", "s": 2.0}
+{"key": "tidy|lists-n14", "answer": "TITLE: Bleeding Radiators Instructions\nCATEGORY: Home\nTAGS: plumbing, heating, repair\nREMINDERS: 0\nTODOS: 3\nNOTE:\n- How to bleed the radiators.\n- Turn off the heating.\n- Open the valve with the key.\n- Close it when water comes out.", "s": 5.0}
+{"key": "plain|lists-n14", "answer": "TODO: Bleed the radiators\nREMIND: NONE", "s": 2.5}
+{"key": "tidy|lists-n15", "answer": "TITLE: Giorgio è tornato dal Giappone\nCATEGORY: Dreams\nTAGS: Giappone, Kyoto, Viaggio\nREMINDERS: 0\nTODOS: 0\nNOTE:\nHo visto Giorgio oggi pomeriggio. È tornato dal Giappone e dice che Kyoto è bellissima.", "s": 4.1}
+{"key": "plain|lists-n15", "answer": "NONE", "s": 1.9}
+{"key": "tidy|lists-n16", "answer": "TITLE: Idea per un racconto\nCATEGORY: Dreams\nTAGS: scrittura, idea, racconto\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIdea per un racconto: un faro che si accende solo quando nessuno guarda.", "s": 4.4}
+{"key": "plain|lists-n16", "answer": "NONE", "s": 2.1}
+{"key": "tidy|lists-n17", "answer": "TITLE: Codice del garage\nCATEGORY: Home\nTAGS: codice,garage\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIl codice del garage è sette tre otto due.", "s": 3.8}
+{"key": "plain|lists-n17", "answer": "NONE", "s": 1.9}
+{"key": "tidy|lists-n18", "answer": "TITLE: Ristorante troppo caro\nCATEGORY: Shopping\nTAGS: ristorante, prezzo, opinione\nREMINDERS: 0\nTODOS: 0\nNOTE:\nSecondo me il nuovo ristorante in piazza è troppo caro per quello che offre.", "s": 4.2}
+{"key": "plain|lists-n18", "answer": "NONE", "s": 1.7}
+{"key": "tidy|lists-n19", "answer": "TITLE: Analisi del sangue madre\nCATEGORY: Health\nTAGS: analisi, salute, madre\nREMINDERS: 0\nTODOS: 0\nNOTE:\nMia madre deve fare le analisi del sangue giovedì mattina.", "s": 3.3}
+{"key": "plain|lists-n19", "answer": "TODO: Fare le analisi del sangue\nREMIND: {\"day\": \"giovedì\", \"part_of_day\": \"morning\"} | Fare le analisi del sangue", "s": 2.9}
+{"key": "tidy|lists-n20", "answer": "TITLE: Idraulico ha cambiato il sifone\nCATEGORY: Home\nTAGS: idraulico, riparazione, sifone\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIeri alle otto è venuto l'idraulico e ha cambiato il sifone.", "s": 3.6}
+{"key": "plain|lists-n20", "answer": "NONE", "s": 1.6}
+{"key": "tidy|lists-n21", "answer": "TITLE: Ingredienti per il ragù\nCATEGORY: Cooking\nTAGS: ragù, ingredienti, cucina\nREMINDERS: 0\nTODOS: 0\nNOTE:\nGli ingredienti per il ragù sono:\n- Carne macinata\n- Sedano\n- Carota\n- Cipolla\n- Vino rosso\n- Passata", "s": 4.5}
+{"key": "plain|lists-n21", "answer": "TODO: Compra carne macinata\nTODO: Compra sedano\nTODO: Compra carota\nTODO: Compra cipolla\nTODO: Compra vino rosso\nTODO: Compra passata", "s": 4.1}
+{"key": "tidy|lists-n22", "answer": "TITLE: Oggetti in macchina\nCATEGORY: Shopping\nTAGS: auto, oggetti, acquisti\nREMINDERS: 0\nTODOS: 0\nNOTE:\n- Ho in macchina:\n    - Il triangolo\n    - Il giubbotto\n    - Le catene da neve\n    - Un ombrello", "s": 5.0}
+{"key": "plain|lists-n22", "answer": "TODO: Compra il triangolo\nTODO: Compra il giubbotto\nTODO: Compra le catene da neve\nTODO: Compra un ombrello", "s": 3.0}
+{"key": "tidy|lists-n23", "answer": "TITLE: Come cambiare la lettiera\nCATEGORY: Home\nTAGS: pulizia, lettiera, igiene\nREMINDERS: 0\nTODOS: 0\nNOTE:\nPer cambiare la lettiera:\n- Si toglie tutto.\n- Si lava con acqua calda.\n- Si asciuga.\n- Si rimette la sabbia.", "s": 4.7}
+{"key": "plain|lists-n23", "answer": "NONE", "s": 2.2}
+{"key": "tidy|lists-n24", "answer": "TITLE: Pane fatto in casa basso\nCATEGORY: Cooking\nTAGS: pane, casalingo, problema\nREMINDERS: 0\nTODOS: 0\nNOTE:\nMi chiedo perché il pane fatto in casa venga sempre così basso.", "s": 3.2}
+{"key": "plain|lists-n24", "answer": "NONE", "s": 1.6}
+{"key": "tidy|lists-n25", "answer": "TITLE: Oggetti per la festa\nCATEGORY: Shopping\nTAGS: festa, bicchieri, tovaglioli, ghiaccio\nREMINDERS: 0\nTODOS: 0\nNOTE:\nPaolo dice che per la festa servono bicchieri, tovaglioli e ghiaccio.", "s": 3.7}
+{"key": "plain|lists-n25", "answer": "TODO: Compra bicchieri\nTODO: Compra tovaglioli\nTODO: Compra ghiaccio", "s": 2.4}
+{"key": "tidy|lists-n26", "answer": "TITLE: Riunione cliente approvata\nCATEGORY: Business\nTAGS: riunione, cliente, preventivo\nREMINDERS: 0\nTODOS: 0\nNOTE:\nLa riunione è andata bene. Il cliente ha approvato il preventivo.", "s": 4.2}
+{"key": "plain|lists-n26", "answer": "NONE", "s": 1.9}
+{"key": "tidy|lists-n27", "answer": "TITLE: Lisbon Flight Details\nCATEGORY: Personal Planning\nTAGS: travel, flight, reminder\nREMINDERS: 1\nTODOS: 0\nNOTE:\n- Lisbon flight is on the twelfth at six in the morning.", "s": 3.3}
+{"key": "plain|lists-n27", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"6\", \"part_of_day\": \"morning\"} | Lisbon flight", "s": 2.5}
+{"key": "tidy|lists-n28", "answer": "TITLE: Concerto Sabato alle Nove\nCATEGORY: Eventi\nTAGS: concerto, sabato, arena\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIl concerto è sabato alle nove all'Arena.", "s": 3.0}
+{"key": "plain|lists-n28", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Concerto all'Arena", "s": 2.5}
+{"key": "tidy|lists-r1", "answer": "TITLE: Dentist Appointment Reminder\nCATEGORY: Health\nTAGS: reminder, dentist, appointment\nREMINDERS: 1\nTODOS: 0\nNOTE:\n- Remind me tomorrow at eight to call the dentist.", "s": 3.2}
+{"key": "plain|lists-r1", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Call the dentist", "s": 2.5}
+{"key": "tidy|lists-r2", "answer": "TITLE: Reminder to take bread out\nCATEGORY: Home\nTAGS: reminder, baking, food\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRemind me in twenty minutes to take the bread out of the oven.", "s": 3.2}
+{"key": "plain|lists-r2", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Take the bread out of the oven", "s": 2.2}
+{"key": "tidy|lists-r3", "answer": "TITLE: Send photos to Marco on Friday\nCATEGORY: Personal Planning\nTAGS: photos, Marco, reminder\nREMINDERS: 1\nTODOS: 0\nNOTE:\n- Remind me on Friday to send Marco the photos.", "s": 3.5}
+{"key": "plain|lists-r3", "answer": "REMIND: {\"day\": \"Friday\"} | Send Marco the photos", "s": 2.2}
+{"key": "tidy|lists-r4", "answer": "TITLE: Water the Tomatoes Reminder\nCATEGORY: Home\nTAGS: gardening, reminder\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRemind me this evening to water the tomatoes.", "s": 3.4}
+{"key": "plain|lists-r4", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Water the tomatoes", "s": 2.3}
+{"key": "tidy|lists-r5", "answer": "TITLE: Shopping List Reminder\nCATEGORY: Shopping\nTAGS: groceries, reminder\nREMINDERS: 1\nTODOS: 3\nNOTE:\nRemind me at six to buy milk, eggs and bread.", "s": 3.4}
+{"key": "plain|lists-r5", "answer": "REMIND: {\"clock\": \"6\", \"part_of_day\": \"morning\"} | Buy milk, eggs and bread", "s": 2.7}
+{"key": "tidy|lists-r6", "answer": "TITLE: Move car for street cleaning\nCATEGORY: Home\nTAGS: car, cleaning, reminder\nREMINDERS: 1\nTODOS: 1\nNOTE:\nDon't forget to move the car before nine tomorrow for street cleaning.", "s": 3.4}
+{"key": "plain|lists-r6", "answer": "TODO: Move the car before nine tomorrow", "s": 1.9}
+{"key": "tidy|lists-r7", "answer": "TITLE: Ricordo domani spazzatura\nCATEGORY: Home\nTAGS: spazzatura, promemoria, domani\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami domani alle sette di portare fuori la spazzatura.", "s": 3.7}
+{"key": "plain|lists-r7", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | portare fuori la spazzatura", "s": 3.2}
+{"key": "tidy|lists-r8", "answer": "TITLE: Ricordati di spegnere il forno\nCATEGORY: Home\nTAGS: cucina, forno, promemoria\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami di spegnere il forno tra mezz'ora.", "s": 4.4}
+{"key": "plain|lists-r8", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | spegnere il forno", "s": 2.3}
+{"key": "tidy|lists-r9", "answer": "TITLE: Pagamento affitto lunedì\nCATEGORY: Personal Planning\nTAGS: pagamento, affitto, ricordati\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami lunedì di pagare l'affitto.", "s": 3.7}
+{"key": "plain|lists-r9", "answer": "REMIND: {\"day\": \"lunedì\", \"part_of_day\": \"morning\"} | Pagare l'affitto", "s": 2.6}
+{"key": "tidy|lists-r10", "answer": "TITLE: Avviso partita stasera\nCATEGORY: Personal Planning\nTAGS: sport, partita, avviso\nREMINDERS: 1\nTODOS: 0\nNOTE:\nAvvisami stasera alle nove che inizia la partita.", "s": 3.3}
+{"key": "plain|lists-r10", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"evening\"} | Avvisami che inizia la partita", "s": 2.7}
+{"key": "tidy|lists-r11", "answer": "TITLE: Spesa per sabato mattina\nCATEGORY: Shopping\nTAGS: spesa, alimenti, ricordi\nREMINDERS: 1\nTODOS: 3\nNOTE:\nRicordami sabato mattina di comprare il pane, il latte e le uova.", "s": 4.6}
+{"key": "plain|lists-r11", "answer": "REMIND: {\"day\": \"saturday\", \"part_of_day\": \"morning\"} | Comprare il pane, il latte e le uova", "s": 3.5}
+{"key": "tidy|lists-r12", "answer": "TITLE: Ricordati di chiamare la nonna\nCATEGORY: Personal Planning\nTAGS: famiglia, chiamata, ricordo\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami tra un'ora di chiamare la nonna.", "s": 4.1}
+{"key": "plain|lists-r12", "answer": "REMIND: {\"in\": {\"minutes\": 60}} | chiamare la nonna", "s": 2.6}
+{"key": "tidy|lists-t1", "answer": "TITLE: Call bank about card\nCATEGORY: Shopping\nTAGS: bank, card, call\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- I need to call the bank about the card.", "s": 4.0}
+{"key": "plain|lists-t1", "answer": "TODO: Call the bank about the card", "s": 2.2}
+{"key": "tidy|lists-t2", "answer": "TITLE: Return Library Book\nCATEGORY: Shopping\nTAGS: library, book, task\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- I have to return the library book.", "s": 3.7}
+{"key": "plain|lists-t2", "answer": "TODO: Return the library book", "s": 2.2}
+{"key": "tidy|lists-t3", "answer": "TITLE: Buy Anna's Birthday Present\nCATEGORY: Shopping\nTAGS: present, Anna, reminder\nREMINDERS: 1\nTODOS: 1\nNOTE:\n- Must remember to buy a birthday present for Anna.", "s": 3.3}
+{"key": "plain|lists-t3", "answer": "TODO: buy a birthday present for Anna", "s": 1.9}
+{"key": "tidy|lists-t4", "answer": "TITLE: Need stamps\nCATEGORY: Shopping\nTAGS: stamps\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- I need stamps.", "s": 3.2}
+{"key": "plain|lists-t4", "answer": "TODO: Get stamps", "s": 2.0}
+{"key": "tidy|lists-t5", "answer": "TITLE: Book Car Service\nCATEGORY: Shopping\nTAGS: car, service, booking\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- I should really book the car service.", "s": 3.2}
+{"key": "plain|lists-t5", "answer": "TODO: Book the car service", "s": 1.9}
+{"key": "tidy|lists-t6", "answer": "TITLE: Chiamare il commercialista\nCATEGORY: Shopping\nTAGS: contatti, fiscalità\nREMINDERS: 0\nTODOS: 1\nNOTE:\nDevo chiamare il commercialista.", "s": 3.1}
+{"key": "plain|lists-t6", "answer": "TODO: Chiamare il commercialista", "s": 2.0}
+{"key": "tidy|lists-t7", "answer": "TITLE: Lampadina per il bagno\nCATEGORY: Shopping\nTAGS: lampadina, bagno\nREMINDERS: 0\nTODOS: 1\nNOTE:\nMi serve una lampadina per il bagno.", "s": 4.0}
+{"key": "plain|lists-t7", "answer": "TODO: comprare una lampadina per il bagno", "s": 2.1}
+{"key": "tidy|lists-t8", "answer": "TITLE: Rinnovo abbonamento palestra\nCATEGORY: Shopping\nTAGS: palestra, abbonamento, ricordarsi\nREMINDERS: 1\nTODOS: 1\nNOTE:\nDevo ricordarmi di rinnovare l'abbonamento della palestra.", "s": 3.6}
+{"key": "plain|lists-t8", "answer": "TODO: Rinnovare l'abbonamento della palestra", "s": 2.1}
+{"key": "tidy|lists-t9", "answer": "TITLE: Compra crocchette per gatto\nCATEGORY: Shopping\nTAGS: gatto, crocchette, acquisto\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- Bisogna comprare le crocchette per il gatto.", "s": 4.0}
+{"key": "plain|lists-t9", "answer": "TODO: Compra le crocchette per il gatto", "s": 2.4}
+{"key": "tidy|lists-t10", "answer": "TITLE: Restituire trapano a Luigi\nCATEGORY: Shopping\nTAGS: ferramenta, restituzione, Luigi\nREMINDERS: 0\nTODOS: 1\nNOTE:\nDevo restituire il trapano a Luigi.", "s": 3.6}
+{"key": "plain|lists-t10", "answer": "TODO: Restituire il trapano a Luigi", "s": 2.0}
+{"key": "tidy|lists-a1", "answer": "TITLE: Anna call and parcel pickup\nCATEGORY: Personal Planning\nTAGS: reminder, call, parcel, time\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me at nine to call Anna.\n- Remind me at noon to pick up the parcel.", "s": 3.9}
+{"key": "plain|lists-a1", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"morning\"} | Call Anna\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | Pick up the parcel", "s": 3.5}
+{"key": "tidy|lists-a2", "answer": "TITLE: Materials for Painting\nCATEGORY: Shopping\nTAGS: supplies, art, painting\nREMINDERS: 0\nTODOS: 3\nNOTE:\n- I need to buy paint, brushes and masking tape.", "s": 3.9}
+{"key": "plain|lists-a2", "answer": "TODO: buy paint, brushes and masking tape", "s": 2.2}
+{"key": "tidy|lists-a3", "answer": "TITLE: Vet reminder and cat food\nCATEGORY: Health, Shopping\nTAGS: vet, cat food, reminder\nREMINDERS: 1\nTODOS: 1\nNOTE:\n- Tomorrow at ten remind me about the vet.\n- I need to buy cat food.", "s": 4.3}
+{"key": "plain|lists-a3", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Vet\nTODO: Buy cat food", "s": 2.8}
+{"key": "tidy|lists-a4", "answer": "TITLE: Today's Tasks\nCATEGORY: Personal Planning\nTAGS: errands, tasks, home, family\nREMINDERS: 0\nTODOS: 3\nNOTE:\n- Call the plumber.\n- Email the landlord.\n- Pick up the kids at four.", "s": 3.9}
+{"key": "plain|lists-a4", "answer": "TODO: call the plumber\nTODO: email the landlord\nTODO: pick up the kids at four", "s": 2.3}
+{"key": "tidy|lists-a5", "answer": "TITLE: Shopping List\nCATEGORY: Shopping\nTAGS: groceries, items, list\nREMINDERS: 0\nTODOS: 4\nNOTE:\n- Apples\n- Coffee\n- Toilet paper\n- Dish soap", "s": 3.4}
+{"key": "plain|lists-a5", "answer": "TODO: Buy apples\nTODO: Buy coffee\nTODO: Buy toilet paper\nTODO: Buy dish soap", "s": 2.9}
+{"key": "tidy|lists-a6", "answer": "TITLE: Payment and Insurance Reminders\nCATEGORY: Personal Planning\nTAGS: rent, insurance, reminder\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me on Monday to pay the rent.\n- Remind me on Wednesday to renew the insurance.", "s": 4.7}
+{"key": "plain|lists-a6", "answer": "REMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | Pay the rent\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"morning\"} | Renew the insurance", "s": 4.1}
+{"key": "tidy|lists-a7", "answer": "TITLE: Finish report and send to Clara\nCATEGORY: Personal Planning\nTAGS: work, report, Clara\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- I have to finish the report and then send it to Clara.", "s": 3.6}
+{"key": "plain|lists-a7", "answer": "TODO: Finish the report\nTODO: Send the report to Clara", "s": 2.3}
+{"key": "tidy|lists-a8", "answer": "TITLE: Shopping List for Supplies\nCATEGORY: Shopping\nTAGS: supplies, tools, hardware\nREMINDERS: 0\nTODOS: 4\nNOTE:\n- Need to get screws\n- Need to get a drill bit\n- Need to get wood glue", "s": 3.5}
+{"key": "plain|lists-a8", "answer": "TODO: Get screws\nTODO: Get a drill bit\nTODO: Get wood glue", "s": 2.2}
+{"key": "tidy|lists-a9", "answer": "TITLE: Booking Travel and Packing Reminder\nCATEGORY: Personal Planning\nTAGS: travel, booking, packing\nREMINDERS: 1\nTODOS: 2\nNOTE:\n- I need to book the hotel.\n- I need to book the train.\n- Remind me tonight to pack.", "s": 3.8}
+{"key": "plain|lists-a9", "answer": "TODO: book the hotel\nTODO: book the train\nREMIND: {\"part_of_day\": \"tonight\"} | pack", "s": 2.6}
+{"key": "tidy|lists-a10", "answer": "TITLE: Ricordi per Marta e posta\nCATEGORY: Personal Planning\nTAGS: reminder,chiamate,posta\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami alle tre di chiamare Marta.\n- Ricordami alle cinque di andare in posta.", "s": 3.8}
+{"key": "plain|lists-a10", "answer": "REMIND: {\"clock\": \"3\"} | Chiamare Marta\nREMIND: {\"clock\": \"5\"} | Andare in posta", "s": 2.7}
+{"key": "tidy|lists-a11", "answer": "TITLE: Acquisti da fare\nCATEGORY: Shopping\nTAGS: pulizia, alimenti, necessità\nREMINDERS: 0\nTODOS: 3\nNOTE:\nDevo comprare il detersivo, la carta da forno e il caffè.", "s": 3.6}
+{"key": "plain|lists-a11", "answer": "TODO: comprare il detersivo\nTODO: comprare la carta da forno\nTODO: comprare il caffè", "s": 2.4}
+{"key": "tidy|lists-a12", "answer": "TITLE: Domani banca e meccanico\nCATEGORY: Personal Planning\nTAGS: banca, meccanico, domani\nREMINDERS: 0\nTODOS: 2\nNOTE:\n- Domani devo andare in banca.\n- Poi devo passare dal meccanico.", "s": 3.5}
+{"key": "plain|lists-a12", "answer": "TODO: Andare in banca\nTODO: Passare dal meccanico", "s": 2.2}
+{"key": "tidy|lists-a13", "answer": "TITLE: Ricordi per stasera\nCATEGORY: Personal Planning\nTAGS: piante, terriccio, ricordi\nREMINDERS: 1\nTODOS: 2\nNOTE:\nRicordami stasera di innaffiare le piante.\nDevo anche comprare il terriccio.", "s": 3.7}
+{"key": "plain|lists-a13", "answer": "REMIND: {\"part_of_day\": \"evening\"} | innaffiare le piante\nTODO: comprare il terriccio", "s": 2.7}
+{"key": "tidy|lists-a14", "answer": "TITLE: Spesa degli ingredienti\nCATEGORY: Shopping\nTAGS: spesa, ingredienti, cibo\nREMINDERS: 0\nTODOS: 4\nNOTE:\n- Pomodori\n- Basilico\n- Mozzarella\n- Pane", "s": 3.4}
+{"key": "plain|lists-a14", "answer": "TODO: Compra pomodori\nTODO: Compra basilico\nTODO: Compra mozzarella\nTODO: Compra pane", "s": 2.6}
+{"key": "tidy|lists-a15", "answer": "TITLE: Cose da fare\nCATEGORY: Personal Planning\nTAGS: documenti, appuntamenti, pagamenti\nREMINDERS: 0\nTODOS: 3\nNOTE:\n- rinnovare la carta d'identità\n- prenotare il dentista\n- pagare il bollo", "s": 4.1}
+{"key": "plain|lists-a15", "answer": "TODO: rinnovare la carta d'identità\nTODO: prenotare il dentista\nTODO: pagare il bollo", "s": 2.9}
+{"key": "tidy|lists-a16", "answer": "TITLE: Ricordi per la macchina\nCATEGORY: Shopping\nTAGS: auto, manutenzione, ricordi\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami giovedì di portare la macchina dal gommista.\n- Ricordami venerdì di ritirarla.", "s": 4.5}
+{"key": "plain|lists-a16", "answer": "REMIND: {\"day\": \"giovedì\", \"clock\": \"0\"} | Portare la macchina dal gommista\nREMIND: {\"day\": \"venerdì\", \"clock\": \"0\"} | Ritirare la macchina", "s": 3.9}
+{"key": "tidy|lists-a17", "answer": "TITLE: Materiali per fissaggio\nCATEGORY: Shopping\nTAGS: viti, tasselli, punta, materiali\nREMINDERS: 0\nTODOS: 3\nNOTE:\nMi servono le viti, i tasselli e una punta da sei.", "s": 4.0}
+{"key": "plain|lists-a17", "answer": "TODO: comprare le viti, i tasselli e una punta da sei", "s": 2.2}
+{"key": "tidy|lists-a18", "answer": "TITLE: Spesa per la cena di sabato\nCATEGORY: Shopping\nTAGS: spesa, cibo, pesce, vino\nREMINDERS: 0\nTODOS: 3\nNOTE:\nDevo comprare il pesce, il vino bianco e i limoni per la cena di sabato.", "s": 3.8}
+{"key": "plain|lists-a18", "answer": "TODO: comprare il pesce, il vino bianco e i limoni", "s": 2.3}
+{"key": "tidy|actions-0", "answer": "TITLE: Dentist Appointment Reminder\nCATEGORY: Health\nTAGS: dentist, reminder, appointment\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRemind me tomorrow at eleven o'clock that I have to go to the dentist the next day.", "s": 3.9}
+{"key": "plain|actions-0", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Go to the dentist the day after tomorrow", "s": 3.0}
+{"key": "tidy|actions-2", "answer": "TITLE: Ricordo di chiamare la mamma\nCATEGORY: Personal Planning\nTAGS: chiamata, mamma, venerdì\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami venerdì alle cinque di chiamare la mamma.", "s": 3.8}
+{"key": "plain|actions-2", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"5\", \"part_of_day\": \"morning\"} | Chiamare la mamma", "s": 3.4}
+{"key": "tidy|actions-3", "answer": "TITLE: Spesa per la colazione\nCATEGORY: Shopping\nTAGS: alimentari, spesa, latte, uova, pane\nREMINDERS: 0\nTODOS: 3\nNOTE:\nDevo comprare il latte e il pane.\nLe uova le ho già.", "s": 4.4}
+{"key": "plain|actions-3", "answer": "TODO: Comprare il latte\nTODO: Comprare il pane", "s": 2.2}
+{"key": "tidy|actions-4", "answer": "TITLE: Film di ieri sera\nCATEGORY: Dreams\nTAGS: film, visione, finale\nREMINDERS: 0\nTODOS: 0\nNOTE:\nHo pensato che il film di ieri sera era bellissimo, soprattutto la parte finale con la nave.", "s": 3.6}
+{"key": "plain|actions-4", "answer": "NONE", "s": 1.6}
+{"key": "tidy|actions-6", "answer": "TITLE: Pizza Oven Reminder\nCATEGORY: Home\nTAGS: reminder,food,cooking\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRemind me in twenty minutes to take the pizza out of the oven.", "s": 3.1}
+{"key": "plain|actions-6", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Take the pizza out of the oven", "s": 2.3}
+{"key": "tidy|actions-7", "answer": "TITLE: Marco Meeting Preparation\nCATEGORY: Personal Planning\nTAGS: meeting, slides, reminder\nREMINDERS: 1\nTODOS: 1\nNOTE:\n- The meeting with Marco is on Thursday.\n- I need to prepare the slides before then.\n- Remind me on Wednesday evening to print them.", "s": 4.1}
+{"key": "plain|actions-7", "answer": "TODO: Prepare the slides\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"evening\"} | Print the slides", "s": 2.9}
+{"key": "tidy|actions-9", "answer": "TITLE: Sorella deve andare dal medico\nCATEGORY: Health\nTAGS: medico, sorella, martedì\nREMINDERS: 0\nTODOS: 0\nNOTE:\nMia sorella deve andare dal medico martedì, poverina.", "s": 3.6}
+{"key": "plain|actions-9", "answer": "TODO: Mia sorella deve andare dal medico martedì", "s": 2.1}
+{"key": "tidy|actions-11", "answer": "TITLE: Pagamento bolletta luce\nCATEGORY: Home\nTAGS: bolletta, luce, ricordo\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami il 15 dicembre di pagare la bolletta della luce.", "s": 3.6}
+{"key": "plain|actions-11", "answer": "REMIND: {\"day\": \"15/12\", \"part_of_day\": \"morning\"} | Pagare la bolletta della luce", "s": 2.7}
+{"key": "tidy|actions-12", "answer": "TITLE: Avviso meccanico dopodomani mattina\nCATEGORY: Health\nTAGS: auto, meccanico, promemoria\nREMINDERS: 1\nTODOS: 1\nNOTE:\n- Avvisami dopodomani mattina che devo portare la macchina dal meccanico.", "s": 4.0}
+{"key": "plain|actions-12", "answer": "REMIND: {\"day\": \"the day after tomorrow\", \"part_of_day\": \"morning\"} | Portare la macchina dal meccanico", "s": 3.2}
+{"key": "tidy|actions-13", "answer": "TITLE: Books to Buy List\nCATEGORY: Shopping\nTAGS: books, reading, to buy\nREMINDERS: 0\nTODOS: 3\nNOTE:\nI need to find the notes.\nThe books to buy are:\n- The Name of the Rose\n- Dune\n- The new one by Zadie Smith", "s": 4.9}
+{"key": "plain|actions-13", "answer": "TODO: Find the notes\nTODO: Buy The Name of the Rose\nTODO: Buy Dune\nTODO: Buy the new one by Zadie Smith", "s": 3.4}
+{"key": "tidy|actions-15", "answer": "TITLE: Water Plants Reminder\nCATEGORY: Personal Planning\nTAGS: reminder, plants, home\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRemind me at 7 tonight to water the plants.", "s": 4.1}
+{"key": "plain|actions-15", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"evening\"} | water the plants", "s": 3.1}
+{"key": "tidy|actions-16", "answer": "TITLE: Ricordami riunione domani\nCATEGORY: Personal Planning\nTAGS: riunione, promemoria\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami la riunione domani alle 8:30.", "s": 4.0}
+{"key": "plain|actions-16", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8:30\", \"part_of_day\": \"morning\"} | Ricordami la riunione", "s": 3.0}
+{"key": "tidy|actions-17", "answer": "TITLE: Idea per il libro\nCATEGORY: Cooking\nTAGS: libro, idea, protagonista\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIdea per il libro: il protagonista potrebbe essere un faro che parla", "s": 3.6}
+{"key": "plain|actions-17", "answer": "NONE", "s": 2.0}
+{"key": "tidy|time-en-0", "answer": "TITLE: Call plumber about boiler\nCATEGORY: Home\nTAGS: plumbing, boiler, reminder\nREMINDERS: 1\nTODOS: 1\nNOTE:\nRemind me in a couple of hours to call the plumber about the boiler.", "s": 3.9}
+{"key": "plain|time-en-0", "answer": "REMIND: {\"in\": {\"hours\": 2}} | Call the plumber about the boiler", "s": 2.8}
+{"key": "tidy|time-en-3", "answer": "TITLE: Meeting Notes and Slides\nCATEGORY: Personal Planning\nTAGS: work, meeting, notes, slides\nREMINDERS: 1\nTODOS: 2\nNOTE:\nRemind me at ten to finish the meeting notes and the slides.", "s": 4.0}
+{"key": "plain|time-en-3", "answer": "REMIND: {\"clock\": \"10\", \"part_of_day\": \"morning\"} | Finish meeting notes and slides", "s": 3.4}
+{"key": "tidy|time-en-5", "answer": "TITLE: Remind to send photos to Marta\nCATEGORY: Personal Planning\nTAGS: reminder, photos, Marta\nREMINDERS: 1\nTODOS: 1\nNOTE:\nRemind me at twelve hundred tomorrow to send the photos to Marta.", "s": 3.8}
+{"key": "plain|time-en-5", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Send the photos to Marta", "s": 3.0}
+{"key": "tidy|time-en-6", "answer": "TITLE: Take Pills Reminder\nCATEGORY: Health\nTAGS: pills, reminder\nREMINDERS: 1\nTODOS: 1\nNOTE:\n- I need to take the pills.\n- Remind me at eighteen hundred.", "s": 3.7}
+{"key": "plain|time-en-6", "answer": "REMIND: {\"clock\": \"18\"} | Take the pills", "s": 2.6}
+{"key": "tidy|time-en-8", "answer": "TITLE: Call plumber about boiler\nCATEGORY: Home\nTAGS: plumbing, boiler, reminder\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRemind me in half an hour to call the plumber about the boiler.", "s": 3.6}
+{"key": "plain|time-en-8", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | call the plumber about the boiler", "s": 2.2}
+{"key": "tidy|time-en-12", "answer": "TITLE: Call plumber about boiler\nCATEGORY: Home\nTAGS: plumbing, boiler, reminder\nREMINDERS: 1\nTODOS: 1\nNOTE:\n- Remind me tomorrow morning to call the plumber about the boiler.", "s": 3.8}
+{"key": "plain|time-en-12", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | Call the plumber about the boiler", "s": 2.5}
+{"key": "tidy|time-en-14", "answer": "TITLE: Pill Reminder Tonight at Nine\nCATEGORY: Health\nTAGS: medication, reminder\nREMINDERS: 1\nTODOS: 1\nNOTE:\nI need to take the pills. Remind me tonight at nine.", "s": 3.6}
+{"key": "plain|time-en-14", "answer": "REMIND: {\"part_of_day\": \"evening\", \"clock\": \"9\"} | Take the pills", "s": 3.0}
+{"key": "tidy|time-en-24", "answer": "TITLE: Call plumber about boiler\nCATEGORY: Home\nTAGS: plumbing, boiler, reminder\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRemind me tomorrow at 6 PM to call the plumber about the boiler.", "s": 3.8}
+{"key": "plain|time-en-24", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"6\", \"part_of_day\": \"evening\"} | Call the plumber about the boiler", "s": 3.0}
+{"key": "tidy|time-it-0", "answer": "TITLE: Ricordare di chiamare l'idraulico\nCATEGORY: Home\nTAGS: idraulico, caldaia, richiamo\nREMINDERS: 1\nTODOS: 1\nNOTE:\nRicordami fra un paio d'ore di chiamare l'idraulico per la caldaia.", "s": 4.2}
+{"key": "plain|time-it-0", "answer": "REMIND: {\"in\": {\"hours\": 2}} | chiamare l'idraulico per la caldaia", "s": 2.9}
+{"key": "tidy|time-it-3", "answer": "TITLE: Appunti riunione non finiti\nCATEGORY: Personal Planning\nTAGS: riunione, appunti, slide\nREMINDERS: 1\nTODOS: 0\nNOTE:\nGli appunti della riunione non sono finiti.\nRicordami alle sei meno dieci di finirli, e anche le slide.", "s": 4.8}
+{"key": "plain|time-it-3", "answer": "REMIND: {\"clock\": \"5:10\"} | Finire gli appunti e le slide", "s": 3.0}
+{"key": "tidy|time-it-5", "answer": "TITLE: Ricordati di mandare le foto a Marta\nCATEGORY: Personal Planning\nTAGS: promemoria, foto, Marta\nREMINDERS: 1\nTODOS: 1\nNOTE:\n- Ricordami domani a mezzogiorno di mandare le foto a Marta.", "s": 5.3}
+{"key": "plain|time-it-5", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Mandare le foto a Marta", "s": 3.3}
+{"key": "tidy|time-it-8", "answer": "TITLE: Ricordati di chiamare l'idraulico\nCATEGORY: Home\nTAGS: idraulico, caldaia, richiamo\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami fra tre quarti d'ora di chiamare l'idraulico per la caldaia.", "s": 5.2}
+{"key": "plain|time-it-8", "answer": "REMIND: {\"in\": {\"hours\": 45}} | chiamare l'idraulico per la caldaia", "s": 3.2}
+{"key": "tidy|time-it-9", "answer": "TITLE: Ricordati di mandare le foto\nCATEGORY: Personal Planning\nTAGS: promemoria, foto, Marta\nREMINDERS: 1\nTODOS: 1\nNOTE:\n- Ricordami domattina di mandare le foto a Marta.", "s": 4.0}
+{"key": "plain|time-it-9", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | Mandare le foto a Marta", "s": 2.7}
+{"key": "tidy|time-it-12", "answer": "TITLE: Chiamata idraulico caldaia\nCATEGORY: Home\nTAGS: idraulico, caldaia, richiamo\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami oggi pomeriggio alle quattro di chiamare l'idraulico per la caldaia.", "s": 4.1}
+{"key": "plain|time-it-12", "answer": "REMIND: {\"part_of_day\": \"afternoon\", \"clock\": \"4\"} | chiamare l'idraulico per la caldaia", "s": 3.0}
+{"key": "tidy|time-it-16", "answer": "TITLE: Ricordati di chiamare l'idraulico\nCATEGORY: Home\nTAGS: idraulico, caldaia\nREMINDERS: 1\nTODOS: 0\nNOTE:\nRicordami alle diciotto di chiamare l'idraulico per la caldaia.", "s": 3.9}
+{"key": "plain|time-it-16", "answer": "REMIND: {\"clock\": \"18\"} | Chiamare l'idraulico per la caldaia", "s": 2.6}
+{"key": "tidy|time-it-23", "answer": "TITLE: Appunti riunione da finire\nCATEGORY: Personal Planning\nTAGS: riunione, appunti, slide\nREMINDERS: 1\nTODOS: 2\nNOTE:\nGli appunti della riunione non sono finiti.\nRicordami domani alle 6 del pomeriggio di finirli e anche le slide.", "s": 4.9}
+{"key": "plain|time-it-23", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"afternoon\"} | Finire gli appunti e le slide", "s": 3.2}
+{"key": "tidy|context-he1", "answer": "TITLE: Cancel Gym Membership and Refund\nCATEGORY: Shopping\nTAGS: gym, membership, refund\nREMINDERS: 0\nTODOS: 2\nNOTE:\n- I need to cancel the old gym membership.\n- I need to ask for a refund on that membership too.", "s": 3.9}
+{"key": "plain|context-he1", "answer": "TODO: Cancel the old gym membership\nTODO: Ask for a refund on the old gym membership", "s": 2.6}
+{"key": "tidy|context-he2", "answer": "TITLE: Get Camping Stove Back\nCATEGORY: Home\nTAGS: camping, stove, repair\nREMINDERS: 0\nTODOS: 2\nNOTE:\n- Get the camping stove back from Omar.\n- Check whether it still works.", "s": 3.8}
+{"key": "plain|context-he2", "answer": "TODO: Get the camping stove back from Omar\nTODO: Check whether it still works", "s": 2.8}
+{"key": "tidy|context-he3", "answer": "TITLE: Fix loose floorboard issue\nCATEGORY: Home\nTAGS: repair, floor, issue\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- I need to mark the loose floorboard.\n- I need to tell Vicky about the same issue.", "s": 4.4}
+{"key": "plain|context-he3", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 2.3}
+{"key": "tidy|context-he4", "answer": "TITLE: Keyboard Collection and Setup\nCATEGORY: Shopping\nTAGS: keyboard, repair, reminder\nREMINDERS: 1\nTODOS: 2\nNOTE:\n- Remind me Friday at nine to collect the repaired keyboard.\n- Remind me Friday at one to plug it in.", "s": 5.2}
+{"key": "plain|context-he4", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"9\"} | Collect the repaired keyboard\nREMIND: {\"day\": \"Friday\", \"clock\": \"1\"} | Plug it in", "s": 3.8}
+{"key": "tidy|context-he5", "answer": "TITLE: School Supplies Needed\nCATEGORY: Shopping\nTAGS: supplies, stationery, school\nREMINDERS: 0\nTODOS: 3\nNOTE:\n- I need a pencil.\n- I need a rubber.\n- I need a ruler.\n- I already bought paper.", "s": 4.6}
+{"key": "plain|context-he5", "answer": "TODO: Get a pencil\nTODO: Get a rubber\nTODO: Get a ruler", "s": 2.4}
+{"key": "tidy|context-he6", "answer": "TITLE: Bicycle Repair Update\nCATEGORY: Shopping\nTAGS: bicycle, repair, pickup\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe shop fixed my bicycle. They picked it up on Tuesday.", "s": 3.6}
+{"key": "plain|context-he6", "answer": "NONE", "s": 1.8}
+{"key": "tidy|context-hi1", "answer": "TITLE: Annullare abbonamento palestra\nCATEGORY: Shopping\nTAGS: palestra, abbonamento, rimborso\nREMINDERS: 0\nTODOS: 1\nNOTE:\nDevo disdire l'abbonamento in palestra e farmi rimborsare quello vecchio.", "s": 4.8}
+{"key": "plain|context-hi1", "answer": "TODO: Disdire l’abbonamento in palestra e farmi rimborsare quello vecchio", "s": 2.8}
+{"key": "tidy|context-hi2", "answer": "TITLE: Riprendere il fornello\nCATEGORY: Home\nTAGS: cucina, riparazione, fornello\nREMINDERS: 0\nTODOS: 1\nNOTE:\n- Riprendere il fornello da Omar e controllare se funziona ancora.", "s": 3.8}
+{"key": "plain|context-hi2", "answer": "TODO: Riprendere il fornello da Omar e controllare se funziona ancora", "s": 2.5}
+{"key": "tidy|context-hi3", "answer": "TITLE: Segnare asse pavimento e parlare con Vicky\nCATEGORY: Personal Planning\nTAGS: pavimento, Vicky, segnare\nREMINDERS: 0\nTODOS: 1\nNOTE:\nDevo segnare l'asse del pavimento che balla e parlarne a Vicky.", "s": 4.6}
+{"key": "plain|context-hi3", "answer": "TODO: Segnare l’asse del pavimento che balla\nTODO: Parlare con Vicky", "s": 2.7}
+{"key": "tidy|context-hi4", "answer": "TITLE: Ricordami ritiro tastiera\nCATEGORY: Personal Planning\nTAGS: reminder, computer, repair\nREMINDERS: 1\nTODOS: 1\nNOTE:\nRicordami venerdì alle nove di ritirare la tastiera riparata e all'una di collegarla.", "s": 4.6}
+{"key": "plain|context-hi4", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Ritirare la tastiera riparata\nREMIND: {\"day\": \"venerdì\", \"clock\": \"1\"} | Collegare la tastiera", "s": 3.5}
+{"key": "tidy|context-hi5", "answer": "TITLE: Oggetti da comprare\nCATEGORY: Shopping\nTAGS: scrittura, materiale, acquisti\nREMINDERS: 0\nTODOS: 3\nNOTE:\nMi servono una matita, una gomma e un righello. La carta l'ho già comprata.", "s": 4.8}
+{"key": "plain|context-hi5", "answer": "TODO: comprare una matita, una gomma e un righello", "s": 2.7}
+{"key": "tidy|context-hi6", "answer": "TITLE: Bici riparata e ritiro\nCATEGORY: Shopping\nTAGS: bici, riparazione, ritiro\nREMINDERS: 0\nTODOS: 1\nNOTE:\nMi hanno riparato la bici al negozio.\nDevo passarci a prenderla martedì.", "s": 4.3}
+{"key": "plain|context-hi6", "answer": "TODO: Prendi la bici martedì", "s": 2.4}
+{"key": "tidy|g8-multi-0", "answer": "TITLE: Ricordi per Anna e medicine\nCATEGORY: Personal Planning\nTAGS: Reminder,Call,Medicine\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami alle 5 di chiamare Anna.\n- Ricordami alle 7 di prendere le medicine.", "s": 4.3}
+{"key": "plain|g8-multi-0", "answer": "REMIND: {\"clock\": \"5\", \"part_of_day\": \"morning\"} | Chiamare Anna\nREMIND: {\"clock\": \"7\", \"part_of_day\": \"evening\"} | Prendere le medicine", "s": 3.2}
+{"key": "tidy|g8-multi-1", "answer": "TITLE: Bank call and rent payment reminder\nCATEGORY: Personal Planning\nTAGS: reminder, finance, shopping\nREMINDERS: 2\nTODOS: 2\nNOTE:\n- Remind me tomorrow at 9 to call the bank.\n- Remind me on Friday to pay the rent.\n- I need to buy stamps.", "s": 4.3}
+{"key": "plain|g8-multi-1", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Call the bank\nREMIND: {\"day\": \"friday\", \"clock\": \"0\"} | Pay the rent\nTODO: Buy stamps", "s": 3.6}
+{"key": "tidy|g8-multi-2", "answer": "TITLE: Riunione e stiratura\nCATEGORY: Personal Planning\nTAGS: riunione, ricordati, stirare\nREMINDERS: 2\nTODOS: 1\nNOTE:\nRicordami la riunione di domani alle 8, ricordami mezz'ora prima.\nRicordami anche di stirare la camicia stasera.", "s": 4.9}
+{"key": "plain|g8-multi-2", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Ricordami mezz'ora prima la riunione\nREMIND: {\"part_of_day\": \"evening\"} | Stirare la camicia", "s": 4.1}
+{"key": "tidy|g8-multi2-0", "answer": "TITLE: Ricordi e appuntamenti domani\nCATEGORY: Personal Planning\nTAGS: appuntamenti, ricordi, banca, dentista, spesa\nREMINDERS: 3\nTODOS: 0\nNOTE:\n- Ricordami domani alle 9 di chiamare la banca.\n- Ricordami domani alle 11 di andare dal dentista.\n- Ricordami la sera di comprare il pane.", "s": 4.7}
+{"key": "plain|g8-multi2-0", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Chiamare la banca\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Andare dal dentista\nREMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"evening\"} | Comprare il pane", "s": 5.7}
+{"key": "tidy|g8-multi2-2", "answer": "TITLE: Ricordi da fare stasera e venerdì\nCATEGORY: Personal Planning\nTAGS: promemoria, attività, vestiti, auto\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Ricordami stasera di stirare la camicia.\n- Ricordami venerdì mattina di portare la macchina dal meccanico.", "s": 5.2}
+{"key": "plain|g8-multi2-2", "answer": "REMIND: {\"part_of_day\": \"evening\"} | Stirare la camicia\nREMIND: {\"day\": \"venerdì\", \"part_of_day\": \"morning\"} | Portare la macchina dal meccanico", "s": 4.4}
+{"key": "tidy|g8-multi2-4", "answer": "TITLE: Ricordi spegnere forno e bucato\nCATEGORY: Home\nTAGS: Casa, Lavanderia\nREMINDERS: 2\nTODOS: 0\nNOTE:\nRicordami tra mezz'ora di spegnere il forno e tra un'ora di ritirare il bucato.", "s": 4.9}
+{"key": "plain|g8-multi2-4", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | Spegnere il forno\nREMIND: {\"in\": {\"minutes\": 60}} | Ritirare il bucato", "s": 3.7}
+{"key": "tidy|g8-multi2-6", "answer": "TITLE: Daily Reminders\nCATEGORY: Health\nTAGS: reminders, medication, schedule\nREMINDERS: 3\nTODOS: 0\nNOTE:\nRemind me at 7 to take the pills, at noon to call mum, and at 6 to pick up the kids.", "s": 4.0}
+{"key": "plain|g8-multi2-6", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"morning\"} | Take the pills\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | Call mum\nREMIND: {\"clock\": \"6\", \"part_of_day\": \"evening\"} | Pick up the kids", "s": 4.0}
+{"key": "tidy|g8-multi2-8", "answer": "TITLE: Invoice and Payment Reminders\nCATEGORY: Personal Planning\nTAGS: invoice, payment, reminder\nREMINDERS: 2\nTODOS: 0\nNOTE:\n- Remind me on Monday to send the invoice.\n- Remind me on Wednesday to chase the payment.", "s": 3.6}
+{"key": "plain|g8-multi2-8", "answer": "REMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | Send the invoice\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"morning\"} | Chase the payment", "s": 3.1}
+{"key": "tidy|g8-multi2-11", "answer": "TITLE: Weekly Reminders\nCATEGORY: Personal Planning\nTAGS: reminders, schedule, events\nREMINDERS: 3\nTODOS: 0\nNOTE:\n- Friday at 10: Car service\n- Saturday at 9: Farmers market\n- Sunday: Lunch at my sister's", "s": 3.9}
+{"key": "plain|g8-multi2-11", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"10\"} | Car service\nREMIND: {\"day\": \"Saturday\", \"clock\": \"9\"} | Farmers market\nREMIND: {\"day\": \"Sunday\", \"part_of_day\": \"noon\"} | Lunch at my sister's", "s": 4.2}
+{"key": "tidy|g8-multi2-18", "answer": "TITLE: Ricordi e attività serali\nCATEGORY: Personal Planning\nTAGS: Ricordi, attività, chiamate, cucina\nREMINDERS: 3\nTODOS: 1\nNOTE:\nRicordami fra dieci minuti di girare l'arrosto.\nRicordami fra venti di toglierlo.\nRicordami stasera alle nove di chiamare Luca.", "s": 5.2}
+{"key": "plain|g8-multi2-18", "answer": "REMIND: {\"in\": {\"minutes\": 10}} | Girare l'arrosto\nREMIND: {\"in\": {\"minutes\": 20}} | Togliere l'arrosto\nREMIND: {\"clock\": \"9\", \"part_of_day\": \"evening\"} | Chiamare Luca", "s": 5.4}
+{"key": "tidy|s01", "answer": "TITLE: Dentist appointment tomorrow\nCATEGORY: Health\nTAGS: dentist, appointment, tomorrow\nREMINDERS: 1\nTODOS: 0\nNOTE:\nI must go to the dentist tomorrow at 15 hours.", "s": 3.6}
+{"key": "plain|s01", "answer": "TODO: Go to the dentist tomorrow at 15:00", "s": 2.3}
+{"key": "tidy|s02", "answer": "TITLE: Visita dal dentista domani\nCATEGORY: Health\nTAGS: dentista, domani, appuntamento\nREMINDERS: 0\nTODOS: 1\nNOTE:\nDevo andare dal dentista domani alle 15.", "s": 3.9}
+{"key": "plain|s02", "answer": "TODO: Andare dal dentista domani alle 15", "s": 2.2}
+{"key": "tidy|s03", "answer": "TITLE: Dentist appointment tomorrow\nCATEGORY: Health\nTAGS: dentist, appointment, tomorrow\nREMINDERS: 1\nTODOS: 0\nNOTE:\nI must go to the dentist tomorrow at 3 pm.", "s": 3.6}
+{"key": "plain|s03", "answer": "TODO: Go to the dentist tomorrow at 15\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Go to the dentist", "s": 3.6}
+{"key": "tidy|s04", "answer": "TITLE: Plumber Visit on Friday\nCATEGORY: Home\nTAGS: plumbing, appointment, home\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe plumber is coming on Friday at ten, so I'll have to be home.", "s": 4.6}
+{"key": "plain|s04", "answer": "TODO: Be home on Friday at ten", "s": 1.9}
+{"key": "tidy|s05", "answer": "TITLE: Idraulico venerdì alle dieci\nCATEGORY: Home\nTAGS: idraulico, venerdì, casa\nREMINDERS: 0\nTODOS: 0\nNOTE:\nDevo essere a casa venerdì alle dieci perché viene l'idraulico.", "s": 4.1}
+{"key": "plain|s05", "answer": "TODO: Essere a casa venerdì alle dieci", "s": 2.3}
+{"key": "tidy|s06", "answer": "TITLE: Meeting about budget on Monday\nCATEGORY: Personal Planning\nTAGS: meeting, budget, Giulia\nREMINDERS: 0\nTODOS: 0\nNOTE:\n- Meeting with Giulia on Monday at 9 about the budget.", "s": 3.8}
+{"key": "plain|s06", "answer": "REMIND: {\"day\": \"monday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Meeting with Giulia about the budget", "s": 2.8}
+{"key": "tidy|s07", "answer": "TITLE: Riunione budget lunedì\nCATEGORY: Personal Planning\nTAGS: budget, riunione, giulia\nREMINDERS: 0\nTODOS: 0\nNOTE:\nLunedì alle 9 c'è una riunione con Giulia per il budget.", "s": 3.6}
+{"key": "plain|s07", "answer": "REMIND: {\"day\": \"lunedì\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | riunione con Giulia per il budget", "s": 3.1}
+{"key": "tidy|s08", "answer": "TITLE: Train Departure Tomorrow\nCATEGORY: Personal Planning\nTAGS: travel, train, departure\nREMINDERS: 0\nTODOS: 0\nNOTE:\nMy train leaves tomorrow at 7:40 from the central station.", "s": 3.4}
+{"key": "plain|s08", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7:40\"} | Train leaves at 7:40 from the central station", "s": 3.2}
+{"key": "tidy|s09", "answer": "TITLE: Partenza treno domani mattina\nCATEGORY: Personal Planning\nTAGS: treno, partenza, orario\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIl mio treno parte domani alle 7:40 dalla stazione centrale.", "s": 4.1}
+{"key": "plain|s09", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7:40\", \"part_of_day\": \"morning\"} | Treni parte domani alle 7 e 40 dalla stazione centrale", "s": 3.7}
+{"key": "tidy|s10", "answer": "TITLE: Parents' Meeting Tonight\nCATEGORY: Personal Planning\nTAGS: school, meeting, tonight\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThere is the parents' meeting at school tonight at eight.", "s": 3.4}
+{"key": "plain|s10", "answer": "REMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Parents' meeting at school", "s": 2.5}
+{"key": "tidy|s11", "answer": "TITLE: Riunione genitori a scuola\nCATEGORY: Personal Planning\nTAGS: scuola, riunione, famiglia\nREMINDERS: 0\nTODOS: 0\nNOTE:\nStasera alle otto c'è la riunione dei genitori a scuola.", "s": 3.3}
+{"key": "plain|s11", "answer": "REMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Riunione dei genitori a scuola", "s": 2.4}
+{"key": "tidy|s12", "answer": "TITLE: Car Inspection Booking\nCATEGORY: Shopping\nTAGS: car, inspection, date\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe car inspection is booked for the 15th of December.", "s": 4.1}
+{"key": "plain|s12", "answer": "TODO: Book car inspection for December 15th", "s": 2.3}
+{"key": "tidy|s13", "answer": "TITLE: Revisione macchina prenotata\nCATEGORY: Home\nTAGS: auto, revisione, dicembre\nREMINDERS: 0\nTODOS: 0\nNOTE:\nLa revisione della macchina è prenotata per il 15 dicembre.", "s": 3.6}
+{"key": "plain|s13", "answer": "NONE", "s": 1.7}
+{"key": "tidy|s14", "answer": "TITLE: Haircut Appointment\nCATEGORY: Health\nTAGS: haircut, appointment\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI have a haircut appointment on Thursday at half past five.", "s": 3.1}
+{"key": "plain|s14", "answer": "REMIND: {\"day\": \"Thursday\", \"clock\": \"5:30\", \"part_of_day\": \"afternoon\"} | Haircut appointment", "s": 2.7}
+{"key": "tidy|s15", "answer": "TITLE: Appuntamento dal parrucchiere\nCATEGORY: Shopping\nTAGS: appuntamento,parrucchiere,giovedì\nREMINDERS: 0\nTODOS: 0\nNOTE:\nHo l'appuntamento dal parrucchiere giovedì alle cinque e mezza.", "s": 3.8}
+{"key": "plain|s15", "answer": "REMIND: {\"day\": \"giovedì\", \"clock\": \"5:30\", \"part_of_day\": \"afternoon\"} | Appuntamento dal parrucchiere", "s": 2.8}
+{"key": "tidy|s16", "answer": "TITLE: Anna's Birthday Gift Idea\nCATEGORY: Shopping\nTAGS: birthday, gift, idea\nREMINDERS: 0\nTODOS: 0\nNOTE:\nAnna's birthday is on Saturday. I should get her something.", "s": 3.7}
+{"key": "plain|s16", "answer": "TODO: Get something for Anna", "s": 2.2}
+{"key": "tidy|s17", "answer": "TITLE: Compleanno di Anna\nCATEGORY: Shopping\nTAGS: compleanno, acquisto, Anna\nREMINDERS: 0\nTODOS: 1\nNOTE:\nDevo prendere qualcosa per il compleanno di Anna sabato.", "s": 4.3}
+{"key": "plain|s17", "answer": "TODO: Compra qualcosa per Anna\nREMIND: {\"day\": \"saturday\", \"clock\": \"10\"} | Prenderle qualcosa", "s": 2.9}
+{"key": "tidy|z01", "answer": "TITLE: Dentist Visit Yesterday\nCATEGORY: Health\nTAGS: dentist, visit, fine\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI went to the dentist yesterday at three, and it went fine.", "s": 4.0}
+{"key": "plain|z01", "answer": "NONE", "s": 1.7}
+{"key": "tidy|z02", "answer": "TITLE: Visita dal dentista\nCATEGORY: Health\nTAGS: dentista, visita, salute\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIeri alle tre sono stato dal dentista, è andato tutto bene.", "s": 4.2}
+{"key": "plain|z02", "answer": "NONE", "s": 2.0}
+{"key": "tidy|z03", "answer": "TITLE: Marco's Job Interview\nCATEGORY: Personal Planning\nTAGS: interview, job, thursday\nREMINDERS: 0\nTODOS: 0\nNOTE:\nMarco has a job interview on Thursday at ten. Fingers crossed for him.", "s": 3.8}
+{"key": "plain|z03", "answer": "TODO: Nothing\nREMIND: {\"day\": \"Thursday\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Marco's job interview", "s": 3.4}
+{"key": "tidy|z04", "answer": "TITLE: Colloquio di lavoro giovedì\nCATEGORY: Personal Planning\nTAGS: lavoro, colloquio, giovedì\nREMINDERS: 0\nTODOS: 0\nNOTE:\nMarco ha un colloquio di lavoro giovedì alle dieci. Speriamo bene.", "s": 4.6}
+{"key": "plain|z04", "answer": "REMIND: {\"day\": \"giovedì\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Marco ha un colloquio di lavoro", "s": 2.8}
+{"key": "tidy|z05", "answer": "TITLE: Shop Opening Time\nCATEGORY: Shopping\nTAGS: shop, time, sunday\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe shop opens at nine on Sundays, which is nice.", "s": 3.2}
+{"key": "plain|z05", "answer": "REMIND: {\"day\": \"sunday\", \"clock\": \"9\"} | Shop opens", "s": 2.3}
+{"key": "tidy|z06", "answer": "TITLE: Orario del negozio domenicale\nCATEGORY: Shopping\nTAGS: negozio, domenica, orario\nREMINDERS: 0\nTODOS: 0\nNOTE:\nIl negozio apre la domenica alle nove.", "s": 4.0}
+{"key": "plain|z06", "answer": "NONE", "s": 2.0}
+{"key": "tidy|z07", "answer": "TITLE: Trying CI358\nCATEGORY: App coding\nTAGS: CI358, Learning, Project\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI am about to try CI358.", "s": 3.7}
+{"key": "plain|z07", "answer": "TODO: Try CI358", "s": 1.9}
+{"key": "tidy|z08", "answer": "TITLE: Pay More Attention\nCATEGORY: Personal Planning\nTAGS: focus, attention, self-improvement\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI must pay more attention.", "s": 3.4}
+{"key": "plain|z08", "answer": "TODO: Pay more attention", "s": 1.9}
+{"key": "tidy|z09", "answer": "TITLE: Light theme request\nCATEGORY: Home\nTAGS: theme, preference\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI want to see the light theme.", "s": 3.5}
+{"key": "plain|z09", "answer": "TODO: See the light theme", "s": 2.0}
+{"key": "tidy|z10", "answer": "TITLE: Note Editing with Keyboard\nCATEGORY: Personal Planning\nTAGS: note editing, keyboard, computer\nREMINDERS: 0\nTODOS: 1\nNOTE:\nWe need note editing with a keyboard.", "s": 3.5}
+{"key": "plain|z10", "answer": "TODO: Get a keyboard", "s": 1.9}
+{"key": "tidy|z11", "answer": "TITLE: Note Formatting Suggestion\nCATEGORY: Personal Planning\nTAGS: formatting, note, suggestion\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI would make the note text thinner and smaller in the note itself, I think.", "s": 3.8}
+{"key": "plain|z11", "answer": "TODO: Make the note text thinner and smaller in the note itself", "s": 2.3}
+{"key": "tidy|z12", "answer": "TITLE: To-do List Consistency Feedback\nCATEGORY: Personal Planning\nTAGS: feedback, to-do, consistency, text size\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe to-do lists look more consistent now.\nI still think the text might be a bit too big and should be more consistent with the note text in the categories rather than the title text of the notes themselves.\nI'm not sure.\nI just might have too many to-do's.", "s": 5.6}
+{"key": "plain|z12", "answer": "NONE", "s": 2.2}
+{"key": "tidy|z13", "answer": "TITLE: Search Bar Update Feedback\nCATEGORY: App coding\nTAGS: search, UI, feedback, build\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI don't know if the new search is working in this build. The previous attempt to get a decent set of app coding nodes failed miserably.\nThe search bar box did get bigger as I spoke a longer note, which is a good way to show everything. Scrolling didn't work well, so I think that's an improvement. I approve of that.", "s": 7.2}
+{"key": "plain|z13", "answer": "NONE", "s": 2.3}
+{"key": "tidy|z14", "answer": "TITLE: Speech Recognition Note on Text\nCATEGORY: Technical Discussion\nTAGS: speech recognition, text processing, note-taking\nREMINDERS: 0\nTODOS: 0\nNOTE:\nThe previous note wrote \"tomorrow\" as separate words, which is why time didn't understand it. I wouldn't use this specific example to make time understand it in a specific manner. It's an ad hoc manner.\n\nI would consider providing a tidied up note text if time doesn't get the initial time validly. If we do that right away, it's a problem because the tidied up text can change many things. However, sometimes we have speech recognition flaws like this. So, I would still use the raw text if possible, but if we don't get something from there, I would run a second check on the tidied up text.", "s": 9.6}
+{"key": "plain|z14", "answer": "NONE", "s": 3.0}
+{"key": "tidy|z15", "answer": "TITLE: Timing Log Privacy Solution\nCATEGORY: App coding\nTAGS: debugging, KDE Connect, database, logging\nREMINDERS: 0\nTODOS: 0\nNOTE:\nI want to exclude specific notes from timings for privacy. This might require an overhaul of the timings interface, which is a debug thing, so the end user might not even see it.\n\nWhile testing, it is difficult to copy and paste content into the computer because sometimes it is too long for KDE Connect to carry it over. Therefore, I have to save or delete notes that contain private things, which is not easy because the logs are not entirely clear about which part pertains to a node, so I end up leaving bits and pieces.\n\nThe solution might involve storing timings and benchmarking stuff inside the node itself in the database and building a timings log from there, instead of just dumping it into the log. This way we could remove individual notes from the log more easily. This might require a dedicated button, which makes no sense outside of bug builds yet, or we could swipe them off in the timings screen.\n\nIf we don't do that because it is too much and too much interface change, I could let me, as the debugging user, select and copy specific portions of the timings screen because right now I can only share it all, but then I have a huge file which has problems transferring. I could select specific notes to submit to you all.", "s": 13.4}
+{"key": "plain|z15", "answer": "TODO: Overhaul the timings interface\nTODO: Store timings and benchmarking stuff inside of the node itself in the database\nTODO: Build a timings log from the node's database\nTODO: Remove individual notes from the log\nTODO: Implement a dedicated button to remove individual notes from the log\nTODO: Implement a swipe-off feature for individual notes on the timings screen\nTODO: Allow the debugging user to select and copy specific portions of the timings screen", "s": 5.9}
+{"key": "tidy|z16", "answer": "TITLE: Sogno di nonna con lasagne\nCATEGORY: Dreams\nTAGS: sogno, nonna, mare, cucina\nREMINDERS: 0\nTODOS: 0\nNOTE:\nHo sognato che ero su una barca in mezzo al mare e c'era mia nonna che cucinava le lasagne.", "s": 3.9}
+{"key": "plain|z16", "answer": "NONE", "s": 1.9}
+{"key": "tidy|z17", "answer": "TITLE: Carbonara Recipe Guide\nCATEGORY: Cooking\nTAGS: recipe, pasta, italian food, carbonara\nREMINDERS: 0\nTODOS: 0\nNOTE:\nCarbonara the proper way: guanciale, egg yolks, pecorino, black pepper, no cream.\nCook the guanciale slowly, then mix the yolks with the cheese off the heat.", "s": 4.3}
+{"key": "plain|z17", "answer": "NONE", "s": 2.0}
+{"key": "tidy|s18", "answer": "TITLE: Dentist Appointment Tomorrow\nCATEGORY: Health\nTAGS: appointment, dentist, health\nREMINDERS: 0\nTODOS: 0\nNOTE:\nHave an appointment with a dentist tomorrow at 15.", "s": 4.2}
+{"key": "plain|s18", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\"} | Have an appointment with a dentist", "s": 3.0}
+{"key": "tidy|s19", "answer": "TITLE: Appuntamento dal dentista domani\nCATEGORY: Health\nTAGS: dentista, appuntamento, domani\nREMINDERS: 0\nTODOS: 0\nNOTE:\nHo un appuntamento domani con il dentista alle 15.", "s": 4.5}
+{"key": "plain|s19", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Appuntamento dal dentista", "s": 3.1}

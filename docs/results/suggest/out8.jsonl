@@ -1,0 +1,215 @@
+{"key": "plain|d01", "answer": "TODO: Go to the doctor on the first day of the month\nTODO: Go to the dentist on the second day of the month", "s": 79.8}
+{"key": "plain|d02", "answer": "TODO: Pagare l'affitto", "s": 3.2}
+{"key": "plain|d03", "answer": "REMIND: {\"day\": \"15\", \"clock\": \"0\"} | Pay the electricity bill", "s": 2.7}
+{"key": "plain|d04", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"3\"} | Chiamare il commercialista", "s": 3.3}
+{"key": "plain|d05", "answer": "REMIND: {\"day\": \"first of the month\"} | Change the water filter", "s": 3.0}
+{"key": "plain|d06", "answer": "REMIND: {\"day\": \"1st\", \"part_of_day\": \"morning\"} | Cambiare il filtro dell'acqua", "s": 6.0}
+{"key": "plain|d07", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"4:00\"} | Remind me the day before", "s": 3.3}
+{"key": "plain|d08", "answer": "REMIND: {\"day\": \"20\", \"clock\": \"9\"} | Visita dal cardiologo", "s": 5.3}
+{"key": "DOM|d01", "answer": "TODO: Go to the doctor on the first day of the month\nTODO: Go to the dentist on the second day of the month", "s": 3.6}
+{"key": "DOM|d02", "answer": "TODO: Pagare l'affitto", "s": 2.2}
+{"key": "DOM|d03", "answer": "REMIND: {\"day\": \"15\"} | Pay the electricity bill", "s": 2.6}
+{"key": "DOM|d04", "answer": "REMIND: {\"day\": \"today\", \"clock\": \"3\"} | Chiamare il commercialista", "s": 3.1}
+{"key": "DOM|d05", "answer": "REMIND: {\"day\": \"1\", \"part_of_day\": \"morning\"} | Change the water filter", "s": 3.5}
+{"key": "DOM|d06", "answer": "REMIND: {\"day\": \"1\", \"part_of_day\": \"morning\"} | cambiare il filtro dell'acqua", "s": 3.7}
+{"key": "DOM|d07", "answer": "REMIND: {\"day\": \"4\", \"part_of_day\": \"morning\"} | Remind me the day before", "s": 3.7}
+{"key": "DOM|d08", "answer": "REMIND: {\"day\": \"20\", \"clock\": \"9\"} | Visita dal cardiologo", "s": 3.7}
+{"key": "DOM|p01e", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | Call Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | Feed the cat", "s": 4.4}
+{"key": "DOM|p02i", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | chiama Anna\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | dai da mangiare al gatto", "s": 7.6}
+{"key": "DOM|p03e", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"9\"} | Call Marco\nREMIND: {\"in\": {\"minutes\": 20}} | Send the photo", "s": 4.8}
+{"key": "DOM|p04i", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | chiamarlo e mandargli la foto in venti minuti", "s": 4.0}
+{"key": "DOM|p05e", "answer": "REMIND: {\"clock\": \"10\", \"day\": \"friday\"} | Call Anna\nREMIND: {\"clock\": \"10\", \"day\": \"friday\"} | Send the parcel", "s": 3.7}
+{"key": "DOM|p06i", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"5:45\"} | chiamare Anna\nREMIND: {\"day\": \"saturday\", \"clock\": \"8:30\"} | pagare il bollo", "s": 7.3}
+{"key": "DOM|e01", "answer": "REMIND: {\"clock\": \"16:15\", \"part_of_day\": \"afternoon\"} | take the bread out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | renew my library card", "s": 5.5}
+{"key": "DOM|i01", "answer": "REMIND: {\"clock\": \"16:15\", \"part_of_day\": \"afternoon\"} | sfornare il pane\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | rinnovare la tessera della biblioteca", "s": 9.0}
+{"key": "DOM|e02", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | put out the bins\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"evening\"} | water the basil", "s": 5.2}
+{"key": "DOM|i02", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9:30\"} | chiamare il medico\nREMIND: {\"day\": \"venerdì\", \"clock\": \"17:45\"} | ritirare il pacco", "s": 4.8}
+{"key": "DOM|e03", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Collect the boots\nREMIND: {\"day\": \"saturday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | Polish the boots", "s": 4.6}
+{"key": "DOM|i03", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"18\"} | Ritirare gli scarponi\nREMIND: {\"day\": \"sabato\", \"clock\": \"18\"} | Lucidare gli scarponi", "s": 7.1}
+{"key": "DOM|e04", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | flip the potatoes\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | turn off the oven", "s": 3.8}
+{"key": "DOM|i04", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | girare le patate\nREMIND: {\"in\": {\"hours\": 1, \"minutes\": 30}} | spegnere il forno", "s": 4.3}
+{"key": "DOM|e05", "answer": "REMIND: {\"clock\": \"6:15\", \"part_of_day\": \"evening\"} | call Rosa\nREMIND: {\"clock\": \"8:30\", \"part_of_day\": \"evening\"} | lock the gate", "s": 4.9}
+{"key": "DOM|i05", "answer": "REMIND: {\"clock\": \"6:45\", \"part_of_day\": \"evening\"} | chiamare Rosa\nREMIND: {\"clock\": \"8:30\", \"part_of_day\": \"evening\"} | chiudere il cancello", "s": 5.2}
+{"key": "DOM|e06", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"5\", \"part_of_day\": \"afternoon\"} | mail the forms\nREMIND: {\"day\": \"friday\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | print the labels", "s": 5.4}
+{"key": "DOM|i06", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"18\"} | Pagare la bolletta\nREMIND: {\"day\": \"saturday\", \"clock\": \"10\"} | Stampare la fattura", "s": 4.9}
+{"key": "DOM|e07", "answer": "TODO: Buy stamps\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Mail the package\nREMIND: {\"day\": \"Friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Pick up the keys", "s": 5.8}
+{"key": "DOM|i07", "answer": "TODO: Comprare i francobolli\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | Spedire il pacco\nREMIND: {\"day\": \"venerdì\", \"clock\": \"12\"} | Ritirare le chiavi", "s": 6.1}
+{"key": "DOM|e08", "answer": "REMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Feed the dog\nREMIND: {\"clock\": \"18\", \"part_of_day\": \"evening\"} | Check the boiler when the technician arrives", "s": 5.2}
+{"key": "DOM|i08", "answer": "REMIND: {\"clock\": \"18\"} | Dare da mangiare al cane\nREMIND: {\"clock\": \"18\"} | Controllare la caldaia quando arriva il tecnico", "s": 4.5}
+{"key": "DOM|e09", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"3\", \"part_of_day\": \"afternoon\"} | Remind me an hour before\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Buy pet food", "s": 5.1}
+{"key": "DOM|i09", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"15\", \"part_of_day\": \"afternoon\"} | Ricordami un'ora prima\nREMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Comprare le crocchette", "s": 5.3}
+{"key": "DOM|e10", "answer": "REMIND: {\"day\": \"christmas eve\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | buy flowers\nREMIND: {\"day\": \"december 27\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | collect my coat", "s": 4.8}
+{"key": "DOM|i10", "answer": "REMIND: {\"day\": \"vigilia di Natale\", \"clock\": \"10\", \"part_of_day\": \"evening\"} | comprare i fiori\nREMIND: {\"day\": \"27/12\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | ritirare il cappotto", "s": 5.5}
+{"key": "DOM|e11", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | take the morning tablet\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | take the evening tablet", "s": 5.7}
+{"key": "DOM|i11", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | la pastiglia del mattino\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | la pastiglia della sera", "s": 5.5}
+{"key": "DOM|e12", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Take the bin out\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"19\", \"part_of_day\": \"evening\"} | Bring it back in", "s": 5.6}
+{"key": "DOM|i12", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Ricordami di riportarlo dentro", "s": 4.1}
+{"key": "DOM|e13", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Call the bank and pay the bill together\nREMIND: {\"day\": \"friday\", \"clock\": \"2\", \"part_of_day\": \"afternoon\"} | Hand over the lease", "s": 5.6}
+{"key": "DOM|i13", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Chiama la banca e paga la bolletta\nREMIND: {\"day\": \"friday\", \"clock\": \"14\", \"part_of_day\": \"afternoon\"} | Consegna il contratto di affitto", "s": 5.2}
+{"key": "DOM|e14", "answer": "REMIND: {\"part_of_day\": \"night\", \"clock\": \"10\"} | switch off the outside lights\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | open the garage", "s": 4.6}
+{"key": "DOM|i14", "answer": "REMIND: {\"clock\": \"22\", \"part_of_day\": \"evening\"} | spegnere le luci esterne\nREMIND: {\"clock\": \"8\", \"part_of_day\": \"morning\"} | aprire il garage", "s": 4.5}
+{"key": "DOM|e15", "answer": "TODO: Print the programme\nREMIND: {\"day\": \"Friday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Print the programme", "s": 3.9}
+{"key": "DOM|i15", "answer": "TODO: Stampare il programma\nREMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | Convegno alle 09:00", "s": 3.7}
+{"key": "DOM|e16", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Museum closes early", "s": 3.2}
+{"key": "DOM|i16", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Museo chiude in anticipo", "s": 3.4}
+{"key": "DOM|e17", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Collect the repaired bike\nTODO: Buy a pump", "s": 3.9}
+{"key": "DOM|i17", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"8\"} | ritirare la bicicletta riparata\nTODO: comprare una pompa", "s": 4.0}
+{"key": "DOM|e18", "answer": "TODO: Buy milk\nREMIND: {\"clock\": \"5\", \"part_of_day\": \"afternoon\"} | get eggs", "s": 3.3}
+{"key": "DOM|i18", "answer": "TODO: Compra il latte\nREMIND: {\"clock\": \"17\", \"part_of_day\": \"afternoon\"} | Prendi le uova", "s": 3.5}
+{"key": "DOM|e19", "answer": "REMIND: {\"what to remind\": \"replacement filter arrives to fit it\"}", "s": 2.8}
+{"key": "DOM|i19", "answer": "REMIND: {\"what to remind\": \"montare il filtro di ricambio\"}", "s": 2.7}
+{"key": "DOM|e20", "answer": "TODO: buy notebook paper\nTODO: call the plumber", "s": 2.7}
+{"key": "DOM|i20", "answer": "TODO: Compra la carta per la stampante\nTODO: Chiama l'idraulico", "s": 2.7}
+{"key": "DOM|lists-n1", "answer": "NONE", "s": 2.1}
+{"key": "DOM|lists-n2", "answer": "TODO: Idea for the app: the record button could pulse while it's listening", "s": 2.8}
+{"key": "DOM|lists-n3", "answer": "TODO: Find the wifi password at my parents' house", "s": 2.7}
+{"key": "DOM|lists-n4", "answer": "NONE", "s": 2.3}
+{"key": "DOM|lists-n5", "answer": "NONE", "s": 2.5}
+{"key": "DOM|lists-n6", "answer": "TODO: Paul has to renew his passport before August", "s": 2.8}
+{"key": "DOM|lists-n7", "answer": "NONE", "s": 2.6}
+{"key": "DOM|lists-n8", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | Train late this morning", "s": 3.0}
+{"key": "DOM|lists-n9", "answer": "NONE", "s": 2.5}
+{"key": "DOM|lists-n10", "answer": "NONE", "s": 2.6}
+{"key": "DOM|lists-n11", "answer": "NONE", "s": 2.8}
+{"key": "DOM|lists-n12", "answer": "TODO: Get new shoes\nTODO: Get a winter coat\nTODO: Get gloves", "s": 3.1}
+{"key": "DOM|lists-n13", "answer": "NONE", "s": 2.2}
+{"key": "DOM|lists-n14", "answer": "TODO: Bleed the radiators\nTODO: Turn off the heating\nTODO: Open the valve with the key\nTODO: Close it when water comes out", "s": 3.8}
+{"key": "DOM|lists-n15", "answer": "NONE", "s": 2.4}
+{"key": "DOM|lists-n16", "answer": "NONE", "s": 2.5}
+{"key": "DOM|lists-n17", "answer": "TODO: Ricorda il codice del garage: sette tre otto due", "s": 3.2}
+{"key": "DOM|lists-n18", "answer": "NONE", "s": 2.4}
+{"key": "DOM|lists-n19", "answer": "TODO: Fare le analisi del sangue giovedì mattina", "s": 2.8}
+{"key": "DOM|lists-n20", "answer": "NONE", "s": 2.4}
+{"key": "DOM|lists-n21", "answer": "TODO: Compra carne macinata\nTODO: Compra sedano\nTODO: Compra carota\nTODO: Compra cipolla\nTODO: Compra vino rosso\nTODO: Compra passata", "s": 4.7}
+{"key": "DOM|lists-n22", "answer": "TODO: Compra il triangolo\nTODO: Compra il giubbotto\nTODO: Compra le catene da neve\nTODO: Compra un ombrello", "s": 4.0}
+{"key": "DOM|lists-n23", "answer": "NONE", "s": 2.6}
+{"key": "DOM|lists-n24", "answer": "NONE", "s": 2.5}
+{"key": "DOM|lists-n25", "answer": "TODO: Compra bicchieri, tovaglioli e ghiaccio", "s": 3.1}
+{"key": "DOM|lists-n26", "answer": "NONE", "s": 2.6}
+{"key": "DOM|lists-n27", "answer": "REMIND: {\"day\": \"twelfth\", \"clock\": \"6\", \"part_of_day\": \"morning\"} | Lisbon flight", "s": 4.0}
+{"key": "DOM|lists-n28", "answer": "REMIND: {\"day\": \"saturday\", \"clock\": \"9\", \"part_of_day\": \"evening\"} | Concerto all'Arena", "s": 4.1}
+{"key": "DOM|lists-r1", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | call the dentist", "s": 3.7}
+{"key": "DOM|lists-r2", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | take the bread out of the oven", "s": 3.6}
+{"key": "DOM|lists-r3", "answer": "REMIND: {\"day\": \"friday\"} | Send Marco the photos", "s": 3.3}
+{"key": "DOM|lists-r4", "answer": "REMIND: {\"part_of_day\": \"evening\"} | water the tomatoes", "s": 3.4}
+{"key": "DOM|lists-r5", "answer": "REMIND: {\"clock\": \"6\", \"part_of_day\": \"morning\"} | Buy milk, eggs and bread", "s": 3.5}
+{"key": "DOM|lists-r6", "answer": "TODO: Move the car before nine tomorrow", "s": 2.9}
+{"key": "DOM|lists-r7", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7\", \"part_of_day\": \"morning\"} | portare fuori la spazzatura", "s": 4.9}
+{"key": "DOM|lists-r8", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | spegnere il forno", "s": 4.0}
+{"key": "DOM|lists-r9", "answer": "REMIND: {\"day\": \"lunedì\", \"part_of_day\": \"morning\"} | Pagare l'affitto", "s": 4.0}
+{"key": "DOM|lists-r10", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"evening\"} | Avvisami che inizia la partita", "s": 3.9}
+{"key": "DOM|lists-r11", "answer": "REMIND: {\"day\": \"saturday\", \"part_of_day\": \"morning\"} | Comprare il pane, il latte e le uova", "s": 3.9}
+{"key": "DOM|lists-r12", "answer": "REMIND: {\"in\": {\"minutes\": 60}} | chiamare la nonna", "s": 3.5}
+{"key": "DOM|lists-t1", "answer": "TODO: Call the bank about the card", "s": 2.8}
+{"key": "DOM|lists-t2", "answer": "TODO: Return the library book", "s": 2.6}
+{"key": "DOM|lists-t3", "answer": "TODO: Buy a birthday present for Anna", "s": 2.6}
+{"key": "DOM|lists-t4", "answer": "TODO: Get stamps", "s": 2.5}
+{"key": "DOM|lists-t5", "answer": "TODO: book the car service", "s": 2.7}
+{"key": "DOM|lists-t6", "answer": "TODO: Chiamare il commercialista", "s": 3.1}
+{"key": "DOM|lists-t7", "answer": "TODO: Mi serve una lampadina per il bagno", "s": 2.9}
+{"key": "DOM|lists-t8", "answer": "TODO: Rinnovare l'abbonamento della palestra", "s": 2.9}
+{"key": "DOM|lists-t9", "answer": "TODO: Compra le crocchette per il gatto", "s": 2.9}
+{"key": "DOM|lists-t10", "answer": "TODO: Restituire il trapano a Luigi", "s": 2.9}
+{"key": "DOM|lists-a1", "answer": "REMIND: {\"clock\": \"9\", \"part_of_day\": \"morning\"} | Call Anna\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | Pick up the parcel", "s": 4.5}
+{"key": "DOM|lists-a2", "answer": "TODO: buy paint, brushes and masking tape", "s": 2.9}
+{"key": "DOM|lists-a3", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"10\"} | remind me about the vet\nTODO: buy cat food", "s": 3.4}
+{"key": "DOM|lists-a4", "answer": "TODO: call the plumber\nTODO: email the landlord\nTODO: pick up the kids at four", "s": 3.3}
+{"key": "DOM|lists-a5", "answer": "TODO: Buy apples\nTODO: Buy coffee\nTODO: Buy toilet paper\nTODO: Buy dish soap", "s": 3.2}
+{"key": "DOM|lists-a6", "answer": "REMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | pay the rent\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"morning\"} | renew the insurance", "s": 4.8}
+{"key": "DOM|lists-a7", "answer": "TODO: finish the report\nTODO: send it to Clara", "s": 2.9}
+{"key": "DOM|lists-a8", "answer": "TODO: Get screws\nTODO: Get a drill bit\nTODO: Get wood glue", "s": 3.2}
+{"key": "DOM|lists-a9", "answer": "TODO: book the hotel\nTODO: book the train\nREMIND: {\"part_of_day\": \"tonight\"} | pack", "s": 3.6}
+{"key": "DOM|lists-a10", "answer": "REMIND: {\"clock\": \"3\", \"part_of_day\": \"morning\"} | chiamare Marta\nREMIND: {\"clock\": \"5\", \"part_of_day\": \"morning\"} | andare in posta", "s": 4.0}
+{"key": "DOM|lists-a11", "answer": "TODO: Compra il detersivo\nTODO: Compra la carta da forno\nTODO: Compra il caffè", "s": 3.3}
+{"key": "DOM|lists-a12", "answer": "TODO: Andare in banca\nTODO: Passare dal meccanico", "s": 2.9}
+{"key": "DOM|lists-a13", "answer": "REMIND: {\"part_of_day\": \"evening\"} | innaffiare le piante\nTODO: comprare il terriccio", "s": 3.3}
+{"key": "DOM|lists-a14", "answer": "TODO: Fare la spesa: pomodori, basilico, mozzarella, pane", "s": 3.1}
+{"key": "DOM|lists-a15", "answer": "TODO: rinnovare la carta d'identità\nTODO: prenotare il dentista\nTODO: pagare il bollo", "s": 3.1}
+{"key": "DOM|lists-a16", "answer": "REMIND: {\"day\": \"giovedì\", \"what\": \"portare la macchina dal gommista\"} | Venerdì di ritirarla", "s": 3.4}
+{"key": "DOM|lists-a17", "answer": "TODO: Mi servono le viti, i tasselli e una punta da sei", "s": 3.0}
+{"key": "DOM|lists-a18", "answer": "TODO: comprare il pesce, il vino bianco e i limoni", "s": 3.0}
+{"key": "DOM|actions-0", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"11\", \"part_of_day\": \"morning\"} | Go to the dentist the next day", "s": 3.6}
+{"key": "DOM|actions-2", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"5\", \"part_of_day\": \"morning\"} | chiamare la mamma", "s": 3.7}
+{"key": "DOM|actions-3", "answer": "TODO: comprare il latte\nTODO: comprare il pane", "s": 3.0}
+{"key": "DOM|actions-4", "answer": "NONE", "s": 2.4}
+{"key": "DOM|actions-6", "answer": "REMIND: {\"in\": {\"minutes\": 20}} | take the pizza out of the oven", "s": 3.2}
+{"key": "DOM|actions-7", "answer": "TODO: Prepare the slides before Thursday\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"evening\"} | Print the slides", "s": 3.4}
+{"key": "DOM|actions-9", "answer": "TODO: Mia sorella deve andare dal medico martedì", "s": 2.5}
+{"key": "DOM|actions-11", "answer": "REMIND: {\"day\": \"15/12\", \"part_of_day\": \"afternoon\"} | Pagare la bolletta della luce", "s": 3.7}
+{"key": "DOM|actions-12", "answer": "REMIND: {\"day\": \"the day after tomorrow\", \"part_of_day\": \"morning\"} | portare la macchina dal meccanico", "s": 3.7}
+{"key": "DOM|actions-13", "answer": "TODO: Find the notes\nTODO: Buy The Name of the Rose\nTODO: Buy Dune\nTODO: Buy the new one by Zadie Smith", "s": 3.9}
+{"key": "DOM|actions-15", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"tonight\"} | water the plants", "s": 3.7}
+{"key": "DOM|actions-16", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8:30\", \"part_of_day\": \"morning\"} | ricordami la riunione", "s": 3.8}
+{"key": "DOM|actions-17", "answer": "NONE", "s": 2.4}
+{"key": "DOM|time-en-0", "answer": "REMIND: {\"in\": {\"minutes\": 120}} | call the plumber about the boiler", "s": 2.9}
+{"key": "DOM|time-en-3", "answer": "REMIND: {\"clock\": \"10\", \"part_of_day\": \"morning\"} | Finish meeting notes and slides", "s": 2.9}
+{"key": "DOM|time-en-5", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | Send the photos to Marta", "s": 3.1}
+{"key": "DOM|time-en-6", "answer": "REMIND: {\"clock\": \"18\"} | Take the pills", "s": 2.4}
+{"key": "DOM|time-en-8", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | call the plumber about the boiler", "s": 2.9}
+{"key": "DOM|time-en-12", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | call the plumber about the boiler", "s": 2.9}
+{"key": "DOM|time-en-14", "answer": "REMIND: {\"part_of_day\": \"night\", \"clock\": \"9\"} | take the pills", "s": 2.9}
+{"key": "DOM|time-en-24", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"6\", \"part_of_day\": \"evening\"} | call the plumber about the boiler", "s": 3.2}
+{"key": "DOM|time-it-0", "answer": "REMIND: {\"in\": {\"hours\": 2}} | chiamare l'idraulico per la caldaia", "s": 2.9}
+{"key": "DOM|time-it-3", "answer": "REMIND: {\"clock\": \"5:50\"} | Finire gli appunti e le slide", "s": 3.1}
+{"key": "DOM|time-it-5", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"12\", \"part_of_day\": \"noon\"} | mandare le foto a Marta", "s": 4.2}
+{"key": "DOM|time-it-8", "answer": "REMIND: {\"in\": {\"hours\": 0, \"minutes\": 45}} | chiamare l'idraulico per la caldaia", "s": 3.6}
+{"key": "DOM|time-it-9", "answer": "REMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"morning\"} | mandare le foto a Marta", "s": 3.5}
+{"key": "DOM|time-it-12", "answer": "REMIND: {\"part_of_day\": \"afternoon\", \"clock\": \"4\"} | chiamare l'idraulico per la caldaia", "s": 3.6}
+{"key": "DOM|time-it-16", "answer": "REMIND: {\"clock\": \"18\"} | chiamare l'idraulico per la caldaia", "s": 3.1}
+{"key": "DOM|time-it-23", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"18\", \"part_of_day\": \"evening\"} | Finire gli appunti e le slide", "s": 3.4}
+{"key": "DOM|context-he1", "answer": "TODO: Cancel the old gym membership\nTODO: Ask for a refund on that", "s": 2.6}
+{"key": "DOM|context-he2", "answer": "TODO: Get the camping stove back from Omar\nTODO: Check whether it still works", "s": 2.8}
+{"key": "DOM|context-he3", "answer": "TODO: Mark the loose floorboard\nTODO: Tell Vicky about the same issue", "s": 3.2}
+{"key": "DOM|context-he4", "answer": "REMIND: {\"day\": \"Friday\", \"clock\": \"9\"} | Collect the repaired keyboard\nREMIND: {\"day\": \"Friday\", \"clock\": \"1\"} | Plug it in", "s": 5.7}
+{"key": "DOM|context-he5", "answer": "TODO: Get a pencil\nTODO: Get a rubber\nTODO: Get a ruler", "s": 3.1}
+{"key": "DOM|context-he6", "answer": "NONE", "s": 2.6}
+{"key": "DOM|context-hi1", "answer": "TODO: Disdire l'abbonamento in palestra e farmi rimborsare quello vecchio", "s": 3.2}
+{"key": "DOM|context-hi2", "answer": "TODO: Riprendere il fornello da Omar e controllare se funziona ancora", "s": 2.9}
+{"key": "DOM|context-hi3", "answer": "TODO: Segnare l’asse del pavimento che balla e parlarne a Vicky", "s": 3.3}
+{"key": "DOM|context-hi4", "answer": "REMIND: {\"day\": \"venerdì\", \"clock\": \"9\"} | ritirare la tastiera riparata\nREMIND: {\"day\": \"venerdì\", \"clock\": \"1\"} | collegarla", "s": 5.1}
+{"key": "DOM|context-hi5", "answer": "TODO: comprare una matita, una gomma e un righello", "s": 3.1}
+{"key": "DOM|context-hi6", "answer": "TODO: Prendi la bici martedì", "s": 2.8}
+{"key": "DOM|g8-multi-0", "answer": "REMIND: {\"clock\": \"5\", \"part_of_day\": \"morning\"} | chiamare Anna\nREMIND: {\"clock\": \"7\", \"part_of_day\": \"evening\"} | prendere le medicine", "s": 4.8}
+{"key": "DOM|g8-multi-1", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | call the bank\nREMIND: {\"day\": \"friday\", \"clock\": \"none\", \"part_of_day\": \"none\"} | pay the rent\nTODO: buy stamps", "s": 4.9}
+{"key": "DOM|g8-multi-2", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"8\", \"part_of_day\": \"morning\"} | Ricordami mezz'ora prima\nREMIND: {\"part_of_day\": \"evening\"} | Stirare la camicia", "s": 5.2}
+{"key": "DOM|g8-multi2-0", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"9\"} | chiamare la banca\nREMIND: {\"day\": \"tomorrow\", \"clock\": \"11\"} | andare dal dentista\nREMIND: {\"day\": \"tomorrow\", \"part_of_day\": \"evening\"} | comprare il pane", "s": 5.3}
+{"key": "DOM|g8-multi2-2", "answer": "REMIND: {\"part_of_day\": \"evening\"} | stirare la camicia\nREMIND: {\"day\": \"venerdì\", \"part_of_day\": \"morning\"} | portare la macchina dal meccanico", "s": 4.7}
+{"key": "DOM|g8-multi2-4", "answer": "REMIND: {\"in\": {\"minutes\": 30}} | spegnere il forno\nREMIND: {\"in\": {\"minutes\": 60}} | ritirare il bucato", "s": 4.4}
+{"key": "DOM|g8-multi2-6", "answer": "REMIND: {\"clock\": \"7\", \"part_of_day\": \"morning\"} | take the pills\nREMIND: {\"clock\": \"12\", \"part_of_day\": \"noon\"} | call mum\nREMIND: {\"clock\": \"6\", \"part_of_day\": \"evening\"} | pick up the kids", "s": 6.4}
+{"key": "DOM|g8-multi2-8", "answer": "REMIND: {\"day\": \"monday\", \"part_of_day\": \"morning\"} | send the invoice\nREMIND: {\"day\": \"wednesday\", \"part_of_day\": \"morning\"} | chase the payment", "s": 4.8}
+{"key": "DOM|g8-multi2-11", "answer": "REMIND: {\"day\": \"friday\", \"clock\": \"10\"} | Car service\nREMIND: {\"day\": \"saturday\", \"clock\": \"9\"} | Farmers market\nREMIND: {\"day\": \"sunday\", \"part_of_day\": \"noon\"} | Lunch at my sister's", "s": 5.8}
+{"key": "DOM|g8-multi2-18", "answer": "REMIND: {\"in\": {\"minutes\": 10}} | Girare l'arrosto\nREMIND: {\"in\": {\"minutes\": 20}} | Togliere l'arrosto\nREMIND: {\"clock\": \"9\", \"part_of_day\": \"evening\"} | Chiamare Luca", "s": 6.0}
+{"key": "DOM|s01", "answer": "TODO: Go to the dentist tomorrow at 15 hours", "s": 3.3}
+{"key": "DOM|s02", "answer": "TODO: Andare dal dentista domani alle 15", "s": 3.1}
+{"key": "DOM|s03", "answer": "TODO: Go to the dentist tomorrow at 15 hours", "s": 2.8}
+{"key": "DOM|s04", "answer": "TODO: Be home on Friday at ten", "s": 2.7}
+{"key": "DOM|s05", "answer": "TODO: Essere a casa venerdì alle dieci", "s": 2.8}
+{"key": "DOM|s06", "answer": "TODO: Meeting with Giulia on Monday at 9 about the budget", "s": 2.9}
+{"key": "DOM|s07", "answer": "REMIND: {\"day\": \"lunedì\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | riunione con Giulia per il budget", "s": 4.3}
+{"key": "DOM|s08", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7:40\", \"part_of_day\": \"morning\"} | Train leaves at 7:40 from the central station", "s": 4.3}
+{"key": "DOM|s09", "answer": "REMIND: {\"day\": \"tomorrow\", \"clock\": \"7:40\", \"part_of_day\": \"morning\"} | Treni parte domani alle 7:40 dalla stazione centrale", "s": 4.1}
+{"key": "DOM|s10", "answer": "REMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Parents' meeting at school", "s": 3.3}
+{"key": "DOM|s11", "answer": "REMIND: {\"clock\": \"8\", \"part_of_day\": \"evening\"} | Riunione dei genitori a scuola", "s": 3.3}
+{"key": "DOM|s12", "answer": "TODO: Book car inspection for December 15th", "s": 2.7}
+{"key": "DOM|s13", "answer": "TODO: Prenotazione macchina il 15 dicembre", "s": 2.8}
+{"key": "DOM|s14", "answer": "TODO: Get a haircut appointment on Thursday at 5:30", "s": 2.8}
+{"key": "DOM|s15", "answer": "REMIND: {\"day\": \"jovedì\", \"clock\": \"5:30\"} | Appuntamento dal parrucchiere", "s": 3.6}
+{"key": "DOM|s16", "answer": "TODO: Get something for Anna", "s": 2.5}
+{"key": "DOM|s17", "answer": "TODO: Compra qualcosa per Anna", "s": 2.7}
+{"key": "DOM|z01", "answer": "NONE", "s": 2.6}
+{"key": "DOM|z02", "answer": "NONE", "s": 2.3}
+{"key": "DOM|z03", "answer": "TODO: Marco has a job interview on Thursday at ten\nREMIND: {\"day\": \"Thursday\", \"clock\": \"10\"} | Marco's job interview", "s": 3.7}
+{"key": "DOM|z04", "answer": "REMIND: {\"day\": \"giovedì\", \"clock\": \"10\", \"part_of_day\": \"morning\"} | Marco ha un colloquio di lavoro", "s": 3.7}
+{"key": "DOM|z05", "answer": "REMIND: {\"day\": \"Sunday\", \"clock\": \"9\"} | Shop opens", "s": 3.1}
+{"key": "DOM|z06", "answer": "REMIND: {\"day\": \"sunday\", \"clock\": \"9\", \"part_of_day\": \"morning\"} | Il negozio apre alle nove", "s": 3.7}
+{"key": "DOM|z07", "answer": "TODO: Try CI358", "s": 3.0}
+{"key": "DOM|z08", "answer": "TODO: Pay more attention", "s": 2.5}
+{"key": "DOM|z09", "answer": "TODO: See the light theme", "s": 2.5}
+{"key": "DOM|z10", "answer": "TODO: Need note editing with a keyboard", "s": 2.9}
+{"key": "DOM|z11", "answer": "TODO: Make the note text thinner and smaller in the note itself", "s": 2.9}
+{"key": "DOM|z12", "answer": "NONE", "s": 2.4}
+{"key": "DOM|z13", "answer": "NONE", "s": 2.4}
+{"key": "DOM|z14", "answer": "NONE", "s": 2.8}
+{"key": "DOM|z15", "answer": "NONE", "s": 2.8}
+{"key": "DOM|z16", "answer": "NONE", "s": 2.2}
+{"key": "DOM|z17", "answer": "NONE", "s": 2.3}
