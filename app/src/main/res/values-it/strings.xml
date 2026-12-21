@@ -351,12 +351,12 @@
         <item quantity="many">%1$d note trovate: %2$s</item>
         <item quantity="other">%1$d note trovate: %2$s</item>
     </plurals>
-    <string name="settings_phone_assistant">Assistente del telefono</string>
+    <string name="settings_phone_assistant">Assistente di Android</string>
     <string name="settings_phone_assistant_off">Disattivato</string>
     <string name="settings_phone_assistant_on">Attivo</string>
     <string name="settings_phone_assistant_not_chosen">Attivo, ma non ancora scelto nelle impostazioni di sistema</string>
     <string name="assistant_intro">Inner Speech può essere l’app che il telefono apre quando tieni premuto il tasto home o di accensione, o scorri in su da un angolo in basso. Ascolta subito: detta una nota, o chiedi qualcosa alle tue note («quando è il dentista?», «trova il numero dell’idraulico»). Una domanda finisce da sola quando smetti di parlare, e la risposta viene letta ad alta voce; una nota continua finché non premi Fatto. L’etichetta in alto mostra cosa pensa che tu stia dicendo: toccala per cambiare.</string>
-    <string name="assistant_switch">Usa come assistente del telefono</string>
+    <string name="assistant_switch">Usa come assistente di Android</string>
     <string name="assistant_step_mic">Microfono</string>
     <string name="assistant_step_mic_ok">Consentito</string>
     <string name="assistant_step_mic_no">Serve per ascoltare</string>
