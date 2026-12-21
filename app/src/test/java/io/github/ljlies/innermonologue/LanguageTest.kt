@@ -18,6 +18,13 @@ class LanguageTest {
         assertEquals("German", Language.of("erinnere mich morgen um halb neun an die Sitzung"))
         assertEquals("French", Language.of("rappelle-moi demain à midi que je dois appeler le dentiste"))
         assertEquals("Spanish", Language.of("recuérdame mañana a las nueve que tengo que llamar al médico"))
+        // Short Italian notes from LjL's ci499 log, sent to Gemma as English
+        for (note in listOf(
+            "Devo mettere a posto la stanza, fare il letto e rimettere i cuscini, le federe dei cuscini.",
+            "Dovrei davvero andare dal medico tra una settimana al massimo.",
+            "Ti spiacerebbe ricordarmi di andare dal parrucchiere dopo domani alle tre?",
+            "Domani devo andare a comprare delle scarpe.",
+        )) assertEquals(note, "Italian", Language.of(note, "en-US"))
     }
 
     @Test

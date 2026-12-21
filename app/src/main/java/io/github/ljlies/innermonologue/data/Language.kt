@@ -44,7 +44,13 @@ object Language {
     // Short words common in speech and particular to each language (accents folded)
     private val COMMON = mapOf(
         "English" to setOf("the", "and", "to", "is", "it", "that", "of", "i", "you", "my", "have", "this", "with", "for", "was", "remind", "me", "need", "what", "be"),
-        "Italian" to setOf("il", "lo", "gli", "che", "di", "e", "per", "non", "sono", "ho", "mi", "una", "della", "del", "devo", "ricordami", "anche", "poi", "cosa", "questo"),
+        "Italian" to setOf(
+            "il", "lo", "gli", "che", "di", "e", "per", "non", "sono", "ho", "mi", "una", "della", "del", "devo", "ricordami", "anche", "poi", "cosa", "questo",
+            // and words short Italian notes are made of (LjL's ci499 log: "La mia ricetta include farina, lievito…",
+            // "Dovrei davvero andare dal medico tra una settimana" went to Gemma as English)
+            "mia", "mio", "miei", "dal", "dalla", "alla", "alle", "allo", "nel", "nella", "sul", "sulla", "dei", "delle",
+            "domani", "dopodomani", "oggi", "ieri", "dopo", "tra", "fra", "devi", "deve", "dovrei", "andare", "fare", "ricordarmi", "ricordati",
+        ),
         "German" to setOf("der", "die", "das", "und", "ich", "nicht", "ist", "mit", "zu", "ein", "eine", "auf", "fur", "mich", "erinnere", "morgen", "auch", "noch", "dass", "wir"),
         "French" to setOf("le", "les", "et", "je", "ne", "pas", "est", "des", "une", "du", "pour", "que", "qui", "dans", "moi", "rappelle", "avec", "sur", "au", "il"),
         "Spanish" to setOf("el", "los", "las", "y", "que", "de", "es", "por", "para", "una", "con", "no", "me", "recuerdame", "manana", "tengo", "pero", "esta", "lo", "del"),
