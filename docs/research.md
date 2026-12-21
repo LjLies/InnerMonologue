@@ -330,6 +330,48 @@ whole prompt translated into Italian, 0 of 5, but one self-correction was left i
 integrale. No, aspetta, il pane normale"). The app now names the language (`Language`: common
 words of the transcript, else the speech language set); translated prompts are in plan.md E.
 
+*2026-12-21, telling the note's language* (LjL's ci499 log: short Italian notes sent as
+"in English", with English titles and items back). The common-word list above was never weighed
+against anything; LjL asked for a real identifier instead (and a rule against such word-list
+tricks, in AGENTS.md).
+- **The speech engine doesn't say.** Open Transcribe (v5) results carry only text and timings;
+  Android's `SpeechRecognizer` can report a detected language since Android 14
+  (`EXTRA_ENABLE_LANGUAGE_DETECTION`), but the engine must support it, and passing a language
+  could be taken as binding by some engines; Parakeet v3 picks a language internally and prints
+  only text ([model card](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3)).
+- **Candidates**, for Kotlin on Android with a GPL-compatible licence:
+  MediaPipe's language detector (Google, Apache-2.0, 111 languages, 0.3 MB; a CLD3-like network:
+  hashed character 1–4-grams, three dense layers);
+  [Lingua](https://github.com/pemistahl/lingua) (Apache-2.0, Kotlin, n-gram statistics, not
+  neural; an 80 MB jar, >1 GB of memory with all languages; LjL's Brainstorm bot uses it);
+  GlotLID v4 (fastText, Apache-2.0, 781 MB, or 131 MB "small", weaker on short text);
+  fastText lid.176 (CC-BY-SA-3.0, not GPL-compatible); transformer classifiers such as
+  Horizon-Labs/language-detection-small (141M parameters): too big next to Gemma.
+  MediaPipe's own Android library (`tasks-text` 7 MB + `tasks-core` 19 MB) depends on Google's
+  `datatransport` telemetry and its own LiteRT-LM, so the app runs the network itself
+  (`LanguageId.kt`, weights converted by `tools/language_model.py`); its answers match MediaPipe's
+  Python package to 1e-6.
+- **Measured** (`tools/language_test.py`, `docs/results/language/`) on 279 labelled notes from
+  earlier batteries (Italian and English), the time test's 40 phrases in five languages, and the
+  first 5 and first 3 words of every note:
+
+  | | Full notes | Phrases | First 5 words | First 3 words |
+  |---|---|---|---|---|
+  | Word list (main) | 255 right, 24 unsure | 5, 35 unsure | 177, 94 unsure | 107, 172 unsure |
+  | Word list (#76) | 263, 16 unsure | 9, 31 unsure | 205, 66 unsure | 157, 122 unsure |
+  | Lingua, all languages | 278, 1 wrong | 39, 1 wrong | 265, 6 wrong | 238, 41 wrong |
+  | Lingua, Parakeet's 25 | 279 | 39, 1 wrong | 268, 3 wrong | 251, 28 wrong |
+  | MediaPipe | 279 | 40 | 270, 1 wrong | 252, 21 wrong, 6 unsure |
+  | App: MediaPipe, ≥0.7, leaning to en+it | 279 | 36, 4 unsure | 271 | 256, 3 wrong, 20 unsure |
+
+  On three words alone the identifier sees Romanian, Latin or Spanish in Italian and English
+  ("Devo finire il" ro 0.72, "The dentist is" la 0.70). Weighing the languages the person uses
+  (speech setting, phone, notes it is sure of on their own) at 1 and the rest at 0.1 removed
+  most of these; an unsure answer goes to the usual fallbacks. Languages the person never used
+  still win when the text is clear (German, French and Spanish phrases: 11 of 15, 4 unsure and
+  none wrong, with
+  en+it known). 0.4 ms a note on the session's CPU.
+
 ## 3. Related apps
 
 - **Anti-Vocale** (Apache-2.0): transcription app with Gemma 4 E2B/E4B on LiteRT-LM for

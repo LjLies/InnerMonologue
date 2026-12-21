@@ -246,6 +246,12 @@ start (`App.recoverInterrupted`).
 - **Categories are labels, one set whatever the note's language** (LjL, 2026-12-19, for people
   who speak two languages). Starter topics only for an empty library, in the app's language;
   a note is always sent with a language (its own, else most notes', else the phone's).
+- **A note's language is told by a small neural identifier** (2026-12-21, after LjL found the
+  common-word list had never been decided): MediaPipe's language detector, run in Kotlin
+  (`LanguageId`), leaning towards the person's languages (speech setting, phone, and the
+  languages of their notes it is sure of). Named when it is at least 0.7 sure; otherwise the
+  speech setting's language, then most notes', then the phone's. No word lists or other
+  per-language tricks (AGENTS.md).
 
 ## The assistant (planned, 2026-12-14)
 

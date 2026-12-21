@@ -1,0 +1,20 @@
+counts: {'full notes': 279, 'time-phrases': 40, 'first5': 271, 'first3': 279}
+wordlist (main)  all: 544/869 (wrong 0, none 325)  full notes: 255/279 (wrong 0, none 24)  time-phrases: 5/40 (wrong 0, none 35)  first5: 177/271 (wrong 0, none 94)  first3: 107/279 (wrong 0, none 172)  0.01 ms
+wordlist (#76)   all: 634/869 (wrong 0, none 235)  full notes: 263/279 (wrong 0, none 16)  time-phrases: 9/40 (wrong 0, none 31)  first5: 205/271 (wrong 0, none 66)  first3: 157/279 (wrong 0, none 122)  0.01 ms
+lingua all       all: 820/869 (wrong 49, none 0)  full notes: 278/279 (wrong 1, none 0)  time-phrases: 39/40 (wrong 1, none 0)  first5: 265/271 (wrong 6, none 0)  first3: 238/279 (wrong 41, none 0)  1.63 ms
+lingua 25        all: 837/869 (wrong 32, none 0)  full notes: 279/279 (wrong 0, none 0)  time-phrases: 39/40 (wrong 1, none 0)  first5: 268/271 (wrong 3, none 0)  first3: 251/279 (wrong 28, none 0)  0.54 ms
+lingua 25 low    all: 726/869 (wrong 141, none 2)  full notes: 276/279 (wrong 3, none 0)  time-phrases: 33/40 (wrong 7, none 0)  first5: 228/271 (wrong 43, none 0)  first3: 189/279 (wrong 88, none 2)  0.41 ms
+mediapipe        all: 841/869 (wrong 22, none 6)  full notes: 279/279 (wrong 0, none 0)  time-phrases: 40/40 (wrong 0, none 0)  first5: 270/271 (wrong 1, none 0)  first3: 252/279 (wrong 21, none 6)  0.27 ms
+mediapipe 25     all: 841/869 (wrong 11, none 17)  full notes: 279/279 (wrong 0, none 0)  time-phrases: 40/40 (wrong 0, none 0)  first5: 270/271 (wrong 1, none 0)  first3: 252/279 (wrong 10, none 17)  0.33 ms
+
+ lingua 25 wrong on full notes / phrases:
+   ('en', 'fr', 'in 10 minutes')
+
+ mediapipe 25 wrong on full notes / phrases:
+
+The app's Language.of (data/LanguageId.kt, the same network in Kotlin; same answers as MediaPipe's
+Python package to 1e-6), named only when it's at least 0.7 sure after weighing; "none" goes to
+the fallbacks (speech setting, most notes, phone):
+  no languages known:               full 279/279 (wrong 0)  phrases 37/40 (none 3)  first5 263/271 (none 8)  first3 218/279 (wrong 7, none 54)
+  person speaks en+it (others 0.1): full 279/279 (wrong 0)  phrases 36/40 (none 4)  first5 271/271           first3 256/279 (wrong 3, none 20)
+0.38 ms per note on the session's x86 CPU (JVM).
