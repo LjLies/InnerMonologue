@@ -169,7 +169,10 @@ start (`App.recoverInterrupted`).
   then ring). Reworded items update it silently; pinning or unpinning on the card clears it.
   The assistant asks for the notification permission with the microphone's. Its status bar
   icon says what it's about: an alarm clock with a reminder (as on a ringing reminder), a
-  ticked box with only to-dos; the microphone stays for recording and processing.
+  ticked box with only to-dos; the microphone stays for recording. While notes are being
+  written and the app isn't on screen, "Writing down your notes" moves to a low channel ("with
+  the app closed") so its pen shows in the status bar, still without sound or pop-up; on screen,
+  and while it only waits ready, it stays minimal (no status bar icon).
 - **Notes don't cross off to-dos** (LjL, 2026-12-12; was: the newest 30 open items numbered for
   the model with every note). With 14 or more, the model copied them all back into its answer,
   and a note that only mentioned "done" crossed off an unrelated to-do (research.md §6).
