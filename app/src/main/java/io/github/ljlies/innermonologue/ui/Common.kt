@@ -5,6 +5,8 @@ package io.github.ljlies.innermonologue.ui
 
 import android.text.format.DateUtils
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -129,7 +131,8 @@ fun <T> ChoiceDialog(title: String, options: List<T>, selected: T, label: @Compo
         onDismissRequest = { onPick(selected) },
         title = { Text(title) },
         text = {
-            Column {
+            // Scrolls: the note languages can be every language there is
+            Column(Modifier.verticalScroll(rememberScrollState())) {
                 for (o in options) Row(
                     Modifier.fillMaxWidth().selectable(selected = o == selected, onClick = { onPick(o) }).padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,

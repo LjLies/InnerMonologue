@@ -22,6 +22,7 @@ import io.github.ljlies.innermonologue.data.Todo
 import io.github.ljlies.innermonologue.data.When
 import io.github.ljlies.innermonologue.remind.Reminders
 import intime.InTime
+import intime.Lang
 import intime.Parts
 import intime.Reading
 import java.time.Instant
@@ -139,8 +140,8 @@ object Understand {
         val check: Boolean = false, val advance: Boolean = false, val instant: Instant? = null,
     )
 
-    /** The languages InTime reads, by the names [Language] gives them. */
-    private val IN_TIME = mapOf("English" to "en", "Italian" to "it", "German" to "de", "French" to "fr", "Spanish" to "es", "Chinese" to "zh")
+    /** The languages InTime reads, by the names [Language] gives them ("Italian" to "it"), from InTime itself. */
+    private val IN_TIME = Lang.values().associate { java.util.Locale.forLanguageTag(it.code).getDisplayLanguage(java.util.Locale.ENGLISH) to it.code }
 
     /**
      * The time in [transcript] as InTime reads it, said at [said]; null in a language it doesn't

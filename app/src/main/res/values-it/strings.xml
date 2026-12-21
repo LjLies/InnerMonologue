@@ -99,7 +99,7 @@
     <string name="settings_engine_none_installed">Nessuno installato</string>
     <string name="engine_suggest">App vocali che funzionano con Inner Monologue, senza connessione, a partire dalla più adatta:</string>
     <string name="engine_about_scrib">Trascrive mentre parli e trascrive le registrazioni salvate; segna dove si trova ogni frase nella registrazione.</string>
-    <string name="engine_about_marmalade">Trascrive mentre parli e trascrive le registrazioni salvate.</string>
+    <string name="engine_about_marmalade">Trascrive mentre parli, correggendo le parole precedenti man mano, e trascrive le registrazioni salvate. Può anche fare da input vocale per chiedere alle note a voce.</string>
     <string name="engine_about_antivocale">Trascrive quando hai finito di parlare. Attiva il suo servizio Open Transcribe nelle sue impostazioni.</string>
     <string name="engine_installed">Installata</string>
     <string name="engine_get">Scarica</string>

@@ -265,6 +265,15 @@ start (`App.recoverInterrupted`).
 - **Categories are labels, one set whatever the note's language** (LjL, 2026-12-19, for people
   who speak two languages). Starter topics only for an empty library, in the app's language;
   a note is always sent with a language (its own, else most notes', else the phone's).
+- **No language lists of our own** (LjL, 2026-12-21). Each list of languages comes from what
+  decides it: the app language from the translations in the APK (the `values-xx` folders, which
+  also make Android's per-app language list); the notes' language from the speech engine
+  (Open Transcribe's `supportedLanguages`, Android's `checkRecognitionSupport`), or every
+  language when the engine doesn't say, the phone's own first; the languages whose reminder
+  times InTime reads, from InTime's `Lang`. They are different lists on purpose: the app is
+  translated into fewer languages than the notes can be spoken in. Still fixed per language,
+  for now: the engine test's sentence (`EngineTest`), the starter topics, and the question
+  words and openers in `AskPrompt`.
 - **A note's language is told by a small neural identifier** (2026-12-21, after LjL found the
   common-word list had never been decided): MediaPipe's language detector, run in Kotlin
   (`LanguageId`), each language weighed by how much the person uses it (its share of their
