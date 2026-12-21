@@ -193,7 +193,8 @@ start (`App.recoverInterrupted`).
   ACTIONS is told so and decides: if it answers a reminder, the to-do becomes a reminder at
   InTime's time waiting to be checked, on the same card; an edited or ticked to-do stays (LjL's
   ci486 log, 20 December). Several counted to-dos and no reminder, with times to come, get the same line;
-  the reminders ACTIONS answers wait to be checked (ci499). A suggestion's pin shakes once when
+  the reminders ACTIONS answers wait to be checked (ci499). Under a time waiting to be checked, "No time: make it a
+  to-do" turns those reminders back into to-dos (LjL, 21 December). A suggestion's pin shakes once when
   it first appears, to say that pinning makes it stick.
   Compare prompts with `tools/action_test.py MODEL app/src/test/resources/todo-tested-prompt.txt --expand`.
 - **Requests about the note are the tidy request's** (2026-12-13): its rules say "don't answer
