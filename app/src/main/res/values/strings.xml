@@ -228,6 +228,9 @@
     <string name="reminder_snooze">In 15 minutes</string>
     <string name="understood_reminder">Reminder set</string>
     <string name="understood_reminder_line">%1$s: %2$s</string>
+    <string name="understood_todo">Added to your to-dos</string>
+    <string name="understood_todo_line">☐ %1$s</string>
+    <string name="understood_suggested">Suggested by your note: pin to keep</string>
     <string name="understood_crossed">Crossed off</string>
     <string name="understood_crossed_line">✓ %1$s</string>
     <string name="understood_which_title">Which one did you do?</string>

@@ -228,6 +228,9 @@
     <string name="reminder_snooze">Tra 15 minuti</string>
     <string name="understood_reminder">Promemoria impostato</string>
     <string name="understood_reminder_line">%1$s: %2$s</string>
+    <string name="understood_todo">Aggiunto alle cose da fare</string>
+    <string name="understood_todo_line">☐ %1$s</string>
+    <string name="understood_suggested">Suggerito dalla nota: fissa per tenerlo</string>
     <string name="understood_crossed">Spuntato</string>
     <string name="understood_crossed_line">✓ %1$s</string>
     <string name="understood_which_title">Quale hai fatto?</string>

@@ -5,6 +5,7 @@ package io.github.ljlies.innermonologue.remind
 
 import android.annotation.SuppressLint
 import android.app.AlarmManager
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -17,6 +18,7 @@ import androidx.core.app.NotificationManagerCompat
 import io.github.ljlies.innermonologue.App
 import io.github.ljlies.innermonologue.MainActivity
 import io.github.ljlies.innermonologue.R
+import io.github.ljlies.innermonologue.data.NoteStore
 import io.github.ljlies.innermonologue.data.Reminder
 import io.github.ljlies.innermonologue.store
 import io.github.ljlies.innermonologue.work.ProcessingService
@@ -40,6 +42,7 @@ object Reminders {
     private const val ACTION_SNOOZE = "io.github.ljlies.innermonologue.SNOOZE"
     private const val ACTION_UNDO = "io.github.ljlies.innermonologue.UNDO"
     private const val ACTION_CONFIRM = "io.github.ljlies.innermonologue.CONFIRM"
+    private const val ACTION_PIN = "io.github.ljlies.innermonologue.PIN"
     private const val EXTRA_ID = "id"
     private const val TAG_RING = "reminder"
     private const val TAG_UNDERSTOOD = "understood"
@@ -120,29 +123,67 @@ object Reminders {
     }
 
     /**
-     * Tells what was understood from a voice note (a reminder set, something crossed off), with
-     * Undo: it should never happen silently.
+     * Tells what was found in voice note [noteId]: its reminders and to-dos as they are now, and
+     * [extra] lines (things crossed off, a question), so a note taken without looking at the app
+     * (the assistant, the tile, the screen off) doesn't keep them to itself. One notification per
+     * note, the same for every way of taking it; what differs is when it's posted:
+     * - a pinned card's reminders always: they will ring, and that should never happen silently;
+     * - a pinned card's to-dos, and an unpinned card's suggestions, only while the app isn't on
+     *   screen ([MainActivity.shown]), since there the card shows them as they come.
+     * A pinned card's notification has Undo and buttons to confirm times to check (docs/plan.md
+     * G3); an unpinned card's has Pin, which makes its items active. Tapping opens the note.
+     * [always]: post it even while the app is on screen.
      */
-    /**
-     * What was understood from voice note [noteId]. Each reminder in [checks] waits to be checked
-     * (its time was a guess, or at night: docs/plan.md G3), and gets a button to confirm its time
-     * from here, so it isn't missed; tapping the notification opens the note to change it.
-     */
-    fun understood(context: Context, noteId: Long, title: String, text: String, checks: List<Pair<Long, Long>> = emptyList()) {
+    fun found(
+        context: Context, noteId: Long, extra: List<String> = emptyList(), extraTitle: Int? = null, always: Boolean = false,
+        store: NoteStore = context.store,
+    ) {
+        val note = store.get(noteId) ?: return
+        val reminders = store.reminders.value.filter { it.noteId == noteId && it.state != Reminder.State.DONE }
+        val todos = store.todos.value.filter { it.noteId == noteId && it.done == null }
+        if (reminders.isEmpty() && todos.isEmpty() && extra.isEmpty()) return
+        val pinned = note.pinned
+        if (!always && MainActivity.shown && !(pinned && (reminders.isNotEmpty() || extra.isNotEmpty()))) return
+        val lines = reminders.map { r ->
+            context.getString(
+                if (r.state == Reminder.State.CHECK) R.string.understood_reminder_check_line else R.string.understood_reminder_line,
+                format(context, r.at), r.text,
+            )
+        } + todos.map { context.getString(R.string.understood_todo_line, it.text) } + extra
+        val title = when {
+            !pinned -> R.string.understood_suggested
+            reminders.isNotEmpty() -> R.string.understood_reminder
+            todos.isNotEmpty() -> R.string.understood_todo
+            else -> extraTitle ?: R.string.understood_crossed
+        }
+        val text = lines.joinToString("\n")
         val b = NotificationCompat.Builder(context, App.CHANNEL_UNDERSTOOD)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(title)
+            .setContentTitle(context.getString(title))
             .setContentText(text)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(openNote(context, noteId))
             .setAutoCancel(true)
-            .addAction(0, context.getString(R.string.undo), button(context, ACTION_UNDO, noteId, -noteId.toInt() - 1))
-        // Notifications show three buttons at most: Undo and up to two times to confirm
-        for ((id, at) in checks.take(2)) {
-            val clock = DateUtils.formatDateTime(context, at, DateUtils.FORMAT_SHOW_TIME)
-            b.addAction(0, context.getString(R.string.reminder_confirm_at, clock), button(context, ACTION_CONFIRM, id, id.toInt() * 4 + 3))
+            // Updated when the items' wording is refined: it shouldn't sound again
+            .setOnlyAlertOnce(true)
+        if (pinned) {
+            b.addAction(0, context.getString(R.string.undo), button(context, ACTION_UNDO, noteId, -noteId.toInt() - 1))
+            // Notifications show three buttons at most: Undo and up to two times to confirm
+            for (r in reminders.filter { it.state == Reminder.State.CHECK }.take(2)) {
+                val clock = DateUtils.formatDateTime(context, r.at, DateUtils.FORMAT_SHOW_TIME)
+                b.addAction(0, context.getString(R.string.reminder_confirm_at, clock), button(context, ACTION_CONFIRM, r.id, r.id.toInt() * 4 + 3))
+            }
+        } else {
+            b.addAction(0, context.getString(R.string.pin_items), button(context, ACTION_PIN, noteId, -noteId.toInt() - 1))
         }
         notify(context, TAG_UNDERSTOOD, noteId.toInt(), b.build())
+    }
+
+    /** Shows note [noteId]'s items again in its notification, if that is still showing. */
+    fun refresh(context: Context, noteId: Long) {
+        val shown = context.getSystemService(NotificationManager::class.java)?.activeNotifications
+            ?.any { it.tag == TAG_UNDERSTOOD && it.id == noteId.toInt() } == true
+        if (shown) found(context, noteId, always = true)
     }
 
     fun clearUnderstood(context: Context, noteId: Long) =
@@ -176,6 +217,11 @@ object Reminders {
             ACTION_DONE -> store.setReminderState(id, Reminder.State.DONE)
             ACTION_SNOOZE -> store.setReminderTime(id, System.currentTimeMillis() + SNOOZE_MS)
             ACTION_UNDO -> undo(context, id)
+            // A suggestion kept from its notification: its items become active (reminders ring)
+            ACTION_PIN -> {
+                store.update(id) { it.copy(pinned = true) }
+                found(context, id, always = true)
+            }
             ACTION_CONFIRM -> store.reminder(id)?.let { r ->
                 store.setReminderTime(id, r.at)
                 // Nothing left to check in that note: the notification has done its job

@@ -242,7 +242,7 @@ object Understand {
      * Does what [actions] say for [note]; [items] are the open to-dos and reminders as numbered
      * for the model; [times] are the parts of each reminder's time, as the model read them.
      * Times are worked out from when the note was recorded. Returns whether the note was only a
-     * command.
+     * command. Then tells what it found ([Reminders.found]).
      */
     fun apply(
         context: Context, store: NoteStore, note: Note, actions: List<Action>, items: List<Doable>,
@@ -250,6 +250,24 @@ object Understand {
         found: Map<Action.Remind, Found> = emptyMap(),
         unsure: Set<Action.Remind> = emptySet(),
         expand: Boolean = false,
+    ): Boolean {
+        var tell: Told? = null
+        val command = applyItems(context, store, note, actions, items, times, found, unsure, expand) { tell = it }
+        // After the transaction: the store's lists are read again only once it has ended
+        tell?.let { Reminders.found(context, note.id, it.lines, it.title, store = store) }
+        return command
+    }
+
+    /** What [apply] tells besides the items themselves: things crossed off, a question. */
+    private class Told(val lines: List<String>, val title: Int?)
+
+    private fun applyItems(
+        context: Context, store: NoteStore, note: Note, actions: List<Action>, items: List<Doable>,
+        times: Map<Action.Remind, When.Fields?>,
+        found: Map<Action.Remind, Found>,
+        unsure: Set<Action.Remind>,
+        expand: Boolean,
+        tell: (Told) -> Unit,
     ): Boolean = store.actionTransaction {
         // Re-read the pin under the same lock as dismissal. A late answer cannot restore a swipe.
         val current = store.get(note.id) ?: return@actionTransaction false
@@ -285,8 +303,6 @@ object Understand {
         val night = Settings(context).night
         val told = mutableListOf<String>()
         var choices = emptyList<String>()
-        var reminded = false
-        val checks = mutableListOf<Pair<Long, Long>>()
         var crossed = false
         val transcript = note.transcript
         for (a in additions) when (a) {
@@ -305,13 +321,7 @@ object Understand {
                 val millis = (f?.instant ?: at.atZone(zone).toInstant()).toEpochMilli()
                 val check = f?.check == true || (f == null && (!a.sure || a in unsure)) || parsed == null || placed?.check == true
                 val text = if (f?.advance == true && note.title.isNotBlank()) note.title else a.what
-                val id = store.addReminder(note.id, text.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
-                if (check) checks += id to millis
-                told += context.getString(
-                    if (check) R.string.understood_reminder_check_line else R.string.understood_reminder_line,
-                    Reminders.format(context, millis), text.capitalized(),
-                )
-                reminded = true
+                store.addReminder(note.id, text.capitalized(), millis, whenText, if (check) Reminder.State.CHECK else Reminder.State.PENDING)
             }
             is Action.Done -> {
                 val picked = a.items.map { items[it - 1] }
@@ -332,13 +342,8 @@ object Understand {
         val command = actions.isNotEmpty() && actions.all { it is Action.Done }
         store.update(note.id) { it.copy(understood = true, kind = if (command) Kind.COMMAND else Kind.NOTE, choices = choices) }
         if (choices.isNotEmpty()) told += context.getString(R.string.understood_which)
-        if (current.pinned && told.isNotEmpty()) {
-            val title = when {
-                reminded -> R.string.understood_reminder
-                crossed -> R.string.understood_crossed
-                else -> R.string.understood_which_title
-            }
-            Reminders.understood(context, note.id, context.getString(title), told.joinToString("\n"), checks)
+        if (additions.isNotEmpty()) {
+            tell(Told(told, if (crossed) R.string.understood_crossed else if (choices.isNotEmpty()) R.string.understood_which_title else null))
         }
         command
     }

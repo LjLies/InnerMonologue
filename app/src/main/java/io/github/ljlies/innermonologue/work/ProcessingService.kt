@@ -220,6 +220,8 @@ class ProcessingService : Service() {
                 false
             }
         }
+        // The item shown at once may have been reworded: so is its notification, if it's showing
+        if (initial != null) Reminders.refresh(this, note.id)
         // A failed request (including a generation timeout) mustn't hold up the queue.
         if (initial == null && store.get(note.id)?.understood == false) store.update(note.id) {
             if (it.stage == note.stage) it.copy(understood = true) else it
