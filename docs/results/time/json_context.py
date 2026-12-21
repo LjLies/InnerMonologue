@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 LjL
 # SPDX-License-Identifier: GPL-3.0-or-later
 import sys, re, json, time
-sys.path.insert(0, "/home/user/InnerMonologue/tools")
+sys.path.insert(0, "/home/user/InnerSpeech/tools")
 import time_test as T, litert_lm
 eng = litert_lm.Engine(sys.argv[1], backend=litert_lm.Backend.CPU(), max_num_tokens=2048)
 NOTES = {"it": "Ricordami {e} di chiamare Anna.", "de": "Erinnere mich {e} daran, Anna anzurufen.",

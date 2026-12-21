@@ -1,6 +1,6 @@
 # Research notes
 
-What was checked before and while building InnerMonologue, with sources, so decisions can be
+What was checked before and while building Inner Speech, with sources, so decisions can be
 revisited without redoing the work. Dated entries; newest findings are added at the end of each
 section. Measurements are ours unless a source is named.
 
@@ -21,7 +21,7 @@ The app records audio and must turn it into text without shipping its own speech
   `RECORD_AUDIO` check is skipped, but `checkPermissionAndStartDataDelivery()` still checks the
   caller's `RECORD_AUDIO` unless the service created an attribution context for the caller
   (`createContext(ContextParams…setNextAttributionSource(…))`) during `onStartListening`.
-  Marmalade does that; others may not. InnerMonologue holds `RECORD_AUDIO` anyway, and only
+  Marmalade does that; others may not. Inner Speech holds `RECORD_AUDIO` anyway, and only
   transcribes while it is in the foreground or running its microphone foreground service.
 - **There is no capability flag.** A service that ignores the extra opens the microphone instead
   and transcribes the room. Transcribro has this open as soupslurpr/Transcribro#107. Whether
@@ -31,7 +31,7 @@ The app records audio and must turn it into text without shipping its own speech
   lists other apps' recordings to any app, anonymised (AOSP
   `RecordingActivityMonitor.anonymizeForPublicConsumption` keeps every entry, only strips the
   client). If a new recording appears while a test clip is being fed to the service, the service
-  opened the microphone. InnerMonologue's engine test does this.
+  opened the microphone. Inner Speech's engine test does this.
 - **Marmalade STT** (app.marmalade.stt, MIT, read at 1.2.3): honours the extra
   (`MarmaladeRecognitionService`, `StreamCapture`): 8/16/24/32-bit integer or float PCM, 1-8
   channels, 8-192 kHz, at most 1 h of audio; a regular file is read unpaced to its end; a pipe is
@@ -76,7 +76,7 @@ the file (another engine, or after a live session that ended early).
 
 *2026-12-14. Rechecked monthly; later checks are added below with their date.*
 
-InnerMonologue ships no speech model: the engine app picks it. Criteria: open weights under a
+Inner Speech ships no speech model: the engine app picks it. Criteria: open weights under a
 licence compatible with GPL-3.0, English and Italian, runs on a phone through a runtime an
 Android engine can use. Licence confidence: Apache-2.0 and MIT, certain; CC-BY-4.0, high (the FSF
 lists CC BY 4.0 as GPLv3-compatible, and the weights are a separate download in the engine app
@@ -402,7 +402,7 @@ tricks, in AGENTS.md).
   (OpenPlants; Mobile Maia, whose recipe runs `git lfs pull` and checks the model's hash) without
   an anti-feature. No partial updates: a bundled model is downloaded again on every update.
 - Apps that download models from Hugging Face get the NonFreeNet anti-feature (Diktafon,
-  NekoChat, Knotwork); accepted for InnerMonologue.
+  NekoChat, Knotwork); accepted for Inner Speech.
 
 ## 5. On a device
 
@@ -1547,18 +1547,18 @@ hashtag text. The category editor and note-list filters use the category field. 
 the tags alongside the title, body, transcript, and category. The word search can match a word
 that appears only in a tag, including for partial matches and the word-based fallback in Ask.
 The query splits into word prefixes, so typing `#plumbing` has the same effect as typing
-`plumbing`. [NoteStore indexing](../app/src/main/java/io/github/ljlies/innermonologue/data/NoteStore.kt#L331),
-[note detail](../app/src/main/java/io/github/ljlies/innermonologue/ui/NoteScreen.kt#L148),
-[category filtering](../app/src/main/java/io/github/ljlies/innermonologue/ui/NotesScreen.kt#L121),
-[backup](../app/src/main/java/io/github/ljlies/innermonologue/data/Backup.kt#L125).
+`plumbing`. [NoteStore indexing](../app/src/main/java/io/github/ljlies/innerspeech/data/NoteStore.kt#L331),
+[note detail](../app/src/main/java/io/github/ljlies/innerspeech/ui/NoteScreen.kt#L148),
+[category filtering](../app/src/main/java/io/github/ljlies/innerspeech/ui/NotesScreen.kt#L121),
+[backup](../app/src/main/java/io/github/ljlies/innerspeech/data/Backup.kt#L125).
 
 EmbeddingGemma 2 receives the display title and text, with transcript fallbacks. An indexed
 tag can still change which notes Ask sees because exact word matches rank above semantic matches.
 Ask takes up to five notes and supplies their titles and bodies to the writer.
-[Embedding input](../app/src/main/java/io/github/ljlies/innermonologue/data/Note.kt#L71),
-[search order](../app/src/main/java/io/github/ljlies/innermonologue/data/Search.kt#L46),
-[Ask retrieval](../app/src/main/java/io/github/ljlies/innermonologue/ai/Asker.kt#L82),
-[Ask prompt](../app/src/main/java/io/github/ljlies/innermonologue/ai/AskPrompt.kt#L35).
+[Embedding input](../app/src/main/java/io/github/ljlies/innerspeech/data/Note.kt#L71),
+[search order](../app/src/main/java/io/github/ljlies/innerspeech/data/Search.kt#L46),
+[Ask retrieval](../app/src/main/java/io/github/ljlies/innerspeech/ai/Asker.kt#L82),
+[Ask prompt](../app/src/main/java/io/github/ljlies/innerspeech/ai/AskPrompt.kt#L35).
 
 ### Cloud comparison
 
@@ -1646,8 +1646,8 @@ Spanish. The French boiler reminder instead got “Administratif”. The test su
 fixture language, which isolates the category suggestion from production language detection.
 The app already attempts to infer the transcript language and then falls back to the
 configured speech language. Short or mixed-language notes can lack a reliable signal.
-[Language detection](../app/src/main/java/io/github/ljlies/innermonologue/data/Language.kt#L14),
-[tidying call](../app/src/main/java/io/github/ljlies/innermonologue/work/ProcessingService.kt#L197).
+[Language detection](../app/src/main/java/io/github/ljlies/innerspeech/data/Language.kt#L14),
+[tidying call](../app/src/main/java/io/github/ljlies/innerspeech/work/ProcessingService.kt#L197).
 
 | Category instruction | Extra labels on 24 single-subject notes | Both expected subjects on 10 two-subject notes | Personal Planning on 29 action notes |
 |---|---:|---:|---:|
@@ -1669,8 +1669,8 @@ The project probe gave Gemma four project names, descriptions and IDs under Codi
 projects. On 14 invented transcripts, it got the expected parent on 11 and the expected
 parent and exact project output on six. It returned the expected IDs on 5/8 eligible notes
 and correctly left the field empty on 2/6 ineligible notes. It sometimes emitted a name
-instead of an ID and guessed InnerMonologue for generic or unrelated app work. A separate
-project field with a known catalog would make the hierarchy easy to present and validate
+instead of an ID and guessed InnerMonologue (this app's name then) for generic or unrelated
+app work. A separate project field with a known catalog would make the hierarchy easy to present and validate
 syntactically. Automatic assignment still needs a reliable rule for ambiguous mentions.
 
 The implementation replay held the original keyword-tag field in the proposed one-topic

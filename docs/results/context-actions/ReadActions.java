@@ -6,9 +6,9 @@ import java.util.Base64;
 import java.util.Collections;
 import org.json.JSONArray;
 import org.json.JSONObject;
-import io.github.ljlies.innermonologue.ai.ActionPrompt;
-import io.github.ljlies.innermonologue.data.Night;
-import io.github.ljlies.innermonologue.data.When;
+import io.github.ljlies.innerspeech.ai.ActionPrompt;
+import io.github.ljlies.innerspeech.data.Night;
+import io.github.ljlies.innerspeech.data.When;
 
 class ReadActions {
     static String decode(String encoded) {

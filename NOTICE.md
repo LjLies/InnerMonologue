@@ -2,7 +2,7 @@
 
 ## Code
 
-InnerMonologue is free software: you can redistribute it and/or modify it under the terms of the
+Inner Speech is free software: you can redistribute it and/or modify it under the terms of the
 GNU General Public License as published by the Free Software Foundation, either version 3 of the
 License, or (at your option) any later version. See [LICENSE](LICENSE).
 
@@ -11,7 +11,7 @@ Apache License 2.0.
 
 The Open Transcribe interface (`app/src/main/aidl/org/opentranscribe/api/`) is the contract
 published by [Scrib](https://github.com/23rd/Scrib) in its `CONTRACT.md`, under the GNU General
-Public License 3.0 or later; InnerMonologue uses it to talk to the transcription apps that
+Public License 3.0 or later; Inner Speech uses it to talk to the transcription apps that
 implement it.
 
 The app's libraries (AndroidX, Jetpack Compose, Material components and icons, Kotlin) and Google

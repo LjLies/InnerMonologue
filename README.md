@@ -1,4 +1,4 @@
-# Inner Monologue
+# Inner Speech
 
 Voice notes for a memory that needs help: summon the app, speak at once, and it keeps the
 recording, writes down what you said, gives it a title and a category, and tidies it into a
@@ -59,7 +59,7 @@ Releases are **pre-releases** for now.
 
 - **F-Droid:** from the [LjL-Droid](https://github.com/LjLies/LjL-Droid) repository, with "unstable
   updates" on (once the app has been added there).
-- **APK:** from the [releases](https://github.com/LjLies/InnerMonologue/releases), or a debug build
+- **APK:** from the [releases](https://github.com/LjLies/InnerSpeech/releases), or a debug build
   from the latest run under Actions.
 
 ## Status

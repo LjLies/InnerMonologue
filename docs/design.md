@@ -1,6 +1,6 @@
 # Design
 
-How InnerMonologue is put together, and why. The research behind the choices is in
+How Inner Speech is put together, and why. The research behind the choices is in
 [research.md](research.md).
 
 ## The idea
@@ -262,6 +262,12 @@ start (`App.recoverInterrupted`).
 - **Export/import**: one zip, `notes.json` + `audio/`; import adds only notes not already there
   (same time and transcript), keeps to-dos, crossings and reminders, and never looks at imported
   notes for new reminders.
+- **Renamed from InnerMonologue to Inner Speech** (LjL, 2026-12-21), before the first release:
+  shorter under a launcher icon, and it fits an app centred on speech that may later offer speech
+  recognition and voices to other apps. The package ID changed with it, so Android sees another
+  app: notes move by exporting from the old one and importing into the new one (files exported
+  under the old name are accepted). Settings and the downloaded models don't move. Recorded test
+  results keep the old name where it was part of what was sent or logged.
 - **The note fills in as it's written** (LjL, 2026-12-14): while the model tidies a note (or a
   note is transcribed again), its title and text show in their places, in the notes list and on
   the note, fading in as each starts and growing as the model writes them; only the status line
@@ -323,7 +329,7 @@ start (`App.recoverInterrupted`).
 
 ## The assistant (planned, 2026-12-14)
 
-LjL: InnerMonologue can optionally be the phone's assistant app. Invoked (long press on home or
+LjL: Inner Speech can optionally be the phone's assistant app. Invoked (long press on home or
 power, the corner swipe, a headset button), it listens at once and takes either a note or a
 request of the kind the search bar takes (words to find, or a question for the notes), and
 answers a request aloud. Off until the user turns it on in Settings. The steps are in plan.md
@@ -339,7 +345,7 @@ answers a request aloud. Off until the user turns it on in Settings. The steps a
 - **Turning it on** (Settings → Assistant, a short guided screen):
   1. what it does, and that it's optional;
   2. the microphone (already asked for notes);
-  3. "Choose Inner Monologue": the app can't ask for the assistant role itself (the role is
+  3. "Choose Inner Speech": the app can't ask for the assistant role itself (the role is
      not requestable), so this opens the system's page (`Settings.ACTION_VOICE_INPUT_SETTINGS`,
      else the default apps page) and checks `RoleManager.isRoleHeld` on return;
   4. a voice for answers: the system's text-to-speech, with a sample sentence in the note

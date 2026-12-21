@@ -1,5 +1,5 @@
 import sys, re, json, time
-sys.path.insert(0, "/home/user/InnerMonologue/tools")
+sys.path.insert(0, "/home/user/InnerSpeech/tools")
 import time_test as T, litert_lm
 from ctx import NOTES, lang
 NAMES = {"it": "Italian", "en": "English", "de": "German", "fr": "French", "es": "Spanish"}

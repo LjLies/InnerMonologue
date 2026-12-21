@@ -1,6 +1,6 @@
 # One-pass reminder times: the app's E fields vs "in"/"day" fields (V1), Gemma 4 E2B, greedy.
 import sys, re, json, datetime as dt
-sys.path.insert(0, "/home/user/InnerMonologue/tools")
+sys.path.insert(0, "/home/user/InnerSpeech/tools")
 import time_test as T, litert_lm
 D = "/tmp/claude-0/s/454307661184/scratchpad/"
 eng = litert_lm.Engine(D + "gemma-lit/gemma-4-E2B-it.litertlm", backend=litert_lm.Backend.CPU(), max_num_tokens=4096)

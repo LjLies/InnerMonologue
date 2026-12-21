@@ -1,6 +1,6 @@
 # Tidying with requests about the note itself: followed? and other requests left alone? Gemma 4 E2B.
 import sys, time
-sys.path.insert(0, "/home/user/InnerMonologue/tools")
+sys.path.insert(0, "/home/user/InnerSpeech/tools")
 import litert_lm, note_test
 D = "/tmp/claude-0/s/454307661184/scratchpad/"
 eng = litert_lm.Engine(D + "gemma-lit/gemma-4-E2B-it.litertlm", backend=litert_lm.Backend.CPU(), max_num_tokens=4096)

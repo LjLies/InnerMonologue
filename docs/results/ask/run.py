@@ -1,5 +1,5 @@
 import sys, time
-sys.path.insert(0, "/home/user/InnerMonologue/tools")
+sys.path.insert(0, "/home/user/InnerSpeech/tools")
 from embedding_test import NOTES
 import litert_lm
 SYSTEM = open(sys.argv[1]).read()

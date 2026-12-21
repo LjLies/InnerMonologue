@@ -340,7 +340,7 @@ Then the things that need a design first:
 
 ## I. The assistant (LjL, 2026-12-14)
 
-InnerMonologue as the phone's optional assistant app: invoked, it takes a spoken note or a
+Inner Speech as the phone's optional assistant app: invoked, it takes a spoken note or a
 spoken request (search or question) and answers requests aloud. The design is in design.md
 ("The assistant"), the findings in research.md §8. In order, each a PR LjL tests on the phone
 (opened 2026-12-14: #26, #27, #28, to merge in that order):

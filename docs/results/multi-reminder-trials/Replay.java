@@ -14,9 +14,9 @@ import org.json.JSONObject;
 import intime.FoundTime;
 import intime.InTime;
 import intime.Parts;
-import io.github.ljlies.innermonologue.ai.ActionPrompt;
-import io.github.ljlies.innermonologue.data.Night;
-import io.github.ljlies.innermonologue.data.When;
+import io.github.ljlies.innerspeech.ai.ActionPrompt;
+import io.github.ljlies.innerspeech.data.Night;
+import io.github.ljlies.innerspeech.data.When;
 
 /** Replays the timing decisions without writing a note, scheduling an alarm or running Android. */
 class Replay {

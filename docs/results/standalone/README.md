@@ -54,7 +54,7 @@ count hint for expansion retries.
 ## Reproducing the run
 
 Install `litert-lm==0.20.1` and use the Gemma model pinned in
-`app/src/main/java/io/github/ljlies/innermonologue/ai/Model.kt`. In a scratch
+`app/src/main/java/io/github/ljlies/innerspeech/ai/Model.kt`. In a scratch
 directory, place the model at `gemma.litertlm` and run the absolute path to
 `evaluate.py`. It appends responses to `answers.jsonl` and resumes from existing
 trial IDs. To regenerate the filtered report, run `./gradlew

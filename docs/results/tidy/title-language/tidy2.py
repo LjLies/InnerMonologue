@@ -2,7 +2,7 @@
 # list (one bullet, "- a. - b." on one line, a sentence split in two) and titles in English for
 # notes in other languages. Sent as the app sends them: English categories, "Voice note, in X:".
 import re, sys, time, litert_lm
-sys.path.insert(0, "/home/user/InnerMonologue/tools")
+sys.path.insert(0, "/home/user/InnerSpeech/tools")
 import note_test
 D = "/tmp/claude-0/s/454307661184/scratchpad/"
 LANG = {"it": "Italian", "en": "English", "fr": "French", "de": "German"}

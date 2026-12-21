@@ -10,7 +10,7 @@ in the InTime note fixtures from 116 to 101.
 ## Inputs
 
 The frozen inventory contains 2,063 note-like texts. It includes all 731
-recoverable InnerMonologue notes and 1,332 additional InTime fixtures.
+recoverable Inner Speech notes and 1,332 additional InTime fixtures.
 There were 727 InTime-only inputs excluded as bare time expressions.
 The initial filter used InTime's token classification, retained explicit
 reminder wording, and kept uncertain notes in the run. The two original
