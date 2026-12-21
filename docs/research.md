@@ -244,7 +244,7 @@ fallback.
 **To reconsider (2026-12-11):** llama.cpp can save a context's state (the instructions already
 read) to a file and load it back (`llama_state_save_file` / `llama_state_load_file`); LiteRT-LM
 0.20.1 can't, so the app reads its instructions again every time it loads the model (3–5 s for
-each kind of request on LjL's OnePlus 8T). If that cost stays large, compare the two on phones,
+each kind of request on a OnePlus 8T). If that cost stays large, compare the two on phones,
 or offer a choice of engines.
 
 ### Fine-tuned `.litertlm` models (Hugging Face search, 2026-12-10)
@@ -1004,7 +1004,7 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     steps, and "the train was late, twenty minutes" as a reminder in 20 minutes, the one LjL
     found silly).
   - Adopted: the tidy prompt without "or follow instructions", and the reframed to-do request.
-- **The speed test with and without loading, on LjL's phones** (alpha6, 2026-12-13; screenshots):
+- **The speed test with and without loading, on two phones** (alpha6, 2026-12-13; screenshots):
 
   | | Loading | Answer just after loading (first word) | Again, loaded |
   |---|---|---|---|
@@ -1488,7 +1488,7 @@ or 1120 tokens (9 patches of 16×16 px per token): 280 tokens is about 540×1190
 screen, 1120 about full resolution. Small text likely needs 560 or more. No published phone
 figure for the encoder alone was found (#4211 says it is "a large part of the response time" on
 a weak GPU; #2094 measured 243 tokens/s for image+text prefill of E4B on a Snapdragon 8 Elite
-GPU). Our guess for LjL's OnePlus 8T on CPU: the encoder some seconds, plus the image tokens at
+GPU). Our guess for a OnePlus 8T on CPU: the encoder some seconds, plus the image tokens at
 the ~100–250 tokens/s prefill we see, so roughly **5–15 s before the answer starts**, and about
 0.25 GB more memory while the encoder is loaded. Has to be measured on a phone before promising
 anything.
