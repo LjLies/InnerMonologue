@@ -36,8 +36,8 @@ import io.github.ljlies.innermonologue.voice.Speaker
 class AssistActivity : AppCompatActivity() {
     private val micRefused = mutableStateOf(false)
 
-    private val askMic = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) RecordingService.start(this) else micRefused.value = true
+    private val askMic = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
+        if (granted[Manifest.permission.RECORD_AUDIO] == true) RecordingService.start(this) else micRefused.value = true
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,7 +81,14 @@ class AssistActivity : AppCompatActivity() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
             RecordingService.start(this)
         } else {
-            askMic.launch(Manifest.permission.RECORD_AUDIO)
+            // With the microphone, the notifications: a note's to-dos and reminders are told in one,
+            // since the assistant doesn't show the note (optional, as in the app)
+            val notifications = Build.VERSION.SDK_INT >= 33 &&
+                ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+            askMic.launch(
+                if (notifications) arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.POST_NOTIFICATIONS)
+                else arrayOf(Manifest.permission.RECORD_AUDIO),
+            )
         }
     }
 

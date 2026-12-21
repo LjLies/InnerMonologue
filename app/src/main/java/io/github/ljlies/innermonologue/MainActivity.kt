@@ -55,8 +55,16 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        shown = true
+        ProcessingService.screenChanged()
         // Anything left waiting (an engine chosen since, a recording saved after a crash…)
         ProcessingService.start(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        shown = false
+        ProcessingService.screenChanged()
     }
 
     /** The launcher (with "record on open"), the shortcut and the tile start a note at once. */
@@ -105,6 +113,14 @@ class MainActivity : AppCompatActivity() {
         /** The "Ask your notes" shortcut was used: the notes screen asks by voice. */
         val ask = MutableStateFlow(false)
         const val EXTRA_NOTE = "note"
+
+        /**
+         * The app is on screen, where a note's card shows what was found in it as it comes: no
+         * notification needed for to-dos and suggestions (Reminders.found).
+         */
+        @Volatile
+        var shown = false
+            internal set
 
         /** A note to show (from a notification), for the screens to pick up. */
         val openNote = MutableStateFlow<Long?>(null)

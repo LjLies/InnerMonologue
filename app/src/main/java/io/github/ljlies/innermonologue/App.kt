@@ -68,6 +68,13 @@ class App : Application() {
             listOf(
                 NotificationChannel(CHANNEL_RECORDING, getString(R.string.channel_recording), NotificationManager.IMPORTANCE_LOW),
                 NotificationChannel(CHANNEL_WORK, getString(R.string.channel_work), NotificationManager.IMPORTANCE_MIN),
+                // The same, while the app isn't on screen, with its icon in the status bar. Default,
+                // not low: some phones hide silent notifications' icons,
+                // but with no sound or vibration, and the notification itself is silent
+                NotificationChannel(CHANNEL_WORK_AWAY, getString(R.string.channel_work_away), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    setSound(null, null)
+                    enableVibration(false)
+                },
                 NotificationChannel(CHANNEL_DOWNLOAD, getString(R.string.channel_download), NotificationManager.IMPORTANCE_LOW),
                 NotificationChannel(CHANNEL_REMINDERS, getString(R.string.channel_reminders), NotificationManager.IMPORTANCE_HIGH),
                 NotificationChannel(CHANNEL_UNDERSTOOD, getString(R.string.channel_understood), NotificationManager.IMPORTANCE_DEFAULT),
@@ -78,6 +85,7 @@ class App : Application() {
     companion object {
         const val CHANNEL_RECORDING = "recording"
         const val CHANNEL_WORK = "work"
+        const val CHANNEL_WORK_AWAY = "work_away"
         const val CHANNEL_DOWNLOAD = "download"
         const val CHANNEL_REMINDERS = "reminders"
         const val CHANNEL_UNDERSTOOD = "understood"

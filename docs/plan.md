@@ -356,6 +356,10 @@ spoken request (search or question) and answers requests aloud. The design is in
 Decided (LjL, 2026-12-14): on the lock screen it takes notes; a request asks to unlock before
 anything from the notes is shown or read aloud.
 
+Done (2026-12-21): a note saved from the assistant tells its to-dos, reminders and
+suggestions in a notification, since the note itself isn't shown (design.md, "One notification
+for what a note gave").
+
 Open:
 - Follow-up questions without invoking it again: not in the first version.
 - Languages beyond English and Italian for the detector's word lists.

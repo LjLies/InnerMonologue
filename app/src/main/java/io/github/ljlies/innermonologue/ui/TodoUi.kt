@@ -551,7 +551,8 @@ class StoreTodoActions(
 
     override fun pin(noteId: Long, pinned: Boolean) {
         store.update(noteId) { it.copy(pinned = pinned) }
-        if (!pinned) Reminders.clearUnderstood(context, noteId)
+        // Pinned here: the notification of a suggestion is out of date, and the card says it all
+        Reminders.clearUnderstood(context, noteId)
     }
 
     override fun dismiss(noteId: Long) {
