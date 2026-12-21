@@ -415,6 +415,14 @@ class UnderstandTest {
     }
 
     @Test
+    fun aToDoThatARemindBesideItRepeatsIsDropped() {
+        val answer = listOf(Action.Todo("milk"), Action.Remind("""{"day": "tomorrow"}""", "milk"), Action.Todo("Call Anna"))
+        assertEquals(listOf(answer[1], answer[2]), Understand.withoutTwins(answer))
+        val reworded = listOf(Action.Todo("Get milk for tomorrow"), Action.Remind("""{"day": "tomorrow"}""", "Milk"))
+        assertEquals(listOf(reworded[1]), Understand.withoutTwins(reworded))
+    }
+
+    @Test
     fun aTimedToDoBecomesAReminderToCheckWhenActionsSaysSo() {
         // LjL's ci486 log, 20 December: counted as one to-do, "tomorrow" in it
         val n = note("Domani devo andare a comprare delle scarpe alle 10.")

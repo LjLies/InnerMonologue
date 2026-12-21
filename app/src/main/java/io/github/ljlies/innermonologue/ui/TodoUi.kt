@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.AlarmOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DatePicker
@@ -251,6 +252,11 @@ private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable
         iconDescription = if (check) stringResource(R.string.time_to_check) else null,
     ) {
         Text(timeLine(context, first), style = MaterialTheme.typography.titleSmall, color = color, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+        // A time to check may not be meant at all ("I need milk for tomorrow" made a reminder of a
+        // to-do): a crossed-out alarm beside it makes them to-dos again (LjL: an icon, not words)
+        if (check) IconButton(onClick = { group.filter { it.state == Reminder.State.CHECK }.forEach(actions::toTodo) }) {
+            Icon(Icons.Filled.AlarmOff, contentDescription = stringResource(R.string.reminder_to_todo), tint = color)
+        }
     }
     val said = first.said
     if (said.isNotBlank() && !looksLikeJson(said)) Text(
@@ -258,12 +264,6 @@ private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable
         color = LocalContentColor.current.copy(alpha = 0.75f), modifier = Modifier.padding(start = HEADING_INSET + 32.dp),
     )
     for (r in group) Removable(r, removable, actions) { ItemRow(r, actions) }
-    // A time to check may not be meant at all ("I need milk for tomorrow" made a reminder of a
-    // to-do): it can go back to being a to-do
-    if (check) TextButton(
-        onClick = { group.filter { it.state == Reminder.State.CHECK }.forEach(actions::toTodo) },
-        modifier = Modifier.padding(start = HEADING_INSET),
-    ) { Text(stringResource(R.string.reminder_to_todo)) }
     // Confirming the time in the picker is what checking it means; it moves every item under it
     if (changing) ReminderTimeDialog(first.at) { at ->
         changing = false

@@ -9,6 +9,7 @@ import io.github.ljlies.innermonologue.Settings
 import io.github.ljlies.innermonologue.ai.ActionPrompt
 import io.github.ljlies.innermonologue.ai.ActionPrompt.Action
 import io.github.ljlies.innermonologue.ai.NoteModel
+import io.github.ljlies.innermonologue.ai.NotePrompt
 import io.github.ljlies.innermonologue.ai.Timings
 import io.github.ljlies.innermonologue.ai.WhenPrompt
 import io.github.ljlies.innermonologue.data.Doable
@@ -79,6 +80,17 @@ object Understand {
         }
     }
 
+    /**
+     * [actions] without a to-do that says what a reminder beside it says ("TODO: milk" and
+     * "REMIND: {"day": "tomorrow"} | milk"): told of a time, ACTIONS sometimes answers both.
+     */
+    internal fun withoutTwins(actions: List<Action>): List<Action> {
+        val reminded = actions.filterIsInstance<Action.Remind>().map { it.what.trim().lowercase() }.filter { it.isNotEmpty() }
+        return actions.filterNot { a ->
+            a is Action.Todo && a.text.trim().lowercase().let { t -> reminded.any { it == t || t.contains(it) || it.contains(t) } }
+        }
+    }
+
     /** Rewords [item] with the one action of its kind among [actions] (a to-do beside it is ignored). */
     fun refine(store: NoteStore, item: Doable, actions: List<Action>) {
         val text = when (item) {
@@ -118,7 +130,10 @@ object Understand {
         // Several to-dos counted and no reminder, in a note with times to come ("Alle 14 devo
         // andare dal dentista e alle 15 dal parrucchiere", LjL's ci499 log): told the same; a
         // reminder it answers waits to be checked
-        val timedTodos = initial == null && !expand && counted && note.expectedReminders == 0 && note.expectedTodos > 1 &&
+        // Looking again at a short note without counts (after Expand) gets it too: "I need milk for
+        // tomorrow" was only reworded there (LjL's ci-log, 21 December)
+        val timedTodos = initial == null && !expand &&
+            (if (counted) note.expectedReminders == 0 && note.expectedTodos > 1 else NotePrompt.chunks(note.transcript).size == 1) &&
             readTimes(note.transcript, language, said)?.let { futureTimes(it, said) > 0 } == true
         val hint = when {
             timed != null || timedTodos -> ActionPrompt.Hint.Timed
@@ -137,6 +152,7 @@ object Understand {
         // named after the note
         val actions = ActionPrompt.check(ActionPrompt.parse(output, items.size), note.transcript, items.map { it.text }, remindersWanted)
             .map { if (it is Action.Remind && it.what.isBlank()) it.copy(what = note.title.ifBlank { note.transcript.take(80) }) else it }
+            .let { if (timedTodos) withoutTwins(it) else it }
         val reminders = actions.filterIsInstance<Action.Remind>()
         if (initial is Todo && timed != null) {
             val remind = reminders.firstOrNull()
