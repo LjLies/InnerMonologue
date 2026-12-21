@@ -172,7 +172,7 @@ start (`App.recoverInterrupted`).
   ticked box with only to-dos; the microphone stays for recording. While notes are being
   written and the app isn't on screen, "Writing down your notes" moves to a second channel
   ("with the app closed") so its pen shows in the status bar: default importance with no sound
-  or vibration, since a low ("silent") one's icon is hidden on Pixel phones; on screen,
+  or vibration, since some phones hide a low ("silent") one's icon; on screen,
   and while it only waits ready, it stays minimal (no status bar icon).
 - **Notes don't cross off to-dos** (LjL, 2026-12-12; was: the newest 30 open items numbered for
   the model with every note). With 14 or more, the model copied them all back into its answer,
