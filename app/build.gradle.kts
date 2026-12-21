@@ -1,6 +1,9 @@
 // SPDX-FileCopyrightText: 2026 LjL
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import java.util.zip.ZipFile
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -159,7 +162,54 @@ dependencies {
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 
+/**
+ * The licence texts the APK has to carry, as assets for About > Licences: this repository's
+ * LICENSES/, and the LICENSE and THIRD_PARTY_NOTICE.txt that Google's native libraries (LiteRT-LM,
+ * LiteRT) keep at the top of their AARs, where Android's build leaves them out of the APK. Taken
+ * from the AARs of the build itself, so they always match the versions used.
+ */
+abstract class LicenceTexts : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val libraries: ConfigurableFileCollection
+
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val texts: DirectoryProperty
+
+    @get:OutputDirectory
+    abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun write() {
+        val dir = output.get().asFile.apply { deleteRecursively() }.resolve("licences").apply { mkdirs() }
+        texts.get().asFile.listFiles().orEmpty().forEach { it.copyTo(dir.resolve(it.name)) }
+        val seen = HashSet<String>() // litert and litert-gpu carry the same texts
+        for (aar in libraries.files.sortedBy { it.name }) ZipFile(aar).use { zip ->
+            val text = listOf("LICENSE", "THIRD_PARTY_NOTICE.txt").joinToString("\n\n") { name ->
+                val entry = zip.getEntry(name) ?: throw GradleException("${aar.name} has no $name")
+                zip.getInputStream(entry).readBytes().toString(Charsets.UTF_8)
+            }
+            if (seen.add(text)) dir.resolve(aar.nameWithoutExtension + ".txt").writeText(text)
+        }
+        if (seen.isEmpty()) throw GradleException("No native library found to take the licence texts from")
+    }
+}
+
 androidComponents {
+    onVariants { variant ->
+        val task = tasks.register<LicenceTexts>("licenceTexts" + variant.name.replaceFirstChar { it.uppercase() }) {
+            texts.set(rootProject.layout.projectDirectory.dir("LICENSES"))
+            libraries.from(
+                variant.runtimeConfiguration.incoming.artifactView {
+                    lenient(true) // only the AARs
+                    attributes { attribute(Attribute.of("artifactType", String::class.java), "aar") }
+                    componentFilter { it is ModuleComponentIdentifier && it.module in setOf("litertlm-android", "litert", "litert-gpu") }
+                }.files,
+            )
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(task, LicenceTexts::output)
+    }
     onVariants(selector().withBuildType("debug")) { variant ->
         if (ciRunNumber != null) {
             val base = android.defaultConfig.versionCode ?: 1

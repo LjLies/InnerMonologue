@@ -206,6 +206,10 @@
     <string name="about_how">While you speak, the recording is saved and the speech app writes it down. When you\'re done, the language model (Gemma 4 E2B) gives the note a title and a category, and tidies the text. If the speech app or the model isn\'t ready, the recording waits and is processed later.</string>
     <string name="about_license">Inner Speech is free software under the GNU General Public License, version 3 or later. It uses Google\'s LiteRT-LM runtime and the Gemma 4 E2B and EmbeddingGemma 2 models, all under the Apache License 2.0, and InTime, under the GPL like Inner Speech, to read reminder times.</string>
     <string name="about_source">Source code</string>
+    <string name="licences_title">Licences</string>
+    <string name="licences_app">Inner Speech, InTime and the Open Transcribe interface</string>
+    <string name="licences_libraries">Android and Kotlin libraries, LiteRT-LM, LiteRT and the language identifier</string>
+    <string name="licences_notices">Licence and notices of the software it contains</string>
     <!-- To-dos and reminders -->
     <string name="tomorrow_at">Tomorrow, %1$s</string>
     <string name="undo">Undo</string>

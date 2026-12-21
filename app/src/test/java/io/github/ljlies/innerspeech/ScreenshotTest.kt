@@ -338,6 +338,8 @@ class ScreenshotTest {
 
     @Test fun about() = shoot("7_about") { AboutScreen(onBack = {}) }
 
+    @Test fun licences() = shoot("7_licences") { io.github.ljlies.innerspeech.ui.LicencesScreen(onBack = {}) }
+
     /** The store icon: the adaptive icon's visible circle (the middle 72 of its 108 dp), 512 px. */
     @Test fun icon() {
         val dir = System.getProperty("screenshots")

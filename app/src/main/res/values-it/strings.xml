@@ -205,6 +205,10 @@
     <string name="about_how">Mentre parli, la registrazione viene salvata e l\'app vocale la trascrive. Quando hai finito, il modello linguistico (Gemma 4 E2B) dà alla nota un titolo e una categoria e riordina il testo. Se l\'app vocale o il modello non sono pronti, la registrazione aspetta e viene elaborata dopo.</string>
     <string name="about_license">Inner Speech è software libero, distribuito con la GNU General Public License, versione 3 o successiva. Usa il runtime LiteRT-LM di Google e i modelli Gemma 4 E2B ed EmbeddingGemma 2, tutti con la Apache License 2.0, e InTime, con la GPL come Inner Speech, per leggere gli orari dei promemoria.</string>
     <string name="about_source">Codice sorgente</string>
+    <string name="licences_title">Licenze</string>
+    <string name="licences_app">Inner Speech, InTime e l\'interfaccia Open Transcribe</string>
+    <string name="licences_libraries">Librerie Android e Kotlin, LiteRT-LM, LiteRT e il riconoscitore della lingua</string>
+    <string name="licences_notices">Licenza e note sul software che contiene</string>
     <!-- To-dos and reminders -->
     <string name="tomorrow_at">Domani, %1$s</string>
     <string name="undo">Annulla</string>
