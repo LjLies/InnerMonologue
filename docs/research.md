@@ -1203,7 +1203,8 @@ conference starts Friday at 9, I need to print the programme". On the 20 battery
 a time it adds no reminder (the app sends the line only when InTime finds a time to come).
 
 **LjL's ci499 test (GPU, 21 December).** Replaying the log's TIDY and ACTIONS requests on the
-desktop CPU (`ci499/`): 3 of 11 TIDY and 3 of 11 ACTIONS answers came out the same; the rest
+desktop CPU (`ci499/`): 2 of 11 TIDY and 3 of 11 ACTIONS answers came out the same (both TIDY
+ones and one ACTIONS from the two requests the phone still ran on its CPU); the rest
 differ in wording and sometimes in substance (TIDY counted 2 reminders for "Dopo domani alle 14
 devo andare dal dentista…" on the CPU, 2 to-dos on the phone). The English items on Italian notes
 are not the GPU's: those notes went as "in English" (a language-detection miss, PR #76), and on
