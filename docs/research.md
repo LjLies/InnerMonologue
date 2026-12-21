@@ -1111,6 +1111,27 @@ Gemma as "Voice note:" and came back in Italian, filed under Giardinaggio. Fixed
 starter topics only for an empty library, in the app's language; a note whose words don't
 say takes the language of most other notes, then the phone's.
 
+### CPU against GPU on LjL's phone (2026-12-21, ci542, compare mode)
+
+LjL's Timings log with the comparison debug mode (design.md, "Comparing the processors"); the
+app ran on the CPU and 16 notes were sent again on the GPU in one batch (31 requests).
+
+- **Speed: the CPU is faster here.** LOAD: CPU 1.2–1.4 s, GPU 6.2 s (both with their cache).
+  With the instructions already read, median TIDY CPU 4.5 s against GPU 7.8 s, ACTIONS CPU
+  1.2 s against GPU 4.2 s. A GPU ACTIONS answering only NONE still took 4.2 s, against 0.85 s
+  on the CPU: about 3.3 s per request on the GPU that isn't the answer. Reading the
+  instructions isn't it (the first request of each kind, which read them, took no longer than
+  the rest), so the likely cost is copying the read session for each request on the GPU
+  (`Session.clone`); to check with first-word times on COMPARE entries. The GPU entries time
+  the whole request, so they match the CPU's.
+- **Same answers:** ACTIONS 15 of 16, TIDY 2 of 15. Most TIDY differences are wording (titles,
+  tags, "- " bullets). Where the meaning differs, the GPU was worse: 0 reminders counted
+  where the CPU counted 2 ("on the first day of the month… on the second day…"), 1 to-do
+  where the CPU counted 2 (doctor, then dentist), "devon" (a misheard "devo") read as Devon,
+  German tags translated to English.
+- **Both** read "on the first day of the month" as `{"day": "today"}` when asked again for the
+  missing reminder (18:17:40); not a processor difference.
+
 ### Models made for times (ChatGPT's survey for LjL; checked 2026-12-12)
 
 - **hindsight-ai/hs-date-1** (MIT on Hugging Face): 4.8 M parameters, 16 languages, dates only.
