@@ -193,10 +193,10 @@ start (`App.recoverInterrupted`).
   ACTIONS is told so and decides (a deadline counts as a time to remind at, LjL 21 December): if it answers a reminder, the to-do becomes a reminder at
   InTime's time waiting to be checked, on the same card; an edited or ticked to-do stays (LjL's
   ci486 log, 20 December). Several counted to-dos and no reminder, with times to come, get the same line;
-  the reminders ACTIONS answers wait to be checked (ci499). An X in the time's colour beside each time heading takes
-  the time away and leaves to-dos (LjL, 21 December: an icon, not words, not a second alarm); the
-  snackbar can undo it. On every time, not only one to check: suggestions also bring times that
-  aren't meant (a shop's opening hours, a past event read as tomorrow). Looking again at
+  the reminders ACTIONS answers wait to be checked (ci499). An X in the time's colour beside a time waiting to be
+  checked says "no time": its reminders become to-dos (LjL, 21 December: an icon, not words, not
+  a second alarm; checking confirms a time, the X is the other answer). The snackbar can undo it.
+  Not on sure times. Looking again at
   a short note without counts gets the time line too, and a to-do that repeats a reminder ACTIONS
   answered beside it is dropped ("TODO: milk" and "REMIND: tomorrow | milk"). A suggestion's pin shakes once when
   it first appears, to say that pinning makes it stick.

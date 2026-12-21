@@ -385,7 +385,7 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
    told about the time, answers one (the dentist in both languages does; "I need to buy shoes
    tomorrow" still doesn't); so do several counted to-dos with times (ci499). Short Italian
    notes taken for English: PR #76. A deadline counts as the time to remind at (LjL, 21 December);
-   an X beside a time turns its reminders into to-dos. Later, maybe: remind ahead of
+   an X beside a time to check turns its reminders into to-dos. To see (28 December): whether wrong suggested times (about 6 in 61 notes) need it on other times too. Later, maybe: remind ahead of
    a deadline (a day before "within a week", an hour before "in 3 hours"), which needs ACTIONS
    to mark deadlines. Open (LjL, ci499): misheard words ACTIONS keeps ("Dent") need another
    idea than a rule in the prompt, which made things worse.
