@@ -1,22 +1,17 @@
-Detta una nota da una scorciatoia nella schermata Home o da un riquadro delle impostazioni rapide, e comincia subito a registrare; oppure apri l'app per leggere e cercare le tue note, e tocca Parla. Mentre parli, le parole appaiono sullo schermo; quando tocchi Fatto, la nota viene salvata insieme alla registrazione.
+Il flusso di coscienza va dalla tua voce a una nota scritta, a cui poi un modello linguistico, se vuoi, dà un titolo e una categoria e mette in ordine il testo, per ricavarne infine cose da fare e promemoria da tenere d'occhio. Puoi sempre tornare a ciascuno dei passaggi precedenti e riascoltare l'audio originale.
 
-Poi un modello linguistico che funziona sul telefono dà alla nota un titolo e una categoria e trasforma quello che hai detto in un testo in ordine: spariscono intercalari e false partenze, le correzioni vengono applicate, gli elenchi diventano punti elenco. Quello che hai detto davvero resta con la nota, e così la registrazione: tocca una parola per ascoltare da lì, e mentre la riascolti vedi le parole che vengono dette.
+Le note si possono cercare per argomento o contenuto e filtrare per categoria. Con il modello linguistico installato, una domanda come «quando è il dentista?» può ricevere una risposta diretta, con le note da cui viene.
 
-Lo stesso modello trova cosa chiede una nota: cose da fare, che finiscono in un elenco; e promemoria («ricordami domani alle undici di chiamare il dentista»), che suonano a quell'ora. Quello che ha capito appare sulla nota, con il modo di cambiarlo o annullarlo.
+Inner Speech si può usare anche come assistente di Android, per dettare al volo una nota senza cercare l'app e nemmeno sbloccare lo schermo (o per fare una domanda, ma in quel caso lo schermo va sbloccato, per privacy).
 
-Le note si possono cercare per le parole che contengono o per l'argomento («medicina di mia madre» trova la nota sulla pastiglia della mamma), scrivendo o parlando, e filtrare per categoria. A una domanda («quando è il dentista?») risponde con le note trovate, mostrando da quali note viene la risposta. Le note si possono esportare in un file e importare di nuovo.
-
-L'app può anche fare da assistente del telefono, aperto tenendo premuto il tasto home o di accensione: ascolta subito, prende una nota o risponde a una domanda sulle tue note e legge la risposta ad alta voce. Sulla schermata di blocco prende note, e chiede di sbloccare prima di mostrare una risposta.
-
-<b>Cosa serve</b>
-• Un'app vocale sul telefono che trascriva le note, senza connessione: da Android 13, un servizio di riconoscimento vocale che accetta registrazioni (come Marmalade STT), oppure un'app che offre l'interfaccia Open Transcribe (come Scrib, o Anti-Vocale con quell'opzione attivata). L'app le elenca con un collegamento alle loro pagine su F-Droid, e una prova nelle impostazioni controlla che quella scelta funzioni. Senza, le note vengono registrate e trascritte più tardi, quando ce n'è una.
-• Per titoli, categorie, testo in ordine, cose da fare, promemoria e risposte: il modello linguistico Gemma 4 E2B (2,6 GB), scaricato su richiesta da Hugging Face. Mentre lavora usa circa 1,6 GB di memoria, quindi è consigliato un telefono con almeno 6 GB. Un test di velocità nelle impostazioni decide se farlo lavorare sul processore o sul processore grafico.
-• Per la ricerca per significato: il modello EmbeddingGemma 2 (165 MB), scaricato allo stesso modo.
-• Per le risposte lette ad alta voce: una voce di sintesi vocale sul telefono (su F-Droid, per esempio SherpaTTS, RHVoice o eSpeak NG).
+<b>Requisiti</b>
+• Un motore di riconoscimento vocale sul telefono che trascriva le note: deve accettare registrazioni (da Android 13 in poi) oppure supportare lo standard Open Transcribe (esempi open source sono Marmalade STT, Scrib o Anti-Vocale). Senza, le note si possono comunque registrare, ma verranno trascritte solo quando ce ne sarà uno.
+• Per titoli, categorie, testo in ordine, cose da fare, promemoria e risposte: il modello linguistico Gemma 4 E2B (2,6 GB, consigliato un telefono con almeno 6 GB di memoria), e il modello EmbeddingGemma 2 (165 MB) per cercare per significato (entrambi scaricati su richiesta da Hugging Face).
+• Per le risposte lette ad alta voce: una voce di sintesi vocale sul telefono (su F-Droid, per esempio Supertonic TTS, SherpaTTS, RHVoice o eSpeak NG).
 • Un telefono a 64 bit con Android 8 o successivo.
 
 <b>Privacy</b>
 Registrazioni e note restano sul telefono. L'unico uso della rete è il download dei modelli, quando lo chiedi.
 
 <b>Limiti</b>
-Questa è una prima versione. Il testo in ordine, le cose da fare, i promemoria e le risposte vengono da un modello piccolo e possono essere sbagliati: quello che hai detto e la registrazione restano accanto, e ogni promemoria mostra le parole da cui è stata ricavata l'ora. Le registrazioni sono salvate non compresse, circa 2 MB al minuto.
+Questa è una prima versione. Il testo in ordine, le cose da fare, i promemoria e le risposte vengono da un modello piccolo e possono essere sbagliati: quello che hai detto e la registrazione restano accanto, e ogni promemoria mostra le parole da cui è stata ricavata l'ora.
