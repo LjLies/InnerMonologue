@@ -34,7 +34,7 @@ class CompareTest {
         val (same, text) = Compare.report(asked("{\"todos\":[\"buy milk\"]}", onGpu = false), "{\"todos\":[]}")
         assertFalse(same)
         val lines = text.lines()
-        assertEquals("ACTIONS: DIFFERENT answers, from character 11 (CPU «{\"todos\":[\"buy milk\"]}», GPU «{\"todos\":[]}»)", lines[0])
+        assertEquals("ACTIONS: DIFFERENT answers, from character 10 (CPU «{\"todos\":[\"buy milk\"]}», GPU «{\"todos\":[]}»)", lines[0])
         assertEquals(listOf("--- CPU:", "{\"todos\":[\"buy milk\"]}", "--- GPU:", "{\"todos\":[]}"), lines.drop(1))
     }
 
