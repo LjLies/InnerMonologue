@@ -998,7 +998,10 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     output. The phrases were used to make the rule, so they are not held out.
   - Also found: a note ending on "about", "circa" and the like with no full stop made InTime throw.
     The app caught it, so the note silently got no to-dos or reminders. Fixed.
+  - Italian and Spanish times need their article ("circa alle due"), as LjL pointed out, so there a
+    bare "circa due" is never a time (LjLies/InTime#7).
   - Still wrong: "call mum around six cook dinner", said with nothing in between, loses its time.
+    Italian "dai acqua alle due piante" is still read as two o'clock.
 - **One request per note (G8)** (2026-12-13; `docs/results/g8/`). Gemma 4 E2B on the desktop,
   greedy. Today a note takes two requests: the tidy request, then the to-do request (TODO and
   REMIND lines, with each time as JSON). The question was whether the tidy request alone can say
