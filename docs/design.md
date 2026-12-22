@@ -152,8 +152,11 @@ start (`App.recoverInterrupted`).
   log on the phone stays whole: a note's category is only known after it has been written, and may
   change, so the choice is applied when sharing. A question is left out with any of the notes it
   was answered from. Once a category is left out, so is what can't be told to be outside it
-  (deleted notes, notes with no category yet, steps logged before this), unless ticked by hand;
+  (deleted notes, notes with no category yet), unless ticked by hand;
   and its name is taken out of the list of categories in the other notes' requests.
+  A slider takes only the latest steps, and the text can be saved to a file as well as shared: 100
+  steps with their words were too much for KDE Connect and for a Matrix message (LjL). Clear is
+  away from Share and asks first: it could lose a long CPU and GPU comparison by mistake.
 - **An unsure time is checked, not guessed** (LjL's plan, 2026-12-11): the model may end a
   reminder's "when" with "?", and a "when" the app can't read is unsure too. Such a reminder is
   kept with the best guess (or the next day at 9:00) in state `CHECK`: it doesn't ring; the note
