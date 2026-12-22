@@ -146,6 +146,85 @@ Sources: [Open ASR Leaderboard, Italian (mirror)](https://paperswithcode.co/benc
 engine READMEs: [Anti-Vocale](https://github.com/RisorseArtificiali/anti-vocale),
 [Marmalade](https://github.com/maxwhipw/marmalade-stt-android), [Scrib](https://github.com/23rd/Scrib).
 
+### Names the recogniser mishears
+
+*2026-12-22. LjL's log: "Ayuta Me" and "iotomy" (AiutaMi), "LGL droid" (LjL-Droid), "Cloud"
+(Claude), "Valitudo" (Valetudo), "para keet" (Parakeet). Two ways: hint words for the recogniser, or
+Gemma correcting the transcript from a glossary. Both tried. Data: `docs/results/glossary/`.*
+
+**What the engines accept** (source code of the F-Droid releases, read 2026-12-22):
+
+| Engine | Hint words with Parakeet | From our app |
+|---|---|---|
+| Anti-Vocale 1.18.2 | Yes: Settings, "Personal dictionary", strength 1.5 (default) to 5; applies when the model next loads | No, only its own list; it also covers requests that come through Open Transcribe |
+| Marmalade 1.2.3 | No; a "Replacement dictionary" (exact text in, text out), applied to what it returns to other apps | No |
+| Scrib 0.40 | No; its library (transcribe.cpp) takes a vocabulary for Whisper, Qwen3-ASR and others, not Parakeet, and Scrib doesn't use it | No |
+
+- Android has `EXTRA_BIASING_STRINGS` (API 33) for passing hint words, but none of the three reads it.
+  Open Transcribe v5 has no field for them; its rules allow appending one in a new version.
+- "Question mark" written as "?": **not Parakeet**. Plain Parakeet v3 kept the words "question mark"
+  in 3 of 3 synthetic voices. Marmalade has a switch that does it (Text cleanup, Voice commands,
+  "Punctuation words", English only, off by default). Not known: which engine and settings LjL had.
+
+**Hint words on Parakeet v3** (int8, sherpa-onnx 2.0.4; 16 hint words; 82 short synthetic clips with
+99 names; "wrong" is a listed name written where another word was said):
+
+| Strength | Names right | Wrong names |
+|---|---|---|
+| no hint words | 27 | 0 |
+| 1.5 (Anti-Vocale's default) | 34 | 0 |
+| 2.5 | 38 | 0 |
+| 4 (`length_reward` 0.5) | 46 | 3 |
+| 5 | 55 | 10 |
+| 6 (`length_reward` 0.5) | 64 | 18 |
+
+- Strong hint words **drop whole sentences** in longer audio: of 8 clips of 30–46 s, 0 lost any at 1.5,
+  1 at 3, 2 at 5. sherpa-onnx's `length_reward` (0.5, advised for Parakeet) left 1 of the 2, plus a
+  few words lost in another clip. VocaPhone saw the same and keeps v3 without hint words
+  ([PR 494](https://github.com/VocaHQ/vocaphone/pull/494), before trying `length_reward`).
+- AiutaMi was rarely fixed: the hint works on spelling, and an Italian name said in an English
+  sentence is heard as quite different letters.
+- It needs a slower search (`modified_beam_search`): 1.3 to 1.6 times the decoding time here,
+  about 3 times by Anti-Vocale's notes.
+- sherpa-onnx before 2.0.2 lost speech with this search ([PR 4084](https://github.com/k2-fsa/sherpa-onnx/pull/4084)).
+
+**A glossary with Gemma 4 E2B** (desktop CPU; 10 notes with 16 names, 12 of them misheard, and 10 notes
+of ordinary words chosen to sound like a name, such as "clouds", "habits", "aiutami"):
+
+| Where the glossary goes | Names right (of 16) | Wrong names |
+|---|---|---|
+| none | 4 | 0 |
+| B. a line in the tidy request | 5 | 0 |
+| C. the same, with a rule in the instructions | 5 | 0 |
+| D. a request of its own: "answer *heard => name*, or NONE" | 10 | 5 |
+| E. D with two examples | 13 | 5 |
+| F. E, with what each name is and how it was misheard before | 14 | 6 |
+
+- In the tidying instructions a glossary is **ignored**. As a request of its own it works, and
+  the answer is safer: the app replaces only words that are in the transcript with names that are in the
+  list, and can show or undo each one.
+- A second question for each correction (the two versions, "which did the speaker mean?") kept all
+  the right ones of F and refused 3 of its 6 wrong ones. Left: "iotomy" as Claude, "parrot" as Parakeet, "aiutami" (help me) as
+  AiutaMi.
+- On Parakeet's output for the 82 synthetic clips, E took the names right from 27 to **57** of 99, with
+  10 wrong (5 of them "habits" as "Loop Habits" in one sentence, 5 "Claude").
+- 2 to 3 s for the request and 1 to 2 s for each second question on the desktop; the phone wasn't measured.
+
+**Training our own Parakeet** on these names: not worth it now. The reports found
+([Canadian English](https://huggingface.co/luvette/parakeet-tdt-0.6b-v3-ca),
+[impaired speech](https://huggingface.co/dys-asr/parakeet-tdt-0.6b-syn), from their summaries) say
+synthetic speech didn't improve results on real speech, so it would take recordings of the speaker, and
+every new name would mean training again. An engine of our own could take the glossary as
+hint words at a low strength and leave the rest to Gemma.
+
+**Limits.** Synthetic voices, the accented ones hard to understand even for ordinary words; none is
+LjL's. The 10 ordinary notes are traps, so real notes should see fewer wrong names. The wording
+of E and F was chosen on the same 20 notes it is scored on.
+
+**Conclusion:** the glossary belongs in our app, as a request to Gemma before tidying: it works with any
+engine and did better than safe hint words. Its corrections must be visible and easy to undo. Hint words
+in the engine are a small extra (plan.md J12).
+
 ## 2. Tidying, titling and classifying: the language model
 
 Task: turn a stream-of-consciousness transcript into a written note (fillers and false starts
@@ -908,6 +987,24 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     found, so the reminder waits to be checked, and a duration alone as no time. (A first version
     dropped lone durations in InTime itself; LjL pointed out that "for the next ten minutes" is
     worth keeping parseable, so that decision moved to the app.)
+- **InTime: "about two" before a counted thing** (LjL's log of 2026-12-22; LjLies/InTime#6,
+  `tests/traps/traps_about` there). "Merge about two changes into Euclido" ("Valetudo", misheard)
+  gave 14:00.
+  - "About" counted the same as "at", so any bare number up to 24 after it was a clock time; so
+    were numbers after "like", "maybe", "circa", "etwa", "environ" and similar, in all six languages.
+  - Now such a number is an amount when a word that could be the thing counted follows. "Call Bea
+    about two" and "around six if it rains" stay times. On 58 phrases written for it: 32 right
+    before, 58 after; with ten more added later, 68 of 68. The 2,155 older cases give the same
+    output. The phrases were used to make the rule, so they are not held out.
+  - Also found: a note ending on "about", "circa" and the like with no full stop made InTime throw.
+    The app caught it, so the note silently got no to-dos or reminders. Fixed.
+  - Italian and Spanish times need their article ("circa alle due"), as LjL pointed out, so there a
+    bare "circa due" is never a time (LjLies/InTime#7).
+  - About 5 million generated notes in the six languages then found two rarer ways to make InTime
+    throw: the eve of Mardi Gras when it is on 29 February (2028), and numbers of more than about
+    ten digits joined to another by ":", ".", "/" or "-". Fixed (LjLies/InTime#8); none throws now.
+  - Still wrong: "call mum around six cook dinner", said with nothing in between, loses its time.
+    Italian "dai acqua alle due piante" is still read as two o'clock.
 - **One request per note (G8)** (2026-12-13; `docs/results/g8/`). Gemma 4 E2B on the desktop,
   greedy. Today a note takes two requests: the tidy request, then the to-do request (TODO and
   REMIND lines, with each time as JSON). The question was whether the tidy request alone can say

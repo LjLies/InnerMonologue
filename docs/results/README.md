@@ -92,3 +92,15 @@ to-do with a time, with and without hint T1.
 `multi.json` (several to-dos with times), `asr.json` (misheard words) with `out6.jsonl` (T1, T2 =
 `hints_t2.txt`, and N1 = `actions_asr.txt` on all notes); `ci499/`: LjL's phone requests
 (`jobs.jsonl`, phone answers in `phone.json`) replayed on the CPU (`cpu.jsonl`).
+
+## glossary/ — names the recogniser mishears (research.md §1, "Names the recogniser mishears", 2026-12-22)
+
+Scratch scripts with paths as they ran. `tts.py` speaks 17 sentences (Piper voices: 2 American, 4
+accented, 1 Italian; 82 clips), `asr.py` transcribes them with Parakeet v3 with and without hint words, `long.py` the same
+joined into 30–46 s clips. `parakeet.jsonl`, `parakeet-long.txt`: what came out, per strength.
+`cases.json`: 10 notes with misheard names (7 from LjL's log) and 10 with ordinary words that sound like
+one. `mkjobs.py`, `mk2.py`, `mk3.py` make Gemma's requests (run with `suggest/runjobs.py`);
+`gemma-cases.jsonl` keys: A no glossary, B glossary in the tidy request, C the same with a rule, D the
+request of its own (`pairs.txt`), E with examples (`pairsex.txt`), F also with what each name is.
+`gemma-verify.jsonl`: the second look at F's corrections (`verify.txt`). `gemma-synthetic.jsonl`:
+E on Parakeet's own output. `score.py`, `score_s.py`: the counts.
