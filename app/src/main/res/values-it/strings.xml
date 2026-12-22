@@ -301,7 +301,8 @@
     <string name="timings_share_deleted">Nota eliminata</string>
     <string name="timings_share_all">Tutti i %1$d passaggi</string>
     <string name="timings_share_last">Gli ultimi %1$d passaggi su %2$d</string>
-    <string name="timings_share_file">Condividi come file</string>
+    <string name="timings_share_file">Come file</string>
+    <string name="timings_share_text">Come testo</string>
     <string name="timings_clear_ask">Cancellare tutti i tempi, compresi i confronti tra CPU e GPU? Non si possono recuperare.</string>
     <plurals name="timings_share_steps">
         <item quantity="one">Condividi %1$d passaggio</item>

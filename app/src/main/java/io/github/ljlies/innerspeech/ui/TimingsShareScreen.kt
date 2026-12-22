@@ -16,13 +16,12 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -116,10 +115,11 @@ fun TimingsShareContent(
     Scaffold(
         topBar = { BackTopBar(stringResource(R.string.timings_share_title), onBack) },
         bottomBar = {
-            Row(Modifier.navigationBarsPadding().fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = onShareFile, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_share_file)) }
-                Button(onClick = onShare, enabled = count > 0, modifier = Modifier.weight(1f)) {
-                    Text(pluralStringResource(R.plurals.timings_share_steps, count, count))
+            Column(Modifier.navigationBarsPadding().fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(pluralStringResource(R.plurals.timings_share_steps, count, count), style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    FilledTonalButton(onClick = onShareFile, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_share_file)) }
+                    FilledTonalButton(onClick = onShare, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_share_text)) }
                 }
             }
         },
