@@ -3,9 +3,9 @@
 
 package io.github.ljlies.innerspeech.ui
 
+import android.content.ClipData
+import android.content.Context
 import android.content.Intent
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -25,15 +25,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -43,6 +40,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import io.github.ljlies.innerspeech.R
 import io.github.ljlies.innerspeech.Settings
 import io.github.ljlies.innerspeech.ai.Timings
@@ -50,9 +48,7 @@ import io.github.ljlies.innerspeech.ai.TimingsShare
 import io.github.ljlies.innerspeech.data.Note
 import io.github.ljlies.innerspeech.data.NoteStore
 import io.github.ljlies.innerspeech.store
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import java.io.File
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -67,20 +63,6 @@ fun TimingsShareScreen(onBack: () -> Unit) {
     val notes by context.store.notes.collectAsState()
     val settings = remember { Settings(context) }
     var choice by remember { mutableStateOf(settings.timingsShare) }
-    val scope = rememberCoroutineScope()
-    val snackbar = remember { SnackbarHostState() }
-    val saveTo = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
-        uri ?: return@rememberLauncherForActivityResult
-        val text = TimingsShare.text(entries, notes, choice)
-        scope.launch {
-            val saved = withContext(Dispatchers.IO) {
-                runCatching { context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) } }
-            }
-            snackbar.showSnackbar(
-                saved.fold({ context.getString(R.string.timings_saved) }, { context.getString(R.string.backup_failed, it.message ?: it.toString()) }),
-            )
-        }
-    }
     TimingsShareContent(
         entries, notes, choice, onBack,
         onChoice = {
@@ -91,9 +73,25 @@ fun TimingsShareScreen(onBack: () -> Unit) {
             val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, TimingsShare.text(entries, notes, choice))
             context.startActivity(Intent.createChooser(send, null))
         },
-        onSave = { saveTo.launch("inner-speech-timings-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.ROOT).format(Date()) + ".txt") },
-        snackbar = snackbar,
+        onShareFile = { shareFile(context, TimingsShare.text(entries, notes, choice)) },
     )
+}
+
+/**
+ * Shares [text] as a .txt file: as plain text a long log crashes some apps (KDE Connect). The file
+ * stays in the cache for a day, since the app that gets it may take a while to read it.
+ */
+internal fun shareFile(context: Context, text: String) {
+    val dir = File(context.cacheDir, "shared").apply { mkdirs() }
+    val now = Date()
+    dir.listFiles()?.filter { it.lastModified() < now.time - 24 * 3_600_000L }?.forEach { it.delete() }
+    val file = File(dir, "inner-speech-timings-" + SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.ROOT).format(now) + ".txt")
+    file.writeText(text)
+    val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    send.clipData = ClipData.newRawUri(null, uri) // what carries the permission through the chooser
+    context.startActivity(Intent.createChooser(send, null))
 }
 
 @Composable
@@ -104,8 +102,7 @@ fun TimingsShareContent(
     onBack: () -> Unit,
     onChoice: (TimingsShare.Choice) -> Unit,
     onShare: () -> Unit,
-    onSave: () -> Unit = {},
-    snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    onShareFile: () -> Unit = {},
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val time = remember(locale) { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale) }
@@ -120,13 +117,12 @@ fun TimingsShareContent(
         topBar = { BackTopBar(stringResource(R.string.timings_share_title), onBack) },
         bottomBar = {
             Row(Modifier.navigationBarsPadding().fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OutlinedButton(onClick = onSave, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_save)) }
+                OutlinedButton(onClick = onShareFile, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_share_file)) }
                 Button(onClick = onShare, enabled = count > 0, modifier = Modifier.weight(1f)) {
                     Text(pluralStringResource(R.plurals.timings_share_steps, count, count))
                 }
             }
         },
-        snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),

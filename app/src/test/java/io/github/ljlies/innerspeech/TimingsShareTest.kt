@@ -109,6 +109,21 @@ class TimingsShareTest {
     }
 
     @Test
+    fun sharedAsAFileOthersCanRead() {
+        val app = org.robolectric.RuntimeEnvironment.getApplication()
+        val activity = org.robolectric.Robolectric.buildActivity(android.app.Activity::class.java).get()
+        io.github.ljlies.innerspeech.ui.shareFile(activity, "the log, perché no")
+        val chooser = org.robolectric.Shadows.shadowOf(activity).nextStartedActivity
+        @Suppress("DEPRECATION")
+        val send = chooser.getParcelableExtra<android.content.Intent>(android.content.Intent.EXTRA_INTENT)!!
+        val uri = send.clipData!!.getItemAt(0).uri
+        assertEquals("content", uri.scheme)
+        assertTrue(uri.lastPathSegment!!.endsWith(".txt"))
+        assertTrue(send.flags and android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+        assertEquals("the log, perché no", app.contentResolver.openInputStream(uri)!!.use { it.reader().readText() })
+    }
+
+    @Test
     fun choiceIsKept() {
         val choice = Choice(true, setOf("Health", "Dreams"), mapOf("n1" to true, "q70" to false), last = 20)
         assertEquals(choice, Choice.fromJson(choice.toJson()))

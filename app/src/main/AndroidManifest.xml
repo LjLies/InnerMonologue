@@ -165,7 +165,7 @@
                 android:value="false" />
         </service>
 
-        <!-- Hands a note's text or recording to the app chosen in the share sheet -->
+        <!-- Hands the Timings log, as a file, to the app chosen in the share sheet -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"
