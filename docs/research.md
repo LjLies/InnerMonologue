@@ -908,6 +908,18 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
     found, so the reminder waits to be checked, and a duration alone as no time. (A first version
     dropped lone durations in InTime itself; LjL pointed out that "for the next ten minutes" is
     worth keeping parseable, so that decision moved to the app.)
+- **InTime: "about two" before a counted thing** (LjL's log of 2026-12-22; LjLies/InTime#6,
+  `tests/traps/traps_about` there). "Merge about two changes into Euclido" ("Valetudo", misheard)
+  gave 14:00.
+  - "About" counted the same as "at", so any bare number up to 24 after it was a clock time; so
+    were numbers after "like", "maybe", "circa", "etwa", "environ" and similar, in all six languages.
+  - Now such a number is an amount when a word that could be the thing counted follows. "Call Bea
+    about two" and "around six if it rains" stay times. On 58 phrases written for it: 32 right
+    before, 58 after; with ten more added later, 68 of 68. The 2,155 older cases give the same
+    output. The phrases were used to make the rule, so they are not held out.
+  - Also found: a note ending on "about", "circa" and the like with no full stop made InTime throw.
+    The app caught it, so the note silently got no to-dos or reminders. Fixed.
+  - Still wrong: "call mum around six cook dinner", said with nothing in between, loses its time.
 - **One request per note (G8)** (2026-12-13; `docs/results/g8/`). Gemma 4 E2B on the desktop,
   greedy. Today a note takes two requests: the tidy request, then the to-do request (TODO and
   REMIND lines, with each time as JSON). The question was whether the tidy request alone can say
