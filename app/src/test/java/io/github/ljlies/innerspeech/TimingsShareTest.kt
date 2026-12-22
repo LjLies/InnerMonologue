@@ -118,7 +118,7 @@ class TimingsShareTest {
     }
 
     @Test
-    fun aboutReachesWhatIsRecordedDeepInside() = runBlocking {
+    fun aboutReachesWhatIsRecordedDeepInside() = runBlocking<Unit> {
         Timings.clear()
         Timings.about(About(listOf(7))) {
             coroutineScope {
