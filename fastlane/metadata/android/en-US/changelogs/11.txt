@@ -1,0 +1,4 @@
+- Sharing the timings (Settings → Timings): choose which notes and categories to leave out, how many steps, and whether to include your words or only numbers. Share as a file or as text.
+- Clearing the timings asks first.
+- Reminder times you still need to check now pulse.
+- “About two changes” is no longer read as two o’clock, and odd dates or very long numbers no longer cause errors.

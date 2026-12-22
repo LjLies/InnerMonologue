@@ -1,0 +1,4 @@
+- Condivisione dei tempi (Impostazioni → Tempi): scegli quali note e categorie escludere, quanti passaggi, e se includere le tue parole o solo i numeri. Condividi come file o come testo.
+- Prima di cancellare i tempi viene chiesta conferma.
+- Gli orari dei promemoria ancora da controllare ora pulsano.
+- “Circa due” non viene più letto come le due, e date strane o numeri molto lunghi non causano più errori.
