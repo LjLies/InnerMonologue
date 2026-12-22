@@ -289,7 +289,22 @@
     <string name="timings_title">Tempi</string>
     <string name="settings_timings_desc">Quanto ha richiesto ogni passaggio su questo telefono</string>
     <string name="timings_clear">Cancella</string>
-    <string name="timings_desc">Gli ultimi 100 passaggi: caricamento dei modelli, ogni richiesta all’assistente di scrittura, trascrizione di una registrazione, indicizzazione di una nota per la ricerca. “Istruzioni già lette” vuol dire che l’assistente ha riusato istruzioni lette per una nota precedente. Condividendo si invia l’elenco con ciò che ogni richiesta ha mandato all’assistente e ciò che ha risposto, comprese le parole delle tue note.</string>
+    <string name="timings_desc">Gli ultimi 100 passaggi: caricamento dei modelli, ogni richiesta all’assistente di scrittura, trascrizione di una registrazione, indicizzazione di una nota per la ricerca. “Istruzioni già lette” vuol dire che l’assistente ha riusato istruzioni lette per una nota precedente. Quando condividi scegli quali note escludere e se includere le loro parole.</string>
+    <string name="timings_share_title">Condividi i tempi</string>
+    <string name="timings_share_words">Includi le parole</string>
+    <string name="timings_share_words_on">Condivide ciò che ogni richiesta ha mandato all’assistente e ciò che ha risposto: le parole delle tue note, i titoli e le categorie.</string>
+    <string name="timings_share_words_off">Solo numeri: quando è avvenuto ogni passaggio, quanto è durato e quanto testo ha letto e scritto.</string>
+    <string name="timings_share_categories">Categorie</string>
+    <string name="timings_share_categories_desc">Toccane una per escludere le sue note. Vengono allora escluse anche le note eliminate e le altre di cui non si conosce la categoria, a meno che tu non le selezioni qui sotto.</string>
+    <string name="timings_share_notes">Note e domande</string>
+    <string name="timings_share_question">Domanda: %1$s</string>
+    <string name="timings_share_deleted">Nota eliminata</string>
+    <string name="timings_share_old">Passaggi di quando l’app non teneva traccia delle note</string>
+    <plurals name="timings_share_steps">
+        <item quantity="one">Condividi %1$d di %2$d passaggio</item>
+        <item quantity="many">Condividi %1$d di %2$d passaggi</item>
+        <item quantity="other">Condividi %1$d di %2$d passaggi</item>
+    </plurals>
     <string name="timings_none">Ancora nulla di misurato.</string>
     <string name="timings_average">Medie</string>
     <string name="timings_recent">Dal più recente</string>

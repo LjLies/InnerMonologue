@@ -4,9 +4,12 @@
 package io.github.ljlies.innerspeech.ai
 
 import android.content.Context
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.asContextElement
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -22,6 +25,14 @@ object Timings {
      * sent again on the other processor, and whether the answer was the same ([Compare]).
      */
     enum class Kind { LOAD, PRIME, TIDY, TIDY_PART, ACTIONS, WHEN, ASK, KEYWORDS, TRANSCRIBE, INDEX, TIME, BENCH, COMPARE, OTHER }
+
+    /**
+     * Whose steps these are: the note being processed, or a question (by when it was asked) and
+     * the notes it was answered from. Lets a note be left out when sharing ([TimingsShare]).
+     */
+    data class About(val notes: List<Long> = emptyList(), val question: Long? = null) {
+        val key: String? get() = question?.let { "q$it" } ?: notes.firstOrNull()?.let { "n$it" }
+    }
 
     /**
      * One measurement. [firstMs]: until the first words of the answer (reading the instructions and
@@ -41,7 +52,13 @@ object Timings {
         val answer: String? = null,
         /** For a COMPARE entry: whether both processors gave the same answer. */
         val same: Boolean? = null,
+        val about: About? = null,
+        /** The length of [sent], in a copy without it. */
+        val sentChars: Int? = null,
     )
+
+    /** Steps about no note in particular, whichever note they happened for. */
+    private val SHARED = setOf(Kind.LOAD, Kind.PRIME, Kind.BENCH)
 
     const val KEEP = 100
     private const val FILE = "timings.json"
@@ -57,6 +74,15 @@ object Timings {
         _entries.value = runCatching { fromJson(f.readText()) }.getOrDefault(emptyList())
     }
 
+    private val current = ThreadLocal<About?>()
+
+    /** What the steps being taken now are about, as [about] said. */
+    val currentAbout: About? get() = current.get()
+
+    /** Runs [block]; everything it records, however deep, is about [about]. */
+    suspend fun <T> about(about: About?, block: suspend CoroutineScope.() -> T): T =
+        withContext(current.asContextElement(about), block)
+
     fun record(entry: Entry) {
         synchronized(this) {
             _entries.value = (_entries.value + entry).takeLast(KEEP)
@@ -68,9 +94,10 @@ object Timings {
     fun record(
         kind: Kind, startedAt: Long, firstAt: Long? = null, chars: Int? = null, reused: Boolean? = null, gpu: Boolean? = null,
         model: String? = null, sent: String? = null, answer: String? = null, same: Boolean? = null,
+        about: About? = currentAbout,
     ) {
         val now = System.currentTimeMillis()
-        record(Entry(now, kind, now - startedAt, firstAt?.let { it - startedAt }, chars, reused, gpu, model, sent, answer, same))
+        record(Entry(now, kind, now - startedAt, firstAt?.let { it - startedAt }, chars, reused, gpu, model, sent, answer, same, about.takeIf { kind !in SHARED }))
     }
 
     fun clear() = synchronized(this) {
@@ -89,6 +116,10 @@ object Timings {
                 e.sent?.let { put("sent", it) }
                 e.answer?.let { put("answer", it) }
                 e.same?.let { put("same", it) }
+                e.about?.let { a ->
+                    put("notes", JSONArray(a.notes))
+                    a.question?.let { put("question", it) }
+                }
             },
         )
     }.toString()
@@ -109,8 +140,14 @@ object Timings {
                 sent = if (o.has("sent")) o.getString("sent") else null,
                 answer = if (o.has("answer")) o.getString("answer") else null,
                 same = if (o.has("same")) o.getBoolean("same") else null,
+                about = aboutFrom(o),
             )
         }
+    }
+
+    /** The "notes" and "question" of [o], as [toJson] and [Compare.toJson] write them. */
+    internal fun aboutFrom(o: JSONObject): About? = o.optJSONArray("notes")?.let { n ->
+        About((0 until n.length()).map { n.getLong(it) }, if (o.has("question")) o.getLong("question") else null)
     }
 
     /** Averages by kind: (count, mean ms, mean first-words ms or null). */
@@ -122,7 +159,7 @@ object Timings {
             Summary(key.first, key.second, key.third, list.size, list.sumOf { it.ms } / list.size, firsts.takeIf { it.isNotEmpty() }?.let { it.sum() / it.size })
         }.sortedWith(compareBy({ it.kind.ordinal }, { it.model }, { it.reused == true }))
 
-    /** All of it as plain text, to share: each step with what the model was sent and gave back. */
+    /** [entries] as plain text, to share: each step, with what the model was sent and gave back if there. */
     fun asText(entries: List<Entry>): String = entries.joinToString("\n\n") { e ->
         buildString {
             append(java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT).format(java.util.Date(e.at)))
@@ -132,6 +169,8 @@ object Timings {
             if (e.gpu == true) append("  GPU")
             e.reused?.let { append(if (it) "  instructions already read" else "  instructions read now") }
             e.same?.let { append(if (it) "  same" else "  DIFFERENT") }
+            e.sentChars?.let { append("  sent ").append(it).append(" characters") }
+            if (e.answer == null) e.chars?.let { append("  got ").append(it).append(" characters") }
             e.sent?.let { append("\n--- sent:\n").append(it) }
             e.answer?.let { append("\n--- answer:\n").append(it) }
         }

@@ -6,6 +6,7 @@ package io.github.ljlies.innerspeech
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import io.github.ljlies.innerspeech.ai.TimingsShare
 
 /** User settings, in SharedPreferences. */
 class Settings(context: Context) {
@@ -53,6 +54,12 @@ class Settings(context: Context) {
     var compareProcessors: Boolean
         get() = prefs.getBoolean("compare_processors", false)
         set(v) = prefs.edit { putBoolean("compare_processors", v) }
+
+    /** What was last chosen to share of the Timings ([io.github.ljlies.innerspeech.ai.TimingsShare]). */
+    var timingsShare: TimingsShare.Choice
+        get() = prefs.getString("timings_share", null)?.let { runCatching { TimingsShare.Choice.fromJson(it) }.getOrNull() }
+            ?: TimingsShare.Choice()
+        set(v) = prefs.edit { putString("timings_share", v.toJson()) }
 
     /** The last speed test's result ([io.github.ljlies.innerspeech.ai.Bench.Result], as JSON). */
     var benchResult: String?

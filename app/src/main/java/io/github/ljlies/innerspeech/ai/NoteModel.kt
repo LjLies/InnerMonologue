@@ -74,7 +74,7 @@ class NoteModel private constructor(
         logged: String = prompt,
         onText: (String) -> Unit = {},
     ): String = answer(system, prompt, kind, logged, onText).also { text ->
-        onAnswer?.invoke(Compare.Asked(system, prompt, kind, logged, text, onGpu))
+        onAnswer?.invoke(Compare.Asked(system, prompt, kind, logged, text, onGpu, Timings.currentAbout))
     }
 
     private suspend fun answer(system: String, prompt: String, kind: Timings.Kind, logged: String, onText: (String) -> Unit): String = withContext(Dispatchers.IO) {

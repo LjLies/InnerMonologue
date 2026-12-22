@@ -27,6 +27,7 @@ object Compare {
         val logged: String,
         val answer: String,
         val onGpu: Boolean,
+        val about: Timings.About? = null,
     )
 
     /** Requests kept at most until the comparison runs; older ones are dropped. */
@@ -41,7 +42,12 @@ object Compare {
     fun toJson(list: List<Asked>): String = JSONArray().apply {
         for (a in list) put(
             JSONObject().put("system", a.system).put("prompt", a.prompt).put("kind", a.kind.name)
-                .put("logged", a.logged).put("answer", a.answer).put("gpu", a.onGpu),
+                .put("logged", a.logged).put("answer", a.answer).put("gpu", a.onGpu).apply {
+                    a.about?.let { b ->
+                        put("notes", JSONArray(b.notes))
+                        b.question?.let { put("question", it) }
+                    }
+                },
         )
     }.toString()
 
@@ -53,6 +59,7 @@ object Compare {
                 o.getString("system"), o.getString("prompt"),
                 runCatching { Timings.Kind.valueOf(o.getString("kind")) }.getOrDefault(Timings.Kind.OTHER),
                 o.getString("logged"), o.getString("answer"), o.getBoolean("gpu"),
+                Timings.aboutFrom(o),
             )
         }
     }

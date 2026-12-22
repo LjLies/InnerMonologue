@@ -3,7 +3,6 @@
 
 package io.github.ljlies.innerspeech.ui
 
-import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,7 +43,7 @@ import java.util.Locale
 
 /** How long things took on this phone (ai/Timings.kt), for finding what's slow. */
 @Composable
-fun TimingsScreen(onBack: () -> Unit) {
+fun TimingsScreen(onBack: () -> Unit, onShare: () -> Unit) {
     val entries by Timings.entries.collectAsState()
     val settings = Settings(LocalContext.current)
     var compare by remember { mutableStateOf(settings.compareProcessors) }
@@ -52,7 +51,7 @@ fun TimingsScreen(onBack: () -> Unit) {
     val comparing by LoadedModel.comparing.collectAsState()
     val context = LocalContext.current
     TimingsContent(
-        entries, onBack, onClear = { Timings.clear() },
+        entries, onBack, onClear = { Timings.clear() }, onShare = onShare,
         compare = compare, onCompare = { compare = it; settings.compareProcessors = it },
         waiting = waiting, comparing = comparing, onCompareNow = { LoadedModel.compareNow(context) },
     )
@@ -63,6 +62,7 @@ fun TimingsContent(
     entries: List<Timings.Entry>,
     onBack: () -> Unit,
     onClear: () -> Unit,
+    onShare: () -> Unit = {},
     compare: Boolean = false,
     onCompare: (Boolean) -> Unit = {},
     waiting: Int = 0,
@@ -73,11 +73,7 @@ fun TimingsContent(
     Scaffold(topBar = {
         BackTopBar(stringResource(R.string.timings_title), onBack) {
             if (entries.isNotEmpty()) {
-                val context = LocalContext.current
-                IconButton(onClick = {
-                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Timings.asText(entries))
-                    context.startActivity(Intent.createChooser(send, null))
-                }) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share)) }
+                IconButton(onClick = onShare) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share)) }
                 TextButton(onClick = onClear) { Text(stringResource(R.string.timings_clear)) }
             }
         }
