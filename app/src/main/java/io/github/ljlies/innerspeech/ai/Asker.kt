@@ -92,11 +92,12 @@ object Asker {
 
     private suspend fun answer(context: Context, question: String, results: Search.Results?) = lock.withLock {
         LoadedModel.use(context) { m ->
+            val asked = System.currentTimeMillis()
             val store = context.store
             var ids = results?.forAsk.orEmpty()
             if (results == null || results.related.isEmpty() && ids.size < AskPrompt.ROUNDS.first()) {
                 // No search by meaning: the model's words for what's asked find more by word
-                val keywords = AskPrompt.keywords(m.generate(AskPrompt.KEYWORDS, question, Timings.Kind.KEYWORDS))
+                val keywords = AskPrompt.keywords(Timings.about(Timings.About(question = asked)) { m.generate(AskPrompt.KEYWORDS, question, Timings.Kind.KEYWORDS) })
                 ids = (ids + store.searchSome(keywords.joinToString(" "), minWords = 1)).distinct()
             }
             val byId = store.notes.value.associateBy { it.id }
@@ -110,13 +111,15 @@ object Asker {
                 val notes = candidates.take(size)
                 val first = answered == null
                 if (first) _state.value = State.Answering(question, "")
-                val out = m.generate(
-                    AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK,
-                    logged = AskPrompt.logged(question, notes),
-                ) { text ->
-                    // Later rounds write over the earlier answer only once they're done
-                    if (first && !text.trimStart().uppercase().startsWith("NOT")) {
-                        _state.value = State.Answering(question, AskPrompt.parse(text, notes.size).text)
+                val out = Timings.about(Timings.About(notes.map { it.id }, asked)) {
+                    m.generate(
+                        AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK,
+                        logged = AskPrompt.logged(question, notes),
+                    ) { text ->
+                        // Later rounds write over the earlier answer only once they're done
+                        if (first && !text.trimStart().uppercase().startsWith("NOT")) {
+                            _state.value = State.Answering(question, AskPrompt.parse(text, notes.size).text)
+                        }
                     }
                 }
                 val a = AskPrompt.parse(out, notes.size)

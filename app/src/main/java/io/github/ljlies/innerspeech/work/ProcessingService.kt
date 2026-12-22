@@ -153,9 +153,11 @@ class ProcessingService : Service() {
                 skipped += note.id
                 continue
             }
-            val moved = when (note.stage) {
-                Stage.TRANSCRIBING -> transcribe(store, note)
-                else -> tidy(store, note)
+            val moved = Timings.about(Timings.About(listOf(note.id))) {
+                when (note.stage) {
+                    Stage.TRANSCRIBING -> transcribe(store, note)
+                    else -> tidy(store, note)
+                }
             }
             if (!moved) skipped += note.id
         }
@@ -169,7 +171,7 @@ class ProcessingService : Service() {
             if (again) return // new notes to process first
             val startedAt = System.currentTimeMillis()
             val vector = SearchModel.embed(this, note.searchText) ?: return
-            Timings.record(Timings.Kind.INDEX, startedAt, chars = note.searchText.length)
+            Timings.record(Timings.Kind.INDEX, startedAt, chars = note.searchText.length, about = Timings.About(listOf(note.id)))
             store.setVector(note.id, Search.key(note), vector)
         }
     }

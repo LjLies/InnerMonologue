@@ -152,15 +152,15 @@ object LoadedModel {
                 for (a in group) {
                     val start = System.currentTimeMillis()
                     val answer = try {
-                        other.generate(a.system, a.prompt, a.kind, a.logged)
+                        Timings.about(a.about) { other.generate(a.system, a.prompt, a.kind, a.logged) }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        Timings.record(Timings.Kind.COMPARE, start, gpu = other.onGpu, model = other.name, sent = a.logged, answer = "${a.kind.name}: failed on the other processor: $e")
+                        Timings.record(Timings.Kind.COMPARE, start, gpu = other.onGpu, model = other.name, sent = a.logged, answer = "${a.kind.name}: failed on the other processor: $e", about = a.about)
                         continue
                     }
                     val (same, text) = Compare.report(a, answer)
-                    Timings.record(Timings.Kind.COMPARE, start, chars = answer.length, gpu = other.onGpu, model = other.name, sent = a.logged, answer = text, same = same)
+                    Timings.record(Timings.Kind.COMPARE, start, chars = answer.length, gpu = other.onGpu, model = other.name, sent = a.logged, answer = text, same = same, about = a.about)
                 }
             } finally {
                 other.close()

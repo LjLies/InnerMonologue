@@ -144,6 +144,19 @@ start (`App.recoverInterrupted`).
 - **Timings** (`Timings`, Settings → Timings): the last 100 model loads, requests (with time to
   the first words, and whether the instructions were already read), transcriptions and
   indexings, kept in a small file; to see on the phones what's slow.
+- **What of the Timings is shared is chosen** (`TimingsShare`, 2026-12-22, from LjL's notes of that
+  day): the Share button opens a screen to leave out categories or single notes and questions, and
+  to share the words or only numbers. Numbers only is the default, for users other than LjL; the
+  choice is remembered. Each step says which note, or which question and its notes, it is about
+  (`Timings.about`, carried by the coroutine, so new steps get it without passing it along). The
+  log on the phone stays whole: a note's category is only known after it has been written, and may
+  change, so the choice is applied when sharing. A question is left out with any of the notes it
+  was answered from. Once a category is left out, so is what can't be told to be outside it
+  (deleted notes, notes with no category yet), unless ticked by hand;
+  and its name is taken out of the list of categories in the other notes' requests.
+  A slider takes only the latest steps, and the log can be shared as a .txt file instead of text: 100
+  steps with their words were too much for KDE Connect and for a Matrix message (LjL). Clear is
+  away from Share and asks first: it could lose a long CPU and GPU comparison by mistake.
 - **An unsure time is checked, not guessed** (LjL's plan, 2026-12-11): the model may end a
   reminder's "when" with "?", and a "when" the app can't read is unsure too. Such a reminder is
   kept with the best guess (or the next day at 9:00) in state `CHECK`: it doesn't ring; the note

@@ -286,6 +286,20 @@ class ScreenshotTest {
         shoot("7_timings") { io.github.ljlies.innerspeech.ui.TimingsContent(e, {}, {}) }
     }
 
+    @Test fun timingsShare() {
+        fun step(ago: Long, about: io.github.ljlies.innerspeech.ai.Timings.About) = io.github.ljlies.innerspeech.ai.Timings.Entry(
+            now - ago, io.github.ljlies.innerspeech.ai.Timings.Kind.TIDY, 5_000, sent = "Question: when is the dentist?", answer = "", about = about,
+        )
+        val e = listOf(
+            step(4 * hour, io.github.ljlies.innerspeech.ai.Timings.About(listOf(1L))),
+            step(3 * hour, io.github.ljlies.innerspeech.ai.Timings.About(listOf(2L))),
+            step(2 * hour, io.github.ljlies.innerspeech.ai.Timings.About(listOf(3L))),
+            step(hour, io.github.ljlies.innerspeech.ai.Timings.About(listOf(1L), 5)),
+        )
+        val choice = io.github.ljlies.innerspeech.ai.TimingsShare.Choice(words = true, leftOut = setOf("Health"))
+        shoot("7_timings_share") { io.github.ljlies.innerspeech.ui.TimingsShareContent(e, notes, choice, {}, {}, {}) }
+    }
+
     @Test fun followingTheRecording() {
         val text = notes[1].transcript
         val pieces = io.github.ljlies.innerspeech.data.Timing.estimate(text, 52_000)

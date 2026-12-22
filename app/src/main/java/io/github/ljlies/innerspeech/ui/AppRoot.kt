@@ -27,7 +27,7 @@ import io.github.ljlies.innerspeech.R
 import io.github.ljlies.innerspeech.record.RecordingService
 import io.github.ljlies.innerspeech.record.RecordingState
 
-enum class Screen { NOTES, NOTE, SETTINGS, ABOUT, INSTRUCTIONS, TIMINGS, ASSISTANT, LICENCES }
+enum class Screen { NOTES, NOTE, SETTINGS, ABOUT, INSTRUCTIONS, TIMINGS, TIMINGS_SHARE, ASSISTANT, LICENCES }
 
 @Composable
 fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -> Unit) {
@@ -56,6 +56,7 @@ fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -
     BackHandler(enabled = screen != Screen.NOTES && rec.phase == RecordingState.Phase.IDLE) {
         screen = when (screen) {
             Screen.LICENCES -> Screen.ABOUT
+            Screen.TIMINGS_SHARE -> Screen.TIMINGS
             Screen.ABOUT, Screen.INSTRUCTIONS, Screen.TIMINGS, Screen.ASSISTANT -> Screen.SETTINGS
             else -> Screen.NOTES
         }
@@ -86,7 +87,8 @@ fun AppRoot(micRefused: Boolean, onRecord: () -> Unit, onDismissMicRefused: () -
                 Screen.INSTRUCTIONS -> InstructionsScreen(onBack = { screen = Screen.SETTINGS })
                 Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS }, onLicences = { screen = Screen.LICENCES })
                 Screen.LICENCES -> LicencesScreen(onBack = { screen = Screen.ABOUT })
-                Screen.TIMINGS -> TimingsScreen(onBack = { screen = Screen.SETTINGS })
+                Screen.TIMINGS -> TimingsScreen(onBack = { screen = Screen.SETTINGS }, onShare = { screen = Screen.TIMINGS_SHARE })
+                Screen.TIMINGS_SHARE -> TimingsShareScreen(onBack = { screen = Screen.TIMINGS })
                 Screen.ASSISTANT -> AssistantScreen(onBack = { screen = Screen.SETTINGS })
             }
         }

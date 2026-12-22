@@ -3,7 +3,6 @@
 
 package io.github.ljlies.innerspeech.ui
 
-import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,7 +44,7 @@ import java.util.Locale
 
 /** How long things took on this phone (ai/Timings.kt), for finding what's slow. */
 @Composable
-fun TimingsScreen(onBack: () -> Unit) {
+fun TimingsScreen(onBack: () -> Unit, onShare: () -> Unit) {
     val entries by Timings.entries.collectAsState()
     val settings = Settings(LocalContext.current)
     var compare by remember { mutableStateOf(settings.compareProcessors) }
@@ -52,7 +52,7 @@ fun TimingsScreen(onBack: () -> Unit) {
     val comparing by LoadedModel.comparing.collectAsState()
     val context = LocalContext.current
     TimingsContent(
-        entries, onBack, onClear = { Timings.clear() },
+        entries, onBack, onClear = { Timings.clear() }, onShare = onShare,
         compare = compare, onCompare = { compare = it; settings.compareProcessors = it },
         waiting = waiting, comparing = comparing, onCompareNow = { LoadedModel.compareNow(context) },
     )
@@ -63,6 +63,7 @@ fun TimingsContent(
     entries: List<Timings.Entry>,
     onBack: () -> Unit,
     onClear: () -> Unit,
+    onShare: () -> Unit = {},
     compare: Boolean = false,
     onCompare: (Boolean) -> Unit = {},
     waiting: Int = 0,
@@ -70,15 +71,17 @@ fun TimingsContent(
     onCompareNow: () -> Unit = {},
 ) {
     val locale = LocalConfiguration.current.locales[0]
+    var clearing by remember { mutableStateOf(false) }
+    if (clearing) AlertDialog(
+        onDismissRequest = { clearing = false },
+        text = { Text(stringResource(R.string.timings_clear_ask)) },
+        confirmButton = { TextButton(onClick = { clearing = false; onClear() }) { Text(stringResource(R.string.timings_clear)) } },
+        dismissButton = { TextButton(onClick = { clearing = false }) { Text(stringResource(R.string.cancel)) } },
+    )
     Scaffold(topBar = {
         BackTopBar(stringResource(R.string.timings_title), onBack) {
             if (entries.isNotEmpty()) {
-                val context = LocalContext.current
-                IconButton(onClick = {
-                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Timings.asText(entries))
-                    context.startActivity(Intent.createChooser(send, null))
-                }) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share)) }
-                TextButton(onClick = onClear) { Text(stringResource(R.string.timings_clear)) }
+                IconButton(onClick = onShare) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share)) }
             }
         }
     }) { padding ->
@@ -115,7 +118,10 @@ fun TimingsContent(
                 )
             }
             SoftCard {
-                Text(stringResource(R.string.timings_recent), style = MaterialTheme.typography.titleSmall)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.timings_recent), style = MaterialTheme.typography.titleSmall)
+                    TextButton(onClick = { clearing = true }) { Text(stringResource(R.string.timings_clear)) }
+                }
                 val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale)
                 for (e in entries.asReversed()) TimingLine(
                     time.format(Date(e.at)) + "  " + kindName(e.kind, e.reused) + (e.model?.let { " · $it" } ?: "") + (if (e.gpu == true) " · GPU" else "") +

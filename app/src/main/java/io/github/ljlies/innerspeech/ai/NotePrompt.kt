@@ -65,12 +65,25 @@ object NotePrompt {
     fun user(
         transcript: String, categories: List<String>, language: String? = null, starterLanguage: String? = language,
     ): String = buildString {
-        append("Existing categories: ")
+        append(CATEGORIES)
         append(if (categories.isEmpty()) "(none yet)" else categories.take(MAX_CATEGORIES).joinToString(", "))
         val starters = StarterTopics.suggest(categories, starterLanguage)
         if (starters.isNotEmpty()) append("\nStarter topics: ").append(starters.joinToString(", "))
         append(if (language != null) "\n\nVoice note, in $language:\n" else "\n\nVoice note:\n")
         append(transcript.trim())
+    }
+
+    private const val CATEGORIES = "Existing categories: "
+
+    /** [request] (from [user]) without the names of [leftOut] in its list of categories, for sharing the log. */
+    fun withoutCategories(request: String, leftOut: Set<String>): String {
+        if (!request.startsWith(CATEGORIES)) return request
+        val line = request.substringBefore('\n')
+        // Longest first: "Work, home" before "Work"
+        val names = leftOut.sortedByDescending { it.length }.fold(line.removePrefix(CATEGORIES)) { list, name ->
+            list.replace(Regex("(^|, )" + Regex.escape(name) + "(?=, |$)", RegexOption.IGNORE_CASE), "")
+        }
+        return CATEGORIES + names.removePrefix(", ") + request.removePrefix(line)
     }
 
     // LLM PROMPT: tidying a long note: the request for a later part
