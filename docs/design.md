@@ -299,7 +299,10 @@ start (`App.recoverInterrupted`).
   group has a heading: each time over the reminders that ring then (tapping it changes all of
   their times), then "To do" with a checklist icon over the to-dos. The items' boxes sit between
   the heading's icon and its text, so items are only slightly indented and keep most of the
-  width. A time to check is an alarm with a question mark in the error colour, not words. The pin
+  width. A time to check is an alarm with a question mark in the error colour, not words; the alarm
+  and the time breathe (fade out and back every 2 s, all together), here and in the To do list,
+  because the question mark alone may not say that nothing will ring yet (LjL, 2026-12-22). They
+  stay steady when the phone's animations are off. The pin
   is Material Symbols' "keep", top right: solid in the primary colour on a pinned card, a muted
   outline on a suggestion. A suggestion is an outlined, quieter card that swipes away whole; on a
   pinned card rows swipe away one by one (Undo in a snackbar) and the card only gives a little,
