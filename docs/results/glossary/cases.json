@@ -1,0 +1,168 @@
+[
+ {
+  "id": "log1",
+  "text": "Get Claude to anonymimize my health data from Lose habits. And ask to also include air pressure and wind and humidity for Milan and Alta Valcamonica. And then specify that we need to reconnect all the data back using scripts locally.",
+  "names": [
+   "Loop Habits",
+   "Claude"
+  ],
+  "keep": []
+ },
+ {
+  "id": "log2",
+  "text": "Got Claude to make a separate version of the Ayuta Me app. Before the reset.",
+  "names": [
+   "AiutaMi",
+   "Claude"
+  ],
+  "keep": []
+ },
+ {
+  "id": "log3",
+  "text": "We still need to research a glossary for inner speech. Or to nudge our own para keet model.",
+  "names": [
+   "Parakeet"
+  ],
+  "keep": []
+ },
+ {
+  "id": "log4",
+  "text": "Tell Cloud that our LGL droid repository must keep more versions of apps, and especially more when they are separate beta apps.",
+  "names": [
+   "Claude",
+   "LjL-Droid"
+  ],
+  "keep": []
+ },
+ {
+  "id": "log5",
+  "text": "When reaching the chosen facility, iotomy should nudge operators with DTS towards looking at patient health data with medications, allergies, and so on.",
+  "names": [
+   "AiutaMi"
+  ],
+  "keep": []
+ },
+ {
+  "id": "log6",
+  "text": "Later today I want to merge Valitudo change into Euclido. And make a release.",
+  "names": [
+   "Valetudo",
+   "Euclido"
+  ],
+  "keep": []
+ },
+ {
+  "id": "log7",
+  "text": "Later today you remind me to merge about two changes into Euclido and release.",
+  "names": [
+   "Euclido"
+  ],
+  "keep": []
+ },
+ {
+  "id": "old1",
+  "text": "I think Jamma should write the title again when the note is corrected.",
+  "names": [
+   "Gemma"
+  ],
+  "keep": []
+ },
+ {
+  "id": "old2",
+  "text": "The new version of Transport Amy is on Froid already.",
+  "names": [
+   "TrasportaMi",
+   "F-Droid"
+  ],
+  "keep": []
+ },
+ {
+  "id": "it1",
+  "text": "Chiedi a Cloud di aggiornare Valletudo sul robot domani mattina.",
+  "names": [
+   "Claude",
+   "Valetudo"
+  ],
+  "keep": []
+ },
+ {
+  "id": "c1",
+  "text": "The clouds were low this morning, and I lost my habits of walking before breakfast.",
+  "names": [],
+  "keep": [
+   "clouds",
+   "habits"
+  ]
+ },
+ {
+  "id": "c2",
+  "text": "I have about two hours before the meeting, so I will buy bread, milk and a jam jar.",
+  "names": [],
+  "keep": [
+   "about two hours",
+   "jam jar"
+  ]
+ },
+ {
+  "id": "c3",
+  "text": "Did all ancient societies confine lepers outside of cities walls?",
+  "names": [],
+  "keep": []
+ },
+ {
+  "id": "c4",
+  "text": "We should back up the photos to the cloud, because the phone is almost full.",
+  "names": [],
+  "keep": [
+   "the cloud"
+  ]
+ },
+ {
+  "id": "c5",
+  "text": "My neighbour has a parrot and two canaries, and they wake me up at six.",
+  "names": [],
+  "keep": [
+   "parrot"
+  ]
+ },
+ {
+  "id": "c6",
+  "text": "Se puoi, aiutami a portare la spesa, perché le borse sono pesanti.",
+  "names": [],
+  "keep": [
+   "aiutami"
+  ]
+ },
+ {
+  "id": "c7",
+  "text": "Remind me to check later if the oven is off, and to put the key on the hook.",
+  "names": [],
+  "keep": [
+   "check later"
+  ]
+ },
+ {
+  "id": "c8",
+  "text": "The bus came in time, and the driver was a real gem, he helped me with the pram.",
+  "names": [],
+  "keep": [
+   "in time",
+   "gem"
+  ]
+ },
+ {
+  "id": "c9",
+  "text": "Devo comprare il latte, le uova e il pane, e poi chiamare il dentista.",
+  "names": [],
+  "keep": []
+ },
+ {
+  "id": "c10",
+  "text": "I dreamt of an android that could transport me anywhere, even inside my own thoughts.",
+  "names": [],
+  "keep": [
+   "android",
+   "transport me"
+  ]
+ }
+]

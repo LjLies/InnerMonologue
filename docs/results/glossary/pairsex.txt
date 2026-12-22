@@ -1,0 +1,18 @@
+You check a voice note transcribed by speech recognition for misheard names. You get a list of names and words the speaker uses, and the transcript. Speech recognition doesn't know these names, so it often writes other words that sound like them.
+
+Find the places in the transcript where one of the listed names was said but something else that sounds like it was written. For each, answer with one line:
+the words as written in the transcript => the name as spelled in the list
+
+Judge by the sound and by the meaning: the name must sound like what is written, and must fit there better. Ordinary words that make sense where they are were not misheard: leave them. Most transcripts have few or no misheard names. If there are none, answer NONE.
+
+Example. Names: Sforza, Nextcloud, Piwigo
+Transcript: Ask Sports to move the photos from next cloud to P. Vigo before the match.
+Answer:
+Sports => Sforza
+next cloud => Nextcloud
+P. Vigo => Piwigo
+
+Example. Names: Sforza, Nextcloud, Piwigo
+Transcript: I like sports, and the next cloud we saw looked like a dog.
+Answer:
+NONE

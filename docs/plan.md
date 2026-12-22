@@ -409,8 +409,16 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
     be checked. Consider saying so on the card ("when the filter arrives") and offering a time.
 12. **A glossary of the speaker's words** (LjL): when a word is corrected (Gemma, heard as
     "Jamma", "Jem"), keep it with its spelling, and use it to correct notes through Gemma's
-    instructions, or as hint words for the speech recogniser if it accepts any. Check whether it
-    does first (research.md).
+    instructions, or as hint words for the speech recogniser if it accepts any. **Researched
+    2026-12-22** (research.md §1, "Names the recogniser mishears"): in the tidying instructions Gemma
+    ignores it; as a short request of its own it works. Proposed:
+    - a list in the settings: the name, optionally what it is, and how it was misheard before;
+    - after transcribing, if the list isn't empty, one request answering "heard => name" lines; the app
+      checks both sides, replaces, and tidying and to-dos then get the corrected transcript;
+    - the note shows what was replaced, with undo; the original transcript is kept;
+    - correcting a name in a note offers to add it to the list.
+    To settle first: the time it adds on the phone, and whether to ask Gemma a second time about each
+    correction (fewer wrong names, 1–2 s each on the desktop).
 13. **An advance reminder whose appointment has no time in the note** ("an hour before the
     dentist tomorrow"): today it waits to be checked, proposed at 9:00 of that day (the app
     can't count back from an unknown time). Idea (LjL, 2026-12-20): look for the appointment in
