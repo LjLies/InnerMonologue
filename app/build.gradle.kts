@@ -50,8 +50,8 @@ android {
         applicationId = "io.github.ljlies.innerspeech"
         minSdk = 26
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.1.0-alpha10"
+        versionCode = 11
+        versionName = "0.1.0-alpha11"
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/InnerSpeech\"")
         buildConfigField("String", "LITERTLM_VERSION", "\"$litertlm\"")
         buildConfigField("String[]", "APP_LANGUAGES", appLanguages.joinToString(", ", "{", "}") { "\"$it\"" })
