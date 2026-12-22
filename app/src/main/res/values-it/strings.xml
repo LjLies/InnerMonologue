@@ -299,11 +299,15 @@
     <string name="timings_share_notes">Note e domande</string>
     <string name="timings_share_question">Domanda: %1$s</string>
     <string name="timings_share_deleted">Nota eliminata</string>
-    <string name="timings_share_old">Passaggi di quando l’app non teneva traccia delle note</string>
+    <string name="timings_share_all">Tutti i %1$d passaggi</string>
+    <string name="timings_share_last">Gli ultimi %1$d passaggi su %2$d</string>
+    <string name="timings_save">Salva in un file</string>
+    <string name="timings_saved">Salvato.</string>
+    <string name="timings_clear_ask">Cancellare tutti i tempi, compresi i confronti tra CPU e GPU? Non si possono recuperare.</string>
     <plurals name="timings_share_steps">
-        <item quantity="one">Condividi %1$d di %2$d passaggio</item>
-        <item quantity="many">Condividi %1$d di %2$d passaggi</item>
-        <item quantity="other">Condividi %1$d di %2$d passaggi</item>
+        <item quantity="one">Condividi %1$d passaggio</item>
+        <item quantity="many">Condividi %1$d passaggi</item>
+        <item quantity="other">Condividi %1$d passaggi</item>
     </plurals>
     <string name="timings_none">Ancora nulla di misurato.</string>
     <string name="timings_average">Medie</string>

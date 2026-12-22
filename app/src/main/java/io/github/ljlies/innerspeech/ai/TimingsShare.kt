@@ -15,11 +15,13 @@ object TimingsShare {
      * What the user chose, remembered for the next time. [words]: with what the model was sent and
      * answered, else only the numbers. [leftOut]: categories whose notes aren't shared. [picked]:
      * groups ([Group.key]) ticked or unticked by hand, which counts more than their category.
+     * [last]: how many of the log's latest steps to share from.
      */
     data class Choice(
         val words: Boolean = false,
         val leftOut: Set<String> = emptySet(),
         val picked: Map<String, Boolean> = emptyMap(),
+        val last: Int = Timings.KEEP,
     ) {
         fun isLeftOut(category: String) = leftOut.any { it.equals(category.trim(), ignoreCase = true) }
 
@@ -38,7 +40,7 @@ object TimingsShare {
         }
 
         fun toJson(): String = JSONObject()
-            .put("words", words).put("leftOut", JSONArray(leftOut.toList())).put("picked", JSONObject(picked)).toString()
+            .put("words", words).put("leftOut", JSONArray(leftOut.toList())).put("picked", JSONObject(picked)).put("last", last).toString()
 
         companion object {
             fun fromJson(text: String): Choice {
@@ -49,6 +51,7 @@ object TimingsShare {
                     o.getBoolean("words"),
                     (0 until out.length()).map { out.getString(it) }.toSet(),
                     picked.keys().asSequence().associateWith { picked.getBoolean(it) },
+                    o.getInt("last"),
                 )
             }
         }
@@ -56,7 +59,7 @@ object TimingsShare {
 
     /**
      * The steps of one note or one question, shared or left out together. [notes]: those they are
-     * about that still exist. [key] is [OLD] for steps logged before the log said whose they are.
+     * about that still exist.
      */
     data class Group(val key: String, val entries: List<Entry>, val notes: List<Note>, val included: Boolean) {
         val question: Boolean get() = key.startsWith("q")
@@ -65,15 +68,13 @@ object TimingsShare {
         val hasWords: Boolean get() = entries.any { it.sent != null }
     }
 
-    const val OLD = "old"
-
     /** Null for steps about no note, such as loading the model: always shared. */
-    private fun keyOf(e: Entry): String? = e.about?.key ?: if (e.sent != null) OLD else null
+    private fun keyOf(e: Entry): String? = e.about?.key
 
-    /** [entries] by note and question, newest first. */
+    /** The latest [Choice.last] of [entries], by note and question, newest first. */
     fun groups(entries: List<Entry>, notes: List<Note>, choice: Choice): List<Group> {
         val byId = notes.associateBy { it.id }
-        return entries.filter { keyOf(it) != null }.groupBy { keyOf(it)!! }.map { (key, list) ->
+        return entries.takeLast(choice.last).filter { keyOf(it) != null }.groupBy { keyOf(it)!! }.map { (key, list) ->
             val ids = list.flatMap { it.about?.notes.orEmpty() }.distinct()
             Group(key, list, ids.mapNotNull { byId[it] }, choice.picked[key] ?: byDefault(ids, byId, choice))
         }.sortedByDescending { g -> g.entries.maxOf { it.at } }
@@ -82,7 +83,7 @@ object TimingsShare {
     /**
      * Left out if any of its notes is: an answer can repeat what is in any of the notes it was
      * given. Once some category is left out, so is whatever can't be told to be outside it: a
-     * deleted note, one with no category yet, a question that found no notes, the old steps.
+     * deleted note, one with no category yet, a question that found no notes.
      */
     private fun byDefault(ids: List<Long>, byId: Map<Long, Note>, choice: Choice): Boolean {
         if (ids.any { choice.picked["n$it"] == false }) return false
@@ -96,7 +97,7 @@ object TimingsShare {
     /** The entries to share, in the log's order. */
     fun chosen(entries: List<Entry>, notes: List<Note>, choice: Choice): List<Entry> {
         val included = groups(entries, notes, choice).associate { it.key to it.included }
-        return entries.filter { e -> keyOf(e)?.let { included[it] } ?: true }
+        return entries.takeLast(choice.last).filter { e -> keyOf(e)?.let { included[it] } ?: true }
     }
 
     /** The text to share: [chosen], as numbers only or with the words. */

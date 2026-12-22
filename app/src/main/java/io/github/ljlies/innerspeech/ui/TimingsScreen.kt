@@ -13,6 +13,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -70,11 +71,17 @@ fun TimingsContent(
     onCompareNow: () -> Unit = {},
 ) {
     val locale = LocalConfiguration.current.locales[0]
+    var clearing by remember { mutableStateOf(false) }
+    if (clearing) AlertDialog(
+        onDismissRequest = { clearing = false },
+        text = { Text(stringResource(R.string.timings_clear_ask)) },
+        confirmButton = { TextButton(onClick = { clearing = false; onClear() }) { Text(stringResource(R.string.timings_clear)) } },
+        dismissButton = { TextButton(onClick = { clearing = false }) { Text(stringResource(R.string.cancel)) } },
+    )
     Scaffold(topBar = {
         BackTopBar(stringResource(R.string.timings_title), onBack) {
             if (entries.isNotEmpty()) {
                 IconButton(onClick = onShare) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share)) }
-                TextButton(onClick = onClear) { Text(stringResource(R.string.timings_clear)) }
             }
         }
     }) { padding ->
@@ -111,7 +118,10 @@ fun TimingsContent(
                 )
             }
             SoftCard {
-                Text(stringResource(R.string.timings_recent), style = MaterialTheme.typography.titleSmall)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.timings_recent), style = MaterialTheme.typography.titleSmall)
+                    TextButton(onClick = { clearing = true }) { Text(stringResource(R.string.timings_clear)) }
+                }
                 val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale)
                 for (e in entries.asReversed()) TimingLine(
                     time.format(Date(e.at)) + "  " + kindName(e.kind, e.reused) + (e.model?.let { " · $it" } ?: "") + (if (e.gpu == true) " · GPU" else "") +

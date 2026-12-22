@@ -4,9 +4,12 @@
 package io.github.ljlies.innerspeech.ui
 
 import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -19,13 +22,18 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,8 +50,14 @@ import io.github.ljlies.innerspeech.ai.TimingsShare
 import io.github.ljlies.innerspeech.data.Note
 import io.github.ljlies.innerspeech.data.NoteStore
 import io.github.ljlies.innerspeech.store
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.text.DateFormat
+import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Locale
+import kotlin.math.roundToInt
 
 /** Chooses what of the Timings log to share (ai/TimingsShare.kt). */
 @Composable
@@ -53,6 +67,20 @@ fun TimingsShareScreen(onBack: () -> Unit) {
     val notes by context.store.notes.collectAsState()
     val settings = remember { Settings(context) }
     var choice by remember { mutableStateOf(settings.timingsShare) }
+    val scope = rememberCoroutineScope()
+    val snackbar = remember { SnackbarHostState() }
+    val saveTo = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
+        uri ?: return@rememberLauncherForActivityResult
+        val text = TimingsShare.text(entries, notes, choice)
+        scope.launch {
+            val saved = withContext(Dispatchers.IO) {
+                runCatching { context.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) } }
+            }
+            snackbar.showSnackbar(
+                saved.fold({ context.getString(R.string.timings_saved) }, { context.getString(R.string.backup_failed, it.message ?: it.toString()) }),
+            )
+        }
+    }
     TimingsShareContent(
         entries, notes, choice, onBack,
         onChoice = {
@@ -63,6 +91,8 @@ fun TimingsShareScreen(onBack: () -> Unit) {
             val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, TimingsShare.text(entries, notes, choice))
             context.startActivity(Intent.createChooser(send, null))
         },
+        onSave = { saveTo.launch("inner-speech-timings-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.ROOT).format(Date()) + ".txt") },
+        snackbar = snackbar,
     )
 }
 
@@ -74,6 +104,8 @@ fun TimingsShareContent(
     onBack: () -> Unit,
     onChoice: (TimingsShare.Choice) -> Unit,
     onShare: () -> Unit,
+    onSave: () -> Unit = {},
+    snackbar: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     val locale = LocalConfiguration.current.locales[0]
     val time = remember(locale) { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale) }
@@ -87,10 +119,14 @@ fun TimingsShareContent(
     Scaffold(
         topBar = { BackTopBar(stringResource(R.string.timings_share_title), onBack) },
         bottomBar = {
-            Button(onClick = onShare, enabled = count > 0, modifier = Modifier.navigationBarsPadding().fillMaxWidth().padding(16.dp)) {
-                Text(pluralStringResource(R.plurals.timings_share_steps, entries.size, count, entries.size))
+            Row(Modifier.navigationBarsPadding().fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedButton(onClick = onSave, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_save)) }
+                Button(onClick = onShare, enabled = count > 0, modifier = Modifier.weight(1f)) {
+                    Text(pluralStringResource(R.plurals.timings_share_steps, count, count))
+                }
             }
         },
+        snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -101,6 +137,20 @@ fun TimingsShareContent(
                 stringResource(if (choice.words) R.string.timings_share_words_on else R.string.timings_share_words_off),
                 choice.words,
             ) { onChoice(choice.copy(words = it)) }
+            if (entries.size > 1) {
+                val last = choice.last.coerceAtMost(entries.size)
+                Text(
+                    if (last == entries.size) stringResource(R.string.timings_share_all, last) else stringResource(R.string.timings_share_last, last, entries.size),
+                    modifier = Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyLarge,
+                )
+                Slider(
+                    value = last.toFloat(),
+                    // At the end it means all, also once there are more
+                    onValueChange = { v -> v.roundToInt().let { onChoice(choice.copy(last = if (it >= entries.size) Timings.KEEP else it)) } },
+                    valueRange = 1f..entries.size.toFloat(),
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+            }
             if (categories.isNotEmpty()) {
                 SectionTitle(stringResource(R.string.timings_share_categories))
                 Text(
@@ -132,7 +182,6 @@ fun TimingsShareContent(
 /** What the list calls [g]: the note's title, or the question's words. */
 @Composable
 private fun name(g: TimingsShare.Group): String = when {
-    g.key == TimingsShare.OLD -> stringResource(R.string.timings_share_old)
     g.question -> stringResource(R.string.timings_share_question, g.entries.firstNotNullOfOrNull { it.sent }?.lines()?.last()?.removePrefix("Question: ").orEmpty())
     else -> g.notes.firstOrNull()?.displayTitle?.ifBlank { null } ?: stringResource(R.string.timings_share_deleted)
 }

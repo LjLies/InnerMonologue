@@ -41,11 +41,10 @@ class TimingsShareTest {
     private val logs = words(3, About(listOf(2)))
     private val untidied = words(4, About(listOf(3)))
     private val deleted = words(5, About(listOf(9)))
-    private val old = words(6, null)
     private val askBoth = words(7, About(listOf(1, 2), question = 70), Kind.ASK)
     private val askLogs = words(8, About(listOf(2), question = 80), Kind.ASK)
     private val keywords = words(9, About(question = 70), Kind.KEYWORDS)
-    private val all = listOf(load, dentist, logs, untidied, deleted, old, askBoth, askLogs, keywords)
+    private val all = listOf(load, dentist, logs, untidied, deleted, askBoth, askLogs, keywords)
 
     private fun chosen(choice: Choice) = TimingsShare.chosen(all, notes, choice)
 
@@ -65,10 +64,18 @@ class TimingsShareTest {
 
     @Test
     fun tickingByHandCountsMoreThanTheCategory() {
-        val choice = Choice(leftOut = setOf("Health"), picked = mapOf("n1" to true, "old" to true))
-        assertEquals(listOf(load, dentist, logs, old, askLogs), chosen(choice))
+        val choice = Choice(leftOut = setOf("Health"), picked = mapOf("n1" to true))
+        assertEquals(listOf(load, dentist, logs, askLogs), chosen(choice))
         // but not when the category is left out after it
         assertEquals(listOf(load, logs, askLogs), chosen(Choice(picked = mapOf("n1" to true)).withCategory("Health", false)))
+    }
+
+    @Test
+    fun onlyTheLatestSteps() {
+        assertEquals(listOf(askBoth, askLogs, keywords), chosen(Choice(last = 3)))
+        // The latest steps of the log, then those left out taken from them
+        assertEquals(listOf(askLogs), chosen(Choice(last = 3, leftOut = setOf("Health"))))
+        assertEquals(listOf("q70", "q80"), TimingsShare.groups(all, notes, Choice(last = 3)).map { it.key })
     }
 
     @Test
@@ -97,13 +104,13 @@ class TimingsShareTest {
 
     @Test
     fun ticksLastAsLongAsTheLogMentionsTheNote() {
-        val choice = Choice(picked = mapOf("n1" to false, "n5" to false, "q70" to true, "old" to true))
+        val choice = Choice(picked = mapOf("n1" to false, "n5" to false, "q70" to true))
         assertEquals(mapOf("n1" to false, "q70" to true), choice.forLog(listOf(askBoth)).picked)
     }
 
     @Test
     fun choiceIsKept() {
-        val choice = Choice(true, setOf("Health", "Dreams"), mapOf("n1" to true, "q70" to false))
+        val choice = Choice(true, setOf("Health", "Dreams"), mapOf("n1" to true, "q70" to false), last = 20)
         assertEquals(choice, Choice.fromJson(choice.toJson()))
     }
 

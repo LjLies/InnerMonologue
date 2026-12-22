@@ -296,10 +296,14 @@
     <string name="timings_share_notes">Notes and questions</string>
     <string name="timings_share_question">Question: %1$s</string>
     <string name="timings_share_deleted">Deleted note</string>
-    <string name="timings_share_old">Steps from before the app kept track of their notes</string>
+    <string name="timings_share_all">All %1$d steps</string>
+    <string name="timings_share_last">The last %1$d of %2$d steps</string>
+    <string name="timings_save">Save to a file</string>
+    <string name="timings_saved">Saved.</string>
+    <string name="timings_clear_ask">Clear all the timings, CPU and GPU comparisons included? They can’t be brought back.</string>
     <plurals name="timings_share_steps">
-        <item quantity="one">Share %1$d of %2$d step</item>
-        <item quantity="other">Share %1$d of %2$d steps</item>
+        <item quantity="one">Share %1$d step</item>
+        <item quantity="other">Share %1$d steps</item>
     </plurals>
     <string name="timings_none">Nothing measured yet.</string>
     <string name="timings_average">Averages</string>
