@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,6 +54,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -217,6 +220,29 @@ private fun Removable(item: Doable, enabled: Boolean, actions: TodoActions, cont
     }
 }
 
+private const val BREATH_MS = 2000L
+
+/** How faint a breathing time gets: clearly moving, but still readable. */
+private const val BREATH_FAINTEST = 0.35f
+
+/**
+ * Fades slowly out and back, like breathing, to say that a time is still to be checked. The phase
+ * comes from the frame's own time, so that all the times on the screen breathe together. Only the
+ * layer is redrawn at each frame. Steady, at full strength, when the phone's animations are off.
+ */
+@Composable
+private fun Modifier.breathing(): Modifier {
+    val phase = remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(Unit) {
+        if (coroutineContext[MotionDurationScale]?.scaleFactor == 0f) return@LaunchedEffect
+        while (true) withInfiniteAnimationFrameMillis { phase.floatValue = (it % BREATH_MS) / BREATH_MS.toFloat() }
+    }
+    return graphicsLayer {
+        val breath = (1 - kotlin.math.cos(phase.floatValue * 2 * Math.PI).toFloat()) / 2
+        alpha = 1f - (1f - BREATH_FAINTEST) * breath
+    }
+}
+
 /** How far a heading's icon sits in from the card's edge: the items' boxes fall between it and its text. */
 private val HEADING_INSET = 4.dp
 
@@ -227,11 +253,12 @@ private val HEADING_INSET = 4.dp
 @Composable
 internal fun GroupHeading(
     icon: ImageVector, tint: Color, modifier: Modifier = Modifier, iconDescription: String? = null,
+    iconModifier: Modifier = Modifier,
     label: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit,
 ) {
     Row(modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
         Spacer(Modifier.width(HEADING_INSET))
-        Icon(icon, contentDescription = iconDescription, tint = tint, modifier = Modifier.size(22.dp))
+        Icon(icon, contentDescription = iconDescription, tint = tint, modifier = iconModifier.size(22.dp))
         Spacer(Modifier.width(10.dp))
         label()
     }
@@ -239,7 +266,8 @@ internal fun GroupHeading(
 
 /**
  * A time as a heading, and the reminders that ring then under it. Tapping the heading changes the
- * time of all of them. A time to check has a question mark in its alarm, in the error colour.
+ * time of all of them. A time to check has a question mark in its alarm, in the error colour, and
+ * breathes: it won't ring until it's confirmed.
  */
 @Composable
 private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable: Boolean) {
@@ -248,13 +276,18 @@ private fun ReminderGroup(group: List<Reminder>, actions: TodoActions, removable
     val check = group.any { it.state == Reminder.State.CHECK }
     val urgent = check || group.any { it.state == Reminder.State.RINGING }
     val color = if (urgent) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    val breath = if (check) Modifier.breathing() else Modifier
     var changing by rememberSaveable(first.id) { mutableStateOf(false) }
     GroupHeading(
         if (check) Glyphs.AlarmCheck else Icons.Filled.Alarm, color,
         modifier = Modifier.clip(MaterialTheme.shapes.small).clickable { changing = true },
         iconDescription = if (check) stringResource(R.string.time_to_check) else null,
+        iconModifier = breath,
     ) {
-        Text(timeLine(context, first), style = MaterialTheme.typography.titleSmall, color = color, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
+        Text(
+            timeLine(context, first), style = MaterialTheme.typography.titleSmall, color = color,
+            modifier = Modifier.weight(1f).then(breath).padding(vertical = 8.dp),
+        )
         // A time to check may not be meant at all ("I need milk for tomorrow" made a reminder of a
         // to-do): checking it confirms it, and an X in the time's colour says "no time", leaving
         // to-dos (LjL, 21 December: an icon, not words; not on times that are sure)
@@ -340,14 +373,15 @@ fun ReminderRow(r: Reminder, actions: TodoActions, showNote: String) {
     val check = r.state == Reminder.State.CHECK
     val late = r.open && (r.state == Reminder.State.RINGING || r.at < System.currentTimeMillis())
     val color = if (check || late) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    val breath = if (check) Modifier.breathing() else Modifier
     ListRow(r, done = !r.open, actions, showNote = showNote, meta = {
         Icon(
             if (check) Glyphs.AlarmCheck else Icons.Filled.Alarm,
             contentDescription = if (check) stringResource(R.string.time_to_check) else null,
-            tint = color, modifier = Modifier.size(15.dp),
+            tint = color, modifier = breath.size(15.dp),
         )
         Spacer(Modifier.width(4.dp))
-        Text(timeLine(context, r), style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1)
+        Text(timeLine(context, r), style = MaterialTheme.typography.labelMedium, color = color, maxLines = 1, modifier = breath)
     })
 }
 
