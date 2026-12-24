@@ -277,6 +277,17 @@
     <string name="ask_caution">From these notes; the assistant can misread them.</string>
     <string name="ask_not_found">The notes found don\'t seem to say.</string>
     <string name="ask_failed">Couldn\'t answer: %1$s</string>
+    <!-- The time a question names, drawn on the answer's card. %1$s is the question's words, such as "next week". -->
+    <string name="ask_time_words">“%1$s”</string>
+    <string name="ask_time_until">Until %1$s</string>
+    <string name="ask_time_from">From %1$s on</string>
+    <string name="ask_time_until_now">Until now</string>
+    <string name="ask_time_from_now">From now on</string>
+    <string name="ask_time_now_to">From now until %1$s</string>
+    <string name="ask_time_to_now">From %1$s until now</string>
+    <string name="ask_time_reminders">Reminders: %1$d</string>
+    <string name="ask_time_notes">Notes: %1$d</string>
+    <string name="ask_time_outside">Not answered by anything from this time: other notes were read.</string>
     <string name="speak_answer">Read aloud</string>
     <string name="speak_stop">Stop reading</string>
     <string name="settings_speak_answers">Read answers aloud</string>

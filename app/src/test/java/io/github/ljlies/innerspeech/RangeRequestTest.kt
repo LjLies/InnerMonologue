@@ -3,9 +3,9 @@
 
 package io.github.ljlies.innerspeech
 
-import intime.InTime
 import intime.TimeRange
 import io.github.ljlies.innerspeech.ai.AskPrompt
+import io.github.ljlies.innerspeech.ai.AskedTime
 import io.github.ljlies.innerspeech.ai.RangeRequest
 import io.github.ljlies.innerspeech.data.Kind
 import io.github.ljlies.innerspeech.data.Note
@@ -40,7 +40,7 @@ class RangeRequestTest {
     )
 
     private fun build(question: String, notes: List<Note> = this.notes, found: List<Long> = emptyList()) =
-        RangeRequest.build(question, InTime.range(question, null, now)!!, notes, reminders, found, now, ZoneOffset.UTC)
+        RangeRequest.build(question, AskedTime.of(question, notes, reminders, now, ZoneOffset.UTC)!!, notes, reminders, found, ZoneOffset.UTC)
 
     @Test
     fun givesWhatIsDueAndWhatWasWritten() {
@@ -82,9 +82,19 @@ class RangeRequestTest {
     @Test
     fun aDayThatCanBePastOrToComeGivesBoth() {
         val r = build("What do I have on Monday?")!!
-        assertTrue(r.text.contains("due on Monday 21 December 2026, in the past: none"))
-        assertTrue(r.text.contains("due on Monday 28 December 2026:\n[1]"))
-        assertTrue(r.text.contains("Notes written on Monday 21 December 2026, in the past:\n[2]"))
+        assertTrue(r.text.contains("due on Monday 21 December 2026, already past: none"))
+        assertTrue(r.text.contains("due on Monday 28 December 2026, still to come:\n[1]"))
+        assertTrue(r.text.contains("Notes written on Monday 21 December 2026, already past:\n[2]"))
+    }
+
+    @Test
+    fun theTimeUnderstoodIsShown() {
+        val t = AskedTime.of("What do I have on Monday?", notes, reminders, now, ZoneOffset.UTC)!!
+        assertEquals("on Monday", t.words)
+        assertEquals(listOf(true, false), t.readings.map { it.past })
+        assertEquals(listOf(emptyList(), listOf(2L)), t.readings.map { r -> r.due.map { it.id } })
+        assertEquals(listOf(listOf(3L), emptyList()), t.readings.map { r -> r.written.map { it.id } })
+        assertNull(AskedTime.of("When is the dentist?", notes, reminders, now, ZoneOffset.UTC))
     }
 
     @Test

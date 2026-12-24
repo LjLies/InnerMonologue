@@ -511,6 +511,7 @@ fun AnswerCard(
 ) {
     SoftCard(container = MaterialTheme.colorScheme.primaryContainer) {
         val on = MaterialTheme.colorScheme.onPrimaryContainer
+        state?.time?.let { AskedTimeline(it, on) }
         when (state) {
             null -> {
                 Text(stringResource(R.string.ask_offer), style = MaterialTheme.typography.bodyMedium, color = on)

@@ -6,13 +6,14 @@ Questions about a time range ("my appointments between tomorrow and next week", 
 write last week?"), on invented notes and reminders; results in docs/research.md section 7.
 Needs the LiteRT-LM Python package (pip install litert-lm numpy).
 
-    python tools/ask_range_test.py MODELS_DIR [before|after] [tried|held-out] [PROMPT_FILE]
+    python tools/ask_range_test.py MODELS_DIR [before|after] [tried|held-out|two-readings] [PROMPT_FILE]
 
 MODELS_DIR holds gemma-4-E2B-it.litertlm and embeddinggemma-2-text-270m.litertlm. "before" is
 the request without the range: the five notes the search finds, no reminders. "after" is
 RangeRequest: the reminders due and the notes written in the range, then the notes found if the
 answer isn't there. The ranges here are what InTime.range gives. "held-out" are the questions
-written after the wording was settled. PROMPT_FILE replaces the part about the range in the
+written after the wording was settled, "two-readings" are about days that can be the last or the
+next. PROMPT_FILE replaces the part about the range in the
 instructions. It is now Wednesday 23 December 2026, 15:20.
 
 An answer passes when it cites only right items, at least half of them, or is NOT FOUND when
@@ -115,6 +116,24 @@ HELD_OUT = [
     ("¿Qué escribí la semana pasada?", LAST_WEEK, None, "podcast washer meeting gift dentist"),
 ]
 
+# Days that can be the last or the next one, to see whether Gemma goes by the question's tense
+FRI, THU = ((d(25), d(26)), (d(18), d(19))), ((d(24), d(25)), (d(17), d(18)))
+MON, TUE, WED = ((d(28), d(29)), (d(21), d(22))), ((d(29), d(30)), (d(22), d(23))), ((d(30), d(31)), (d(23), d(24)))
+TWO_READINGS = [
+    ("What do I have to do on Friday?", *FRI, ""),
+    ("What did I have on Friday?", *FRI, "meeting"),
+    ("Che impegni ho venerdì?", *FRI, ""),
+    ("Che impegni avevo venerdì?", *FRI, "meeting"),
+    ("What did I have to do on Friday?", *FRI, "meeting"),
+    ("Do I have anything on Thursday?", *THU, "dentist"),
+    ("What did I say on Thursday?", *THU, "meeting"),
+    ("Cosa ho detto giovedì?", *THU, "meeting"),
+    ("Cosa devo fare lunedì?", *MON, "car"),
+    ("Cosa ho scritto lunedì?", *MON, "car vet"),
+    ("What is due on Wednesday?", *WED, "vet call", "vet"),
+    ("Do I have a dentist appointment on Tuesday?", *TUE, ""),
+]
+
 # The part of AskPrompt.SYSTEM_IN_RANGE that SYSTEM doesn't have
 IN_RANGE = """The question may be about a time range. If so, the app has already worked out the dates: use the two lists for that range below, and don't work out dates yourself. For what the person said or wrote, answer from the notes written in it. For appointments, reminders and things to do, answer from the reminders due in it. Name each one that fits the question, with its day and time if it has one, and cite its number."""
 
@@ -152,7 +171,7 @@ def user_in_range(q, r, earlier):
     ranges = [x for x in (earlier, r) if x]
 
     def section(what, r, lines):
-        out.append(f"{what} {spoken(r)}{', in the past' if len(ranges) > 1 and r is earlier else ''}:" + (" none" if not lines else ""))
+        out.append(f"{what} {spoken(r)}{(', already past' if r is earlier else ', still to come') if len(ranges) > 1 else ''}:" + (" none" if not lines else ""))
         for key, line in lines:
             items.append(key)
             out[-1] += f"\n[{len(items)}] {line}"
@@ -226,7 +245,7 @@ def main(models, way, system, cases):
 
 if __name__ == "__main__":
     way = sys.argv[2] if len(sys.argv) > 2 else "after"
-    cases = HELD_OUT if len(sys.argv) > 3 and sys.argv[3] == "held-out" else CASES
+    cases = {"held-out": HELD_OUT, "two-readings": TWO_READINGS}.get(sys.argv[3] if len(sys.argv) > 3 else "", CASES)
     extra = open(sys.argv[4]).read().strip() if len(sys.argv) > 4 else IN_RANGE
     head, nf = ASK.rsplit("\n", 1)
     main(sys.argv[1], way, ASK if way == "before" else f"{head}\n{extra}\n{nf}", cases)
