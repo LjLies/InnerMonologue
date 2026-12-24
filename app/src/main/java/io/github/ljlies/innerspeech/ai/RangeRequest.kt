@@ -46,7 +46,7 @@ class AskedTime(
     val empty: Boolean get() = readings.all { it.empty }
 
     /**
-     * The readings worth showing. Of two, one with nothing in it is left out: "between 25 December
+     * The readings worth showing, and giving to the model. Of two, one with nothing in it is left out: "between 25 December
      * and 7 January" isn't about last year's (LjL). But that nothing is on the coming Friday is
      * worth knowing when only last Friday has something, so a time to come stays if it's the closer.
      */
@@ -113,8 +113,8 @@ fun TimeRange.begun(now: LocalDateTime): Boolean = from?.isBefore(now) != false
 /**
  * What the model is given for a question that names a time: the reminders due in the range and
  * the notes written in it, each list under a heading with its dates ([AskPrompt.SYSTEM_IN_RANGE]).
- * When the words can mean a range to come or one in the past ("on Monday"), both are given and
- * each says whether it's past. Everything has a number; a reminder's stands for its note.
+ * When the words can mean a range to come or one in the past ("on Monday"), both are given, if
+ * both have something ([AskedTime.shown]), and each says whether it's past. Everything has a number; a reminder's stands for its note.
  */
 class RangeRequest private constructor(
     /** The request. */
@@ -148,7 +148,7 @@ class RangeRequest private constructor(
 
             // LLM PROMPT: asking the notes: the lists of what was due and written in a time range
             fun section(what: String, reading: RangeReading, all: Int, list: List<Item>) {
-                val past = if (time.readings.size == 1) "" else if (reading.past) ", already past" else ", still to come"
+                val past = if (time.shown.size == 1) "" else if (reading.past) ", already past" else ", still to come"
                 val some = if (all > list.size) " (${list.size} of $all)" else ""
                 val heading = "$what ${span(reading.range, now)}$past$some:"
                 text.append(heading).append(if (list.isEmpty()) " none\n" else "\n")
@@ -161,13 +161,13 @@ class RangeRequest private constructor(
                 text.append('\n')
             }
 
-            for (reading in time.readings) {
+            for (reading in time.shown) {
                 val list = reading.dueRead.map { r ->
                     Item(r.noteId, "${MOMENT.format(time(r.at))}: ${r.text} (${state(r)})", "${SHORT.format(time(r.at))}: ${byId[r.noteId]?.displayTitle.orEmpty()}")
                 }
                 section("Appointments and reminders due", reading, reading.due.size, list)
             }
-            for (reading in time.readings) if (reading.range.begun(now)) {
+            for (reading in time.shown) if (reading.range.begun(now)) {
                 val list = reading.writtenRead
                 val chars = if (list.size > MANY) CHARS_OF_MANY else AskPrompt.noteChars(list.size)
                 section("Notes written", reading, reading.written.size, list.map { n ->

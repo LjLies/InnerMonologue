@@ -204,10 +204,22 @@ def within(t, r):
     return (r[0] is None or t >= r[0]) and (r[1] is None or t < r[1])
 
 
+def shown(r, earlier):
+    """AskedTime.shown: of the last and the next one, not the one with nothing in it, unless it's the next and the closer."""
+    def empty(x):
+        return not any(within(n[0], x) or any(within(dd, x) for _, dd, _ in n[4]) for n in NOTES.values())
+
+    ranges = [x for x in (earlier, r) if x]
+    if len(ranges) < 2 or all(empty(x) for x in ranges):
+        return ranges
+    away = max(NOW - (earlier[1] or NOW), dt.timedelta()), (r[0] or NOW) - NOW
+    return [x for x in ranges if not empty(x) or x is r and away[1] <= away[0]]
+
+
 def user_in_range(q, r, earlier):
     """RangeRequest.build: the request, and the note each number is."""
     out, items = [f"Today: {moment(NOW)}"], []
-    ranges = [x for x in (earlier, r) if x]
+    ranges = shown(r, earlier)
 
     def section(what, r, lines):
         out.append(f"{what} {spoken(r)}{(', already past' if r is earlier else ', still to come') if len(ranges) > 1 else ''}:" + (" none" if not lines else ""))

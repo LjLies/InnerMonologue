@@ -155,6 +155,13 @@ class RangeRequestTest {
     }
 
     @Test
+    fun theModelGetsTheDatesShown() {
+        val r = build("Cosa devo fare fra il 24 dicembre e il 7 di gennaio?")!!
+        assertTrue(r.text.contains("due from Thursday 24 December 2026 to Thursday 7 January 2027:\n[1]"))
+        assertFalse(r.text.contains("2025") || r.text.contains("none"))
+    }
+
+    @Test
     fun nothingThenIsSaidBeforeTheQuestion() {
         val question = "Which reminders do I have for the day after tomorrow?"
         val t = AskedTime.of(question, notes, reminders, now, zone = ZoneOffset.UTC)!!
