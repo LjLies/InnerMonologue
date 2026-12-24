@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """
 Questions about a past week with 39 reminders, of which the model is given 10: the ones nearest to
-now, or some from across the week (RangeRequest.across); results in docs/research.md section 7.
+now, as RangeRequest does, or some from across the week, which was not adopted; results in docs/research.md section 7.
 Prints which days' reminders each answer cites.
 
     python tools/ask_crowded_test.py MODELS_DIR
