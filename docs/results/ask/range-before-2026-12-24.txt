@@ -1,0 +1,143 @@
+BAD I would like to know my appointments between tomorrow and the next week.
+      right=['dentist', 'vet'] cited=['blood', 'dentist']
+      'You have a dentist appointment on Thursday at 10 and a blood test on the 10th at 8 [1, 3].'
+BAD What appointments did I have before now?
+      right=['blood', 'plumber'] cited=['blood', 'dentist']
+      'You had a dentist appointment on Sunday and a blood test on Thursday [1, 3].'
+BAD What did I write yesterday?
+      right=['app', 'insurance'] cited=['blood']
+      'You wrote about a blood test scheduled for the 10th at 8 on an empty stomach [2].'
+BAD Which notes did I write last week?
+      right=['dentist', 'gift', 'meeting', 'podcast', 'washer'] cited=['blood', 'car', 'dentist', 'meeting', 'plumber']
+      'The notes you wrote last week are about a budget meeting, a dentist appointment, a blood test, a plumber appointment, and tyre replacement. [1, 2, 3, 4, 5]'
+BAD What reminders do I have for tomorrow?
+      right=['dentist'] cited=['call']
+      'You have a reminder to call your Dad tonight about Christmas lunch [1].'
+BAD What do I have to do next week?
+      right=['car', 'vet'] cited=['dentist', 'plumber']
+      'You have a plumber coming next Tuesday for the kitchen sink, and you have a dentist appointment on Thursday. [1, 3]'
+BAD What do I have to do tonight?
+      right=['call'] cited=['blood']
+      'You have a blood test on the 10th at 8 on an empty stomach [1].'
+BAD What appointments did I have last week?
+      right=['plumber'] cited=['blood', 'dentist']
+      'You had a dentist appointment on Sunday and a blood test on Thursday [1, 3].'
+BAD What did I say between Monday and Wednesday last week?
+      right=['podcast', 'washer'] cited=['dentist', 'vet']
+      'You had a vet appointment for Micio on Wednesday and a dentist appointment on Sunday [1, 5].'
+OK  What do I have on Monday?
+      right=['car'] cited=['car']
+      'You need to remind yourself on Monday the 28th to book the change for your front tyres [5].'
+OK  (some) What did I write on Monday?
+      right=['car', 'vet'] cited=['car']
+      'You wrote a reminder on Monday the 28th to book the change for your front tyres [4].'
+OK  What do I have to do in January?
+      right=['insurance'] cited=['insurance']
+      'You have to pay your car insurance by January 15th. [1]'
+BAD What did I note in November?
+      right=['tiles'] cited=[]
+      'There are no notes about November. [NOT FOUND]'
+OK  Do I have any appointments on Friday?
+      right=['meeting'] cited=['blood', 'dentist', 'meeting', 'plumber', 'vet']
+      'NOT FOUND [1, 2, 3, 4, 5]'
+BAD Did I write anything about cooking last month?
+      right=[] cited=['soup']
+      'You wrote about cooking a recipe for Zuppa di lenticchie [1].'
+OK  What did I say about the car in the last three days?
+      right=['car'] cited=['car']
+      'You mentioned that the front tyres will last until spring and to remind someone on Monday the 28th to book the change [2].'
+BAD Which reminders ring after tomorrow?
+      right=['car', 'insurance', 'vet'] cited=['call', 'car']
+      'The reminders that ring after tomorrow are to call Dad tonight about Christmas lunch and to book the tyre change on Monday the 28th [1, 2].'
+BAD What notes did I write today?
+      right=['call', 'oven'] cited=['blood', 'book', 'dentist', 'meeting', 'plumber']
+      'You wrote notes about a dentist appointment, a blood test, a budget meeting, a plumber, and a book recommendation. [1, 2, 3, 4, 5]'
+BAD What did I say about the house last week?
+      right=['washer'] cited=['oven']
+      "You mentioned that the oven door doesn't close well and the seal is worn out. [4]"
+BAD Che impegni ho tra domani e la prossima settimana?
+      right=['dentist', 'vet'] cited=['blood', 'dentist']
+      'Tra domani e la prossima settimana hai un appuntamento dal dentista e un esame del sangue. [4, 5]'
+BAD Cosa ho scritto ieri?
+      right=['app', 'insurance'] cited=['podcast']
+      'Ieri hai scritto che hai ascoltato un podcast su ponti sospesi e vuoi cercare quello di Messina [4].'
+BAD Quali note ho scritto la settimana scorsa?
+      right=['dentist', 'gift', 'meeting', 'podcast', 'washer'] cited=['meeting', 'podcast', 'vet']
+      'La settimana scorsa hai scritto note riguardanti il veterinario per Micio, una riunione sul budget e un podcast sui ponti. [1, 2, 3]'
+BAD Che promemoria ho per domani?
+      right=['dentist'] cited=['call']
+      'Hai un promemoria per chiamare a tuo padre stasera per il pranzo di Natale [1].'
+BAD Cosa devo fare stasera?
+      right=['call'] cited=[]
+      'Non ci sono informazioni su cosa devi fare stasera. [NOT FOUND]'
+BAD Che appuntamenti ho avuto la settimana scorsa?
+      right=['plumber'] cited=['dentist', 'vet']
+      'La settimana scorsa hai avuto un appuntamento dal dentista e una visita dal veterinario per Micio [1, 3].'
+BAD Cosa devo fare la settimana prossima?
+      right=['car', 'vet'] cited=['dentist']
+      "La settimana prossima devi aspettarti l'appuntamento dal dentista giovedì alle 10:00 [4]."
+BAD Cosa ho detto l'altro ieri?
+      right=['car', 'vet'] cited=['podcast']
+      "L'altro ieri hai parlato di un podcast su ponti sospesi e hai pensato di cercare quello di Messina [5]."
+BAD Che appuntamenti ho avuto prima di adesso?
+      right=['blood', 'plumber'] cited=['blood', 'dentist']
+      'Hai avuto un appuntamento dal dentista e un controllo del sangue [1, 5].'
+##### before: passed 5 of 28; 688 characters, 4.4 s on average
+BAD Is there anything I need to do this week?
+      right=['call', 'dentist'] cited=['blood', 'dentist', 'plumber']
+      'You have a dentist appointment on Thursday and a blood test on the 10th. You also have a plumber coming next Tuesday for the kitchen sink. [1, 2, 4]'
+BAD Tell me my plans for the last days of December, from the 28th to the 31st.
+      right=['car', 'vet'] cited=[]
+      'You need to remind yourself on Monday the 28th to book a change for your front tyres.'
+BAD What was I thinking about on Tuesday?
+      right=['app', 'insurance'] cited=['podcast']
+      'You were thinking about a podcast about suspension bridges and wanting to look up the one in Messina [3].'
+BAD What did I talk about two weeks ago?
+      right=['book', 'plumber', 'soup'] cited=['podcast']
+      'You listened to a podcast about suspension bridges and wanted to look up the one in Messina. [5]'
+OK  Which appointments did I have between the 9th and the 16th?
+      right=['blood', 'plumber'] cited=['blood', 'plumber']
+      'You had a plumber appointment for the kitchen sink on Tuesday and a blood test on the 10th [3, 2].'
+OK  What time is my appointment tomorrow?
+      right=['dentist'] cited=['dentist']
+      'You have a dentist appointment on Thursday at 10. [1]'
+OK  Do I have reminders this evening?
+      right=['call'] cited=['call']
+      'You have a reminder to call Dad tonight about Christmas lunch [1].'
+OK  Did I mention any presents last weekend?
+      right=['gift'] cited=['gift']
+      'Yes, you mentioned a gift for Giulia, which is a blue wool scarf. [1]'
+OK  What did Elena tell me to read before Christmas?
+      right=['book'] cited=['book']
+      'Elena told the person to read The Leopard because she thinks it is better than the film [1].'
+OK  Did I write any notes about gardening this month?
+      right=[] cited=['book', 'dentist', 'gift', 'meeting', 'podcast']
+      'NOT FOUND [1, 2, 3, 4, 5]'
+OK  What do I have on New Year's Eve?
+      right=[] cited=[]
+      "The notes do not mention anything about New Year's Eve. [NOT FOUND]"
+BAD Ho qualcosa da fare mercoledì prossimo?
+      right=['vet'] cited=['meeting']
+      'You have a budget meeting scheduled for Thursday, December 17th, where you agreed to move the launch to March and ask Marta for new numbers [3].'
+BAD Cosa ho registrato oggi?
+      right=['call', 'oven'] cited=['meeting']
+      'You recorded a budget meeting where they agreed to move the launch to March and ask Marta for new numbers [5].'
+BAD Di cosa ho parlato due settimane fa?
+      right=['book', 'plumber', 'soup'] cited=['podcast']
+      'Due settimane fa hai ascoltato un podcast su ponti e hai pensato di cercare quello di Messina [5].'
+BAD Che cosa ho in programma dopo Natale?
+      right=['car', 'insurance', 'vet'] cited=['dentist']
+      "In programma dopo Natale c'è un appuntamento dal dentista il giovedì alle dieci [3]."
+BAD Was habe ich gestern aufgenommen?
+      right=['app', 'insurance'] cited=['podcast']
+      'You recorded a podcast about bridges yesterday [4].'
+BAD Welche Termine habe ich nächste Woche?
+      right=['vet'] cited=['dentist', 'plumber']
+      'Nächste Woche habe ich einen Zahnarzttermin am Donnerstag und einen Plumbertermin am Dienstag [1, 2].'
+OK  Qu'est-ce que j'ai à faire demain ?
+      right=['dentist'] cited=['dentist']
+      'You have a dentist appointment on Thursday at 10. [1]'
+BAD ¿Qué escribí la semana pasada?
+      right=['dentist', 'gift', 'meeting', 'podcast', 'washer'] cited=['book', 'meeting']
+      'La semana pasada escribiste sobre un libro que Elena recomendó leer y sobre una reunión de presupuesto donde se acordó mover el lanzamiento y pedir nuevos números a Marta [1, 2].'
+##### before: passed 8 of 19; 698 characters, 4.0 s on average

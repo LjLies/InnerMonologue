@@ -10,7 +10,13 @@ import android.content.Intent
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -65,6 +71,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -511,6 +518,7 @@ fun AnswerCard(
 ) {
     SoftCard(container = MaterialTheme.colorScheme.primaryContainer) {
         val on = MaterialTheme.colorScheme.onPrimaryContainer
+        state?.time?.let { AskedTimeline(it, on) }
         when (state) {
             null -> {
                 Text(stringResource(R.string.ask_offer), style = MaterialTheme.typography.bodyMedium, color = on)
@@ -542,18 +550,56 @@ fun AnswerCard(
                         )
                     }
                 }
-                val byId = notes.associateBy { it.id }
-                for (id in state.notes) byId[id]?.let { n ->
-                    Label(n.displayTitle + "  ·  " + formatWhen(n.created)) { onOpen(n.id) }
-                }
-                // It cited every note it was given: it's reading more of them
-                if (state.searching) CompositionLocalProvider(LocalContentColor provides on) {
-                    PendingLines(1, stringResource(R.string.ask_more), Modifier.width(180.dp))
-                }
-                Text(stringResource(R.string.ask_caution), style = MaterialTheme.typography.labelSmall, color = on)
             }
             is Asker.State.NotFound -> Text(stringResource(R.string.ask_not_found), style = MaterialTheme.typography.bodyMedium, color = on)
             is Asker.State.Failed -> Text(stringResource(R.string.ask_failed, state.message), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
+        val shown = when (state) {
+            is Asker.State.Preparing, is Asker.State.Answering -> AnswerNotes(state.time?.candidates.orEmpty(), chosen = false)
+            is Asker.State.Answered -> AnswerNotes(state.notes, chosen = true)
+            else -> AnswerNotes(emptyList(), chosen = true)
+        }
+        // With a time, the place is kept from the start, for the notes to fade in and out of
+        if (state?.time != null || shown.ids.isNotEmpty()) AnswerNoteLabels(shown, notes, onOpen)
+        if (state is Asker.State.Answered) {
+            // It cited every note it was given: it's reading more of them
+            if (state.searching) CompositionLocalProvider(LocalContentColor provides on) {
+                PendingLines(1, stringResource(R.string.ask_more), Modifier.width(180.dp))
+            }
+            Text(stringResource(R.string.ask_caution), style = MaterialTheme.typography.labelSmall, color = on)
+        }
     }
 }
+
+/** The notes under an answer. [chosen]: Gemma cited them; if not, they are all those from the time asked about. */
+private data class AnswerNotes(val ids: List<Long>, val chosen: Boolean)
+
+/**
+ * The [shown] notes, cross-fading when they change. While Gemma chooses they are dimmed and can't
+ * be tapped, and the chosen ones can only a moment after they're in place (LjL): a tap meant for
+ * a note that was just replaced would open another.
+ */
+@Composable
+private fun AnswerNoteLabels(shown: AnswerNotes, notes: List<Note>, onOpen: (Long) -> Unit) {
+    val byId = remember(notes) { notes.associateBy { it.id } }
+    AnimatedContent(
+        shown, transitionSpec = { fadeIn(tween(NOTES_FADE_MS)) togetherWith fadeOut(tween(NOTES_FADE_MS)) }, label = "answer notes",
+    ) { s ->
+        // Nothing was there before the first ones
+        var settled by remember { mutableStateOf(transition.currentState == EnterExitState.Visible) }
+        LaunchedEffect(Unit) {
+            delay(NOTES_FADE_MS + TAP_DELAY_MS)
+            settled = true
+        }
+        // The ones fading out are no longer those shown
+        val open = s.chosen && settled && s == shown
+        Column(Modifier.fillMaxWidth().alpha(if (s.chosen) 1f else 0.5f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (id in s.ids) byId[id]?.let { n ->
+                Label(n.displayTitle + "  ·  " + formatWhen(n.created), onClick = if (open) ({ onOpen(n.id) }) else null)
+            }
+        }
+    }
+}
+
+private const val NOTES_FADE_MS = 400
+private const val TAP_DELAY_MS = 300L

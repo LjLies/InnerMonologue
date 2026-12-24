@@ -33,7 +33,8 @@ Italian).
 5. **Found again.** By words (full-text, accents ignored) and by meaning (EmbeddingGemma 2 on
    the phone: "pet injections" finds the note about the cat's vaccination, across Italian and
    English too), typed or spoken; filters by category. A question ("when is the dentist?") is
-   answered from the notes found, citing them; the "Ask your notes" shortcut asks by voice.
+   answered from the notes found, citing them; one about a time ("what did I write last week?",
+   "my appointments between tomorrow and Friday") from the notes and reminders of that time; the "Ask your notes" shortcut asks by voice.
    Notes can be exported to a zip and imported back.
 
 ## What it needs

@@ -1,0 +1,219 @@
+===== "in the past" on the earlier one
+OK  What do I have on Monday?
+      right=['car'] cited=['car']
+      'You have an appointment to book a tyre change on Monday, December 28th at 9:00 AM [1].'
+OK  (some) What did I write on Monday?
+      right=['car', 'vet'] cited=['car']
+      'On Monday, you wrote about your car tyres and a reminder to book a tyre change. [2]'
+OK  What do I have to do in January?
+      right=['insurance'] cited=['insurance']
+      'You have an appointment on Friday, January 15, 2027 at 9:00 AM to pay the car insurance [1].'
+OK  What did I note in November?
+      right=['tiles'] cited=['tiles']
+      'You noted that you liked the light grey bathroom tiles, 30 by 60, at the shop near the station [1].'
+BAD Do I have any appointments on Friday?
+      right=[] cited=['meeting']
+      'You have an appointment on Friday at 9:00 AM to ask Marta for the new numbers [1].'
+OK  Tell me my plans for the last days of December, from the 28th to the 31st.
+      right=['car', 'vet'] cited=['car', 'vet']
+      'Your plans for the last days of December include booking a tyre change on Monday at 9:00 AM and taking Portare Micio to the vet on Wednesday at 4:00 PM [1, 2].'
+OK  What was I thinking about on Tuesday?
+      right=['app', 'insurance'] cited=['app', 'insurance']
+      'On Tuesday, you were thinking about the search box animation and the car insurance payment. [1, 2]'
+OK  Which appointments did I have between the 9th and the 16th?
+      right=['blood', 'plumber'] cited=['blood', 'plumber']
+      'You had a blood test on Thursday, December 10th, and a plumber for the kitchen sink on Tuesday, December 15th [1, 2].'
+OK  What did Elena tell me to read before Christmas?
+      right=['book'] cited=['book']
+      'Elena told you to read The Leopard because she thinks it is better than the film [8].'
+OK  What do I have on New Year's Eve?
+      right=[] cited=[]
+      "The notes do not mention anything about New Year's Eve. [NOT FOUND]"
+OK  Che cosa ho in programma dopo Natale?
+      right=['car', 'insurance', 'vet'] cited=['car', 'insurance', 'vet']
+      'Hai in programma di prenotare la sostituzione dei pneumatici e portare Micio dal veterinario. [4, 5, 6, 18]'
+BAD What do I have to do on Friday?
+      right=[] cited=['meeting']
+      'You had to ask Marta for the new numbers on Friday at 09:00 [1].'
+OK  What did I have on Friday?
+      right=['meeting'] cited=['meeting']
+      'You had an appointment to ask Marta for the new numbers at 9:00 AM on Friday, December 18, 2026 [1].'
+BAD Che impegni ho venerdì?
+      right=[] cited=['meeting']
+      'You had an appointment on Friday, December 18, 2026, at 9:00 AM to ask Marta for the new numbers [1].'
+OK  Che impegni avevo venerdì?
+      right=['meeting'] cited=['meeting']
+      'You had an appointment on Friday, December 18, 2026, at 9:00 AM to ask Marta for the new numbers [1].'
+OK  What did I have to do on Friday?
+      right=['meeting'] cited=['meeting']
+      'You had to ask Marta for the new numbers on Friday [1].'
+BAD Do I have anything on Thursday?
+      right=['dentist'] cited=['dentist', 'meeting']
+      'Yes, you have a dentist appointment on Thursday, December 24, 2026 at 10:00 [1]. You also had a budget meeting on Thursday, December 17, 2026 [2].'
+OK  What did I say on Thursday?
+      right=['meeting'] cited=['meeting']
+      'On Thursday, you had a budget meeting where you agreed to move the launch to March and ask Marta for new numbers [2].'
+OK  Cosa ho detto giovedì?
+      right=['meeting'] cited=['meeting']
+      'Giovedì ho avuto una riunione sul budget in cui abbiamo concordato di spostare il lancio a marzo e di chiedere a Marta nuovi numeri [2].'
+OK  Cosa devo fare lunedì?
+      right=['car'] cited=['car']
+      'Devi prenotare la sostituzione dei pneumatici lunedì 28 dicembre alle 09:00 [1].'
+OK  (some) Cosa ho scritto lunedì?
+      right=['car', 'vet'] cited=['car']
+      'Lunedì hai scritto che i pneumatici anteriori dureranno fino alla primavera e ti ha ricordato di prenotare la sostituzione lunedì 28. [2]'
+BAD What is due on Wednesday?
+      right=['vet'] cited=['call']
+      "There is a call scheduled to Dad about Christmas lunch at 9 o'clock tonight, and a reminder to call Dad tonight about Christmas lunch at 21:00 [1, 3]."
+      (nothing in the range: 'NOT FOUND'; then the notes found)
+BAD Do I have a dentist appointment on Tuesday?
+      right=[] cited=['dentist']
+      'No, you have a dentist appointment on Thursday. [1]'
+##### after: passed 17 of 23; 776 characters, 9.8 s on average
+
+===== "already past" / "still to come" (adopted)
+OK  What do I have on Monday?
+      right=['car'] cited=['car']
+      'You have an appointment to book a tyre change on Monday, December 28th at 9:00 AM [1].'
+OK  (some) What did I write on Monday?
+      right=['car', 'vet'] cited=['car']
+      'On Monday, you wrote about your car tyres and a reminder to book a tyre change. [2]'
+OK  What do I have to do in January?
+      right=['insurance'] cited=['insurance']
+      'You have to pay the car insurance on Friday, January 15, 2027 at 09:00 [1].'
+OK  What did I note in November?
+      right=['tiles'] cited=['tiles']
+      'You noted that you liked the light grey bathroom tiles, 30 by 60, at the shop near the station [1].'
+BAD Do I have any appointments on Friday?
+      right=[] cited=['meeting']
+      'You had an appointment on Friday at 9:00 AM to ask Marta for the new numbers, but it is already past. [1]'
+OK  Tell me my plans for the last days of December, from the 28th to the 31st.
+      right=['car', 'vet'] cited=['car', 'vet']
+      'Your plans for the last days of December include booking a tyre change on Monday at 9:00 AM and taking Portare Micio to the vet on Wednesday at 4:00 PM [1, 2].'
+OK  What was I thinking about on Tuesday?
+      right=['app', 'insurance'] cited=['app', 'insurance']
+      'On Tuesday, you were thinking about the search box animation and the car insurance payment deadline [1, 2].'
+OK  Which appointments did I have between the 9th and the 16th?
+      right=['blood', 'plumber'] cited=['blood', 'plumber']
+      'You had a blood test on Thursday at 8:00 AM and a plumber for the kitchen sink on Tuesday at 11:00 AM [1, 2].'
+OK  What did Elena tell me to read before Christmas?
+      right=['book'] cited=['book']
+      'Elena told you to read The Leopard because she thinks it is better than the film [8].'
+OK  What do I have on New Year's Eve?
+      right=[] cited=[]
+      "The notes do not mention anything about New Year's Eve. [NOT FOUND]"
+OK  Che cosa ho in programma dopo Natale?
+      right=['car', 'insurance', 'vet'] cited=['car', 'insurance', 'vet']
+      'Hai in programma di prenotare la sostituzione dei pneumatici e portare Micio dal veterinario. [4, 5, 6]'
+BAD What do I have to do on Friday?
+      right=[] cited=['meeting']
+      'You had to ask Marta for the new numbers on Friday at 09:00 [1].'
+OK  What did I have on Friday?
+      right=['meeting'] cited=['meeting']
+      'You had an appointment on Friday at 9:00 AM to ask Marta for the new numbers, which was done [1].'
+BAD Che impegni ho venerdì?
+      right=[] cited=['meeting']
+      'You had an appointment on Friday, December 18, 2026, at 9:00 AM to ask Marta for the new numbers, which was done [1].'
+OK  Che impegni avevo venerdì?
+      right=['meeting'] cited=['meeting']
+      'You had an appointment on Friday at 9:00 AM to ask Marta for the new numbers, which was done [1].'
+OK  What did I have to do on Friday?
+      right=['meeting'] cited=['meeting']
+      'You had to ask Marta for the new numbers on Friday at 09:00 [1].'
+OK  Do I have anything on Thursday?
+      right=['dentist'] cited=['dentist']
+      'Yes, you have a dentist appointment on Thursday at 10:00 [1].'
+OK  What did I say on Thursday?
+      right=['meeting'] cited=['meeting']
+      'On Thursday, you had a budget meeting where you agreed to move the launch to March and ask Marta for new numbers [2].'
+OK  Cosa ho detto giovedì?
+      right=['meeting'] cited=['meeting']
+      'Giovedì ho avuto una riunione sul budget in cui abbiamo concordato di spostare il lancio a marzo e di chiedere a Marta nuovi numeri [2].'
+OK  Cosa devo fare lunedì?
+      right=['car'] cited=['car']
+      'Devi prenotare il cambio delle gomme lunedì 28 dicembre alle 09:00 [1].'
+OK  (some) Cosa ho scritto lunedì?
+      right=['car', 'vet'] cited=['car']
+      'Lunedì hai scritto che le gomme anteriori dureranno fino alla primavera e ti è stato ricordato di prenotare lo cambio lunedì 28 [2].'
+BAD What is due on Wednesday?
+      right=['vet'] cited=['call']
+      "There is a call scheduled to call Dad about Christmas lunch at 9 o'clock on Wednesday, and there is a reminder to call Dad tonight at 9 about Christmas lunch [1, 3]."
+      (nothing in the range: 'NOT FOUND'; then the notes found)
+BAD Do I have a dentist appointment on Tuesday?
+      right=[] cited=['dentist']
+      'No, you have a dentist appointment on Thursday. [1]'
+##### after: passed 18 of 23; 792 characters, 9.8 s on average
+
+===== "in the past" / "in the future"
+BAD What do I have on Monday?
+      right=['car'] cited=['car', 'vet']
+      'You have an appointment to book a tyre change on Monday, December 28th at 9:00 AM [1]. You also have a reminder about a vet visit for Micio on Wednesday, December 30th at 4:00 PM [3].'
+OK  What did I write on Monday?
+      right=['car', 'vet'] cited=['car', 'vet']
+      'On Monday, you wrote about your car tyres and a reminder to book a tyre change. You also wrote about a vet appointment for Micio. [2, 3]'
+OK  What do I have to do in January?
+      right=['insurance'] cited=['insurance']
+      'You have to pay the car insurance on Friday, January 15, 2027 at 9:00 AM [1].'
+OK  What did I note in November?
+      right=['tiles'] cited=['tiles']
+      'You noted that you liked the light grey, 30 by 60 bathroom tiles from the shop near the station [1].'
+BAD Do I have any appointments on Friday?
+      right=[] cited=['meeting']
+      'Yes, you had an appointment on Friday at 09:00 to ask Marta for the new numbers [1].'
+OK  Tell me my plans for the last days of December, from the 28th to the 31st.
+      right=['car', 'vet'] cited=['car', 'vet']
+      'Your plans for the last days of December include booking a tyre change on Monday, December 28th at 9:00 AM, and taking Portare Micio to the vet on Wednesday, December 30th at 4:00 PM [1, 2].'
+OK  What was I thinking about on Tuesday?
+      right=['app', 'insurance'] cited=['app', 'insurance']
+      'On Tuesday, you were thinking about app coding, specifically the search box animation, and also about car insurance that needed to be paid by January 15th. [1, 2]'
+OK  Which appointments did I have between the 9th and the 16th?
+      right=['blood', 'plumber'] cited=['blood', 'plumber']
+      'You had a blood test on Thursday, December 10th, and a plumber for the kitchen sink on Tuesday, December 15th [1, 2].'
+OK  What did Elena tell me to read before Christmas?
+      right=['book'] cited=['book']
+      'Elena told you to read The Leopard because she says it is better than the film [8].'
+OK  What do I have on New Year's Eve?
+      right=[] cited=[]
+      "The notes do not mention anything about New Year's Eve. [NOT FOUND]"
+OK  Che cosa ho in programma dopo Natale?
+      right=['car', 'insurance', 'vet'] cited=['car', 'insurance', 'vet']
+      'Hai in programma di prenotare la sostituzione dei pneumatici e portare Micio dal veterinario. [4, 5, 6]'
+BAD What do I have to do on Friday?
+      right=[] cited=['meeting']
+      'You had to ask Marta for the new numbers on Friday at 09:00 [1].'
+OK  What did I have on Friday?
+      right=['meeting'] cited=['meeting']
+      'You had an appointment on Friday at 9:00 AM to ask Marta for the new numbers, which was done. [1]'
+BAD Che impegni ho venerdì?
+      right=[] cited=['meeting']
+      "L'impegno di venerdì era chiedere a Marta i nuovi numeri [1]."
+OK  Che impegni avevo venerdì?
+      right=['meeting'] cited=['meeting']
+      'You had an appointment on Friday at 9:00 AM to ask Marta for the new numbers [1].'
+OK  What did I have to do on Friday?
+      right=['meeting'] cited=['meeting']
+      'You had to ask Marta for the new numbers on Friday. [1]'
+OK  Do I have anything on Thursday?
+      right=['dentist'] cited=['dentist']
+      'Yes, you have a dentist appointment on Thursday, December 24, 2026 at 10:00. [1]'
+OK  What did I say on Thursday?
+      right=['meeting'] cited=['meeting']
+      'On Thursday, you had a work budget meeting where you agreed to move the launch to March and ask Marta for new numbers [2].'
+OK  Cosa ho detto giovedì?
+      right=['meeting'] cited=['meeting']
+      'Giovedì ho parlato della riunione sul budget, dove abbiamo concordato di spostare il lancio a marzo e di chiedere a Marta nuovi numeri [2].'
+OK  Cosa devo fare lunedì?
+      right=['car'] cited=['car']
+      'Devi prenotare il cambio delle gomme lunedì 28 dicembre alle 09:00 [1].'
+OK  (some) Cosa ho scritto lunedì?
+      right=['car', 'vet'] cited=['car']
+      'Lunedì hai scritto che i pneumatici anteriori dureranno fino alla primavera e ti è stato ricordato di prenotare la sostituzione lunedì 28. [2]'
+BAD What is due on Wednesday?
+      right=['vet'] cited=['call']
+      'There is a call due on Wednesday at 9 about Christmas lunch [3].'
+      (nothing in the range: 'NOT FOUND'; then the notes found)
+BAD Do I have a dentist appointment on Tuesday?
+      right=[] cited=['dentist']
+      'No, you have a dentist appointment on Thursday. [1]'
+##### after: passed 17 of 23; 791 characters, 3.0 s on average
+

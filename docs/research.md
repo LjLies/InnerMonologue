@@ -1534,6 +1534,56 @@ EmbeddingGemma 2 on LiteRT-LM 0.20.1, x86 CPU, greedy. Output in
   either prompt. A topic question can have more right notes than the five sent; the answer then
   names only those.
 
+### Questions about a time range
+
+*2026-12-24, `tools/ask_range_test.py`: 16 invented notes with their reminders, 28 questions
+naming a time (English and Italian; the first and second are LjL's of 20 December), then 19 written after
+the wording was settled (also German, French, Spanish). Gemma 4 E2B on LiteRT-LM 0.20.1, x86
+CPU, greedy. Output in `docs/results/ask/range-before-2026-12-24.txt` and
+`range-2026-12-24.txt`.*
+
+- **Before**: the five notes the search finds, each with its day, no reminders. Right 5 of 28,
+  and 8 of 19. The search can't find notes by their day, and Gemma gets the dates wrong.
+- **LjL's design**: InTime reads the range (`InTime.range`, new), the app lists the reminders due
+  and the notes written in it under two headings with the dates, and Gemma decides which list was
+  asked about. Right **25 of 28 and 17 of 19**, at 5.4–6.3 s each against 4.0–4.4.
+- **What moved it**, one run each on the 28, so differences of one or two mean little: the two
+  lists and three other notes found, 20; without the other notes, which Gemma cited although they were
+  outside the range, 24; reminders first, under "Appointments and reminders due", with each
+  note's own reminders after its text ("the dentist is on Thursday" is about the 24th) and "in
+  the past" on the earlier of two readings, 26. An instruction that spelled the choice out at more length did
+  worse (21). 26 became 25 when a NOT FOUND began to be followed by the ordinary question (below).
+- **Two readings**: "on Monday" can be the last or the next. InTime returns both, and both are
+  given.
+- **Past or still to come** (LjL's idea, that Gemma may tell the past from the future): the
+  request already began with the current date and time, and with "in the past" on the last Friday
+  "do I have any appointments on Friday?" was still answered with it. On 23 questions about a day that can be the
+  last or the next (11 of those above and 12 new, `range-two-readings-2026-12-24.txt`): "in the
+  past" on one, 17 right; "already past" and **"still to come"** on the two, 18; "in the past" and "in the
+  future", 17. One question is no difference, but with the second the wrong answer says "You had an
+  appointment on Friday…, but it is already past". Adopted. Left over: Gemma offers the past day when there is
+  nothing on the next, in either language.
+- **Not found in the range**: the ordinary question follows, since the time may be about
+  something else ("what did I say about the trip next week?"). It costs a second request, and once
+  gave a wrong yes ("did I write about cooking last month?", answered with a note of December).
+- **Ordinary questions** get the same request as before. Of the 71 questions and searches of the
+  other batteries InTime reads a time in two: "What do I have to do tomorrow morning?" and "fare
+  passeggiate all'alba" (a search, not a question).
+- **Left over**: "do I have any appointments on Friday?" was answered with last Friday's; the
+  dentist mentioned in last week's notes sometimes counts as an appointment had last week; a long list can lose an
+  item; some Italian and French questions are answered in English.
+
+**Phone log, 24 December** (LjL): every time in the questions was read as the right dates, in
+English and Italian. With the instructions already read, the first words came after 1.6–3.4 s
+when up to 10 reminders were given and nothing else, and after 5.5–11.6 s with 10 reminders and
+8–10 notes. Weak answers:
+
+- "Which reminders do I have for the day after tomorrow?": nothing was due that day, so the
+  ordinary question followed and the answer was about other days.
+- "Cosa dovevo fare settimana scorsa?": 10 of 39 reminders, all from the week's last day, and an
+  answer in English from the notes, not the reminders.
+- "What do I have to do between last week and next week?": 2 items named of the many given.
+
 ## 8. Being the phone's assistant
 
 *2026-12-14, AOSP source (`PermissionController` `roles.xml` and `AssistantRoleBehavior`,

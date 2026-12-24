@@ -16,10 +16,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
+import java.time.LocalDateTime
 
 /**
  * Answers questions from the notes with the language model ([AskPrompt]). One question at a
@@ -33,9 +35,12 @@ object Asker {
     sealed interface State {
         val question: String
 
+        /** The time the question names, if it does. */
+        val time: AskedTime? get() = null
+
         /** Waiting for the model: it's busy with a note, or being loaded. */
-        data class Preparing(override val question: String) : State
-        data class Answering(override val question: String, val text: String) : State
+        data class Preparing(override val question: String, override val time: AskedTime? = null) : State
+        data class Answering(override val question: String, val text: String, override val time: AskedTime? = null) : State
 
         /**
          * [notes] are the ids of the notes the answer came from. [searching]: it cited every note
@@ -43,8 +48,9 @@ object Asker {
          */
         data class Answered(
             override val question: String, val text: String, val notes: List<Long>, val searching: Boolean = false,
+            override val time: AskedTime? = null,
         ) : State
-        data class NotFound(override val question: String) : State
+        data class NotFound(override val question: String, override val time: AskedTime? = null) : State
         data class Failed(override val question: String, val message: String) : State
     }
 
@@ -63,7 +69,12 @@ object Asker {
         _state.value = State.Preparing(question)
         job = scope.launch {
             try {
-                answer(app, question, results)
+                val store = app.store
+                val time = AskedTime.of(question, store.notes.value, store.activeReminders.value, LocalDateTime.now(), results?.forAsk.orEmpty())
+                ensureActive()
+                // Shown at once: the model may have to finish a note, or load, before it answers
+                if (time != null) _state.value = State.Preparing(question, time)
+                answer(app, question, results, time)
                 // Only the last round's answer is read aloud
                 if (Speaker.wanted(app, byVoice)) when (val s = _state.value) {
                     is State.Answered -> Speaker.speak(app, spoken(app, s))
@@ -90,35 +101,61 @@ object Asker {
         _state.value = null
     }
 
-    private suspend fun answer(context: Context, question: String, results: Search.Results?) = lock.withLock {
+    /**
+     * Answers a question that names a time ("my appointments between tomorrow and next week") from
+     * what was due and written then, which the search can't find ([RangeRequest]). False if
+     * the answer isn't there: the time may be about something else
+     * ("what should I buy before Christmas?"), and the notes the search found are tried.
+     */
+    private suspend fun answerInRange(context: Context, m: NoteModel, question: String, time: AskedTime, askedAt: Long): Boolean {
+        val store = context.store
+        val request = RangeRequest.build(question, time, store.notes.value, store.activeReminders.value) ?: return false
+        _state.value = State.Answering(question, "", time)
+        val out = Timings.about(Timings.About(request.notes.distinct(), askedAt)) {
+            m.generate(AskPrompt.SYSTEM_IN_RANGE, request.text, Timings.Kind.ASK, logged = request.logged) { text ->
+                if (!text.trimStart().uppercase().startsWith("NOT")) {
+                    _state.value = State.Answering(question, AskPrompt.parse(text, request.notes.size).text, time)
+                }
+            }
+        }
+        val a = AskPrompt.parse(out, request.notes.size)
+        if (!a.found) return false
+        // A reminder and its note have a number each, and stand for the same note
+        _state.value = State.Answered(question, a.text, a.cited.map { request.notes[it] }.distinct(), time = time)
+        return true
+    }
+
+    private suspend fun answer(context: Context, question: String, results: Search.Results?, asked: AskedTime?) = lock.withLock {
         LoadedModel.use(context) { m ->
-            val asked = System.currentTimeMillis()
+            val askedAt = System.currentTimeMillis()
             val store = context.store
+            if (asked != null && answerInRange(context, m, question, asked, askedAt)) return@use
+            val time = asked?.outside()
             var ids = results?.forAsk.orEmpty()
             if (results == null || results.related.isEmpty() && ids.size < AskPrompt.ROUNDS.first()) {
                 // No search by meaning: the model's words for what's asked find more by word
-                val keywords = AskPrompt.keywords(Timings.about(Timings.About(question = asked)) { m.generate(AskPrompt.KEYWORDS, question, Timings.Kind.KEYWORDS) })
+                val keywords = AskPrompt.keywords(Timings.about(Timings.About(question = askedAt)) { m.generate(AskPrompt.KEYWORDS, question, Timings.Kind.KEYWORDS) })
                 ids = (ids + store.searchSome(keywords.joinToString(" "), minWords = 1)).distinct()
             }
             val byId = store.notes.value.associateBy { it.id }
             val candidates = ids.mapNotNull { byId[it] }.take(AskPrompt.MAX_NOTES)
             if (candidates.isEmpty()) {
-                _state.value = State.NotFound(question)
+                _state.value = State.NotFound(question, time)
                 return@use
             }
             var answered: State.Answered? = null
             for ((round, size) in AskPrompt.ROUNDS.withIndex()) {
                 val notes = candidates.take(size)
                 val first = answered == null
-                if (first) _state.value = State.Answering(question, "")
-                val out = Timings.about(Timings.About(notes.map { it.id }, asked)) {
+                if (first) _state.value = State.Answering(question, "", time)
+                val out = Timings.about(Timings.About(notes.map { it.id }, askedAt)) {
                     m.generate(
                         AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK,
                         logged = AskPrompt.logged(question, notes),
                     ) { text ->
                         // Later rounds write over the earlier answer only once they're done
                         if (first && !text.trimStart().uppercase().startsWith("NOT")) {
-                            _state.value = State.Answering(question, AskPrompt.parse(text, notes.size).text)
+                            _state.value = State.Answering(question, AskPrompt.parse(text, notes.size).text, time)
                         }
                     }
                 }
@@ -126,11 +163,11 @@ object Asker {
                 // A later round that finds nothing keeps the earlier answer
                 if (!a.found) break
                 val more = round < AskPrompt.ROUNDS.lastIndex && a.cited.size == notes.size && candidates.size > notes.size
-                answered = State.Answered(question, a.text, a.cited.map { notes[it].id }, searching = more)
+                answered = State.Answered(question, a.text, a.cited.map { notes[it].id }, searching = more, time = time)
                 _state.value = answered
                 if (!more) break
             }
-            _state.value = answered?.copy(searching = false) ?: State.NotFound(question)
+            _state.value = answered?.copy(searching = false) ?: State.NotFound(question, time)
         }
     }
 }

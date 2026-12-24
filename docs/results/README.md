@@ -47,7 +47,9 @@ The answer prompt's drafts and the script. `topic-2026-12-19.txt`: `tools/ask_to
 output (topic questions, the search before and after, both prompts; research.md §7 "Questions about
 which notes are about something"). `topic-5-notes-…`, `topic-10-notes-…`, `topic-rounds-…`
 (2026-12-20): 5 notes, 10 notes, rounds of 5/10/20. `prompts/`: seven wordings of the topic
-instruction (`c0`…`c6`) and their output.
+instruction (`c0`…`c6`) and their output. `range-before-2026-12-24.txt`, `range-2026-12-24.txt`:
+`tools/ask_range_test.py` without and with the time range worked out by the app;
+`range-two-readings-2026-12-24.txt`: how the last and the next Friday are told apart.
 
 ## phone/ — shared Timings from the phones
 
