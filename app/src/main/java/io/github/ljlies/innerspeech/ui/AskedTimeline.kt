@@ -49,9 +49,10 @@ import java.time.ZoneId
  * the notes written, with the range on it as a bar, a dot for each and a mark for now. Of too many, the
  * ones Gemma reads have larger dots. It's there
  * while the answer is awaited, and shows when a time was read wrongly or not at all.
+ * [sayOutside]: whether to say that the answer comes from other notes, when it does.
  */
 @Composable
-fun AskedTimeline(time: AskedTime, on: Color) {
+fun AskedTimeline(time: AskedTime, on: Color, sayOutside: Boolean = true) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.ask_time_words, time.words), style = MaterialTheme.typography.labelLarge, color = on)
@@ -67,7 +68,7 @@ fun AskedTimeline(time: AskedTime, on: Color) {
             stringResource(R.string.ask_time_cut, RangeRequest.MAX_REMINDERS, RangeRequest.MAX_NOTES),
             style = MaterialTheme.typography.bodySmall, color = on,
         )
-        if (time.outside) Text(stringResource(R.string.ask_time_outside), style = MaterialTheme.typography.bodySmall, color = on)
+        if (time.outside && sayOutside) Text(stringResource(R.string.ask_time_outside), style = MaterialTheme.typography.bodySmall, color = on)
     }
 }
 

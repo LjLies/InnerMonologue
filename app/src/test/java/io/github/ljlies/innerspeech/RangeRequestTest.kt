@@ -131,6 +131,35 @@ class RangeRequestTest {
     }
 
     @Test
+    fun ofTooManySomeAreFromAcrossTheRange() {
+        val week = TimeRange(LocalDateTime.of(2026, 12, 14, 0, 0), LocalDateTime.of(2027, 1, 4, 0, 0))
+        fun pick(items: List<Long>, max: Int, range: TimeRange = week, now: Long = 100) = RangeRequest.across(items, range, max, now) { it }
+        assertEquals((0L..9L).toList(), pick((0L..9L).toList(), 10))
+        // All before now: the first and the last, and evenly between
+        assertEquals(listOf(0L, 4L, 8L, 12L, 16L, 21L, 25L, 29L, 33L, 38L), pick((0L..38L).toList(), 10))
+        // Half on each side of now, or more where the other has fewer
+        assertEquals(listOf(0L, 24L, 49L, 74L, 99L, 100L, 112L, 124L, 136L, 149L), pick((0L..149L).toList(), 10))
+        assertEquals(listOf(98L, 99L), pick((98L..149L).toList(), 10).filter { it < 100 })
+        assertEquals(10, pick((98L..149L).toList(), 10).size)
+        // An open side can go back or on for years: the nearest
+        assertEquals((90L..99L).toList(), pick((0L..99L).toList(), 10, TimeRange(null, week.to)))
+        assertEquals((100L..109L).toList(), pick((100L..199L).toList(), 10, TimeRange(week.from, null)))
+    }
+
+    @Test
+    fun nothingThenIsSaidBeforeTheQuestion() {
+        val question = "Which reminders do I have for the day after tomorrow?"
+        val t = AskedTime.of(question, notes, reminders, now, zone = ZoneOffset.UTC)!!
+        assertTrue(t.empty)
+        assertFalse(AskedTime.of("What do I have on Monday?", notes, reminders, now, zone = ZoneOffset.UTC)!!.empty)
+        val about = RangeRequest.nothingThen(t)
+        assertTrue(about.startsWith("The question names a time: on Friday 25 December 2026. Nothing is due then and nothing was written then:"))
+        val sent = AskPrompt.user(question, notes.take(1), now.toLocalDate(), ZoneOffset.UTC, about)
+        assertTrue(sent.endsWith("It makes a loud noise.\n\n$about\n\nQuestion: $question"))
+        assertTrue(AskPrompt.logged(question, notes.take(1), ZoneOffset.UTC, about).contains(about))
+    }
+
+    @Test
     fun rangesInWords() {
         fun span(from: LocalDateTime?, to: LocalDateTime?) = RangeRequest.span(TimeRange(from, to), now)
         val monday = LocalDateTime.of(2026, 12, 21, 0, 0)

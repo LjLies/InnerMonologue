@@ -6,15 +6,15 @@ Questions about a time range ("my appointments between tomorrow and next week", 
 write last week?"), on invented notes and reminders; results in docs/research.md section 7.
 Needs the LiteRT-LM Python package (pip install litert-lm numpy).
 
-    python tools/ask_range_test.py MODELS_DIR [before|after] [tried|held-out|two-readings] [PROMPT_FILE]
+    python tools/ask_range_test.py MODELS_DIR [before|after] [tried|held-out|two-readings|empty|empty-held-out] [PROMPT_FILE]
 
 MODELS_DIR holds gemma-4-E2B-it.litertlm and embeddinggemma-2-text-270m.litertlm. "before" is
 the request without the range: the five notes the search finds, no reminders. "after" is
 RangeRequest: the reminders due and the notes written in the range, then the notes found if the
 answer isn't there. The ranges here are what InTime.range gives. "held-out" are the questions
 written after the wording was settled, "two-readings" are about days that can be the last or the
-next. PROMPT_FILE replaces the part about the range in the
-instructions. It is now Wednesday 23 December 2026, 15:20.
+next, "empty" about times with nothing due or written, which send the ordinary request with a line
+saying so. PROMPT_FILE replaces the part about the range in the instructions, or that line. It is now Wednesday 23 December 2026, 15:20.
 
 An answer passes when it cites only right items, at least half of them, or is NOT FOUND when
 there are none. Items are given as the notes they come from, as the app shows them.
@@ -134,8 +134,47 @@ TWO_READINGS = [
     ("Do I have a dentist appointment on Tuesday?", *TUE, ""),
 ]
 
+# Times with nothing due or written then: half ask what there is, half name the time for something else
+WEEKEND, JANUARY_2 = (d(26), d(28)), (d(2, month=1, year=2027), d(3, month=1, year=2027))
+EMPTY_CASES = [
+    # LjL's phone, 24 December
+    ("Which notes do I have for the day after tomorrow?", (d(25), d(26)), None, ""),
+    ("Which reminders do I have for the day after tomorrow?", (d(25), d(26)), None, ""),
+    ("What do I have to do this weekend?", WEEKEND, None, ""),
+    ("What did I write in October?", (d(1, month=10, year=2027), d(1, month=11, year=2027)), (d(1, month=10), d(1, month=11)), ""),
+    ("What appointments do I have in February?", (d(1, month=2, year=2027), d(1, month=3, year=2027)), (d(1, month=2), d(1, month=3)), ""),
+    ("Cosa devo fare dopodomani?", (d(25), d(26)), None, ""),
+    ("Cosa ho detto il 5 dicembre?", (d(5, year=2027), d(6, year=2027)), (d(5), d(6)), ""),
+    ("What could I cook this weekend?", WEEKEND, None, "soup"),
+    ("What did we decide to move to March?", (d(1, month=3, year=2027), d(1, month=4, year=2027)), (d(1, month=3), d(1, month=4)), "meeting"),
+    ("What could I give Giulia on January 2nd?", JANUARY_2, (d(2, month=1), d(3, month=1)), "gift"),
+    ("Which book could I read this weekend?", WEEKEND, None, "book"),
+    ("Cosa posso cucinare dopodomani?", (d(25), d(26)), None, "soup"),
+    ("Che regalo posso fare a Giulia questo weekend?", WEEKEND, None, "gift"),
+]
+# Written after the wording was settled
+EMPTY_HELD_OUT = [
+    ("Is there anything on my agenda for Saturday and Sunday?", WEEKEND, None, ""),
+    ("Do I have a doctor's appointment in March?", (d(1, month=3, year=2027), d(1, month=4, year=2027)), (d(1, month=3), d(1, month=4)), ""),
+    ("What was I talking about in September?", (d(1, month=9, year=2027), d(1, month=10, year=2027)), (d(1, month=9), d(1, month=10)), ""),
+    ("Any reminders on Christmas Day?", (d(25), d(26)), (d(25, year=2025), d(26, year=2025)), ""),
+    ("Ho impegni nel weekend?", WEEKEND, None, ""),
+    ("Quali note ho scritto a ottobre?", (d(1, month=10, year=2027), d(1, month=11, year=2027)), (d(1, month=10), d(1, month=11)), ""),
+    ("Was muss ich übermorgen machen?", (d(25), d(26)), None, ""),
+    ("Which tiles should I buy this weekend?", WEEKEND, None, "tiles"),
+    ("What do I need to ask Marta before the launch in March?", (d(1, month=3, year=2027), d(1, month=4, year=2027)), (d(1, month=3), d(1, month=4)), "meeting"),
+    ("Is there something in the house I could repair the day after tomorrow?", (d(25), d(26)), None, "oven washer plumber", "oven"),
+    ("Quale podcast volevo cercare questo weekend?", WEEKEND, None, "podcast"),
+    ("Cosa controllo sulla lavatrice dopodomani?", (d(25), d(26)), None, "washer"),
+    ("Welches Buch könnte ich am Wochenende lesen?", WEEKEND, None, "book"),
+]
+
 # The part of AskPrompt.SYSTEM_IN_RANGE that SYSTEM doesn't have
 IN_RANGE = """The question may be about a time range. If so, the app has already worked out the dates: use the two lists for that range below, and don't work out dates yourself. For what the person said or wrote, answer from the notes written in it. For appointments, reminders and things to do, answer from the reminders due in it. Name each one that fits the question, with its day and time if it has one, and cite its number."""
+
+
+# AskPrompt.EMPTY: what the ordinary request says of a time with nothing in it
+EMPTY = """The question names a time: {time}. Nothing is due then and nothing was written then: the notes above are from other days. If the question asks which notes, reminders, appointments or things to do there are for that time, answer only: NOT FOUND. If it asks for something else, answer it from the notes above."""
 
 
 def day(t):
@@ -191,7 +230,7 @@ def note_line(k, reminders=False):
     return f"{day(n[0])} · {n[1]}: {n[2]}\n{n[3]}{rem}"
 
 
-def main(models, way, system, cases):
+def main(models, way, system, cases, empty):
     emb = litert_lm.EmbeddingEngine(f"{models}/embeddinggemma-2-text-270m.litertlm")
 
     def vec(t):
@@ -210,6 +249,8 @@ def main(models, way, system, cases):
         if way == "after":
             user, items = user_in_range(q, r, earlier)
             if not items:
+                line = empty.replace("{time}", " or ".join(spoken(x) for x in (earlier, r) if x))
+                ordinary = ordinary.replace(f"\n\nQuestion: {q}", f"\n\n{line}\n\nQuestion: {q}")
                 user, items = ordinary, ranked[:5]
 
         def generate(system, user):
@@ -245,7 +286,9 @@ def main(models, way, system, cases):
 
 if __name__ == "__main__":
     way = sys.argv[2] if len(sys.argv) > 2 else "after"
-    cases = {"held-out": HELD_OUT, "two-readings": TWO_READINGS}.get(sys.argv[3] if len(sys.argv) > 3 else "", CASES)
-    extra = open(sys.argv[4]).read().strip() if len(sys.argv) > 4 else IN_RANGE
+    name = sys.argv[3] if len(sys.argv) > 3 else "tried"
+    cases = {"tried": CASES, "held-out": HELD_OUT, "two-readings": TWO_READINGS, "empty": EMPTY_CASES, "empty-held-out": EMPTY_HELD_OUT}[name]
+    given = open(sys.argv[4]).read().strip() if len(sys.argv) > 4 else None
+    in_range, empty = (IN_RANGE, given or EMPTY) if name.startswith("empty") else (given or IN_RANGE, EMPTY)
     head, nf = ASK.rsplit("\n", 1)
-    main(sys.argv[1], way, ASK if way == "before" else f"{head}\n{extra}\n{nf}", cases)
+    main(sys.argv[1], way, ASK if way == "before" else f"{head}\n{in_range}\n{nf}", cases, empty)
