@@ -1584,6 +1584,11 @@ when up to 10 reminders were given and nothing else, and after 5.5–11.6 s with
   answer in English from the notes, not the reminders.
 - "What do I have to do between last week and next week?": 2 items named of the many given.
 
+**A date read a month off** (LjL's phone, 24 December): "Which notes do I have for 3 November?" gave
+3 November 2027 and 3 *December* 2026. The question was read as Italian ("I" is an article,
+"November" is close to "novembre"), and InTime missed that a month was said, so the date came
+back every month. Fixed in InTime, with dates that say their year.
+
 **Nothing in the range** (`tools/ask_range_test.py`, "empty" and "empty-held-out": half the
 questions ask what there is at a time with nothing in it, half name the time for something else,
 "what could I cook this weekend?"). On the 13 tried questions, the ordinary request alone got 7

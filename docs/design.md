@@ -113,7 +113,8 @@ start (`App.recoverInterrupted`).
   notes the search found, then the nearest to now, and the heading says how many there are. If the answer isn't
   there, the question goes on as any other, and the card says so. The same when nothing was due or
   written then, but the request says that too, so that notes from other days aren't taken for that
-  time's; if nothing else answers, the card says there are no reminders or notes from that time.
+  time's. That there's nothing is known before Gemma starts, so the card says it at once, with the
+  dates and no lines (LjL: charts of nothing, months away, are odd).
   The answer's card shows the time as soon as the question is sent (`AskedTimeline`; LjL): the
   question's own words, the dates they were read as, and a line for reminders and one for notes with the
   range as a bar, a dot for each and a mark for now. A time InTime doesn't read shows none. When
