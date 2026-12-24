@@ -1573,6 +1573,17 @@ CPU, greedy. Output in `docs/results/ask/range-before-2026-12-24.txt` and
   dentist mentioned in last week's notes sometimes counts as an appointment had last week; a long list can lose an
   item; some Italian and French questions are answered in English.
 
+**Phone log, 24 December** (LjL): every time in the questions was read as the right dates, in
+English and Italian. With the instructions already read, the first words came after 1.6–3.4 s
+when up to 10 reminders were given and nothing else, and after 5.5–11.6 s with 10 reminders and
+8–10 notes. Weak answers:
+
+- "Which reminders do I have for the day after tomorrow?": nothing was due that day, so the
+  ordinary question followed and the answer was about other days.
+- "Cosa dovevo fare settimana scorsa?": 10 of 39 reminders, all from the week's last day, and an
+  answer in English from the notes, not the reminders.
+- "What do I have to do between last week and next week?": 2 items named of the many given.
+
 ## 8. Being the phone's assistant
 
 *2026-12-14, AOSP source (`PermissionController` `roles.xml` and `AssistantRoleBehavior`,

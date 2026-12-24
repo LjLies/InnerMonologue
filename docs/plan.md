@@ -99,9 +99,17 @@ Then the things that need a design first:
      not breaking, so it can wait for a moment that costs nothing.
 5. **Asking the notes:**
    - ~~**Time ranges**~~ — built (2026-12-24, research.md §7): InTime gives the range and Gemma gets the
-     reminders due and the notes written in it. To try on the phone. Left: to-dos have no date, so
+     reminders due and the notes written in it. Left: to-dos have no date, so
      they aren't listed; an appointment only mentioned in a note, with no reminder, is found by
-     the search alone. The reasoning that led to it:
+     the search alone. From LjL's phone log (24 December):
+     - When nothing is due or written in the range, the ordinary question that follows answers
+       about other days ("the day after tomorrow"). Tell the model that the range is empty, so
+       that it can say so.
+     - Of many reminders in a past range, the 10 nearest to now all fall on its last day. Spread
+       them over the range instead.
+     - Reading 10 reminders and 10 notes takes most of the wait: fewer would be faster.
+
+     The reasoning that led to it:
    - **Reminder times in the notes given to the model** (LjL): "which reminders ring during the
      night?" was answered "none" because the model never sees the times. Give each note its
      reminders and to-dos with their state ("Reminder: Sat 12 Dec 18:00, pending").
