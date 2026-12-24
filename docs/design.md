@@ -106,7 +106,7 @@ start (`App.recoverInterrupted`).
   processing; the asker waits for the processing rather than loading a second copy.
 - **A question that names a time is answered from that time** (`RangeRequest`; LjL, 24
   December): "my appointments between tomorrow and next week", "what did I write yesterday?".
-  InTime works out the dates (`InTime.range`; two times in a question are the ends of a range),
+  InTime works out the dates (`InTime.range`, told the question's language as a note's is, when it's clear; two times in a question are the ends of a range),
   and Gemma gets the reminders due and the notes written then, under a heading each, and tells
   which was asked about. "On Monday" can be the last or the next one: both are given, marked as
   already past or still to come. At most 10 reminders for each and 10 notes in all; of more, the

@@ -1587,7 +1587,10 @@ when up to 10 reminders were given and nothing else, and after 5.5–11.6 s with
 **A date read a month off** (LjL's phone, 24 December): "Which notes do I have for 3 November?" gave
 3 November 2027 and 3 *December* 2026. The question was read as Italian ("I" is an article,
 "November" is close to "novembre"), and InTime missed that a month was said, so the date came
-back every month. Fixed in InTime, with dates that say their year.
+back every month. Fixed in InTime, with dates that say their year. The app had also left InTime to guess the language;
+it now tells it the identifier's answer (section 2), as for notes. With the fix, the two ways
+read all of 214 test questions the same; with English and Italian used equally, the identifier was
+unsure of 2, which InTime still guesses.
 
 **Nothing in the range** (`tools/ask_range_test.py`, "empty" and "empty-held-out": half the
 questions ask what there is at a time with nothing in it, half name the time for something else,
