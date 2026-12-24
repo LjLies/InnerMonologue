@@ -1601,6 +1601,12 @@ without). Left over: "Which reminders do I have for the day after tomorrow?" in 
 gives tonight's reminder. Output in `docs/results/ask/empty-before-2026-12-24.txt` and
 `empty-2026-12-24.txt`.
 
+**Nothing in one of the two dates** (LjL: "why is it told about both?"): Gemma was given the last
+and the next date also when one had nothing ("already past: none"). On the 11 questions where that
+one is now left out (5 from the sets above, 6 new, 3 of them asking of one date in the
+other's tense), the answers were right or wrong on the same questions, 7 of 11, either
+way, so it's left out of the request too.
+
 **Too many in the range** (`tools/ask_crowded_test.py`, 39 reminders last week, four questions;
 `crowded-2026-12-24.txt`): given the 10 reminders nearest to now, one answer was from the
 reminders, all of one day; given 10 from across the week, three were, from all seven days. "What
