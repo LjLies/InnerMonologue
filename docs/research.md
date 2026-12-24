@@ -1555,6 +1555,14 @@ CPU, greedy. Output in `docs/results/ask/range-before-2026-12-24.txt` and
   worse (21). 26 became 25 when a NOT FOUND began to be followed by the ordinary question (below).
 - **Two readings**: "on Monday" can be the last or the next. InTime returns both, and both are
   given.
+- **Past or still to come** (LjL's idea, that Gemma may tell the past from the future): the
+  request already began with the current date and time, and with "in the past" on the last Friday
+  "do I have any appointments on Friday?" was still answered with it. On 23 questions about a day that can be the
+  last or the next (11 of those above and 12 new, `range-two-readings-2026-12-24.txt`): "in the
+  past" on one, 17 right; "already past" and **"still to come"** on the two, 18; "in the past" and "in the
+  future", 17. One question is no difference, but with the second the wrong answer says "You had an
+  appointment on Friday…, but it is already past". Adopted. Left over: Gemma offers the past day when there is
+  nothing on the next, in either language.
 - **Not found in the range**: the ordinary question follows, since the time may be about
   something else ("what did I say about the trip next week?"). It costs a second request, and once
   gave a wrong yes ("did I write about cooking last month?", answered with a note of December).

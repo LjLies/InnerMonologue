@@ -95,10 +95,13 @@ start (`App.recoverInterrupted`).
   December): "my appointments between tomorrow and next week", "what did I write yesterday?".
   InTime works out the dates (`InTime.range`; two times in a question are the ends of a range),
   and Gemma gets the reminders due and the notes written then, under a heading each, and tells
-  which was asked about. "On Monday" can be the last or the next one: both are given, the past one
-  marked. At most 10 reminders for each and 10 notes in all; of more, the ones the search found,
+  which was asked about. "On Monday" can be the last or the next one: both are given, marked as
+  already past or still to come. At most 10 reminders for each and 10 notes in all; of more, the ones the search found,
   then the nearest to now, and the heading says how many there are. If the answer isn't there, or
-  nothing is, the question goes on as any other.
+  nothing is, the question goes on as any other, and the card says so.
+  The answer's card shows the time as soon as the question is sent (`AskedTimeline`; LjL): the
+  question's own words, the dates they were read as, and a line for reminders and one for notes with the
+  range as a bar, a dot for each and a mark for now. A time InTime doesn't read shows none.
 - **Following the recording without speech recognition of our own** (`Timing`): every note gets
   timed pieces: the engine's own (Open Transcribe's sentence timings; Android 14's word timings,
   asked for with `EXTRA_REQUEST_WORD_TIMING`, used when a service sends them); for a live Android
