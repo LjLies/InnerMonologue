@@ -5,6 +5,7 @@ package io.github.ljlies.innerspeech.ai
 
 import android.content.Context
 import android.util.Log
+import intime.InTime
 import io.github.ljlies.innerspeech.R
 import io.github.ljlies.innerspeech.data.Search
 import io.github.ljlies.innerspeech.store
@@ -20,6 +21,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
+import java.time.LocalDateTime
 
 /**
  * Answers questions from the notes with the language model ([AskPrompt]). One question at a
@@ -90,10 +92,39 @@ object Asker {
         _state.value = null
     }
 
+    /**
+     * Answers a question that names a time ("my appointments between tomorrow and next week") from
+     * what was due and written then, which the search can't find ([RangeRequest]). False if the
+     * question names none, or if the answer isn't there: the time may be about something else
+     * ("what should I buy before Christmas?"), and the notes the search found are tried.
+     */
+    private suspend fun answerInRange(context: Context, m: NoteModel, question: String, results: Search.Results?, asked: Long): Boolean {
+        val store = context.store
+        val now = LocalDateTime.now()
+        val range = InTime.range(question, null, now) ?: return false
+        val request = RangeRequest.build(
+            question, range, store.notes.value, store.activeReminders.value, results?.forAsk.orEmpty(), now,
+        ) ?: return false
+        _state.value = State.Answering(question, "")
+        val out = Timings.about(Timings.About(request.notes.distinct(), asked)) {
+            m.generate(AskPrompt.SYSTEM_IN_RANGE, request.text, Timings.Kind.ASK, logged = request.logged) { text ->
+                if (!text.trimStart().uppercase().startsWith("NOT")) {
+                    _state.value = State.Answering(question, AskPrompt.parse(text, request.notes.size).text)
+                }
+            }
+        }
+        val a = AskPrompt.parse(out, request.notes.size)
+        if (!a.found) return false
+        // A reminder and its note have a number each, and stand for the same note
+        _state.value = State.Answered(question, a.text, a.cited.map { request.notes[it] }.distinct())
+        return true
+    }
+
     private suspend fun answer(context: Context, question: String, results: Search.Results?) = lock.withLock {
         LoadedModel.use(context) { m ->
             val asked = System.currentTimeMillis()
             val store = context.store
+            if (answerInRange(context, m, question, results, asked)) return@use
             var ids = results?.forAsk.orEmpty()
             if (results == null || results.related.isEmpty() && ids.size < AskPrompt.ROUNDS.first()) {
                 // No search by meaning: the model's words for what's asked find more by word

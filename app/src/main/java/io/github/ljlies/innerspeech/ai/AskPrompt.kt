@@ -23,6 +23,19 @@ object AskPrompt {
         If the notes don't answer the question, answer only: NOT FOUND
     """.trimIndent()
 
+    // LLM PROMPT: asking the notes: added to the instructions when the question names a time
+    /**
+     * [SYSTEM] for a question that names a time ("my appointments between tomorrow and next week"):
+     * the app works out the dates, which Gemma gets wrong, and gives both what is due and what was
+     * written then ([RangeRequest]); Gemma tells which was asked for (LjL, 24 December;
+     * tools/ask_range_test.py).
+     */
+    val SYSTEM_IN_RANGE = SYSTEM.replace(
+        "\nIf the notes don't", "\n" + """
+        The question may be about a time range. If so, the app has already worked out the dates: use the two lists for that range below, and don't work out dates yourself. For what the person said or wrote, answer from the notes written in it. For appointments, reminders and things to do, answer from the reminders due in it. Name each one that fits the question, with its day and time if it has one, and cite its number.
+        """.trimIndent() + "\nIf the notes don't",
+    )
+
     // LLM PROMPT: asking the notes: words to search for
     /**
      * Words to look for, when there's no search model to search by meaning: they find twice as

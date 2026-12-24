@@ -1,0 +1,136 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innerspeech.ai
+
+import intime.AskedRange
+import intime.TimeRange
+import io.github.ljlies.innerspeech.data.Kind
+import io.github.ljlies.innerspeech.data.Note
+import io.github.ljlies.innerspeech.data.Reminder
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.math.abs
+
+/**
+ * What the model is given for a question that names a time: the reminders due in the range and
+ * the notes written in it, each list under a heading with its dates ([AskPrompt.SYSTEM_IN_RANGE]).
+ * When the words can mean a range to come or one in the past ("on Monday"), both are given and
+ * the past one says so. Everything has a number; a reminder's stands for its note.
+ */
+class RangeRequest private constructor(
+    /** The request. */
+    val text: String,
+    /** What the Timings log keeps of it: days and titles, as [AskPrompt.logged] does. */
+    val logged: String,
+    /** The note each number stands for: [1] is the first. */
+    val notes: List<Long>,
+) {
+    private class Item(val note: Long, val text: String, val logged: String)
+
+    companion object {
+        /** At most this many reminders for each range, and this many notes in all, for the model's context and time. */
+        const val MAX_REMINDERS = 10
+        const val MAX_NOTES = 10
+
+        private val DAY = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", Locale.ENGLISH)
+        private val MOMENT = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy HH:mm", Locale.ENGLISH)
+        private val SHORT = DateTimeFormatter.ofPattern("d MMM HH:mm", Locale.ENGLISH)
+
+        /**
+         * The request for [question] about [asked], or null if nothing was due or written then.
+         * [found] are the notes the search found, best first: of too many notes in the range, those
+         * are kept, then the ones nearest to now.
+         */
+        fun build(
+            question: String, asked: AskedRange, notes: List<Note>, reminders: List<Reminder>, found: List<Long>,
+            now: LocalDateTime, zone: ZoneId = ZoneId.systemDefault(),
+        ): RangeRequest? {
+            fun time(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDateTime()
+            fun far(ms: Long) = abs(ms - now.atZone(zone).toInstant().toEpochMilli())
+            val written = notes.filter { it.kind == Kind.NOTE && it.displayBody.isNotBlank() }
+            val byId = written.associateBy { it.id }
+            val dueByNote = reminders.groupBy { it.noteId }
+            val rank = found.withIndex().associate { (i, id) -> id to i }
+            val ranges = listOfNotNull(asked.earlier, asked.range)
+
+            val text = StringBuilder()
+            val logged = StringBuilder()
+            val items = mutableListOf<Long>()
+
+            // LLM PROMPT: asking the notes: the lists of what was due and written in a time range
+            fun section(what: String, range: TimeRange, all: Int, list: List<Item>) {
+                val past = if (range === asked.earlier) ", in the past" else ""
+                val some = if (all > list.size) " (${list.size} of $all)" else ""
+                val heading = "$what ${span(range, now)}$past$some:"
+                text.append(heading).append(if (list.isEmpty()) " none\n" else "\n")
+                logged.append(heading).append(if (list.isEmpty()) " none\n" else "\n")
+                for (item in list) {
+                    items += item.note
+                    text.append('[').append(items.size).append("] ").append(item.text).append('\n')
+                    logged.append('[').append(items.size).append("] ").append(item.logged).append('\n')
+                }
+                text.append('\n')
+            }
+
+            for (range in ranges) {
+                val due = reminders.filter { it.noteId in byId && time(it.at) in range }
+                val list = due.sortedBy { far(it.at) }.take(MAX_REMINDERS).sortedBy { it.at }.map { r ->
+                    Item(r.noteId, "${MOMENT.format(time(r.at))}: ${r.text} (${state(r)})", "${SHORT.format(time(r.at))}: ${byId.getValue(r.noteId).displayTitle}")
+                }
+                section("Appointments and reminders due", range, due.size, list)
+            }
+            // Nothing has been written in a time to come
+            val begun = ranges.filter { it.from?.isBefore(now) != false }
+            for (range in begun) {
+                val inside = written.filter { time(it.created) in range }
+                val list = inside.sortedWith(compareBy({ rank[it.id] ?: Int.MAX_VALUE }, { far(it.created) })).take(MAX_NOTES / begun.size).sortedBy { it.created }
+                val chars = if (list.size > MANY) CHARS_OF_MANY else AskPrompt.noteChars(list.size)
+                section("Notes written", range, inside.size, list.map { n ->
+                    val day = DAY.format(time(n.created))
+                    Item(n.id, buildString {
+                        append(day)
+                        if (n.category.isNotBlank()) append(" · ").append(n.category.trim())
+                        append(": ").append(n.displayTitle).append('\n').append(n.displayBody.take(chars).trim())
+                        // "The dentist is on Thursday", written on Sunday: the day it means
+                        for (r in dueByNote[n.id].orEmpty().take(MAX_REMINDERS_OF_NOTE)) {
+                            append("\nReminder: ").append(MOMENT.format(time(r.at))).append(" (").append(state(r)).append(')')
+                        }
+                    }, "${SHORT.format(time(n.created))}: ${n.displayTitle}")
+                })
+            }
+            if (items.isEmpty()) return null
+            val end = "Question: ${question.trim()}"
+            return RangeRequest("Today: ${MOMENT.format(now)}\n\n$text$end", "$logged$end", items)
+        }
+
+        // LLM PROMPT: asking the notes: a reminder's state
+        private fun state(r: Reminder) = when (r.state) {
+            Reminder.State.DONE -> "done"
+            Reminder.State.CHECK -> "time not confirmed"
+            Reminder.State.PENDING, Reminder.State.RINGING -> "not done"
+        }
+
+        // LLM PROMPT: asking the notes: a range's dates in the headings
+        /** The range in words, its last day included: "from Monday 14 December 2026 to Sunday 20 December 2026". */
+        internal fun span(r: TimeRange, now: LocalDateTime): String {
+            val from = r.from
+            val to = r.to
+            fun whole(t: LocalDateTime) = t.toLocalTime() == LocalTime.MIDNIGHT
+            fun words(t: LocalDateTime) = if (whole(t)) DAY.format(t) else MOMENT.format(t)
+            if (to == null) return if (from == null) "at any time" else "from ${words(from)} on"
+            val end = if (to == now) "now" else if (whole(to)) DAY.format(to.minusDays(1)) else MOMENT.format(to)
+            if (from == null) return "up to $end"
+            return if (whole(from) && whole(to) && from.plusDays(1) == to) "on $end" else "from ${words(from)} to $end"
+        }
+
+        /** With more notes than this, less of each. */
+        private const val MANY = 5
+        private const val CHARS_OF_MANY = 400
+        private const val MAX_REMINDERS_OF_NOTE = 3
+    }
+}
