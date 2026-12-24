@@ -105,8 +105,10 @@ Then the things that need a design first:
      - ~~When nothing is due or written in the range, the ordinary question that follows answers
        about other days~~: the model is told that the range is empty (built, to try on the phone).
      - ~~Of many reminders in a past range, the 10 nearest to now all fall on its last day~~:
-       picked from across the range (built, to try on the phone).
-     - Reading 10 reminders and 10 notes takes most of the wait: fewer would be faster.
+       kept as it is (LjL, 24 December): the closest in time is the safe choice, above all for
+       what's to come, and the card says that there are more.
+     - Reading 10 reminders and 10 notes takes most of the wait: fewer would be faster,
+       fewer notes above all: a reminder is one line.
 
      The reasoning that led to it:
    - **Reminder times in the notes given to the model** (LjL): "which reminders ring during the

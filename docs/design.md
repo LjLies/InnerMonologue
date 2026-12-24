@@ -110,8 +110,7 @@ start (`App.recoverInterrupted`).
   and Gemma gets the reminders due and the notes written then, under a heading each, and tells
   which was asked about. "On Monday" can be the last or the next one: both are given, marked as
   already past or still to come. At most 10 reminders for each and 10 notes in all; of more, the
-  notes the search found, and otherwise some from across the range, half before now and half after
-  it (the nearest, on an open side), and the heading says how many there are. If the answer isn't
+  notes the search found, then the nearest to now, and the heading says how many there are. If the answer isn't
   there, the question goes on as any other, and the card says so. The same when nothing was due or
   written then, but the request says that too, so that notes from other days aren't taken for that
   time's; if nothing else answers, the card says there are no reminders or notes from that time.

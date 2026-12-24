@@ -1596,7 +1596,8 @@ gives tonight's reminder. Output in `docs/results/ask/empty-before-2026-12-24.tx
 **Too many in the range** (`tools/ask_crowded_test.py`, 39 reminders last week, four questions;
 `crowded-2026-12-24.txt`): given the 10 reminders nearest to now, one answer was from the
 reminders, all of one day; given 10 from across the week, three were, from all seven days. "What
-did I have to do last week?" is answered from the notes either way.
+did I have to do last week?" is answered from the notes either way. Not adopted (LjL): for what's
+to come, the closest reminders are the safe choice, and the card says that there are more.
 
 ## 8. Being the phone's assistant
 
