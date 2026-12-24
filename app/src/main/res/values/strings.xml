@@ -289,6 +289,7 @@
     <string name="ask_time_reminders">Reminders: %1$d</string>
     <string name="ask_time_notes">Notes: %1$d</string>
     <string name="ask_time_cut">Too many to read at once: the assistant gets up to %1$d reminders and %2$d notes, the larger dots.</string>
+    <string name="ask_time_none">%1$s: nothing</string>
     <string name="ask_time_outside">Not answered by anything from this time: other notes were read.</string>
     <string name="speak_answer">Read aloud</string>
     <string name="speak_stop">Stop reading</string>

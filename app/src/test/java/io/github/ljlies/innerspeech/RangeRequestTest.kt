@@ -139,6 +139,22 @@ class RangeRequestTest {
     }
 
     @Test
+    fun aReadingWithNothingInItIsMostlyNotShown() {
+        val all = notes + note(5, 18, "Budget", "The launch moves to March.")
+        fun shown(question: String) = AskedTime.of(question, all, reminders, now, zone = ZoneOffset.UTC)!!.shown.map { it.range.from!!.toLocalDate().toString() }
+        // LjL's phone, 24 December: not last year's
+        assertEquals(listOf("2026-12-24"), shown("Cosa devo fare fra il 24 dicembre e il 7 di gennaio?"))
+        // Nor next year's
+        assertEquals(listOf("2026-12-15"), shown("What did I say on 15 December?"))
+        // Both have something
+        assertEquals(listOf("2026-12-21", "2026-12-28"), shown("What do I have on Monday?"))
+        // Nothing on the coming Friday, which is the closer
+        assertEquals(listOf("2026-12-18", "2026-12-25"), shown("What do I have on Friday?"))
+        // Nothing on either: both dates, in words
+        assertEquals(listOf("2026-11-03", "2027-11-03"), shown("What did I say on 3 November?"))
+    }
+
+    @Test
     fun nothingThenIsSaidBeforeTheQuestion() {
         val question = "Which reminders do I have for the day after tomorrow?"
         val t = AskedTime.of(question, notes, reminders, now, zone = ZoneOffset.UTC)!!

@@ -8,6 +8,7 @@ import intime.TimeRange
 import io.github.ljlies.innerspeech.data.Kind
 import io.github.ljlies.innerspeech.data.Note
 import io.github.ljlies.innerspeech.data.Reminder
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -25,7 +26,9 @@ class RangeReading(
     val range: TimeRange, val past: Boolean,
     val due: List<Reminder>, val dueRead: List<Reminder>,
     val written: List<Note>, val writtenRead: List<Note>,
-)
+) {
+    val empty: Boolean get() = due.isEmpty() && written.isEmpty()
+}
 
 /** The time a question names, as the app understood it: what the answer's card shows. */
 class AskedTime(
@@ -40,7 +43,22 @@ class AskedTime(
     fun outside() = AskedTime(words, readings, now, outside = true)
 
     /** Nothing was due or written then. */
-    val empty: Boolean get() = readings.all { it.due.isEmpty() && it.written.isEmpty() }
+    val empty: Boolean get() = readings.all { it.empty }
+
+    /**
+     * The readings worth showing. Of two, one with nothing in it is left out: "between 25 December
+     * and 7 January" isn't about last year's (LjL). But that nothing is on the coming Friday is
+     * worth knowing when only last Friday has something, so a time to come stays if it's the closer.
+     */
+    val shown: List<RangeReading> get() {
+        if (empty || readings.size < 2) return readings
+        fun away(r: RangeReading) = when {
+            r.past -> r.range.to?.let { Duration.between(it, now) }
+            else -> r.range.from?.let { Duration.between(now, it) }
+        } ?: Duration.ZERO
+        val (past, ahead) = readings
+        return readings.filter { !it.empty || it === ahead && away(ahead) <= away(past) }
+    }
 
     /** Everything then was too much for the model, which is given only some. */
     val cut: Boolean get() = readings.any { it.dueRead.size < it.due.size || it.writtenRead.size < it.written.size }

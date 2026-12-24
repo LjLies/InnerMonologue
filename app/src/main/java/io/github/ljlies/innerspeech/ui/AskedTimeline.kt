@@ -49,7 +49,8 @@ import java.time.ZoneId
  * the notes written, with the range on it as a bar, a dot for each and a mark for now. Of too many, the
  * ones Gemma reads have larger dots. It's there
  * while the answer is awaited, and shows when a time was read wrongly or not at all.
- * With nothing due or written then, which is known at once, it says so and draws no lines (LjL).
+ * With nothing due or written then, which is known at once, it says so and draws no lines (LjL);
+ * nor does it for one reading of two with nothing in it, mostly left out ([AskedTime.shown]).
  */
 @Composable
 fun AskedTimeline(time: AskedTime, on: Color) {
@@ -61,8 +62,13 @@ fun AskedTimeline(time: AskedTime, on: Color) {
             Text(stringResource(R.string.ask_nothing_then), style = MaterialTheme.typography.bodyMedium, color = on)
             return@Column
         }
-        for (r in time.readings) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(rangeText(context, r.range, time.now), style = MaterialTheme.typography.bodyMedium, color = on)
+        for (r in time.shown) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            val dates = rangeText(context, r.range, time.now)
+            if (r.empty) {
+                Text(stringResource(R.string.ask_time_none, dates), style = MaterialTheme.typography.bodyMedium, color = on)
+                return@Column
+            }
+            Text(dates, style = MaterialTheme.typography.bodyMedium, color = on)
             Lane(Icons.Filled.Alarm, stringResource(R.string.ask_time_reminders, r.due.size), r, time.now, r.due.map { it.at }, r.dueRead.map { it.at }, on)
             // Nothing has been written in a time to come
             if (r.range.begun(time.now)) {
