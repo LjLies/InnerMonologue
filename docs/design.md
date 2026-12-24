@@ -115,6 +115,8 @@ start (`App.recoverInterrupted`).
   written then, but the request says that too, so that notes from other days aren't taken for that
   time's. That there's nothing is known before Gemma starts, so the card says it at once, with the
   dates and no lines (LjL: charts of nothing, months away, are odd).
+  Of the last and the next one, the one with nothing in it isn't shown, unless it's the next and the
+  closer ("Fri, 25 Dec: nothing", when only last Friday has something).
   The answer's card shows the time as soon as the question is sent (`AskedTimeline`; LjL): the
   question's own words, the dates they were read as, and a line for reminders and one for notes with the
   range as a bar, a dot for each and a mark for now. A time InTime doesn't read shows none. When
