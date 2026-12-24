@@ -9,6 +9,19 @@ An app for a memory that needs help: summoned in a moment, listening at once, an
 much as it can by itself (writing down what was said, making it readable, titling and filing it)
 so the note can be found and read easily later.
 
+## Something to see at once
+
+The models are slow, so the app shows something meaningful before they are done (LjL, 24
+December): what it can already tell by itself (InTime's times, the search, the counts), in the
+place and shape of what is coming. Live text appears while one speaks, skeletons stand for the
+to-dos that were counted, a question's time and the notes from it come before the answer. Three
+rules follow:
+
+- What's shown early is true by itself, and looks provisional (dimmed, shimmering).
+- The final thing cross-fades into its place, rather than the screen being rebuilt.
+- What may still be replaced can't be tapped, until a moment after the swap, so that a tap never
+  lands on something other than what was aimed at.
+
 ## A note's way
 
 ```
@@ -101,7 +114,11 @@ start (`App.recoverInterrupted`).
   nothing is, the question goes on as any other, and the card says so.
   The answer's card shows the time as soon as the question is sent (`AskedTimeline`; LjL): the
   question's own words, the dates they were read as, and a line for reminders and one for notes with the
-  range as a bar, a dot for each and a mark for now. A time InTime doesn't read shows none.
+  range as a bar, a dot for each and a mark for now. A time InTime doesn't read shows none. When
+  there are too many for Gemma, the card says so and the ones it reads have larger dots. Up to 10
+  notes from that time (written then, or with a reminder due then) are listed at once, dimmed,
+  and cross-fade to the ones the answer came from; they open only 0.3 s after that. More than 10
+  aren't listed: they would say little and push the answer around.
 - **Following the recording without speech recognition of our own** (`Timing`): every note gets
   timed pieces: the engine's own (Open Transcribe's sentence timings; Android 14's word timings,
   asked for with `EXTRA_REQUEST_WORD_TIMING`, used when a service sends them); for a live Android
