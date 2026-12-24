@@ -60,13 +60,13 @@ class AskedTime(
         /**
          * The time [question] names, or null. [found] are the notes the search found, best first:
          * of too many notes written then, the model reads those, then the ones nearest to now. Of
-         * too many reminders, the nearest to now (LjL).
+         * too many reminders, the nearest to now (LjL). [language] is the question's ("en"), if known.
          */
         fun of(
             question: String, notes: List<Note>, reminders: List<Reminder>, now: LocalDateTime,
-            found: List<Long> = emptyList(), zone: ZoneId = ZoneId.systemDefault(),
+            found: List<Long> = emptyList(), zone: ZoneId = ZoneId.systemDefault(), language: String? = null,
         ): AskedTime? {
-            val asked = InTime.range(question, null, now) ?: return null
+            val asked = InTime.range(question, language, now) ?: return null
             fun time(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDateTime()
             val written = notes.filter { it.kind == Kind.NOTE && it.displayBody.isNotBlank() }
             val ids = written.mapTo(HashSet()) { it.id }

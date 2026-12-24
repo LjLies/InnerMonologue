@@ -10,6 +10,7 @@ import io.github.ljlies.innerspeech.R
 import io.github.ljlies.innerspeech.data.Search
 import io.github.ljlies.innerspeech.store
 import io.github.ljlies.innerspeech.voice.Speaker
+import io.github.ljlies.innerspeech.work.Understand
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -75,7 +76,8 @@ object Asker {
         job = scope.launch {
             try {
                 val store = app.store
-                val time = AskedTime.of(question, store.notes.value, store.activeReminders.value, LocalDateTime.now(), results?.forAsk.orEmpty())
+                val language = Understand.questionLanguage(app, store, question)
+                val time = AskedTime.of(question, store.notes.value, store.activeReminders.value, LocalDateTime.now(), results?.forAsk.orEmpty(), language = language)
                 ensureActive()
                 // Shown at once: the model may have to finish a note, or load, before it answers
                 if (time != null) _state.value = State.Preparing(question, time)

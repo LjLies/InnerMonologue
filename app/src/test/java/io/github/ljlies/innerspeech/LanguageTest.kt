@@ -59,6 +59,14 @@ class LanguageTest {
     }
 
     @Test
+    fun questionsThatNameATime() {
+        // InTime left to itself read the first as Italian (LjL's phone, 24 December)
+        val usage = mapOf("en" to 0.5f, "it" to 0.5f)
+        assertEquals("English", Language.of("Which notes do I have for 3 November?", usage))
+        assertEquals("Italian", Language.of("Cosa dovevo fare l'altro ieri?", usage))
+    }
+
+    @Test
     fun aFewWordsLeanTowardsThePersonsLanguages() {
         // On its own the identifier sees Latin here (0.70, English 0.10)
         assertEquals("Latin", Language.of("The dentist is"))
