@@ -518,8 +518,7 @@ fun AnswerCard(
 ) {
     SoftCard(container = MaterialTheme.colorScheme.primaryContainer) {
         val on = MaterialTheme.colorScheme.onPrimaryContainer
-        // "There are no reminders or notes from that time" needs no "other notes were read" above it
-        state?.time?.let { AskedTimeline(it, on, sayOutside = !(it.empty && state is Asker.State.NotFound)) }
+        state?.time?.let { AskedTimeline(it, on) }
         when (state) {
             null -> {
                 Text(stringResource(R.string.ask_offer), style = MaterialTheme.typography.bodyMedium, color = on)
@@ -552,7 +551,8 @@ fun AnswerCard(
                     }
                 }
             }
-            is Asker.State.NotFound -> Text(stringResource(state.message), style = MaterialTheme.typography.bodyMedium, color = on)
+            // With nothing from the time asked about, the card has said so already
+            is Asker.State.NotFound -> if (state.time?.empty != true) Text(stringResource(state.message), style = MaterialTheme.typography.bodyMedium, color = on)
             is Asker.State.Failed -> Text(stringResource(R.string.ask_failed, state.message), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
         val shown = when (state) {

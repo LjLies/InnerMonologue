@@ -68,4 +68,21 @@ class AnswerCardTest {
         compose.mainClock.advanceTimeBy(100)
         assertEquals(listOf(3L), opened)
     }
+
+    @Test
+    fun nothingFromThatTimeIsSaidOnceAndAtOnce() {
+        val question = "Which notes do I have for 3 November?"
+        val time = AskedTime.of(question, notes, emptyList(), now)!!
+        var state: Asker.State by mutableStateOf(Asker.State.Answering(question, "", time))
+        val nothing = compose.activity.getString(R.string.ask_nothing_then)
+        compose.mainClock.autoAdvance = false
+        compose.setContent { InnerSpeechTheme { AnswerCard(state, notes, onAsk = {}, onOpen = {}, showProgress = false) } }
+        for (next in listOf(state, Asker.State.NotFound(question, time.outside()))) {
+            state = next
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.onAllNodesWithText(nothing).assertCountEquals(1)
+            compose.onAllNodesWithText("Reminders", substring = true).assertCountEquals(0)
+        }
+        compose.onAllNodesWithText(compose.activity.getString(R.string.ask_not_found)).assertCountEquals(0)
+    }
 }

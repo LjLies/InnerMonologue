@@ -49,13 +49,18 @@ import java.time.ZoneId
  * the notes written, with the range on it as a bar, a dot for each and a mark for now. Of too many, the
  * ones Gemma reads have larger dots. It's there
  * while the answer is awaited, and shows when a time was read wrongly or not at all.
- * [sayOutside]: whether to say that the answer comes from other notes, when it does.
+ * With nothing due or written then, which is known at once, it says so and draws no lines (LjL).
  */
 @Composable
-fun AskedTimeline(time: AskedTime, on: Color, sayOutside: Boolean = true) {
+fun AskedTimeline(time: AskedTime, on: Color) {
     val context = LocalContext.current
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(R.string.ask_time_words, time.words), style = MaterialTheme.typography.labelLarge, color = on)
+        if (time.empty) {
+            Text(time.readings.map { rangeText(context, it.range, time.now) }.joinToString("  ·  "), style = MaterialTheme.typography.bodyMedium, color = on)
+            Text(stringResource(R.string.ask_nothing_then), style = MaterialTheme.typography.bodyMedium, color = on)
+            return@Column
+        }
         for (r in time.readings) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(rangeText(context, r.range, time.now), style = MaterialTheme.typography.bodyMedium, color = on)
             Lane(Icons.Filled.Alarm, stringResource(R.string.ask_time_reminders, r.due.size), r, time.now, r.due.map { it.at }, r.dueRead.map { it.at }, on)
@@ -68,7 +73,7 @@ fun AskedTimeline(time: AskedTime, on: Color, sayOutside: Boolean = true) {
             stringResource(R.string.ask_time_cut, RangeRequest.MAX_REMINDERS, RangeRequest.MAX_NOTES),
             style = MaterialTheme.typography.bodySmall, color = on,
         )
-        if (time.outside && sayOutside) Text(stringResource(R.string.ask_time_outside), style = MaterialTheme.typography.bodySmall, color = on)
+        if (time.outside) Text(stringResource(R.string.ask_time_outside), style = MaterialTheme.typography.bodySmall, color = on)
     }
 }
 
