@@ -70,7 +70,7 @@ object Asker {
         job = scope.launch {
             try {
                 val store = app.store
-                val time = AskedTime.of(question, store.notes.value, store.activeReminders.value, LocalDateTime.now())
+                val time = AskedTime.of(question, store.notes.value, store.activeReminders.value, LocalDateTime.now(), results?.forAsk.orEmpty())
                 ensureActive()
                 // Shown at once: the model may have to finish a note, or load, before it answers
                 if (time != null) _state.value = State.Preparing(question, time)
@@ -107,9 +107,9 @@ object Asker {
      * the answer isn't there: the time may be about something else
      * ("what should I buy before Christmas?"), and the notes the search found are tried.
      */
-    private suspend fun answerInRange(context: Context, m: NoteModel, question: String, results: Search.Results?, time: AskedTime, askedAt: Long): Boolean {
+    private suspend fun answerInRange(context: Context, m: NoteModel, question: String, time: AskedTime, askedAt: Long): Boolean {
         val store = context.store
-        val request = RangeRequest.build(question, time, store.notes.value, store.activeReminders.value, results?.forAsk.orEmpty()) ?: return false
+        val request = RangeRequest.build(question, time, store.notes.value, store.activeReminders.value) ?: return false
         _state.value = State.Answering(question, "", time)
         val out = Timings.about(Timings.About(request.notes.distinct(), askedAt)) {
             m.generate(AskPrompt.SYSTEM_IN_RANGE, request.text, Timings.Kind.ASK, logged = request.logged) { text ->
@@ -129,7 +129,7 @@ object Asker {
         LoadedModel.use(context) { m ->
             val askedAt = System.currentTimeMillis()
             val store = context.store
-            if (asked != null && answerInRange(context, m, question, results, asked, askedAt)) return@use
+            if (asked != null && answerInRange(context, m, question, asked, askedAt)) return@use
             val time = asked?.outside()
             var ids = results?.forAsk.orEmpty()
             if (results == null || results.related.isEmpty() && ids.size < AskPrompt.ROUNDS.first()) {

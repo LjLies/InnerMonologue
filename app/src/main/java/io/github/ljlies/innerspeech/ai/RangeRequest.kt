@@ -19,8 +19,13 @@ import kotlin.math.abs
 /**
  * One reading of the time a question names, with what was due and written then. [past]: the
  * earlier of the two readings of a time that can be the last one or the next ("on Monday").
+ * [dueRead] and [writtenRead] are those of them the model is given ([RangeRequest]).
  */
-class RangeReading(val range: TimeRange, val past: Boolean, val due: List<Reminder>, val written: List<Note>)
+class RangeReading(
+    val range: TimeRange, val past: Boolean,
+    val due: List<Reminder>, val dueRead: List<Reminder>,
+    val written: List<Note>, val writtenRead: List<Note>,
+)
 
 /** The time a question names, as the app understood it: what the answer's card shows. */
 class AskedTime(
@@ -34,24 +39,54 @@ class AskedTime(
 ) {
     fun outside() = AskedTime(words, readings, now, outside = true)
 
+    /** Everything then was too much for the model, which is given only some. */
+    val cut: Boolean get() = readings.any { it.dueRead.size < it.due.size || it.writtenRead.size < it.written.size }
+
+    /**
+     * The notes to show while the answer is awaited: all those written then or with a reminder
+     * due then, or none if they are more than [MAX_SHOWN] or the answer wasn't among them.
+     */
+    val candidates: List<Long> by lazy {
+        val all = (readings.flatMap { r -> r.due.map { it.noteId } } + readings.flatMap { r -> r.written.map { it.id } }).distinct()
+        if (outside || all.size > MAX_SHOWN) emptyList() else all
+    }
+
     companion object {
-        /** The time [question] names, or null. */
-        fun of(question: String, notes: List<Note>, reminders: List<Reminder>, now: LocalDateTime, zone: ZoneId = ZoneId.systemDefault()): AskedTime? {
+        private const val MAX_SHOWN = 10
+
+        /**
+         * The time [question] names, or null. [found] are the notes the search found, best first:
+         * of too many notes written then, the model reads those, then the ones nearest to now.
+         */
+        fun of(
+            question: String, notes: List<Note>, reminders: List<Reminder>, now: LocalDateTime,
+            found: List<Long> = emptyList(), zone: ZoneId = ZoneId.systemDefault(),
+        ): AskedTime? {
             val asked = InTime.range(question, null, now) ?: return null
             fun time(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDateTime()
             val written = notes.filter { it.kind == Kind.NOTE && it.displayBody.isNotBlank() }
             val ids = written.mapTo(HashSet()) { it.id }
-            val readings = listOfNotNull(asked.earlier, asked.range).map { range ->
+            val nowMs = now.atZone(zone).toInstant().toEpochMilli()
+            val rank = found.withIndex().associate { (i, id) -> id to i }
+            val ranges = listOfNotNull(asked.earlier, asked.range)
+            // Nothing has been written in a time to come
+            val maxNotes = RangeRequest.MAX_NOTES / ranges.count { it.begun(now) }.coerceAtLeast(1)
+            val readings = ranges.map { range ->
+                val due = reminders.filter { it.noteId in ids && time(it.at) in range }.sortedBy { it.at }
+                val then = written.filter { time(it.created) in range }.sortedBy { it.created }
                 RangeReading(
                     range, past = range === asked.earlier,
-                    due = reminders.filter { it.noteId in ids && time(it.at) in range }.sortedBy { it.at },
-                    written = written.filter { time(it.created) in range }.sortedBy { it.created },
+                    due, due.sortedBy { abs(it.at - nowMs) }.take(RangeRequest.MAX_REMINDERS).sortedBy { it.at },
+                    then, then.sortedWith(compareBy({ rank[it.id] ?: Int.MAX_VALUE }, { abs(it.created - nowMs) })).take(maxNotes).sortedBy { it.created },
                 )
             }
             return AskedTime(question.substring(asked.start, asked.end), readings, now)
         }
     }
 }
+
+/** Whether the range has started, so that something can have been written in it. */
+fun TimeRange.begun(now: LocalDateTime): Boolean = from?.isBefore(now) != false
 
 /**
  * What the model is given for a question that names a time: the reminders due in the range and
@@ -78,21 +113,12 @@ class RangeRequest private constructor(
         private val MOMENT = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy HH:mm", Locale.ENGLISH)
         private val SHORT = DateTimeFormatter.ofPattern("d MMM HH:mm", Locale.ENGLISH)
 
-        /**
-         * The request for [question] about [time], or null if nothing was due or written then.
-         * [found] are the notes the search found, best first: of too many notes in the range, those
-         * are kept, then the ones nearest to now.
-         */
-        fun build(
-            question: String, time: AskedTime, notes: List<Note>, reminders: List<Reminder>, found: List<Long>,
-            zone: ZoneId = ZoneId.systemDefault(),
-        ): RangeRequest? {
+        /** The request for [question] about [time], or null if nothing was due or written then. */
+        fun build(question: String, time: AskedTime, notes: List<Note>, reminders: List<Reminder>, zone: ZoneId = ZoneId.systemDefault()): RangeRequest? {
             val now = time.now
             fun time(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDateTime()
-            fun far(ms: Long) = abs(ms - now.atZone(zone).toInstant().toEpochMilli())
             val byId = notes.associateBy { it.id }
             val dueByNote = reminders.groupBy { it.noteId }
-            val rank = found.withIndex().associate { (i, id) -> id to i }
 
             val text = StringBuilder()
             val logged = StringBuilder()
@@ -114,19 +140,15 @@ class RangeRequest private constructor(
             }
 
             for (reading in time.readings) {
-                val due = reading.due
-                val list = due.sortedBy { far(it.at) }.take(MAX_REMINDERS).sortedBy { it.at }.map { r ->
-                    Item(r.noteId, "${MOMENT.format(time(r.at))}: ${r.text} (${state(r)})", "${SHORT.format(time(r.at))}: ${byId.getValue(r.noteId).displayTitle}")
+                val list = reading.dueRead.map { r ->
+                    Item(r.noteId, "${MOMENT.format(time(r.at))}: ${r.text} (${state(r)})", "${SHORT.format(time(r.at))}: ${byId[r.noteId]?.displayTitle.orEmpty()}")
                 }
-                section("Appointments and reminders due", reading, due.size, list)
+                section("Appointments and reminders due", reading, reading.due.size, list)
             }
-            // Nothing has been written in a time to come
-            val begun = time.readings.filter { it.range.from?.isBefore(now) != false }
-            for (reading in begun) {
-                val inside = reading.written
-                val list = inside.sortedWith(compareBy({ rank[it.id] ?: Int.MAX_VALUE }, { far(it.created) })).take(MAX_NOTES / begun.size).sortedBy { it.created }
+            for (reading in time.readings) if (reading.range.begun(now)) {
+                val list = reading.writtenRead
                 val chars = if (list.size > MANY) CHARS_OF_MANY else AskPrompt.noteChars(list.size)
-                section("Notes written", reading, inside.size, list.map { n ->
+                section("Notes written", reading, reading.written.size, list.map { n ->
                     val day = DAY.format(time(n.created))
                     Item(n.id, buildString {
                         append(day)

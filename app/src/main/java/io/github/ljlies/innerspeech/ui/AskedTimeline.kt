@@ -37,6 +37,8 @@ import intime.TimeRange
 import io.github.ljlies.innerspeech.R
 import io.github.ljlies.innerspeech.ai.AskedTime
 import io.github.ljlies.innerspeech.ai.RangeReading
+import io.github.ljlies.innerspeech.ai.RangeRequest
+import io.github.ljlies.innerspeech.ai.begun
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
@@ -44,7 +46,8 @@ import java.time.ZoneId
 /**
  * The time a question names, as the app understood it (LjL, 24 December): the question's words
  * and the dates they were read as, and under each reading a line for the reminders due and one for
- * the notes written, with the range on it as a bar, a dot for each and a mark for now. It's there
+ * the notes written, with the range on it as a bar, a dot for each and a mark for now. Of too many, the
+ * ones Gemma reads have larger dots. It's there
  * while the answer is awaited, and shows when a time was read wrongly or not at all.
  */
 @Composable
@@ -54,19 +57,23 @@ fun AskedTimeline(time: AskedTime, on: Color) {
         Text(stringResource(R.string.ask_time_words, time.words), style = MaterialTheme.typography.labelLarge, color = on)
         for (r in time.readings) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(rangeText(context, r.range, time.now), style = MaterialTheme.typography.bodyMedium, color = on)
-            Lane(Icons.Filled.Alarm, stringResource(R.string.ask_time_reminders, r.due.size), r, time.now, r.due.map { it.at }, on)
+            Lane(Icons.Filled.Alarm, stringResource(R.string.ask_time_reminders, r.due.size), r, time.now, r.due.map { it.at }, r.dueRead.map { it.at }, on)
             // Nothing has been written in a time to come
-            if (r.range.from?.isBefore(time.now) != false) {
-                Lane(Icons.AutoMirrored.Filled.Notes, stringResource(R.string.ask_time_notes, r.written.size), r, time.now, r.written.map { it.created }, on)
+            if (r.range.begun(time.now)) {
+                Lane(Icons.AutoMirrored.Filled.Notes, stringResource(R.string.ask_time_notes, r.written.size), r, time.now, r.written.map { it.created }, r.writtenRead.map { it.created }, on)
             }
         }
+        if (time.cut) Text(
+            stringResource(R.string.ask_time_cut, RangeRequest.MAX_REMINDERS, RangeRequest.MAX_NOTES),
+            style = MaterialTheme.typography.bodySmall, color = on,
+        )
         if (time.outside) Text(stringResource(R.string.ask_time_outside), style = MaterialTheme.typography.bodySmall, color = on)
     }
 }
 
-/** One line: what is counted, and the range with a dot at each of [items]. */
+/** One line: what is counted, and the range with a dot at each of [items], larger for the ones in [read]. */
 @Composable
-private fun Lane(icon: ImageVector, label: String, reading: RangeReading, now: LocalDateTime, items: List<Long>, on: Color) {
+private fun Lane(icon: ImageVector, label: String, reading: RangeReading, now: LocalDateTime, items: List<Long>, read: List<Long>, on: Color) {
     val bar = MaterialTheme.colorScheme.primary
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val zone = ZoneId.systemDefault()
@@ -110,7 +117,9 @@ private fun Lane(icon: ImageVector, label: String, reading: RangeReading, now: L
                 ),
                 topLeft = Offset(left, y - 5.dp.toPx()), size = Size(right - left, 10.dp.toPx()), cornerRadius = CornerRadius(5.dp.toPx()),
             )
-            for (t in items) drawCircle(bar, 3.dp.toPx(), Offset(x(t), y))
+            val some = read.size < items.size
+            if (some) for (t in items) drawCircle(bar.copy(alpha = 0.3f), 2.dp.toPx(), Offset(x(t), y))
+            for (t in read) drawCircle(bar, 3.dp.toPx(), Offset(x(t), y))
             val n = x(nowMs)
             drawLine(on, Offset(n, 1.dp.toPx()), Offset(n, size.height - 1.dp.toPx()), strokeWidth = 2.dp.toPx(), cap = StrokeCap.Round)
         }

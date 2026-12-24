@@ -40,7 +40,7 @@ class RangeRequestTest {
     )
 
     private fun build(question: String, notes: List<Note> = this.notes, found: List<Long> = emptyList()) =
-        RangeRequest.build(question, AskedTime.of(question, notes, reminders, now, ZoneOffset.UTC)!!, notes, reminders, found, ZoneOffset.UTC)
+        RangeRequest.build(question, AskedTime.of(question, notes, reminders, now, found, ZoneOffset.UTC)!!, notes, reminders, ZoneOffset.UTC)
 
     @Test
     fun givesWhatIsDueAndWhatWasWritten() {
@@ -89,12 +89,29 @@ class RangeRequestTest {
 
     @Test
     fun theTimeUnderstoodIsShown() {
-        val t = AskedTime.of("What do I have on Monday?", notes, reminders, now, ZoneOffset.UTC)!!
+        val t = AskedTime.of("What do I have on Monday?", notes, reminders, now, zone = ZoneOffset.UTC)!!
         assertEquals("on Monday", t.words)
         assertEquals(listOf(true, false), t.readings.map { it.past })
         assertEquals(listOf(emptyList(), listOf(2L)), t.readings.map { r -> r.due.map { it.id } })
         assertEquals(listOf(listOf(3L), emptyList()), t.readings.map { r -> r.written.map { it.id } })
-        assertNull(AskedTime.of("When is the dentist?", notes, reminders, now, ZoneOffset.UTC))
+        assertNull(AskedTime.of("When is the dentist?", notes, reminders, now, zone = ZoneOffset.UTC))
+    }
+
+    @Test
+    fun aFewNotesAreShownBeforeTheAnswer() {
+        fun of(question: String, notes: List<Note> = this.notes) = AskedTime.of(question, notes, reminders, now, zone = ZoneOffset.UTC)!!
+        val few = of("What did I write last week?")
+        // The washing machine has a reminder then too, and is there once
+        assertEquals(listOf(1L, 2L), few.candidates)
+        assertFalse(few.cut)
+        assertEquals(emptyList<Long>(), few.outside().candidates)
+
+        fun many(n: Long) = (1L..n).map { note(it, 14 + (it % 6).toInt(), "T$it", "x") }
+        assertEquals(10, of("What did I write last week?", many(10)).candidates.size)
+        val eleven = of("What did I write last week?", many(11))
+        assertEquals(emptyList<Long>(), eleven.candidates)
+        assertTrue(eleven.cut)
+        assertEquals(10, eleven.readings.single().writtenRead.size)
     }
 
     @Test

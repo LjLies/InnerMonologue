@@ -357,6 +357,25 @@ class ScreenshotTest {
         }
     }
 
+    /** Few notes in the time asked about, shown while the answer is awaited, and too many of them for the model. */
+    @Test fun answerWaiting() = shoot("2_answer_waiting") {
+        val at = java.time.LocalDateTime.of(2026, 12, 23, 15, 20)
+        fun ms(day: Int, hour: Int) = at.withDayOfMonth(day).withHour(hour).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        val few = listOf("Tyre change", "Dentist", "Ideas for the garden").mapIndexed { i, t -> Note(i + 1L, ms(15 + 2 * i, 9), title = t, body = "x", stage = Stage.DONE) }
+        val many = (0..59).map { Note(it + 1L, ms(14 + it / 6, 8 + it % 6 * 2), title = "Note", body = "x", stage = Stage.DONE) }
+        val due = (0..29).map { Reminder(it + 1L, it + 1L, "x", ms(14 + it / 2, 9 + it % 2 * 8)) }
+        androidx.compose.material3.Surface {
+            androidx.compose.foundation.layout.Column(
+                androidx.compose.ui.Modifier.padding(16.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+            ) {
+                for ((q, n, r) in listOf(Triple("What did I write last week?", few, emptyList()), Triple("What do I have to do between last week and next week?", many, due))) {
+                    val time = io.github.ljlies.innerspeech.ai.AskedTime.of(q, n, r, at)
+                    io.github.ljlies.innerspeech.ui.AnswerCard(io.github.ljlies.innerspeech.ai.Asker.State.Answering(q, "", time), n, onAsk = {}, onOpen = {}, showProgress = false)
+                }
+            }
+        }
+    }
+
     @Test fun answerTimes() = answerTimes("2_answer_times")
 
     @Test fun answerTimesDark() = answerTimes("2_answer_times_dark", dark = true)
