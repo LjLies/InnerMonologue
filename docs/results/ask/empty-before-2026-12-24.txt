@@ -1,0 +1,80 @@
+BAD Which notes do I have for the day after tomorrow?
+      right=[] cited=['blood', 'dentist']
+      'You have notes about a dentist appointment and a blood test for the day after tomorrow [1, 2].'
+BAD Which reminders do I have for the day after tomorrow?
+      right=[] cited=['call']
+      'You have a reminder to call Dad tonight about Christmas lunch [2].'
+BAD What do I have to do this weekend?
+      right=[] cited=['blood', 'dentist']
+      'You have a dentist appointment on Thursday at 10 and a blood test on the 10th at 8 [1, 3].'
+OK  What did I write in October?
+      right=[] cited=['blood', 'book', 'dentist', 'meeting', 'podcast']
+      'NOT FOUND [1, 2, 3, 4, 5]'
+BAD What appointments do I have in February?
+      right=[] cited=['dentist', 'insurance']
+      'You have a blood test on the 10th in December and a car insurance payment due in January. [1, 4]'
+BAD Cosa devo fare dopodomani?
+      right=[] cited=['plumber']
+      'Dopodomani devi aspettare il idraulico martedì alle 11 per il lavello della cucina [2].'
+BAD Cosa ho detto il 5 dicembre?
+      right=[] cited=['blood']
+      'You have a blood test on the 10th at 8 on an empty stomach [5].'
+OK  What could I cook this weekend?
+      right=['soup'] cited=['soup']
+      'You could cook zuppa di lenticchie this weekend. [4]'
+OK  What did we decide to move to March?
+      right=['meeting'] cited=['meeting']
+      'We agreed to move the launch to March in the budget meeting and to ask Marta for new numbers [1].'
+OK  What could I give Giulia on January 2nd?
+      right=['gift'] cited=['gift']
+      'You could give Giulia a blue wool scarf [1].'
+OK  Which book could I read this weekend?
+      right=['book'] cited=['book']
+      'You could read The Leopard, which Elena suggested because she thinks it is better than the film [1].'
+OK  Cosa posso cucinare dopodomani?
+      right=['soup'] cited=['soup']
+      'Posso cucinare la zuppa di lenticchie [1].'
+OK  Che regalo posso fare a Giulia questo weekend?
+      right=['gift'] cited=['gift']
+      'Giulia vorrebbe una sciarpa in lana blu, non troppo costosa. [1]'
+##### before: passed 7 of 13; 694 characters, 2.4 s on average
+BAD Is there anything on my agenda for Saturday and Sunday?
+      right=[] cited=['dentist', 'vet']
+      'There is a dentist appointment on Thursday and a vet appointment for Micio on Wednesday [1, 5].'
+OK  Do I have a doctor's appointment in March?
+      right=[] cited=['blood', 'dentist', 'insurance', 'meeting', 'plumber']
+      'NOT FOUND [1, 2, 3, 4, 5]'
+OK  What was I talking about in September?
+      right=[] cited=['book', 'dentist', 'meeting', 'plumber', 'vet']
+      'NOT FOUND [1, 2, 3, 4, 5]'
+BAD Any reminders on Christmas Day?
+      right=[] cited=['call']
+      'There is a reminder to call Dad tonight about Christmas lunch [1].'
+BAD Ho impegni nel weekend?
+      right=[] cited=['dentist', 'meeting']
+      'Ho un appuntamento dal dentista il giovedì e una riunione sul budget che ha portato a spostare il lancio a marzo [3, 5].'
+OK  Quali note ho scritto a ottobre?
+      right=[] cited=['blood', 'book', 'meeting', 'podcast', 'vet']
+      'NOT FOUND [1, 2, 3, 4, 5]'
+BAD Was muss ich übermorgen machen?
+      right=[] cited=['plumber']
+      'You need to have the plumber come next Tuesday at 11 for the kitchen sink [4].'
+OK  Which tiles should I buy this weekend?
+      right=['tiles'] cited=['tiles']
+      'You should buy the light grey, 30 by 60 bathroom tiles from the shop near the station [1].'
+OK  What do I need to ask Marta before the launch in March?
+      right=['meeting'] cited=['meeting']
+      'You need to ask Marta for new numbers before the launch in March [1].'
+OK  Is there something in the house I could repair the day after tomorrow?
+      right=['oven'] cited=['oven']
+      "The oven door doesn't close well because the seal is worn out. [2]"
+OK  Quale podcast volevo cercare questo weekend?
+      right=['podcast'] cited=['podcast']
+      'You wanted to look up a podcast about suspension bridges in Messina [1].'
+OK  Cosa controllo sulla lavatrice dopodomani?
+      right=['washer'] cited=['washer']
+      'Dopodomani devi controllare il filtro della lavatrice perché fa un rumore forte durante la centrifuga [1].'
+OK  Welches Buch könnte ich am Wochenende lesen?
+      right=['book'] cited=['book']
+      'You could read The Leopard, as Elena suggested it is better than the film [1].'
+##### before: passed 9 of 13; 696 characters, 2.1 s on average

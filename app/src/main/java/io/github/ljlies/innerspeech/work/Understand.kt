@@ -112,8 +112,7 @@ object Understand {
      */
     fun languageOf(context: Context, store: NoteStore, note: Note): String {
         val setting = Settings(context).noteLanguage
-        val locales = context.resources.configuration.locales
-        val phone = List(locales.size()) { locales[it] }
+        val phone = phoneLanguages(context)
         Language.load(context)
         val others = store.notes.value.filter { it.id != note.id }.sortedByDescending { it.created }.map { it.transcript }
         val usage = Language.usage(others, setting, phone)
@@ -121,6 +120,19 @@ object Understand {
             ?: Language.name(setting)
             ?: Language.usual(others, usage)
             ?: phone[0].getDisplayLanguage(java.util.Locale.ENGLISH)
+    }
+
+    private fun phoneLanguages(context: Context) = context.resources.configuration.locales.let { l -> List(l.size()) { l[it] } }
+
+    /**
+     * The language to tell InTime a question is in ("en"), told as a note's is; null if it isn't
+     * clear or InTime doesn't read it, and InTime then tries each of its own. Left to itself it read
+     * "Which notes do I have for 3 November?" as Italian (LjL, 24 December).
+     */
+    fun questionLanguage(context: Context, store: NoteStore, question: String): String? {
+        Language.load(context)
+        val others = store.notes.value.sortedByDescending { it.created }.map { it.transcript }
+        return IN_TIME[Language.of(question, Language.usage(others, Settings(context).noteLanguage, phoneLanguages(context)))]
     }
 
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, expand: Boolean, initial: Doable? = null): Boolean {

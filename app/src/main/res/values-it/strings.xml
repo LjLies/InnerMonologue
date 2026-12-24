@@ -278,6 +278,7 @@
     <string name="ask_thinking">Leggo le tue note…</string>
     <string name="ask_more">Leggo altre note…</string>
     <string name="ask_caution">Da queste note; l\'assistente può fraintenderle.</string>
+    <string name="ask_nothing_then">Non ci sono promemoria né note di quel periodo.</string>
     <string name="ask_not_found">Le note trovate non sembrano dirlo.</string>
     <string name="ask_failed">Non sono riuscito a rispondere: %1$s</string>
     <string name="ask_time_words">“%1$s”</string>
@@ -290,6 +291,7 @@
     <string name="ask_time_reminders">Promemoria: %1$d</string>
     <string name="ask_time_notes">Note: %1$d</string>
     <string name="ask_time_cut">Troppi da leggere insieme: l\'assistente riceve fino a %1$d promemoria e %2$d note, i punti più grandi.</string>
+    <string name="ask_time_none">%1$s: niente</string>
     <string name="ask_time_outside">In questo periodo non c\'è la risposta: sono state lette altre note.</string>
     <string name="speak_answer">Leggi ad alta voce</string>
     <string name="speak_stop">Smetti di leggere</string>

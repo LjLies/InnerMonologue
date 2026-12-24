@@ -8,6 +8,7 @@ import intime.TimeRange
 import io.github.ljlies.innerspeech.data.Kind
 import io.github.ljlies.innerspeech.data.Note
 import io.github.ljlies.innerspeech.data.Reminder
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -25,7 +26,9 @@ class RangeReading(
     val range: TimeRange, val past: Boolean,
     val due: List<Reminder>, val dueRead: List<Reminder>,
     val written: List<Note>, val writtenRead: List<Note>,
-)
+) {
+    val empty: Boolean get() = due.isEmpty() && written.isEmpty()
+}
 
 /** The time a question names, as the app understood it: what the answer's card shows. */
 class AskedTime(
@@ -38,6 +41,24 @@ class AskedTime(
     val outside: Boolean = false,
 ) {
     fun outside() = AskedTime(words, readings, now, outside = true)
+
+    /** Nothing was due or written then. */
+    val empty: Boolean get() = readings.all { it.empty }
+
+    /**
+     * The readings worth showing, and giving to the model. Of two, one with nothing in it is left out: "between 25 December
+     * and 7 January" isn't about last year's (LjL). But that nothing is on the coming Friday is
+     * worth knowing when only last Friday has something, so a time to come stays if it's the closer.
+     */
+    val shown: List<RangeReading> get() {
+        if (empty || readings.size < 2) return readings
+        fun away(r: RangeReading) = when {
+            r.past -> r.range.to?.let { Duration.between(it, now) }
+            else -> r.range.from?.let { Duration.between(now, it) }
+        } ?: Duration.ZERO
+        val (past, ahead) = readings
+        return readings.filter { !it.empty || it === ahead && away(ahead) <= away(past) }
+    }
 
     /** Everything then was too much for the model, which is given only some. */
     val cut: Boolean get() = readings.any { it.dueRead.size < it.due.size || it.writtenRead.size < it.written.size }
@@ -56,13 +77,14 @@ class AskedTime(
 
         /**
          * The time [question] names, or null. [found] are the notes the search found, best first:
-         * of too many notes written then, the model reads those, then the ones nearest to now.
+         * of too many notes written then, the model reads those, then the ones nearest to now. Of
+         * too many reminders, the nearest to now (LjL). [language] is the question's ("en"), if known.
          */
         fun of(
             question: String, notes: List<Note>, reminders: List<Reminder>, now: LocalDateTime,
-            found: List<Long> = emptyList(), zone: ZoneId = ZoneId.systemDefault(),
+            found: List<Long> = emptyList(), zone: ZoneId = ZoneId.systemDefault(), language: String? = null,
         ): AskedTime? {
-            val asked = InTime.range(question, null, now) ?: return null
+            val asked = InTime.range(question, language, now) ?: return null
             fun time(ms: Long) = Instant.ofEpochMilli(ms).atZone(zone).toLocalDateTime()
             val written = notes.filter { it.kind == Kind.NOTE && it.displayBody.isNotBlank() }
             val ids = written.mapTo(HashSet()) { it.id }
@@ -91,8 +113,8 @@ fun TimeRange.begun(now: LocalDateTime): Boolean = from?.isBefore(now) != false
 /**
  * What the model is given for a question that names a time: the reminders due in the range and
  * the notes written in it, each list under a heading with its dates ([AskPrompt.SYSTEM_IN_RANGE]).
- * When the words can mean a range to come or one in the past ("on Monday"), both are given and
- * each says whether it's past. Everything has a number; a reminder's stands for its note.
+ * When the words can mean a range to come or one in the past ("on Monday"), both are given, if
+ * both have something ([AskedTime.shown]), and each says whether it's past. Everything has a number; a reminder's stands for its note.
  */
 class RangeRequest private constructor(
     /** The request. */
@@ -126,7 +148,7 @@ class RangeRequest private constructor(
 
             // LLM PROMPT: asking the notes: the lists of what was due and written in a time range
             fun section(what: String, reading: RangeReading, all: Int, list: List<Item>) {
-                val past = if (time.readings.size == 1) "" else if (reading.past) ", already past" else ", still to come"
+                val past = if (time.shown.size == 1) "" else if (reading.past) ", already past" else ", still to come"
                 val some = if (all > list.size) " (${list.size} of $all)" else ""
                 val heading = "$what ${span(reading.range, now)}$past$some:"
                 text.append(heading).append(if (list.isEmpty()) " none\n" else "\n")
@@ -139,13 +161,13 @@ class RangeRequest private constructor(
                 text.append('\n')
             }
 
-            for (reading in time.readings) {
+            for (reading in time.shown) {
                 val list = reading.dueRead.map { r ->
                     Item(r.noteId, "${MOMENT.format(time(r.at))}: ${r.text} (${state(r)})", "${SHORT.format(time(r.at))}: ${byId[r.noteId]?.displayTitle.orEmpty()}")
                 }
                 section("Appointments and reminders due", reading, reading.due.size, list)
             }
-            for (reading in time.readings) if (reading.range.begun(now)) {
+            for (reading in time.shown) if (reading.range.begun(now)) {
                 val list = reading.writtenRead
                 val chars = if (list.size > MANY) CHARS_OF_MANY else AskPrompt.noteChars(list.size)
                 section("Notes written", reading, reading.written.size, list.map { n ->
@@ -164,6 +186,19 @@ class RangeRequest private constructor(
             if (items.isEmpty()) return null
             val end = "Question: ${question.trim()}"
             return RangeRequest("Today: ${MOMENT.format(now)}\n\n$text$end", "$logged$end", items)
+        }
+
+        // LLM PROMPT: asking the notes: added to the ordinary request when nothing was due or written in the time asked about
+        /**
+         * Without it, the notes found were taken to be about that time: "Which reminders do I have
+         * for the day after tomorrow?" got other days' (LjL's log, 24 December;
+         * tools/ask_range_test.py, "empty").
+         */
+        fun nothingThen(time: AskedTime): String {
+            val then = time.readings.joinToString(" or ") { span(it.range, time.now) }
+            return "The question names a time: $then. Nothing is due then and nothing was written then: the notes above are from other days. " +
+                "If the question asks which notes, reminders, appointments or things to do there are for that time, answer only: NOT FOUND. " +
+                "If it asks for something else, answer it from the notes above."
         }
 
         // LLM PROMPT: asking the notes: a reminder's state

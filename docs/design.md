@@ -106,12 +106,17 @@ start (`App.recoverInterrupted`).
   processing; the asker waits for the processing rather than loading a second copy.
 - **A question that names a time is answered from that time** (`RangeRequest`; LjL, 24
   December): "my appointments between tomorrow and next week", "what did I write yesterday?".
-  InTime works out the dates (`InTime.range`; two times in a question are the ends of a range),
+  InTime works out the dates (`InTime.range`, told the question's language as a note's is, when it's clear; two times in a question are the ends of a range),
   and Gemma gets the reminders due and the notes written then, under a heading each, and tells
   which was asked about. "On Monday" can be the last or the next one: both are given, marked as
-  already past or still to come. At most 10 reminders for each and 10 notes in all; of more, the ones the search found,
-  then the nearest to now, and the heading says how many there are. If the answer isn't there, or
-  nothing is, the question goes on as any other, and the card says so.
+  already past or still to come. At most 10 reminders for each and 10 notes in all; of more, the
+  notes the search found, then the nearest to now, and the heading says how many there are. If the answer isn't
+  there, the question goes on as any other, and the card says so. The same when nothing was due or
+  written then, but the request says that too, so that notes from other days aren't taken for that
+  time's. That there's nothing is known before Gemma starts, so the card says it at once, with the
+  dates and no lines (LjL: charts of nothing, months away, are odd).
+  Of the last and the next one, the one with nothing in it isn't shown, nor given to Gemma, unless it's the next and the
+  closer ("Fri, 25 Dec: nothing", when only last Friday has something).
   The answer's card shows the time as soon as the question is sent (`AskedTimeline`; LjL): the
   question's own words, the dates they were read as, and a line for reminders and one for notes with the
   range as a bar, a dot for each and a mark for now. A time InTime doesn't read shows none. When

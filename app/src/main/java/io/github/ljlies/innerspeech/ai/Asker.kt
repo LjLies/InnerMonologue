@@ -5,10 +5,12 @@ package io.github.ljlies.innerspeech.ai
 
 import android.content.Context
 import android.util.Log
+import androidx.annotation.StringRes
 import io.github.ljlies.innerspeech.R
 import io.github.ljlies.innerspeech.data.Search
 import io.github.ljlies.innerspeech.store
 import io.github.ljlies.innerspeech.voice.Speaker
+import io.github.ljlies.innerspeech.work.Understand
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -50,7 +52,11 @@ object Asker {
             override val question: String, val text: String, val notes: List<Long>, val searching: Boolean = false,
             override val time: AskedTime? = null,
         ) : State
-        data class NotFound(override val question: String, override val time: AskedTime? = null) : State
+        data class NotFound(override val question: String, override val time: AskedTime? = null) : State {
+            /** What to say: that there's nothing at all from the time asked about, or that the notes don't tell. */
+            @get:StringRes
+            val message: Int get() = if (time?.empty == true) R.string.ask_nothing_then else R.string.ask_not_found
+        }
         data class Failed(override val question: String, val message: String) : State
     }
 
@@ -70,7 +76,8 @@ object Asker {
         job = scope.launch {
             try {
                 val store = app.store
-                val time = AskedTime.of(question, store.notes.value, store.activeReminders.value, LocalDateTime.now(), results?.forAsk.orEmpty())
+                val language = Understand.questionLanguage(app, store, question)
+                val time = AskedTime.of(question, store.notes.value, store.activeReminders.value, LocalDateTime.now(), results?.forAsk.orEmpty(), language = language)
                 ensureActive()
                 // Shown at once: the model may have to finish a note, or load, before it answers
                 if (time != null) _state.value = State.Preparing(question, time)
@@ -78,7 +85,7 @@ object Asker {
                 // Only the last round's answer is read aloud
                 if (Speaker.wanted(app, byVoice)) when (val s = _state.value) {
                     is State.Answered -> Speaker.speak(app, spoken(app, s))
-                    is State.NotFound -> Speaker.speak(app, app.getString(R.string.ask_not_found))
+                    is State.NotFound -> Speaker.speak(app, app.getString(s.message))
                     else -> Unit
                 }
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -131,6 +138,7 @@ object Asker {
             val store = context.store
             if (asked != null && answerInRange(context, m, question, asked, askedAt)) return@use
             val time = asked?.outside()
+            val about = asked?.takeIf { it.empty }?.let(RangeRequest::nothingThen)
             var ids = results?.forAsk.orEmpty()
             if (results == null || results.related.isEmpty() && ids.size < AskPrompt.ROUNDS.first()) {
                 // No search by meaning: the model's words for what's asked find more by word
@@ -150,8 +158,8 @@ object Asker {
                 if (first) _state.value = State.Answering(question, "", time)
                 val out = Timings.about(Timings.About(notes.map { it.id }, askedAt)) {
                     m.generate(
-                        AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now()), Timings.Kind.ASK,
-                        logged = AskPrompt.logged(question, notes),
+                        AskPrompt.SYSTEM, AskPrompt.user(question, notes, LocalDate.now(), about = about), Timings.Kind.ASK,
+                        logged = AskPrompt.logged(question, notes, about = about),
                     ) { text ->
                         // Later rounds write over the earlier answer only once they're done
                         if (first && !text.trimStart().uppercase().startsWith("NOT")) {

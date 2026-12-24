@@ -1584,6 +1584,35 @@ when up to 10 reminders were given and nothing else, and after 5.5–11.6 s with
   answer in English from the notes, not the reminders.
 - "What do I have to do between last week and next week?": 2 items named of the many given.
 
+**A date read a month off** (LjL's phone, 24 December): "Which notes do I have for 3 November?" gave
+3 November 2027 and 3 *December* 2026. The question was read as Italian ("I" is an article,
+"November" is close to "novembre"), and InTime missed that a month was said, so the date came
+back every month. Fixed in InTime, with dates that say their year. The app had also left InTime to guess the language;
+it now tells it the identifier's answer (section 2), as for notes. With the fix, the two ways
+read all of 214 test questions the same; with English and Italian used equally, the identifier was
+unsure of 2, which InTime still guesses.
+
+**Nothing in the range** (`tools/ask_range_test.py`, "empty" and "empty-held-out": half the
+questions ask what there is at a time with nothing in it, half name the time for something else,
+"what could I cook this weekend?"). On the 13 tried questions, the ordinary request alone got 7
+right; a line saying that the range is empty, before the notes, 9, and 10 with what to do about
+it; just before the question, 8 to 12 with three wordings. The best got 11 of the 13 held out (9
+without). Left over: "Which reminders do I have for the day after tomorrow?" in the test still
+gives tonight's reminder. Output in `docs/results/ask/empty-before-2026-12-24.txt` and
+`empty-2026-12-24.txt`.
+
+**Nothing in one of the two dates** (LjL: "why is it told about both?"): Gemma was given the last
+and the next date also when one had nothing ("already past: none"). On the 11 questions where that
+one is now left out (5 from the sets above, 6 new, 3 of them asking of one date in the
+other's tense), the answers were right or wrong on the same questions, 7 of 11, either
+way, so it's left out of the request too.
+
+**Too many in the range** (`tools/ask_crowded_test.py`, 39 reminders last week, four questions;
+`crowded-2026-12-24.txt`): given the 10 reminders nearest to now, one answer was from the
+reminders, all of one day; given 10 from across the week, three were, from all seven days. "What
+did I have to do last week?" is answered from the notes either way. Not adopted (LjL): for what's
+to come, the closest reminders are the safe choice, and the card says that there are more.
+
 ## 8. Being the phone's assistant
 
 *2026-12-14, AOSP source (`PermissionController` `roles.xml` and `AssistantRoleBehavior`,

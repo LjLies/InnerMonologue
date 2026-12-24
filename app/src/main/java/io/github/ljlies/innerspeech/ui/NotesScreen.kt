@@ -551,7 +551,8 @@ fun AnswerCard(
                     }
                 }
             }
-            is Asker.State.NotFound -> Text(stringResource(R.string.ask_not_found), style = MaterialTheme.typography.bodyMedium, color = on)
+            // With nothing from the time asked about, the card has said so already
+            is Asker.State.NotFound -> if (state.time?.empty != true) Text(stringResource(state.message), style = MaterialTheme.typography.bodyMedium, color = on)
             is Asker.State.Failed -> Text(stringResource(R.string.ask_failed, state.message), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
         }
         val shown = when (state) {

@@ -131,6 +131,50 @@ class RangeRequestTest {
     }
 
     @Test
+    fun ofTooManyRemindersTheClosestAreRead() {
+        val many = (1L..30L).map { Reminder(it, 1, "R$it", at(24 + (it % 7).toInt(), 8 + (it % 10).toInt())) }
+        val r = AskedTime.of("What do I have to do between tomorrow and next week?", notes, many, now, zone = ZoneOffset.UTC)!!.readings.single()
+        assertEquals(30, r.due.size)
+        assertEquals(r.due.map { it.at }.sorted().take(10), r.dueRead.map { it.at })
+    }
+
+    @Test
+    fun aReadingWithNothingInItIsMostlyNotShown() {
+        val all = notes + note(5, 18, "Budget", "The launch moves to March.")
+        fun shown(question: String) = AskedTime.of(question, all, reminders, now, zone = ZoneOffset.UTC)!!.shown.map { it.range.from!!.toLocalDate().toString() }
+        // LjL's phone, 24 December: not last year's
+        assertEquals(listOf("2026-12-24"), shown("Cosa devo fare fra il 24 dicembre e il 7 di gennaio?"))
+        // Nor next year's
+        assertEquals(listOf("2026-12-15"), shown("What did I say on 15 December?"))
+        // Both have something
+        assertEquals(listOf("2026-12-21", "2026-12-28"), shown("What do I have on Monday?"))
+        // Nothing on the coming Friday, which is the closer
+        assertEquals(listOf("2026-12-18", "2026-12-25"), shown("What do I have on Friday?"))
+        // Nothing on either: both dates, in words
+        assertEquals(listOf("2026-11-03", "2027-11-03"), shown("What did I say on 3 November?"))
+    }
+
+    @Test
+    fun theModelGetsTheDatesShown() {
+        val r = build("Cosa devo fare fra il 24 dicembre e il 7 di gennaio?")!!
+        assertTrue(r.text.contains("due from Thursday 24 December 2026 to Thursday 7 January 2027:\n[1]"))
+        assertFalse(r.text.contains("2025") || r.text.contains("none"))
+    }
+
+    @Test
+    fun nothingThenIsSaidBeforeTheQuestion() {
+        val question = "Which reminders do I have for the day after tomorrow?"
+        val t = AskedTime.of(question, notes, reminders, now, zone = ZoneOffset.UTC)!!
+        assertTrue(t.empty)
+        assertFalse(AskedTime.of("What do I have on Monday?", notes, reminders, now, zone = ZoneOffset.UTC)!!.empty)
+        val about = RangeRequest.nothingThen(t)
+        assertTrue(about.startsWith("The question names a time: on Friday 25 December 2026. Nothing is due then and nothing was written then:"))
+        val sent = AskPrompt.user(question, notes.take(1), now.toLocalDate(), ZoneOffset.UTC, about)
+        assertTrue(sent.endsWith("It makes a loud noise.\n\n$about\n\nQuestion: $question"))
+        assertTrue(AskPrompt.logged(question, notes.take(1), ZoneOffset.UTC, about).contains(about))
+    }
+
+    @Test
     fun rangesInWords() {
         fun span(from: LocalDateTime?, to: LocalDateTime?) = RangeRequest.span(TimeRange(from, to), now)
         val monday = LocalDateTime.of(2026, 12, 21, 0, 0)

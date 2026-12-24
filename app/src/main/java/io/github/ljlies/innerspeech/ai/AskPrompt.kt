@@ -59,7 +59,8 @@ object AskPrompt {
     private val day = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", Locale.ENGLISH)
 
     // LLM PROMPT: asking the notes: the question and the notes found
-    fun user(question: String, notes: List<Note>, today: LocalDate, zone: ZoneId = ZoneId.systemDefault()): String = buildString {
+    /** [about]: something to say of the notes, before the question ([RangeRequest.nothingThen]). */
+    fun user(question: String, notes: List<Note>, today: LocalDate, zone: ZoneId = ZoneId.systemDefault(), about: String? = null): String = buildString {
         val chars = noteChars(notes.size)
         append("Today: ").append(day.format(today)).append("\n\nNotes:\n")
         notes.forEachIndexed { i, n ->
@@ -69,6 +70,7 @@ object AskPrompt {
             append(": ").append(n.displayTitle).append('\n')
             append(n.displayBody.take(chars).trim()).append("\n\n")
         }
+        if (about != null) append(about).append("\n\n")
         append("Question: ").append(question.trim())
     }
 
@@ -76,11 +78,12 @@ object AskPrompt {
      * What the Timings log keeps of [user]'s request: the question and each note's number, day
      * and title, not its text, which made the log very long once asking went in rounds (LjL).
      */
-    fun logged(question: String, notes: List<Note>, zone: ZoneId = ZoneId.systemDefault()): String = buildString {
+    fun logged(question: String, notes: List<Note>, zone: ZoneId = ZoneId.systemDefault(), about: String? = null): String = buildString {
         notes.forEachIndexed { i, n ->
             val d = Instant.ofEpochMilli(n.created).atZone(zone).toLocalDate()
             append('[').append(i + 1).append("] ").append(short.format(d)).append(": ").append(n.displayTitle).append('\n')
         }
+        if (about != null) append(about).append('\n')
         append("Question: ").append(question.trim())
     }
 

@@ -351,8 +351,11 @@ class ScreenshotTest {
                     ),
                     io.github.ljlies.innerspeech.ai.Asker.State.Answering(q, "", time("What appointments did I have before now?")),
                     io.github.ljlies.innerspeech.ai.Asker.State.NotFound(q, time("What did I say on 3 November?")!!.outside()),
+                    io.github.ljlies.innerspeech.ai.Asker.State.Answered(
+                        q, "You could cook the lentil soup.", listOf(1L), time = time("What could I cook this weekend?")!!.outside(),
+                    ),
                 )
-                for (s in if (dark) states.reversed() else states.dropLast(1)) io.github.ljlies.innerspeech.ui.AnswerCard(s, notes, onAsk = {}, onOpen = {}, showProgress = false)
+                for (s in if (dark) states.reversed() else states.dropLast(2)) io.github.ljlies.innerspeech.ui.AnswerCard(s, notes, onAsk = {}, onOpen = {}, showProgress = false)
             }
         }
     }
