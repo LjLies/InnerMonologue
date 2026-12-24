@@ -1584,6 +1584,20 @@ when up to 10 reminders were given and nothing else, and after 5.5–11.6 s with
   answer in English from the notes, not the reminders.
 - "What do I have to do between last week and next week?": 2 items named of the many given.
 
+**Nothing in the range** (`tools/ask_range_test.py`, "empty" and "empty-held-out": half the
+questions ask what there is at a time with nothing in it, half name the time for something else,
+"what could I cook this weekend?"). On the 13 tried questions, the ordinary request alone got 7
+right; a line saying that the range is empty, before the notes, 9, and 10 with what to do about
+it; just before the question, 8 to 12 with three wordings. The best got 11 of the 13 held out (9
+without). Left over: "Which reminders do I have for the day after tomorrow?" in the test still
+gives tonight's reminder. Output in `docs/results/ask/empty-before-2026-12-24.txt` and
+`empty-2026-12-24.txt`.
+
+**Too many in the range** (`tools/ask_crowded_test.py`, 39 reminders last week, four questions;
+`crowded-2026-12-24.txt`): given the 10 reminders nearest to now, one answer was from the
+reminders, all of one day; given 10 from across the week, three were, from all seven days. "What
+did I have to do last week?" is answered from the notes either way.
+
 ## 8. Being the phone's assistant
 
 *2026-12-14, AOSP source (`PermissionController` `roles.xml` and `AssistantRoleBehavior`,

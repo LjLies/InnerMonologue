@@ -102,11 +102,10 @@ Then the things that need a design first:
      reminders due and the notes written in it. Left: to-dos have no date, so
      they aren't listed; an appointment only mentioned in a note, with no reminder, is found by
      the search alone. From LjL's phone log (24 December):
-     - When nothing is due or written in the range, the ordinary question that follows answers
-       about other days ("the day after tomorrow"). Tell the model that the range is empty, so
-       that it can say so.
-     - Of many reminders in a past range, the 10 nearest to now all fall on its last day. Spread
-       them over the range instead.
+     - ~~When nothing is due or written in the range, the ordinary question that follows answers
+       about other days~~: the model is told that the range is empty (built, to try on the phone).
+     - ~~Of many reminders in a past range, the 10 nearest to now all fall on its last day~~:
+       picked from across the range (built, to try on the phone).
      - Reading 10 reminders and 10 notes takes most of the wait: fewer would be faster.
 
      The reasoning that led to it:

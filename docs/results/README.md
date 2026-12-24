@@ -50,6 +50,8 @@ which notes are about something"). `topic-5-notes-…`, `topic-10-notes-…`, `t
 instruction (`c0`…`c6`) and their output. `range-before-2026-12-24.txt`, `range-2026-12-24.txt`:
 `tools/ask_range_test.py` without and with the time range worked out by the app;
 `range-two-readings-2026-12-24.txt`: how the last and the next Friday are told apart.
+`empty-before-2026-12-24.txt`, `empty-2026-12-24.txt`: times with nothing due or written then, without and with a line saying
+so (tried, then held out). `crowded-2026-12-24.txt`: a week with too many reminders to give (`tools/ask_crowded_test.py`).
 
 ## phone/ — shared Timings from the phones
 

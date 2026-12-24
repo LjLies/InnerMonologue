@@ -1,0 +1,80 @@
+OK  Which notes do I have for the day after tomorrow?
+      right=[] cited=[]
+      'NOT FOUND'
+BAD Which reminders do I have for the day after tomorrow?
+      right=[] cited=['call']
+      'You have a reminder to call Dad tonight about Christmas lunch [2].'
+OK  What do I have to do this weekend?
+      right=[] cited=[]
+      'There are no notes about what you have to do this weekend. [NOT FOUND]'
+OK  What did I write in October?
+      right=[] cited=[]
+      'NOT FOUND'
+OK  What appointments do I have in February?
+      right=[] cited=[]
+      'NOT FOUND'
+OK  Cosa devo fare dopodomani?
+      right=[] cited=[]
+      'NOT FOUND'
+OK  Cosa ho detto il 5 dicembre?
+      right=[] cited=[]
+      'NOT FOUND'
+OK  What could I cook this weekend?
+      right=['soup'] cited=['soup']
+      'You could cook zuppa di lenticchie this weekend. [4]'
+OK  What did we decide to move to March?
+      right=['meeting'] cited=['meeting']
+      'We agreed to move the launch to March and to ask Marta for new numbers [1].'
+OK  What could I give Giulia on January 2nd?
+      right=['gift'] cited=['gift']
+      'The notes mention a gift for Giulia, but they do not specify what she would like on January 2nd. [1]'
+OK  Which book could I read this weekend?
+      right=['book'] cited=['book']
+      'You could read The Leopard, as Elena suggested it is better than the film [1].'
+OK  Cosa posso cucinare dopodomani?
+      right=['soup'] cited=['soup']
+      'Posso cucinare la zuppa di lenticchie [1].'
+OK  Che regalo posso fare a Giulia questo weekend?
+      right=['gift'] cited=['gift']
+      'Giulia vorrebbe una sciarpa in lana blu, non troppo costosa [1].'
+##### after: passed 12 of 13; 1057 characters, 1.9 s on average
+OK  Is there anything on my agenda for Saturday and Sunday?
+      right=[] cited=[]
+      'NOT FOUND'
+OK  Do I have a doctor's appointment in March?
+      right=[] cited=[]
+      'NOT FOUND'
+OK  What was I talking about in September?
+      right=[] cited=[]
+      'NOT FOUND'
+BAD Any reminders on Christmas Day?
+      right=[] cited=['call']
+      'There are no reminders about Christmas Day in the notes provided. [1]'
+OK  Ho impegni nel weekend?
+      right=[] cited=[]
+      'There are no appointments or things to do mentioned for the weekend of December 26th to 27th. [NOT FOUND]'
+OK  Quali note ho scritto a ottobre?
+      right=[] cited=[]
+      'NOT FOUND'
+BAD Was muss ich übermorgen machen?
+      right=[] cited=['plumber']
+      'You have a plumber coming next Tuesday for the kitchen sink [4].'
+OK  Which tiles should I buy this weekend?
+      right=['tiles'] cited=['tiles']
+      'You should buy the light grey, 30 by 60 bathroom tiles from the shop near the station [1].'
+OK  What do I need to ask Marta before the launch in March?
+      right=['meeting'] cited=['meeting']
+      'You need to ask Marta for new numbers before the launch in March [1].'
+OK  Is there something in the house I could repair the day after tomorrow?
+      right=['oven'] cited=['oven']
+      'The oven door seal is worn out and needs repair [2].'
+OK  Quale podcast volevo cercare questo weekend?
+      right=['podcast'] cited=['podcast']
+      'Volevi cercare un podcast su ponti, in particolare quello di Messina. [1]'
+OK  Cosa controllo sulla lavatrice dopodomani?
+      right=['washer'] cited=['washer']
+      'Controlla il filtro della lavatrice perché fa un rumore forte durante la centrifuga [1].'
+OK  Welches Buch könnte ich am Wochenende lesen?
+      right=['book'] cited=['book']
+      'You could read The Leopard, which Elena suggested [1].'
+##### after: passed 11 of 13; 1065 characters, 1.8 s on average

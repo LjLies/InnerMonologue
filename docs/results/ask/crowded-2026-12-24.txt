@@ -1,0 +1,24 @@
+nearest: Cosa dovevo fare settimana scorsa?
+      days of the reminders cited=[19] notes cited=0
+      'You were supposed to take out the glass, collect the parcel, book the tyre change, pay the gas bill, and get a haircut. [1, 2, 3, 4, 5]'
+nearest: What did I have to do last week?
+      days of the reminders cited=[] notes cited=2
+      'You had to listen to a podcast about suspension bridges and look up one in Messina. You also had a budget meeting where you agreed to move the launch to March and ask Marta for new numbers. [11, 13]'
+nearest: Which appointments did I have last week?
+      days of the reminders cited=[] notes cited=2
+      'You had a budget meeting on Thursday and a dentist appointment on Thursday [13, 15].'
+nearest: Che impegni avevo la settimana scorsa?
+      days of the reminders cited=[] notes cited=2
+      'Gli impegni della settimana scorsa includevano una riunione sul budget e un podcast su ponti. [11, 13]'
+across: Cosa dovevo fare settimana scorsa?
+      days of the reminders cited=[14, 15, 16, 17, 18, 19, 20] notes cited=0
+      'You had several tasks scheduled between Monday and Sunday, including changing the filter, watering the plants, and a dentist appointment [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].'
+across: What did I have to do last week?
+      days of the reminders cited=[] notes cited=5
+      'You had several tasks scheduled between Monday and Sunday, including listening to a podcast about bridges, checking the filter on the washing machine, and attending a budget meeting [11, 12, 13, 14, 15].'
+across: Which appointments did I have last week?
+      days of the reminders cited=[14, 15, 16, 17, 18, 19, 20] notes cited=0
+      'You had several appointments last week, including a call to the plumber, changing the filter, watering the plants, a dentist appointment, booking a tyre change, a blood test, taking out the glass, a haircut, and cleaning the oven [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].'
+across: Che impegni avevo la settimana scorsa?
+      days of the reminders cited=[14, 15, 16, 17, 18, 19, 20] notes cited=0
+      'Gli impegni della settimana scorsa includevano chiamare il idraulico, cambiare il filtro, annaffiare le piante, andare dal dentista, prenotare il cambio della ruota, fare un esame del sangue, togliere il vetro, fare un taglio di capelli e pulire il forno [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].'
