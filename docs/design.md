@@ -91,6 +91,14 @@ start (`App.recoverInterrupted`).
   Gemma reads, a spinner stands in the search box where the clear button is. Without the search model, Gemma's keywords pick the notes. The
   model is the writer's, loaded on demand and let go after a minute, or at once if a note needs
   processing; the asker waits for the processing rather than loading a second copy.
+- **A question that names a time is answered from that time** (`RangeRequest`; LjL, 24
+  December): "my appointments between tomorrow and next week", "what did I write yesterday?".
+  InTime works out the dates (`InTime.range`; two times in a question are the ends of a range),
+  and Gemma gets the reminders due and the notes written then, under a heading each, and tells
+  which was asked about. "On Monday" can be the last or the next one: both are given, the past one
+  marked. At most 10 reminders for each and 10 notes in all; of more, the ones the search found,
+  then the nearest to now, and the heading says how many there are. If the answer isn't there, or
+  nothing is, the question goes on as any other.
 - **Following the recording without speech recognition of our own** (`Timing`): every note gets
   timed pieces: the engine's own (Open Transcribe's sentence timings; Android 14's word timings,
   asked for with `EXTRA_REQUEST_WORD_TIMING`, used when a service sends them); for a live Android

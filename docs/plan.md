@@ -98,6 +98,10 @@ Then the things that need a design first:
      runs later, while the phone is idle and charging. A leftover "Remind me to" is cosmetic,
      not breaking, so it can wait for a moment that costs nothing.
 5. **Asking the notes:**
+   - ~~**Time ranges**~~ — built (2026-12-24, research.md §7): InTime gives the range and Gemma gets the
+     reminders due and the notes written in it. To try on the phone. Left: to-dos have no date, so
+     they aren't listed; an appointment only mentioned in a note, with no reminder, is found by
+     the search alone. The reasoning that led to it:
    - **Reminder times in the notes given to the model** (LjL): "which reminders ring during the
      night?" was answered "none" because the model never sees the times. Give each note its
      reminders and to-dos with their state ("Reminder: Sat 12 Dec 18:00, pending").
@@ -440,7 +444,7 @@ The review of Codex's PRs (research.md §6 "Codex's PRs on the wide battery") le
     "which notes concern app coding?"), so a cap at 10 or a time limit may be better; a later
     round can drop a note an earlier one cited (recipes: [5]); notes that are only a question
     ("A che ora devo andare dal dentista?") get cited as answers. Questions with a time range
-    ("between tomorrow and next week", "before now") are the item in G above, for later.
+    ("between tomorrow and next week", "before now") are the item in G above, now built.
 
 ## Later (parked)
 
