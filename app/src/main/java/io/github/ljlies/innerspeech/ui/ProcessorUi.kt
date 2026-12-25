@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
@@ -36,22 +38,27 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import io.github.ljlies.innerspeech.R
 import io.github.ljlies.innerspeech.Settings
 import io.github.ljlies.innerspeech.ai.Bench
+import io.github.ljlies.innerspeech.ai.Processor
 import java.util.Locale
 
 /** The processor setting's line: what's chosen, and what the test found. */
 @Composable
 fun processorSummary(choice: String, result: Bench.Result?): String = when (choice) {
     Settings.PROCESSOR_CPU -> stringResource(R.string.processor_cpu)
+    Settings.PROCESSOR_YNNPACK -> stringResource(R.string.processor_ynnpack)
     Settings.PROCESSOR_GPU -> stringResource(R.string.processor_gpu)
     else -> when {
-        result == null || result.key != Bench.key(LocalContext.current) -> stringResource(R.string.processor_auto_untested)
-        result.gpuBetter -> stringResource(R.string.processor_auto_gpu, ratio(result, LocalConfiguration.current.locales[0]))
-        else -> stringResource(R.string.processor_auto_cpu, problemText(result))
+        result == null || result.key != Bench.key(LocalContext.current) -> stringResource(R.string.processor_auto_untested, engine(Bench.processor(LocalContext.current)))
+        result.best == Processor.GPU -> stringResource(R.string.processor_auto_gpu, ratio(result, LocalConfiguration.current.locales[0]))
+        else -> stringResource(R.string.processor_auto_cpu, engine(result.best), problemText(result))
     }
 }
 
+/** The CPU's engine by its name, which isn't translated. */
+private fun engine(on: Processor) = if (on == Processor.YNNPACK) "YNNPACK" else "XNNPACK"
+
 private fun ratio(r: Bench.Result, locale: Locale): String {
-    val cpu = r.cpu?.costMs ?: return "—"
+    val cpu = r.bestCpu?.costMs ?: return "—"
     val gpu = r.gpu?.costMs?.coerceAtLeast(1) ?: return "—"
     return String.format(locale, "%.1f", cpu.toDouble() / gpu)
 }
@@ -69,17 +76,16 @@ private fun problemText(r: Bench.Result): String = when (r.gpuProblem) {
 @Composable
 private fun runText(run: Bench.Run?, error: String?): String {
     val locale = LocalConfiguration.current.locales[0]
+    fun s(ms: Long) = String.format(locale, "%.1f", ms / 1000.0)
     return when {
         run != null -> stringResource(
-            R.string.bench_run, String.format(locale, "%.1f", run.loadMs / 1000.0), String.format(locale, "%.1f", run.totalMs / 1000.0),
-            String.format(locale, "%.1f", run.firstMs / 1000.0), String.format(locale, "%.0f", run.perSecond),
-            String.format(locale, "%.1f", run.againMs / 1000.0),
+            R.string.bench_run, s(run.afterBreakMs), s(run.loadMs), s(run.readMs), s(run.nextMs), String.format(locale, "%.0f", run.perSecond),
         )
         else -> error ?: "—"
     }
 }
 
-/** Automatic, CPU or GPU; the last test's figures; and the test itself. */
+/** Automatic, the CPU with either engine, or GPU; the last test's figures; and the test itself. */
 @Composable
 fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -90,7 +96,7 @@ fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () ->
 
     // While the GPU works, time this screen's frames: long gaps mean the GPU starves the display
     LaunchedEffect(state) {
-        if (state != Bench.State.Running(gpu = true)) return@LaunchedEffect
+        if (state != Bench.State.Running(Processor.GPU)) return@LaunchedEffect
         var last = withFrameMillis { it }
         while (true) {
             val now = withFrameMillis { it }
@@ -110,10 +116,11 @@ fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () ->
         onDismissRequest = { if (!running) onDismiss() },
         title = { Text(stringResource(R.string.settings_processor)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 for ((value, label) in listOf(
                     Settings.PROCESSOR_AUTO to R.string.processor_auto,
                     Settings.PROCESSOR_CPU to R.string.processor_cpu,
+                    Settings.PROCESSOR_YNNPACK to R.string.processor_ynnpack,
                     Settings.PROCESSOR_GPU to R.string.processor_gpu,
                 )) {
                     Row(
@@ -129,18 +136,22 @@ fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(Modifier.size(24.dp))
                         Spacer(Modifier.width(16.dp))
-                        Text(stringResource(if (state == Bench.State.Running(gpu = true)) R.string.bench_running_gpu else R.string.bench_running_cpu))
+                        val on = (state as Bench.State.Running).on
+                        Text(if (on == Processor.GPU) stringResource(R.string.bench_running_gpu) else stringResource(R.string.bench_running_cpu, engine(on)))
                     }
                     Text(stringResource(R.string.bench_keep_open), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else if (result != null) {
-                    Text(stringResource(R.string.bench_cpu_line, runText(result.cpu, result.cpuError)), style = MaterialTheme.typography.bodyMedium)
+                    for ((on, text) in listOf(Processor.CPU to runText(result.cpu, result.cpuError), Processor.YNNPACK to runText(result.ynnpack, result.ynnpackError))) {
+                        Text(stringResource(R.string.bench_cpu_line, engine(on), text), style = MaterialTheme.typography.bodyMedium)
+                    }
                     Text(
                         stringResource(R.string.bench_gpu_line, if (result.gpuProblem != null && result.gpu == null) problemText(result) else runText(result.gpu, null)),
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     if (result.gpu != null && result.gpuProblem != null) Text(problemText(result), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                     Text(
-                        stringResource(if (result.gpuBetter) R.string.bench_verdict_gpu else R.string.bench_verdict_cpu),
+                        if (result.best == Processor.GPU) stringResource(R.string.bench_verdict_gpu)
+                        else stringResource(R.string.bench_verdict_cpu, engine(result.best)),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary,
                     )
                 } else {

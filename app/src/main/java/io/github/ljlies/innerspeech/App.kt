@@ -32,6 +32,7 @@ class App : Application() {
         store = NoteStore(this)
         io.github.ljlies.innerspeech.ai.Timings.init(this)
         io.github.ljlies.innerspeech.ai.LoadedModel.init(this)
+        io.github.ljlies.innerspeech.ai.Bench.died(this)
         // Caches half-written when the app was killed: they only take room
         Model.entries.forEach { it.deleteIncompleteCache(this) }
         createChannels()

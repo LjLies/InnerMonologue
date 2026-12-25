@@ -14,6 +14,7 @@ import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.ExperimentalApi
+import com.google.ai.edge.litertlm.ExperimentalFlags
 import com.google.ai.edge.litertlm.InputData
 import com.google.ai.edge.litertlm.Message
 import com.google.ai.edge.litertlm.ResponseCallback
@@ -43,11 +44,13 @@ import kotlinx.coroutines.withTimeout
 @OptIn(ExperimentalApi::class) // renderMessageIntoString, Session.clone: checked at run time, with a fallback
 class NoteModel private constructor(
     private val engine: Engine,
-    val onGpu: Boolean,
+    val processor: Processor,
     val name: String,
     /** Records no PRIME or request timings: a copy that only checks answers ([Compare]). */
     private val quiet: Boolean = false,
 ) : AutoCloseable {
+
+    val onGpu: Boolean get() = processor == Processor.GPU
 
     /** Told each request and its answer, for [Compare]'s debug mode; null when it's off. */
     @Volatile
@@ -72,25 +75,47 @@ class NoteModel private constructor(
         kind: Timings.Kind = Timings.Kind.OTHER,
         /** What the Timings log shows as sent, when the request itself is too long to keep. */
         logged: String = prompt,
+        /** Stops the answer after this many tokens ([onText] calls): for the speed test. */
+        maxTokens: Int = Int.MAX_VALUE,
         onText: (String) -> Unit = {},
-    ): String = answer(system, prompt, kind, logged, onText).also { text ->
-        onAnswer?.invoke(Compare.Asked(system, prompt, kind, logged, text, onGpu, Timings.currentAbout))
+    ): String = answer(system, prompt, kind, logged, maxTokens, onText).also { text ->
+        onAnswer?.invoke(Compare.Asked(system, prompt, kind, logged, text, processor, Timings.currentAbout))
     }
 
-    private suspend fun answer(system: String, prompt: String, kind: Timings.Kind, logged: String, onText: (String) -> Unit): String = withContext(Dispatchers.IO) {
+    /**
+     * Reads [system] now, as the first request with it would: for the speed test, to time it apart.
+     * If that fails, requests read their instructions each time.
+     */
+    suspend fun read(system: String) = withContext(Dispatchers.IO) {
+        if (!sessionsWork) return@withContext
+        try {
+            primedFor(system)
+            Unit
+        } catch (e: Exception) {
+            cantReuse(e, system)
+        }
+    }
+
+    private fun cantReuse(e: Exception, logged: String) {
+        Log.w(TAG, "Reusing the instructions failed; reading them each time from now on", e)
+        Timings.record(Timings.Kind.OTHER, System.currentTimeMillis(), model = name, sent = logged, answer = "Reusing the instructions failed: $e")
+        sessionsWork = false
+        dropPrimed()
+    }
+
+    private suspend fun answer(
+        system: String, prompt: String, kind: Timings.Kind, logged: String, maxTokens: Int, onText: (String) -> Unit,
+    ): String = withContext(Dispatchers.IO) {
         if (sessionsWork) {
             try {
-                return@withContext generateReusing(system, prompt, kind, logged, onText)
+                return@withContext generateReusing(system, prompt, kind, logged, maxTokens, onText)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.w(TAG, "Reusing the instructions failed; reading them each time from now on", e)
-                Timings.record(Timings.Kind.OTHER, System.currentTimeMillis(), model = name, sent = logged, answer = "Reusing the instructions failed: $e")
-                sessionsWork = false
-                dropPrimed()
+                cantReuse(e, logged)
             }
         }
-        generateFresh(system, prompt, kind, logged, onText)
+        generateFresh(system, prompt, kind, logged, maxTokens, onText)
     }
 
     private fun primedFor(system: String): Pair<Primed, Boolean> {
@@ -122,7 +147,9 @@ class NoteModel private constructor(
         }
     }
 
-    private suspend fun generateReusing(system: String, prompt: String, kind: Timings.Kind, logged: String, onText: (String) -> Unit): String {
+    private suspend fun generateReusing(
+        system: String, prompt: String, kind: Timings.Kind, logged: String, maxTokens: Int, onText: (String) -> Unit,
+    ): String {
         val (p, reused) = primedFor(system)
         val full = p.renderer.renderMessageIntoString(Message.user(prompt), emptyMap())
         check(full.startsWith(p.preface)) { "The request doesn't follow the instructions" }
@@ -131,6 +158,7 @@ class NoteModel private constructor(
         val session = p.session.clone()
         val out = StringBuilder()
         var looped: String? = null
+        var tokens = 0
         val chunks = Channel<Result<String?>>(Channel.UNLIMITED)
         try {
             session.generateContentStream(
@@ -152,7 +180,7 @@ class NoteModel private constructor(
                     out.append(chunk)
                     looped = NotePrompt.cutLoop(out.toString())
                     onText(looped ?: out.toString())
-                    if (looped != null || out.length > MAX_OUTPUT_CHARS) {
+                    if (looped != null || out.length > MAX_OUTPUT_CHARS || ++tokens >= maxTokens) {
                         runCatching { session.cancelProcess() }
                         break
                     }
@@ -169,7 +197,9 @@ class NoteModel private constructor(
         return text
     }
 
-    private suspend fun generateFresh(system: String, prompt: String, kind: Timings.Kind, logged: String, onText: (String) -> Unit): String {
+    private suspend fun generateFresh(
+        system: String, prompt: String, kind: Timings.Kind, logged: String, maxTokens: Int, onText: (String) -> Unit,
+    ): String {
         val startedAt = System.currentTimeMillis()
         var firstAt: Long? = null
         val conversation = engine.createConversation(
@@ -181,15 +211,16 @@ class NoteModel private constructor(
         )
         val out = StringBuilder()
         var looped: String? = null
+        var tokens = 0
         try {
             withTimeout(TIMEOUT_MS) {
-                conversation.sendMessageAsync(prompt)
+                conversation.sendMessageStream(prompt)
                     .takeWhile { message ->
                         for (c in message.contents.contents) if (c is Content.Text) out.append(c.text)
                         if (firstAt == null && out.isNotEmpty()) firstAt = System.currentTimeMillis()
                         looped = NotePrompt.cutLoop(out.toString())
                         onText(looped ?: out.toString())
-                        looped == null
+                        looped == null && ++tokens < maxTokens
                     }
                     .collect {}
             }
@@ -197,7 +228,7 @@ class NoteModel private constructor(
             runCatching { conversation.cancelProcess() }
             throw e
         } finally {
-            if (looped != null) runCatching { conversation.cancelProcess() }
+            if (looped != null || tokens >= maxTokens) runCatching { conversation.cancelProcess() }
             runCatching { conversation.close() }
         }
         val text = (looped ?: out.toString()).trim()
@@ -237,46 +268,57 @@ class NoteModel private constructor(
         private const val TIMEOUT_MS = 6 * 60_000L
 
         /**
-         * Loads the model (takes seconds; not on the main thread). On the GPU if [gpu], falling
-         * back to the CPU if the GPU won't start. The Timings entry says whether the cache was
+         * Has the engines created from now on, in this process, run on the CPU with XNNPACK, or with
+         * [ynnpack] ([Processor]). Said for every engine, not left to LiteRT-LM's default.
+         */
+        fun cpuEngine(ynnpack: Boolean = false) {
+            ExperimentalFlags.enableYnnpack = ynnpack
+        }
+
+        /**
+         * Loads the model (takes seconds; not on the main thread) to run on [on], falling back to
+         * the CPU with XNNPACK if the GPU or YNNPACK won't start. The Timings entry says whether the cache was
          * used, made or left out (and why), and whether the GPU failed: a load without the cache
          * takes several times as long, and LjL's shared Timings are how that shows. [quiet]: see
          * the constructor (the LOAD entry is still recorded).
          */
-        fun load(context: Context, gpu: Boolean, quiet: Boolean = false): NoteModel {
+        fun load(context: Context, on: Processor, quiet: Boolean = false): NoteModel {
             val startedAt = System.currentTimeMillis()
             val how = mutableListOf<String>()
-            val model = loadEngine(context, gpu, how, quiet)
+            val model = loadEngine(context, on, how, quiet)
             Timings.record(Timings.Kind.LOAD, startedAt, gpu = model.onGpu, model = model.name, answer = how.joinToString("\n"))
             return model
         }
 
-        private fun loadEngine(context: Context, gpu: Boolean, how: MutableList<String>, quiet: Boolean): NoteModel {
+        private fun loadEngine(context: Context, on: Processor, how: MutableList<String>, quiet: Boolean): NoteModel {
             val model = Model.writer(context)
             val path = model.file(context).absolutePath
-            fun engine(backend: Backend): Engine {
-                val onGpu = backend is Backend.GPU
+            fun load(processor: Processor): NoteModel {
+                val onGpu = processor == Processor.GPU
+                val ynnpack = processor == Processor.YNNPACK
+                cpuEngine(ynnpack)
                 val ready = model.cacheReady(context, onGpu)
-                val cache = model.cacheSetting(context, onGpu)
-                if (cache == Model.NO_CACHE) tellNoCacheRoom(context, model)
+                val cache = if (ynnpack) Model.NO_CACHE else model.cacheSetting(context, onGpu)
+                val before = model.cacheWritten(context)
+                if (cache == Model.NO_CACHE && !ynnpack) tellNoCacheRoom(context, model)
                 val engine = Engine(
-                    EngineConfig(modelPath = path, backend = backend, maxNumTokens = MAX_TOKENS, cacheDir = cache),
+                    EngineConfig(modelPath = path, backend = if (onGpu) Backend.GPU() else Backend.CPU(), maxNumTokens = MAX_TOKENS, cacheDir = cache),
                 ).apply {
                     initialize()
                     model.cacheOk(context, cache, onGpu)
                 }
-                how += cacheReport(model, context, cache, ready)
-                return engine
+                how += if (ynnpack) "YNNPACK, which keeps no cache" else cacheReport(model, context, cache, ready, before)
+                return NoteModel(engine, processor, name = model.title + if (ynnpack) " (YNNPACK)" else "", quiet = quiet)
             }
-            if (gpu) {
+            if (on != Processor.CPU) {
                 try {
-                    return NoteModel(engine(Backend.GPU()), onGpu = true, name = model.title, quiet = quiet)
+                    return load(on)
                 } catch (e: Exception) {
-                    Log.w(TAG, "The GPU backend didn't start; using the CPU", e)
-                    how += "GPU didn't start, CPU used: ${e.message ?: e}"
+                    Log.w(TAG, "The ${on.label} didn't start; using the ${Processor.CPU.label}", e)
+                    how += "${on.label} didn't start, ${Processor.CPU.label} used: ${e.message ?: e}"
                 }
             }
-            return NoteModel(engine(Backend.CPU()), onGpu = false, name = model.title, quiet = quiet)
+            return load(Processor.CPU)
         }
 
         /** A load without the cache is several times slower: say why, and what would help. */
@@ -288,15 +330,23 @@ class NoteModel private constructor(
             }
         }
 
+        /**
+         * Which of the cache's files a load that found it complete wrote all the same: LiteRT-LM
+         * does so when they don't suit it (made by another version), and the load is then slow.
+         */
+        fun rewritten(before: Map<String, Long>, after: Map<String, Long>): String =
+            after.filter { (name, time) -> before[name] != time }.keys.sorted()
+                .let { if (it.isEmpty()) "" else ", but written again: " + it.joinToString() }
+
         private fun mb(bytes: Long) = "${bytes / 1_000_000} MB"
 
         /** One line on the cache for the LOAD entry. */
-        private fun cacheReport(model: Model, context: Context, setting: String, wasReady: Boolean): String {
+        private fun cacheReport(model: Model, context: Context, setting: String, wasReady: Boolean, before: Map<String, Long>): String {
             val free = Model.freeBytes(Model.cacheDir(context))
             return when {
                 setting == Model.NO_CACHE ->
                     "no cache: ${mb(free)} free, it needs ${mb(model.cacheBytes + Model.RESERVE_BYTES)}"
-                wasReady -> "cache used (${mb(model.cacheSize(context))})"
+                wasReady -> "cache used (${mb(model.cacheSize(context))})" + rewritten(before, model.cacheWritten(context))
                 else -> "cache made (${mb(model.cacheSize(context))}, ${mb(free)} left free)"
             }
         }

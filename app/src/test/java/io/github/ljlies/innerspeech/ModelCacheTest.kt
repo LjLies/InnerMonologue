@@ -35,7 +35,20 @@ class ModelCacheTest {
     private fun liteRtWritesCache() = File(dir, "${model.fileName}_1796945389_${model.size}.xnnpack_cache").writeBytes(ByteArray(1000))
 
     @Before
-    fun clean() = model.deleteCache(context)
+    fun clean() {
+        model.deleteCache(context)
+        Settings(context).processor = Settings.PROCESSOR_CPU // XNNPACK, which uses the cache
+    }
+
+    @Test
+    fun ynnpackNeedsNoRoomForACache() {
+        free(0)
+        assertFalse(model.cacheFits(context))
+        Settings(context).processor = Settings.PROCESSOR_AUTO // untested: YNNPACK
+        assertTrue(model.cacheFits(context))
+        assertEquals(0L, model.cacheRoom(context))
+        assertEquals(Model.SEARCH.cacheBytes, Model.SEARCH.cacheRoom(context))
+    }
 
     @Test
     fun cachesOnlyWhenItLeavesRoom() {

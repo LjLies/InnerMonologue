@@ -38,7 +38,7 @@ val appLanguages = listOf("en") + file("src/main/res").listFiles().orEmpty()
     .sorted()
 
 /** LiteRT-LM, the language model runtime: a new version calls for a new CPU/GPU speed test. */
-val litertlm = "0.20.1"
+val litertlm = "0.21.0"
 
 android {
     namespace = "io.github.ljlies.innerspeech"
@@ -147,13 +147,9 @@ dependencies {
     implementation("androidx.core:core-ktx:1.19.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.11.1")
     // On-device language model runtime (Google AI Edge LiteRT-LM, Apache-2.0); see docs/research.md
-    // LiteRT's API library pulls in Google Play's model delivery (ai-delivery, asset-delivery,
-    // play-services-basement/tasks, and WorkManager with them), used only by its
-    // AiPackModelProvider, which this app never touches: non-free, and not needed
-    implementation("com.google.ai.edge.litertlm:litertlm-android:$litertlm") {
-        exclude(group = "com.google.android.play")
-        exclude(group = "com.google.android.gms")
-    }
+    // LiteRT up to 2.4 pulled in Google Play's model delivery, which is non-free: check a new
+    // version's dependencies for it
+    implementation("com.google.ai.edge.litertlm:litertlm-android:$litertlm")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")
@@ -184,7 +180,7 @@ abstract class LicenceTexts : DefaultTask() {
     fun write() {
         val dir = output.get().asFile.apply { deleteRecursively() }.resolve("licences").apply { mkdirs() }
         texts.get().asFile.listFiles().orEmpty().forEach { it.copyTo(dir.resolve(it.name)) }
-        val seen = HashSet<String>() // litert and litert-gpu carry the same texts
+        val seen = HashSet<String>() // litert-ynnpack and litert-gpu carry the same texts
         for (aar in libraries.files.sortedBy { it.name }) ZipFile(aar).use { zip ->
             val text = listOf("LICENSE", "THIRD_PARTY_NOTICE.txt").joinToString("\n\n") { name ->
                 val entry = zip.getEntry(name) ?: throw GradleException("${aar.name} has no $name")
@@ -204,7 +200,7 @@ androidComponents {
                 variant.runtimeConfiguration.incoming.artifactView {
                     lenient(true) // only the AARs
                     attributes { attribute(Attribute.of("artifactType", String::class.java), "aar") }
-                    componentFilter { it is ModuleComponentIdentifier && it.module in setOf("litertlm-android", "litert", "litert-gpu") }
+                    componentFilter { it is ModuleComponentIdentifier && it.module in setOf("litertlm-android", "litert-ynnpack", "litert-gpu") }
                 }.files,
             )
         }

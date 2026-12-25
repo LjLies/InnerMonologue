@@ -35,7 +35,7 @@ object LoadedModel {
     private var loadedAs: String? = null
     private var unload: Job? = null
 
-    /** Requests waiting to be sent again on the other processor ([Compare]); under [lock]. */
+    /** Requests waiting to be sent again on the other processors ([Compare]); under [lock]. */
     private val pending = mutableListOf<Compare.Asked>()
     private var pendingFile: File? = null
 
@@ -70,14 +70,24 @@ object LoadedModel {
     suspend fun <T> use(context: Context, onLoading: () -> Unit = {}, block: suspend (NoteModel) -> T): T = lock.withLock {
         unload?.cancel()
         val app = context.applicationContext
-        val gpu = Bench.useGpu(app)
-        val wanted = Model.writer(app).file(app).absolutePath + if (gpu) " gpu" else " cpu"
+        val on = Bench.processor(app)
+        val wanted = Model.writer(app).file(app).absolutePath + " " + on.name
         if (model != null && loadedAs != wanted) closeModel()
         val m = model ?: run {
             onLoading()
             // Not two copies of the model at once: the speed test's ends within minutes
             while (Bench.running(app)) delay(2000)
-            NoteModel.load(app, gpu).also { model = it; loadedAs = wanted }
+            if (on == Processor.YNNPACK) Bench.usingYnnpack(app)
+            try {
+                NoteModel.load(app, on).also { model = it; loadedAs = wanted }
+            } catch (e: Exception) {
+                Bench.usedYnnpack(app)
+                throw e
+            }
+        }
+        if (m.processor == Processor.YNNPACK) {
+            Bench.usingYnnpack(app)
+            dropUnusedCache(app)
         }
         if (Compare.enabled(app)) m.onAnswer = { asked ->
             synchronized(pending) {
@@ -91,6 +101,7 @@ object LoadedModel {
             block(m)
         } finally {
             m.onAnswer = null
+            if (on == Processor.YNNPACK) Bench.usedYnnpack(app)
             unload = scope.launch {
                 delay(KEEP_LOADED_MS)
                 comparePending(app)
@@ -100,10 +111,26 @@ object LoadedModel {
     }
 
     /**
+     * YNNPACK uses no cache: what an earlier version or the speed test made for the others, 0.8 GB
+     * or more, would only take room. Comparing needs it, so it's kept while that's on.
+     */
+    private fun dropUnusedCache(app: Context) {
+        if (Bench.processor(app) != Processor.YNNPACK || Compare.enabled(app) || Bench.running(app)) return
+        val writer = Model.writer(app)
+        if (writer.cacheSize(app) > 0) writer.deleteCache(app)
+    }
+
+    /** The comparison was turned off: the cache it needed can go now, if notes don't use it. */
+    fun comparingOff(context: Context) {
+        val app = context.applicationContext
+        scope.launch { lock.withLock { dropUnusedCache(app) } }
+    }
+
+    /**
      * [Compare]'s debug mode, run when the model would be unloaded anyway ([KEEP_LOADED_MS] after
      * its last use), so that notes in between keep the instructions it has read: unloads the
-     * model, loads it on the other processor, sends it the requests the first one answered and
-     * records whether the answers are the same. Holds the model while it runs (a minute or more):
+     * model, loads it on each other [Processor] in turn, sends it the requests the first one
+     * answered and records whether the answers are the same. Holds the model while it runs (minutes):
      * whoever needs it next waits. Nothing to do if no request is waiting.
      */
     suspend fun comparePending(context: Context) = lock.withLock {
@@ -136,35 +163,40 @@ object LoadedModel {
     private suspend fun compare(app: Context, asked: List<Compare.Asked>) {
         closeModel()
         while (Bench.running(app)) delay(2000)
-        for ((gpu, group) in asked.groupBy { it.onGpu }) {
-            val startedAt = System.currentTimeMillis()
-            val other = try {
-                NoteModel.load(app, gpu = !gpu, quiet = true)
-            } catch (e: Exception) {
-                Timings.record(Timings.Kind.COMPARE, startedAt, answer = "Couldn't load the model to compare: $e")
-                continue
+        for ((first, group) in asked.groupBy { it.on }) {
+            for (other in Processor.entries) if (other != first) compareOn(app, group, other)
+        }
+    }
+
+    /** Sends [group] again to the model on [on]. */
+    private suspend fun compareOn(app: Context, group: List<Compare.Asked>, on: Processor) {
+        val startedAt = System.currentTimeMillis()
+        val other = try {
+            NoteModel.load(app, on, quiet = true)
+        } catch (e: Exception) {
+            Timings.record(Timings.Kind.COMPARE, startedAt, answer = "Couldn't load the model to compare on the ${on.label}: $e")
+            return
+        }
+        try {
+            if (other.processor != on) {
+                Timings.record(Timings.Kind.COMPARE, startedAt, gpu = other.onGpu, model = other.name, answer = "The ${on.label} didn't start: nothing to compare with")
+                return
             }
-            try {
-                if (other.onGpu == gpu) {
-                    Timings.record(Timings.Kind.COMPARE, startedAt, gpu = other.onGpu, model = other.name, answer = "The GPU didn't start: nothing to compare with")
+            for (a in group) {
+                val start = System.currentTimeMillis()
+                val answer = try {
+                    Timings.about(a.about) { other.generate(a.system, a.prompt, a.kind, a.logged) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timings.record(Timings.Kind.COMPARE, start, gpu = other.onGpu, model = other.name, sent = a.logged, answer = "${a.kind.name}: failed on the ${on.label}: $e", about = a.about)
                     continue
                 }
-                for (a in group) {
-                    val start = System.currentTimeMillis()
-                    val answer = try {
-                        Timings.about(a.about) { other.generate(a.system, a.prompt, a.kind, a.logged) }
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Timings.record(Timings.Kind.COMPARE, start, gpu = other.onGpu, model = other.name, sent = a.logged, answer = "${a.kind.name}: failed on the other processor: $e", about = a.about)
-                        continue
-                    }
-                    val (same, text) = Compare.report(a, answer)
-                    Timings.record(Timings.Kind.COMPARE, start, chars = answer.length, gpu = other.onGpu, model = other.name, sent = a.logged, answer = text, same = same, about = a.about)
-                }
-            } finally {
-                other.close()
+                val (same, text) = Compare.report(a, answer, on)
+                Timings.record(Timings.Kind.COMPARE, start, chars = answer.length, gpu = other.onGpu, model = other.name, sent = a.logged, answer = text, same = same, about = a.about)
             }
+        } finally {
+            other.close()
         }
     }
 

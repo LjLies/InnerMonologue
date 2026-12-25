@@ -303,6 +303,109 @@ Now (`ai/Model.kt`): the cache is made only if it leaves 300 MB free, is marked 
 successful load, incomplete caches are deleted at start, and downloads need room for the model,
 its cache and the 300 MB.
 
+*2026-12-25, LiteRT-LM 0.21.0 with LiteRT 2.5.0* (was 0.20.1 with 2.4.1). Python packages, x86
+CPU (a cloud machine with 4 cores), Gemma 4 E2B, greedy: the speed test's sample note with a
+one-line request, 121 chunks of answer. Six rounds with the order of the three changed each time;
+the other machines on the host took at most 0.5% of the time. Medians (range):
+
+| | First word | Chunks a second | Peak memory |
+|---|---|---|---|
+| 0.20.1 | 1.25 s (1.15-1.39) | 20.8 (14.2-22.6) | 1.56-1.57 GB |
+| 0.21.0, default (XNNPACK) | 1.37 s (1.31-1.45) | 21.5 (20.4-22.3) | 1.54-1.55 GB |
+| 0.21.0, YNNPACK | 1.96 s (1.40-2.02) | 17.3 (16.5-18.4) | 2.32-2.36 GB |
+
+(Left out: the first round's 0.21.0 runs, reading the model from disk. XNNPACK's timed out after
+60 s, so it has five runs; YNNPACK's first word took 36 s.)
+
+- 0.21.0 is about as fast as 0.20.1. Answers differ slightly, so the wording can change with the
+  version. Phones (ARM, and the GPU) can behave differently: to be measured before and after.
+- **Each version rebuilds XNNPACK's cache made by the other**, under the same name (788 MB):
+  loading took 3.5-5.6 s after a change of version, 0.3-0.4 s after the same one. So the first
+  load after an upgrade is slow, though the LOAD entry says "cache used".
+- YNNPACK is experimental. It loaded in 0.4 s but kept no weights in its cache (a 160-byte file,
+  every time), and given XNNPACK's cache it took as much memory. LiteRT-LM leaves it off for this
+  model on x86; the app says which engine it wants (`NoteModel.cpuEngine`), since the default on
+  phones wasn't checked. On phones it's the faster one (below).
+- `litertlm-android` now depends on `litert-ynnpack` and `litert-gpu` 2.5.0. Neither they nor
+  `litert-api` depend on Google Play any more, so the exclusions are gone from the build.
+- The [release notes](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.21.0) promise less GPU memory
+  and a faster GPU start, and fix a deadlock when an answer is cancelled while it's written and
+  crashes in `Session` callbacks (the app uses both).
+
+*2026-12-25, 0.20.1 against 0.21.0 on a OnePlus 8T* (Gemma 4 E2B; the second speed test on each
+version, YNNPACK last; then the same six notes tidied and searched for to-dos again on each):
+
+| | Loading | Answer just after | Again, loaded | In all |
+|---|---|---|---|---|
+| CPU, 0.20.1 | 0.7 s | 10.4 s | 8.9 s | 20.1 s |
+| CPU, 0.21.0 | 4.1 s | 9.2 s | 9.1 s | 22.3 s |
+| GPU, 0.20.1 | 6.2 s | 9.3 s | 6.1 s | 21.6 s |
+| GPU, 0.21.0 | 4.6 s | 6.4 s | 5.9 s | 16.9 s |
+| CPU with YNNPACK, 0.21.0 | 0.8 s | 8.6 s | 7.4 s | 16.8 s |
+
+- **YNNPACK is faster than XNNPACK here** (about 19% once loaded), the opposite of x86. Memory
+  with the model loaded: 1.13 GB of its own against XNNPACK's 1.09 GB, plus 1.30 GB of files
+  against 0.86 GB, which Android can take back.
+- **GPU: 12% faster on real requests, with the same answers** (13 of 13, word for word). It still
+  froze the screen for 1.6 s while loading, so Automatic keeps the CPU.
+- **CPU: no faster on real requests, and slower to load**: 4.0-4.9 s all three times, against
+  0.7-0.9 s, though LOAD said "cache used". On x86 only the first load after a change of version
+  is slow. A later run (4.1 and 5.4 s) showed that the cache's files are not written again, so
+  it isn't that; the cause isn't known.
+- **CPU answers changed**: 5 of 6 tidied notes (tags, a sentence split in two; one note became
+  bullets on a single line) and 1 of 7 to-do answers (a reminder nobody asked for). It's the version, not chance: a second run on
+  0.21.0 gave the same answers word for word, and a Pixel on 0.20.1 the same as the OnePlus (13 of 13).
+- CPU against GPU on 0.21.0: the GPU gave times that weren't said to two notes and dropped a to-do
+  that the CPU kept.
+
+*2026-12-25, real notes on a OnePlus 8T and a Pixel* (Gemma 4 E2B, 0.21.0; seven notes, each
+tidied and searched for to-dos on every processor). "After a break" is loading the model, reading
+both sets of instructions and the first note; "in a row" the average of the notes after it (the
+Pixel's leave out one note, on which YNNPACK stalled for 30 s instead of about 4; the phone's
+screen may have gone off then, and it didn't happen on the OnePlus):
+
+| | OnePlus, after a break | in a row | Pixel, after a break | in a row |
+|---|---|---|---|---|
+| XNNPACK | 18.5 s | 8.0 s | 16.6 s | 8.0 s |
+| YNNPACK | 13.6 s | 6.7 s | 12.5 s | 7.1 s |
+| GPU | 15.4 s | 13.1 s | 11.8 s | 11.7 s |
+| XNNPACK on 0.20.1 | ~15.3 s | 8.1 s | ~13.5 s | 7.7 s |
+
+(OnePlus in a row: the four notes measured everywhere. 0.20.1 after a break is estimated: the
+0.21.0 figure with 0.20.1's loading time.)
+
+- **YNNPACK is the best choice on both phones**, and what makes 0.21.0 worth having: with
+  XNNPACK alone it would be a step back, for its loading (4-5 s on the Pixel too, which has
+  plenty of free space, against about 1 s on 0.20.1).
+- The GPU takes about as long either way: it reads the instructions fast, so it gains little from
+  having read them. It's good after a break and the slowest in a row.
+- **The speed test had it wrong**: on the Pixel it found the GPU 1.9× faster than YNNPACK. It read
+  the instructions again for each note, used a longer note and left out the to-dos. It also wrote
+  at 11 tokens a second on the Pixel's CPU, where real notes got about 18 (on the OnePlus the
+  two agree): Android gave its separate process fewer of the fast cores. The reworked test, which
+  asks for the same importance as the app, writes at 17-18.
+- **Answers**: XNNPACK and YNNPACK each gave the same 14 answers on both phones, word for word; the
+  GPU only 2 of 14. Against XNNPACK's, YNNPACK's to-dos were the same for 6 of 7 notes and its tidied notes for
+  1 of 7, mostly in titles and tags. Where they differ YNNPACK's are at least as good (no reminder
+  nobody asked for, no bullets run together), but for a dictated poem filed under "Dreams".
+
+*The reworked speed test on the same two phones* (2026-12-25; 91-106 s in all). It picks YNNPACK on
+both, as real notes do:
+
+| | Loading | Instructions | The note | The next | In all |
+|---|---|---|---|---|---|
+| OnePlus, XNNPACK | 6.1 s | 14.1 s | 9.9 s | 7.9 s | 38.1 s |
+| OnePlus, YNNPACK | 0.8 s | 11.0 s | 8.7 s | 7.0 s | 27.5 s |
+| OnePlus, GPU (froze the screen for 1.6 s) | 5.5 s | 4.4 s | 16.3 s | 13.4 s | 39.6 s |
+| Pixel, XNNPACK | 4.5 s | 8.8 s | 8.9 s | 7.5 s | 29.8 s |
+| Pixel, YNNPACK | 0.6 s | 9.3 s | 8.4 s | 7.1 s | 25.4 s |
+| Pixel, GPU | 4.2 s | 3.5 s | 14.6 s | 11.9 s | 34.2 s |
+
+Reading the instructions is now the biggest part of a note after a break. **LiteRT-LM 0.21.0 still
+can't save what it has read to a file**, on any engine: the state's `Serialize()` and `Load()`
+exist in the source (`runtime/executor/litert/state.h`) but only answer "Not implemented", and
+the Kotlin API has just `Session.clone()`, in memory.
+
 ### Runtime: LiteRT-LM or llama.cpp
 
 | | LiteRT-LM | llama.cpp |
@@ -1155,7 +1258,7 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
   - Only `com.google.ai.edge.litert.deployment.AiPackModelProvider` uses them (models delivered
     through the Play Store). No class of `litertlm-android` refers to Play, Google services or
     LiteRT's Kotlin API.
-  - Excluded in `app/build.gradle.kts`: the release build passes R8, and its APK has no Play,
+  - Gone in LiteRT 2.5.0 (§2, 2026-12-25). Until then excluded in `app/build.gradle.kts`: the release build passes R8, and its APK has no Play,
     Google services or WorkManager classes.
   - Not yet run on a phone without them (CPU and GPU).
   - Gemma 4 E2B is 2.58 GB as `.litertlm` and 2.84 GB as llama.cpp's Q4_0 GGUF (§2): not smaller.

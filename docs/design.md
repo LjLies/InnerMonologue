@@ -62,19 +62,36 @@ start (`App.recoverInterrupted`).
 - **Two transcription routes** (Android's API with an allowlist by test; Open Transcribe), because
   neither alone covers the engines people have (research.md §1).
 - **Gemma 4 E2B on LiteRT-LM**, CPU or GPU, with fallback to the CPU (research.md §2).
-- **CPU or GPU, decided by a test** (`Bench`, `BenchService`): the same piece of a note (308
-  tokens, 64 of answer) on each, in a `:bench` process, so a GPU driver crash or hang kills only
-  that (the screen notices the process dying, or a 4-minute timeout). While the GPU runs, the
-  dialog showing the test times its frames: a gap over 0.5 s while it writes is a freeze (over 1 s
-  while it loads the model: a stutter once is bearable; LjL, 2026-12-13), and the screen is kept
-  on while it runs. A GPU that froze
-  the screen isn't chosen; if the dialog was left, a freeze can't be ruled out and the GPU isn't
-  chosen either. Each backend loads the model, writes the sample just loaded, then writes it again
-  already loaded (2026-12-13), and is judged on all three together: the model stays loaded for the
-  next note, but a slow load still counts. GPU only if ≥ 1.3× faster by that measure. A result
-  from before the second answer was timed counts as untested. The result is kept per model revision
-  and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU until it's run), CPU,
-  GPU. The processing waits while a test runs, so two copies of the model are never loaded.
+- **CPU (with XNNPACK or YNNPACK) or GPU, decided by a test** (`Processor`, `Bench`,
+  `BenchService`): the same steps as real notes, through the same `NoteModel`, on each: load the
+  model, read both sets of instructions, tidy a note and look for its to-dos, then the same note
+  again as the next one in a row, with the instructions already read. Judged on a note after a
+  break plus the next one: the model stays loaded for the next note (LjL, 2026-12-13), but a slow
+  load still counts. The faster of the CPU's two engines; the GPU only if ≥ 1.3× faster than that.
+  A load that makes the cache isn't counted: the model is loaded again. Until 2026-12-25 the test
+  read the instructions again for each note and left out the to-dos, which flattered the GPU
+  (research.md §2); results from then count as untested.
+  It runs in a `:bench` process, so a GPU driver crash or hang kills only that (the screen
+  notices the process dying, or a 4-minute timeout, and goes on with the next processor). The
+  process is bound as `BIND_IMPORTANT`, to get the cores that the app on screen gets. While the
+  GPU runs, the dialog showing the test times its frames: a gap over 0.5 s while it writes is a
+  freeze (over 1 s while it loads the model: a stutter once is bearable; LjL, 2026-12-13), and the
+  screen is kept on while it runs. A GPU that froze the screen isn't chosen; if the dialog was
+  left, a freeze can't be ruled out and the GPU isn't chosen either. The result is kept per model
+  revision and LiteRT-LM version. Settings: Automatic (the test's choice; YNNPACK until
+  it's run), CPU with either engine, GPU. The processing waits while a test runs, so two
+  copies of the model are never loaded.
+- **YNNPACK until the test has run** (LjL, 2026-12-25): it won on both phones tried, and needs no
+  cache (0.8 GB). There's no way to know about other phones, and it's experimental: if the app dies
+  twice in a row while using it, Automatic goes to XNNPACK until the test is run (once could be
+  Android stopping the app). If it won't start, that load uses XNNPACK.
+- **No cache kept for YNNPACK** (2026-12-25): once notes run on it, the files made for XNNPACK and
+  the GPU are deleted, at the next note or when the comparison, which needs them, is turned off.
+  Going back to those, or testing again, makes them anew, and that first load is slow.
+- **Not adapting to how the notes come** (2026-12-25): LjL suggested choosing by habit, one note
+  after a break or many in a row, if different processors won. On the two phones measured
+  YNNPACK wins or nearly ties both ways, so it isn't built; the test keeps the parts apart, should
+  a phone with two clear winners turn up.
 - **Comparing the processors** (debug mode, 2026-12-21; `Compare`, `LoadedModel`): a switch on
   the Timings screen, off by default. The app keeps using the answers of the processor it runs
   on; each request the writing model answers is kept (system text, request, answer; at most 20).
@@ -87,6 +104,7 @@ start (`App.recoverInterrupted`).
   never compared, most likely because the app was stopped before the 10 minutes were up. Each gets a
   COMPARE entry:
   same or different, and when different both answers and the first character where they part.
+  Since LiteRT-LM 0.21.0 the requests go in turn to each `Processor` that didn't answer them.
   Requests are compared one by one with the same input, so a later request that depended on an
   earlier answer is still a fair test. Never two copies of the model at once: the phones have
   under 1 GB free with one loaded. A note that comes while a comparison runs waits for it (a
@@ -294,9 +312,8 @@ start (`App.recoverInterrupted`).
   says several; LjL: a fair suggestion, better offered than added (plan.md G9).
 - **The speed test's result goes to Timings** (2026-12-13), with the longest waits for the screen,
   so it can be shared without screenshots. The processor setting sits under the models.
-- **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brings Play's model delivery through
-  LiteRT 2.4.1, used only by a class the app never touches; `app/build.gradle.kts` excludes the
-  `com.google.android.play` and `com.google.android.gms` groups (research.md §6).
+- **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brought Play's model delivery through
+  LiteRT 2.4.1, and the build excluded it; LiteRT 2.5.0 no longer has it (research.md §2, §6).
 - **Reminders ring with `USE_EXACT_ALARM`** (Android 13+; `SCHEDULE_EXACT_ALARM` on 12): reminders
   are what the app is for. Alarms follow the table (`Reminders.follow`), so editing or deleting a
   reminder anywhere is enough; a restart, a time change or an update only needs the process to
