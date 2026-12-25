@@ -239,11 +239,11 @@ class NoteModel private constructor(
 
         /**
          * Has the engines created from now on, in this process, run on the CPU with XNNPACK, not
-         * LiteRT-LM's experimental YNNPACK: on a computer YNNPACK was slower with Gemma 4 E2B and
-         * took 0.8 GB more memory, without the cache of the weights (docs/research.md §2).
+         * LiteRT-LM's experimental YNNPACK ([ynnpack], for the speed test only): on a computer
+         * YNNPACK was slower with Gemma 4 E2B and took 0.8 GB more memory (docs/research.md §2).
          */
-        fun useXnnpack() {
-            ExperimentalFlags.enableYnnpack = false
+        fun cpuEngine(ynnpack: Boolean = false) {
+            ExperimentalFlags.enableYnnpack = ynnpack
         }
 
         /**
@@ -254,7 +254,7 @@ class NoteModel private constructor(
          * the constructor (the LOAD entry is still recorded).
          */
         fun load(context: Context, gpu: Boolean, quiet: Boolean = false): NoteModel {
-            useXnnpack()
+            cpuEngine()
             val startedAt = System.currentTimeMillis()
             val how = mutableListOf<String>()
             val model = loadEngine(context, gpu, how, quiet)

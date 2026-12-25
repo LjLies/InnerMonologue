@@ -26,7 +26,8 @@ import kotlin.concurrent.thread
 
 /**
  * Runs [Bench]'s test in its own process (`:bench` in the manifest): the model on the CPU, then
- * on the GPU, each on the same piece of a note, reporting to the screen through a [Messenger].
+ * on the GPU, then on the CPU with YNNPACK (only measured, [Bench.Runner]), each on the same
+ * piece of a note, reporting to the screen through a [Messenger].
  * If the GPU's driver crashes, only this process dies, and the screen notices. When done, the
  * process ends itself, so nothing of the GPU stays loaded.
  */
@@ -59,12 +60,14 @@ class BenchService : Service() {
                 // done
             }
         }
-        for (gpu in listOf(false, true)) {
-            send(reply, MSG_PHASE, Bundle().apply { putBoolean("gpu", gpu); putInt("pid", Process.myPid()) })
+        // YNNPACK last: if it crashes, the two results that count are in
+        for ((gpu, ynnpack) in listOf(false to false, true to false, false to true)) {
+            send(reply, MSG_PHASE, Bundle().apply { putBoolean("gpu", gpu); putBoolean("ynnpack", ynnpack); putInt("pid", Process.myPid()) })
             try {
-                val run = runOne(gpu) { send(reply, MSG_LOADED, Bundle().apply { putBoolean("gpu", gpu) }) }
+                val run = runOne(gpu, ynnpack) { send(reply, MSG_LOADED, Bundle().apply { putBoolean("gpu", gpu) }) }
                 send(reply, MSG_RUN_DONE, Bundle().apply {
                     putBoolean("gpu", gpu)
+                    putBoolean("ynnpack", ynnpack)
                     putLong("load", run.loadMs)
                     putLong("first", run.firstMs)
                     putLong("total", run.totalMs)
@@ -72,8 +75,8 @@ class BenchService : Service() {
                     putLong("again", run.againMs)
                 })
             } catch (e: Throwable) {
-                Log.w(TAG, "Test on ${if (gpu) "GPU" else "CPU"} failed", e)
-                send(reply, MSG_RUN_FAILED, Bundle().apply { putBoolean("gpu", gpu); putString("error", e.message ?: e.toString()) })
+                Log.w(TAG, "Test on ${if (gpu) "GPU" else if (ynnpack) "CPU with YNNPACK" else "CPU"} failed", e)
+                send(reply, MSG_RUN_FAILED, Bundle().apply { putBoolean("gpu", gpu); putBoolean("ynnpack", ynnpack); putString("error", e.message ?: e.toString()) })
             }
         }
         keepMarked.interrupt()
@@ -83,11 +86,12 @@ class BenchService : Service() {
         Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 500)
     }
 
-    private fun runOne(gpu: Boolean, onLoaded: () -> Unit): Bench.Run {
+    private fun runOne(gpu: Boolean, ynnpack: Boolean, onLoaded: () -> Unit): Bench.Run {
         val model = Model.writer(this)
-        val cache = model.cacheSetting(this, gpu)
+        // YNNPACK keeps no cache of the weights: it stays away from XNNPACK's
+        val cache = if (ynnpack) Model.NO_CACHE else model.cacheSetting(this, gpu)
         val t0 = SystemClock.elapsedRealtime()
-        NoteModel.useXnnpack()
+        NoteModel.cpuEngine(ynnpack)
         val engine = Engine(
             EngineConfig(
                 modelPath = model.file(this).absolutePath,

@@ -162,6 +162,11 @@ object Bench {
         private var cpu: Run? = null
         private var cpuError: String? = null
         private var gpu: Run? = null
+
+        /** The CPU with YNNPACK: measured for the Timings, with no say in what Automatic picks. */
+        private var ynnpack: Run? = null
+        private var ynnpackError: String? = null
+        private var onYnnpack = false
         private var problem: Problem? = null
         private var pid = 0
         private var bound = false
@@ -181,7 +186,7 @@ object Bench {
             override fun onServiceDisconnected(name: ComponentName?) {
                 // The process died: on the GPU, its driver crashed it
                 if (!finished) {
-                    if (_state.value == State.Running(gpu = true)) problem = Problem.CRASHED else cpuError = "crashed"
+                    failed(Problem.CRASHED, "crashed")
                     finish()
                 }
             }
@@ -189,15 +194,22 @@ object Bench {
 
         private val timeout = Runnable {
             if (!finished) {
-                if (_state.value == State.Running(gpu = true)) problem = Problem.HUNG else cpuError = "hung"
+                failed(Problem.HUNG, "hung")
                 if (pid != 0) Process.killProcess(pid)
                 finish()
             }
         }
 
+        /** The backend being tested took the test down with it. */
+        private fun failed(onGpu: Problem, onCpu: String) {
+            if (_state.value == State.Running(gpu = true)) problem = onGpu
+            else if (onYnnpack) ynnpackError = onCpu
+            else cpuError = onCpu
+        }
+
         fun start() {
             if (_state.value is State.Running) return
-            cpu = null; cpuError = null; gpu = null; problem = null; finished = false; worstGap = 0; worstLoadingGap = 0; gpuLoaded = false
+            cpu = null; cpuError = null; ynnpack = null; ynnpackError = null; onYnnpack = false; gpu = null; problem = null; finished = false; worstGap = 0; worstLoadingGap = 0; gpuLoaded = false
             startedAt = System.currentTimeMillis()
             _state.value = State.Running(gpu = false)
             // The app's own copy of the model goes first: not two copies at once
@@ -225,6 +237,7 @@ object Bench {
             when (msg.what) {
                 BenchService.MSG_PHASE -> {
                     pid = data.getInt("pid")
+                    onYnnpack = data.getBoolean("ynnpack")
                     _state.value = State.Running(gpu = data.getBoolean("gpu"))
                     main.removeCallbacks(timeout)
                     main.postDelayed(timeout, TIMEOUT_MS)
@@ -232,10 +245,10 @@ object Bench {
                 BenchService.MSG_LOADED -> if (data.getBoolean("gpu")) gpuLoaded = true
                 BenchService.MSG_RUN_DONE -> {
                     val run = Run(data.getLong("load"), data.getLong("first"), data.getLong("total"), data.getInt("tokens"), data.getLong("again"))
-                    if (data.getBoolean("gpu")) gpu = run else cpu = run
+                    if (data.getBoolean("gpu")) gpu = run else if (data.getBoolean("ynnpack")) ynnpack = run else cpu = run
                 }
                 BenchService.MSG_RUN_FAILED -> {
-                    if (data.getBoolean("gpu")) problem = Problem.FAILED else cpuError = data.getString("error") ?: "?"
+                    failed(Problem.FAILED, data.getString("error") ?: "?")
                 }
                 BenchService.MSG_ALL_DONE -> finish()
             }
@@ -266,6 +279,7 @@ object Bench {
             return listOf(
                 line("CPU", r.cpu, r.cpuError),
                 line("GPU", r.gpu, r.gpuProblem?.name),
+                line("CPU with YNNPACK", ynnpack, ynnpackError),
                 "Longest wait for the screen on the GPU: ${worstLoadingGap} ms while loading, ${worstGap} ms while writing" +
                     " (limits $FREEZE_LOADING_MS and $FREEZE_MS ms)",
                 "Problem: ${r.gpuProblem?.name ?: "none"}. Automatic uses the ${if (r.gpuBetter) "GPU" else "CPU"}.",
