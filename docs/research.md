@@ -420,6 +420,13 @@ notes of 37-43 s), at nice 9 on all cores:
 - The 11 threads had the low priority, inherited from the thread that loaded the model. Why it
   didn't help isn't known: a nice value only counts within a scheduling group, and Android may
   well keep the two apps in different ones; or they compete for memory rather than cores.
+- **On the slow cores only** (the same day, same phone; loading on all cores, then 9 threads moved
+  to the 4 slow ones), two notes of 28 and 37 s after restarting the app: the longest wait for more
+  live text was 3.6 and 6.4 s, against 1.8-2.8 s in three notes with the model ready. Reading the
+  tidying instructions took 24-26 s instead of about 6. Both notes ended while the to-do instructions
+  were being read, and waited 5 and 3 s for that before the tidying began; without reading ahead it
+  would have been 8-10 s. Afterwards the model was as fast as ever (first words after 0.9 s), so
+  its threads did return to all cores.
 - Since Android 13 `Process.setThreadPriority` only sets the nice value; up to 12, 10 or more also
   moved the thread to the background group (AOSP, `libutils/Threads.cpp`).
 - Marmalade keeps 4 to 6 threads busy on a OnePlus 8T, 5 or 6 in continuous speech (`top -H`). The

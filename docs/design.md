@@ -193,11 +193,11 @@ start (`App.recoverInterrupted`).
   a fresh conversation (18 of 18); if the session way ever fails, a fresh conversation every
   time from then on. Sessions have no output limit, so answers are cut at ~4096 characters.
 - **The model gets ready while a note is dictated** (`Warmup`, 2026-12-25; LjL): one second into
-  a recording it is loaded and reads the instructions the note will need (tidying, then to-dos),
-  which after a break is about 10 s of waiting. The texts come from the same place as the note's
-  own requests, since what was read is found by its text; a note over one request's length needs
-  other tidying instructions, and reads them then. Each set is a separate use of the model, so a
-  note that is done early goes in between. Only when loading is light: YNNPACK, or a complete
+  a recording it is loaded and reads the instructions for tidying, which after a break is about
+  8 s of waiting before the title appears. Those for the to-dos are read after the tidying, as
+  before: a reading can't be interrupted, and a note done during that one had to wait for it. The
+  text comes from the same place as the note's own request, since what was read is found by it; a
+  note over one request's length needs other instructions, and reads them then. Only when loading is light: YNNPACK, or a complete
   cache; and when the free memory, above the level where Android stops other apps (the speech
   engine is one), holds half the model's file size (Gemma 4 E2B took 1.1 GB of its 2.6). In the
   assistant it waits until the words look like a note, since a question would have to wait for

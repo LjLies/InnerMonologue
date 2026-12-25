@@ -153,15 +153,17 @@ Then the things that need a design first:
      0. (2026-12-25) YNNPACK makes this easier: it loads in 0.6-1.4 s without a cache, and what is
         left of the wait after a break is mostly the instructions (9-11 s for both sets).
         **Built (2026-12-25), to be tried on both phones** (`Warmup`; design.md): loading and
-        reading both sets of instructions start one second into a recording, skipping the steps
+        reading the instructions start one second into a recording, skipping the steps
         below, since YNNPACK's load is short and LjL can turn it off in the Timings screen to
         compare. A "Finishing the live transcription" entry in the Timings says how the speech
         engine and the microphone did, and how much was read. To look at, with and without: the
         time to finish, the longest wait for text, sound recorded against time passed, and
         whether memory was enough. First try, at nice 9
         on all cores: the wait was gone, but the live text stopped for up to 15 s (research.md §2).
-        **Second try, to be tested: reading on the slow cores only.** If the live text still
-        stops, drop reading while dictating. llama.cpp's saved instructions would do away with
+        Second try, on the slow cores only: the live text slows down a
+        little, bearably (LjL), and the title comes sooner, but less so when the note is done
+        while the to-do instructions are being read. **Now only the tidying's are read ahead; to
+        be tested, also with short notes and on the other phone.** llama.cpp's saved instructions would do away with
         the wait, but LjL isn't changing runtime now (2026-12-25).
      1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
         With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
