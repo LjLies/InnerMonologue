@@ -343,16 +343,18 @@ version, YNNPACK last; then the same six notes tidied and searched for to-dos ag
 | GPU, 0.21.0 | 4.6 s | 6.4 s | 5.9 s | 16.9 s |
 | CPU with YNNPACK, 0.21.0 | 0.8 s | 8.6 s | 7.4 s | 16.8 s |
 
-- **YNNPACK is faster than XNNPACK here** (about 19% once loaded), the opposite of x86. Its
-  answers and its memory on a phone weren't measured yet.
+- **YNNPACK is faster than XNNPACK here** (about 19% once loaded), the opposite of x86. Memory
+  with the model loaded: 1.13 GB of its own against XNNPACK's 1.09 GB, plus 1.30 GB of files
+  against 0.86 GB, which Android can take back. Its answers weren't compared yet.
 - **GPU: 12% faster on real requests, with the same answers** (13 of 13, word for word). It still
   froze the screen for 1.6 s while loading, so Automatic keeps the CPU.
 - **CPU: no faster on real requests, and slower to load**: 4.0-4.9 s all three times, against
   0.7-0.9 s, though LOAD said "cache used". On x86 only the first load after a change of version
-  is slow, also after a YNNPACK run. Each of these loads came after one on the GPU, which may be
-  why (not checked); LOAD and the speed test now say when the cache's files are written again.
+  is slow. A later run (4.1 and 5.4 s) showed that the cache's files are not written again, so
+  it isn't that; the cause isn't known.
 - **CPU answers changed**: 5 of 6 tidied notes (tags, a sentence split in two; one note became
-  bullets on a single line) and 1 of 7 to-do answers (a reminder nobody asked for).
+  bullets on a single line) and 1 of 7 to-do answers (a reminder nobody asked for). It's the version, not chance: a second run on
+  0.21.0 gave the same answers word for word, and a Pixel on 0.20.1 the same as the OnePlus (13 of 13).
 - CPU against GPU on 0.21.0: the GPU gave times that weren't said to two notes and dropped a to-do
   that the CPU kept.
 
