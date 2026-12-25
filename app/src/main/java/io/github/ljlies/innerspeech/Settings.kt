@@ -39,7 +39,7 @@ class Settings(context: Context) {
         set(v) = prefs.edit { putBoolean("actions", v) }
 
     /**
-     * Where the language model runs: [PROCESSOR_AUTO] (as the speed test found; the CPU until
+     * Where the language model runs: [PROCESSOR_AUTO] (as the speed test found; YNNPACK until
      * it's run), [PROCESSOR_CPU] (XNNPACK), [PROCESSOR_YNNPACK] or [PROCESSOR_GPU] (both falling
      * back to the CPU with XNNPACK if they won't start).
      */
@@ -66,6 +66,11 @@ class Settings(context: Context) {
     var benchResult: String?
         get() = prefs.getString("bench_result", null)
         set(v) = prefs.edit { putString("bench_result", v) }
+
+    /** How many times in a row the app died while using YNNPACK, and with what ([io.github.ljlies.innerspeech.ai.Bench.died]). */
+    var ynnpackDeaths: String?
+        get() = prefs.getString("ynnpack_deaths", null)
+        set(v) = prefs.edit { putString("ynnpack_deaths", v) }
 
     /** The writing model picked ([io.github.ljlies.innerspeech.ai.Model] name). */
 

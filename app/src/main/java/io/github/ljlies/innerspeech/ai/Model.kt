@@ -127,9 +127,13 @@ enum class Model(
         context.cacheDir.listFiles()?.filter { it.isFile && it.name.startsWith(fileName) }?.forEach { it.delete() }
     }
 
-    /** Whether the model has a complete cache, or there's room to make one when it's next loaded. */
+    /** The room the cache takes: none for a writing model on YNNPACK, which uses no cache. */
+    fun cacheRoom(context: Context): Long =
+        if (this in WRITERS && Bench.processor(context) == Processor.YNNPACK) 0 else cacheBytes
+
+    /** Whether the model has a complete cache, doesn't need one, or there's room to make one when it's next loaded. */
     fun cacheFits(context: Context): Boolean =
-        anyMarker(context) || freeBytes(cacheDir(context)) >= cacheBytes + RESERVE_BYTES
+        cacheRoom(context) == 0L || anyMarker(context) || freeBytes(cacheDir(context)) >= cacheBytes + RESERVE_BYTES
 
     /** Download progress and the installed state, for the screens. */
     sealed interface State {

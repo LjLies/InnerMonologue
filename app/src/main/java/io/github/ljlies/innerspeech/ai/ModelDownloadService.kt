@@ -94,8 +94,8 @@ class ModelDownloadService : Service() {
             part.delete()
             have = 0
         }
-        // Room for the rest of the download and the cache made on first use, and some to spare
-        val needed = model.size - have + model.cacheBytes + Model.RESERVE_BYTES
+        // Room for the rest of the download and the cache made on first use, if any, and some to spare
+        val needed = model.size - have + model.cacheRoom(this) + Model.RESERVE_BYTES
         val free = Model.freeBytes(Model.dir(this))
         if (free < needed) {
             throw IOException(getString(R.string.download_no_space, size(needed), size(free), size(Model.RESERVE_BYTES)))

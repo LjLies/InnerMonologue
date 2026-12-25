@@ -122,7 +122,7 @@
     <string name="processor_cpu">XNNPACK on the CPU</string>
     <string name="processor_ynnpack">YNNPACK on the CPU</string>
     <string name="processor_gpu">Graphics processor (GPU)</string>
-    <string name="processor_auto_untested">Automatic: the processor until the speed test has run. Tap to test.</string>
+    <string name="processor_auto_untested">Automatic: %1$s on the CPU. Tap to test the speed.</string>
     <string name="processor_auto_gpu">Automatic: graphics processor, %1$s× as fast</string>
     <string name="processor_auto_cpu">Automatic: %1$s on the CPU (%2$s)</string>
     <string name="bench_explain">The speed test tries XNNPACK on the CPU, YNNPACK on the CPU and the graphics processor. With each it works on the same note twice: as after a break, with the model to load and the instructions to read, and as the next note in a row. It takes about two minutes. It picks the fastest over both notes, but the graphics processor only if it works, keeps the screen moving and is clearly faster.</string>
@@ -164,10 +164,11 @@
     <string name="model_no_cache_room">Not enough free space for its cache (%1$s needed): it loads more slowly and uses much more memory.</string>
     <string name="toast_no_cache_room">Loading the model slowly: not enough free space for its cache (%1$s needed)</string>
     <string name="download">Download</string>
+    <string name="download_confirm_no_cache">%1$s will be downloaded from Hugging Face (%2$s; Wi-Fi recommended). While it tidies a note it uses about 1.6 GB of memory.</string>
     <string name="download_confirm">%1$s will be downloaded from Hugging Face (%2$s; Wi-Fi recommended). The first time it\'s used, it also makes a cache of about %3$s that lets it load faster and with less memory. While it tidies a note it uses about 1.6 GB of memory.</string>
     <string name="delete_model_confirm">Delete the language model? Notes stay; new ones won\'t be tidied until it\'s downloaded again.</string>
     <string name="download_title">Downloading %1$s</string>
-    <string name="download_no_space">Not enough free space: the download and the cache made on first use need %1$s, keeping %3$s free for the phone, and %2$s is free.</string>
+    <string name="download_no_space">Not enough free space: %1$s needed, keeping %3$s free for the phone, and %2$s is free.</string>
     <string name="download_incomplete">The download was incomplete.</string>
     <string name="download_corrupt">The downloaded file is damaged; it was deleted.</string>
 

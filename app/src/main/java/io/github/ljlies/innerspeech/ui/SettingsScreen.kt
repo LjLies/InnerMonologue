@@ -303,7 +303,11 @@ fun SettingsScreen(
         "download" -> asked?.let { m ->
             ConfirmDialog(
                 stringResource(
-                    if (m in Model.WRITERS) R.string.download_confirm else R.string.download_confirm_search,
+                    when {
+                        m !in Model.WRITERS -> R.string.download_confirm_search
+                        m.cacheRoom(context) == 0L -> R.string.download_confirm_no_cache
+                        else -> R.string.download_confirm
+                    },
                     m.title, ModelDownloadService.size(m.size), ModelDownloadService.size(m.cacheBytes),
                 ),
                 yes = stringResource(R.string.download),

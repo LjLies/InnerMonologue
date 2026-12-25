@@ -53,7 +53,7 @@ class BenchTest {
         val key = Bench.key(context)
         Settings(context).benchResult = """{"key":"$key","cpu":{"load":400,"first":3000,"total":9000,"tokens":64,"again":9000},"gpu":{"load":2000,"first":800,"total":4000,"tokens":64,"again":4000}}"""
         assertNull(Bench.saved(context))
-        assertEquals(Processor.CPU, Bench.processor(context))
+        assertEquals(Processor.YNNPACK, Bench.processor(context))
     }
 
     @Test
@@ -78,10 +78,28 @@ class BenchTest {
         Settings(context).processor = Settings.PROCESSOR_AUTO
         // A test made with another model or runtime doesn't count
         Bench.save(context, r.copy(key = "old"))
-        assertEquals(Processor.CPU, Bench.processor(context))
+        assertEquals(Processor.YNNPACK, Bench.processor(context))
         val failed = r.copy(cpu = null, gpuProblem = Problem.FROZE, cpuError = "crashed", ynnpackError = "x")
         Bench.save(context, failed)
         assertEquals(failed, Bench.saved(context))
+        assertEquals(Processor.YNNPACK, Bench.processor(context))
+    }
+
+    @Test
+    fun untestedYnnpackIsLeftAfterTwoDeathsInARow() {
+        val context = RuntimeEnvironment.getApplication()
+        fun die() { Bench.usingYnnpack(context); Bench.died(context) }
+        Bench.died(context) // nothing was running
+        die()
+        assertEquals(Processor.YNNPACK, Bench.processor(context))
+        Bench.usingYnnpack(context)
+        Bench.usedYnnpack(context) // it worked: the count starts again
+        die()
+        assertEquals(Processor.YNNPACK, Bench.processor(context))
+        die()
+        assertEquals(Processor.CPU, Bench.processor(context))
+        // The speed test's result counts more
+        Bench.save(context, Bench.Result(Bench.key(context), xnnpack, ynnpack, null, null))
         assertEquals(Processor.YNNPACK, Bench.processor(context))
     }
 }

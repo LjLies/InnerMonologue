@@ -53,7 +53,7 @@ fun TimingsScreen(onBack: () -> Unit, onShare: () -> Unit) {
     val context = LocalContext.current
     TimingsContent(
         entries, onBack, onClear = { Timings.clear() }, onShare = onShare,
-        compare = compare, onCompare = { compare = it; settings.compareProcessors = it },
+        compare = compare, onCompare = { compare = it; settings.compareProcessors = it; if (!it) LoadedModel.comparingOff(context) },
         waiting = waiting, comparing = comparing, onCompareNow = { LoadedModel.compareNow(context) },
     )
 }

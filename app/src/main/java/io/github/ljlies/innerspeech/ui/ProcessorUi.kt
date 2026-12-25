@@ -48,7 +48,7 @@ fun processorSummary(choice: String, result: Bench.Result?): String = when (choi
     Settings.PROCESSOR_YNNPACK -> stringResource(R.string.processor_ynnpack)
     Settings.PROCESSOR_GPU -> stringResource(R.string.processor_gpu)
     else -> when {
-        result == null || result.key != Bench.key(LocalContext.current) -> stringResource(R.string.processor_auto_untested)
+        result == null || result.key != Bench.key(LocalContext.current) -> stringResource(R.string.processor_auto_untested, engine(Bench.processor(LocalContext.current)))
         result.best == Processor.GPU -> stringResource(R.string.processor_auto_gpu, ratio(result, LocalConfiguration.current.locales[0]))
         else -> stringResource(R.string.processor_auto_cpu, engine(result.best), problemText(result))
     }

@@ -118,7 +118,41 @@ object Bench {
         Settings.PROCESSOR_GPU -> Processor.GPU
         Settings.PROCESSOR_YNNPACK -> Processor.YNNPACK
         Settings.PROCESSOR_CPU -> Processor.CPU
-        else -> saved(context)?.takeIf { it.key == key(context) }?.best ?: Processor.CPU
+        else -> saved(context)?.takeIf { it.key == key(context) }?.best ?: untested(context)
+    }
+
+    /**
+     * What Automatic uses until the test has run: YNNPACK, the fastest on the phones tried, with
+     * no cache to make (docs/research.md §2). It's experimental, so XNNPACK if the app died
+     * [MAX_DEATHS] times in a row while using it.
+     */
+    private fun untested(context: Context) = if (deaths(context) >= MAX_DEATHS) Processor.CPU else Processor.YNNPACK
+
+    private const val MAX_DEATHS = 2
+
+    private fun deaths(context: Context): Int =
+        Settings(context).ynnpackDeaths?.split(' ')?.takeIf { it.size == 2 && it[0] == key(context) }?.get(1)?.toIntOrNull() ?: 0
+
+    private fun inUse(context: Context) = File(context.noBackupFilesDir, "ynnpack.in-use")
+
+    /** Marks that YNNPACK is about to be used, for [died] to find if that takes the app down. */
+    fun usingYnnpack(context: Context) {
+        runCatching { inUse(context).writeText(key(context)) }
+    }
+
+    /** YNNPACK was used and the app is still here. */
+    fun usedYnnpack(context: Context) {
+        inUse(context).delete()
+        if (Settings(context).ynnpackDeaths != null) Settings(context).ynnpackDeaths = null
+    }
+
+    /** At start: counts it if the app died while using YNNPACK. Android may also have killed it, so once isn't held against it. */
+    fun died(context: Context) {
+        val f = inUse(context)
+        if (!f.exists()) return
+        val n = deaths(context) + 1
+        if (runCatching { f.readText() }.getOrNull() == key(context)) Settings(context).ynnpackDeaths = "${key(context)} $n"
+        f.delete()
     }
 
     fun saved(context: Context): Result? = Settings(context).benchResult?.let { runCatching { fromJson(JSONObject(it)) }.getOrNull() }

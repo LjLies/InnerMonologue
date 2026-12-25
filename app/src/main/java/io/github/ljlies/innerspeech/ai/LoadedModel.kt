@@ -77,12 +77,17 @@ object LoadedModel {
             onLoading()
             // Not two copies of the model at once: the speed test's ends within minutes
             while (Bench.running(app)) delay(2000)
-            NoteModel.load(app, on).also { model = it; loadedAs = wanted }
-                .also {
-                    // YNNPACK uses no cache: what the speed test made for the others, 0.8 GB or more,
-                    // would only take room. Comparing needs it, so it's kept while that's on
-                    if (it.processor == Processor.YNNPACK && !Compare.enabled(app)) Model.writer(app).deleteCache(app)
-                }
+            if (on == Processor.YNNPACK) Bench.usingYnnpack(app)
+            try {
+                NoteModel.load(app, on).also { model = it; loadedAs = wanted }
+            } catch (e: Exception) {
+                Bench.usedYnnpack(app)
+                throw e
+            }
+        }
+        if (m.processor == Processor.YNNPACK) {
+            Bench.usingYnnpack(app)
+            dropUnusedCache(app)
         }
         if (Compare.enabled(app)) m.onAnswer = { asked ->
             synchronized(pending) {
@@ -96,12 +101,29 @@ object LoadedModel {
             block(m)
         } finally {
             m.onAnswer = null
+            if (on == Processor.YNNPACK) Bench.usedYnnpack(app)
             unload = scope.launch {
                 delay(KEEP_LOADED_MS)
                 comparePending(app)
                 release()
             }
         }
+    }
+
+    /**
+     * YNNPACK uses no cache: what an earlier version or the speed test made for the others, 0.8 GB
+     * or more, would only take room. Comparing needs it, so it's kept while that's on.
+     */
+    private fun dropUnusedCache(app: Context) {
+        if (Bench.processor(app) != Processor.YNNPACK || Compare.enabled(app) || Bench.running(app)) return
+        val writer = Model.writer(app)
+        if (writer.cacheSize(app) > 0) writer.deleteCache(app)
+    }
+
+    /** The comparison was turned off: the cache it needed can go now, if notes don't use it. */
+    fun comparingOff(context: Context) {
+        val app = context.applicationContext
+        scope.launch { lock.withLock { dropUnusedCache(app) } }
     }
 
     /**
