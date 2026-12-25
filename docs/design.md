@@ -87,6 +87,7 @@ start (`App.recoverInterrupted`).
   never compared, most likely because the app was stopped before the 10 minutes were up. Each gets a
   COMPARE entry:
   same or different, and when different both answers and the first character where they part.
+  Since LiteRT-LM 0.21.0 the requests then go to the CPU with YNNPACK too.
   Requests are compared one by one with the same input, so a later request that depended on an
   earlier answer is still a fair test. Never two copies of the model at once: the phones have
   under 1 GB free with one loaded. A note that comes while a comparison runs waits for it (a

@@ -332,6 +332,30 @@ the other machines on the host took at most 0.5% of the time. Medians (range):
   and a faster GPU start, and fix a deadlock when an answer is cancelled while it's written and
   crashes in `Session` callbacks (the app uses both).
 
+*2026-12-25, 0.20.1 against 0.21.0 on a OnePlus 8T* (Gemma 4 E2B; the second speed test on each
+version, YNNPACK last; then the same six notes tidied and searched for to-dos again on each):
+
+| | Loading | Answer just after | Again, loaded | In all |
+|---|---|---|---|---|
+| CPU, 0.20.1 | 0.7 s | 10.4 s | 8.9 s | 20.1 s |
+| CPU, 0.21.0 | 4.1 s | 9.2 s | 9.1 s | 22.3 s |
+| GPU, 0.20.1 | 6.2 s | 9.3 s | 6.1 s | 21.6 s |
+| GPU, 0.21.0 | 4.6 s | 6.4 s | 5.9 s | 16.9 s |
+| CPU with YNNPACK, 0.21.0 | 0.8 s | 8.6 s | 7.4 s | 16.8 s |
+
+- **YNNPACK is faster than XNNPACK here** (about 19% once loaded), the opposite of x86. Its
+  answers and its memory on a phone weren't measured yet.
+- **GPU: 12% faster on real requests, with the same answers** (13 of 13, word for word). It still
+  froze the screen for 1.6 s while loading, so Automatic keeps the CPU.
+- **CPU: no faster on real requests, and slower to load**: 4.0-4.9 s all three times, against
+  0.7-0.9 s, though LOAD said "cache used". On x86 only the first load after a change of version
+  is slow, also after a YNNPACK run. Each of these loads came after one on the GPU, which may be
+  why (not checked); LOAD and the speed test now say when the cache's files are written again.
+- **CPU answers changed**: 5 of 6 tidied notes (tags, a sentence split in two; one note became
+  bullets on a single line) and 1 of 7 to-do answers (a reminder nobody asked for).
+- CPU against GPU on 0.21.0: the GPU gave times that weren't said to two notes and dropped a to-do
+  that the CPU kept.
+
 ### Runtime: LiteRT-LM or llama.cpp
 
 | | LiteRT-LM | llama.cpp |
