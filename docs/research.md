@@ -406,6 +406,26 @@ can't save what it has read to a file**, on any engine: the state's `Serialize()
 exist in the source (`runtime/executor/litert/state.h`) but only answer "Not implemented", and
 the Kotlin API has just `Session.clone()`, in memory.
 
+*Reading them while a note is dictated* (2026-12-25, one of the two phones, Marmalade STT; three
+notes of 37-43 s), at nice 9 on all cores:
+
+| | Longest wait for more live text | Loading and reading |
+|---|---|---|
+| Model not loaded | 7.8 s | 24.7 s |
+| Model loaded, instructions read | 2.1 s | nothing to do |
+| Model not loaded, app restarted | 15.0 s | 24.1 s |
+
+- No sound was lost, the speech engine was done 0.03 s after the end of each note, and the tidying
+  started at once. But the live text stopping for that long isn't acceptable (LjL).
+- The 11 threads had the low priority, inherited from the thread that loaded the model. Why it
+  didn't help isn't known: a nice value only counts within a scheduling group, and Android may
+  well keep the two apps in different ones; or they compete for memory rather than cores.
+- Since Android 13 `Process.setThreadPriority` only sets the nice value; up to 12, 10 or more also
+  moved the thread to the background group (AOSP, `libutils/Threads.cpp`).
+- Marmalade keeps 4 to 6 threads busy on a OnePlus 8T, 5 or 6 in continuous speech (`top -H`). The
+  phone has 4 fast cores and 4 slow ones, so it likely uses one or two of the slow ones too. ONNX
+  Runtime's default is a thread per physical core (its threading documentation).
+
 ### Runtime: LiteRT-LM or llama.cpp
 
 | | LiteRT-LM | llama.cpp |

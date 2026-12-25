@@ -158,10 +158,11 @@ Then the things that need a design first:
         compare. A "Finishing the live transcription" entry in the Timings says how the speech
         engine and the microphone did, and how much was read. To look at, with and without: the
         time to finish, the longest wait for text, sound recorded against time passed, and
-        whether memory was enough. It runs at a low priority (nice 9) until the speech engine is
-        done; the entry says how many threads had it, since that relies on the runtime's threads
-        inheriting it (1 would mean they don't). If it still slows the speech recognition: start
-        when recording stops.
+        whether memory was enough. First try, at nice 9
+        on all cores: the wait was gone, but the live text stopped for up to 15 s (research.md §2).
+        **Second try, to be tested: reading on the slow cores only.** If the live text still
+        stops, drop reading while dictating. llama.cpp's saved instructions would do away with
+        the wait, but LjL isn't changing runtime now (2026-12-25).
      1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
         With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
         do early. Without it, it repacks the weights: 18 s of CPU and 3.5 GB, the worst thing to
