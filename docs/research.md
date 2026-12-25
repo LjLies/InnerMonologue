@@ -318,7 +318,7 @@ request. "Peak" is the process's peak memory.
   measured on one, before and after.
 - 0.21.0 uses the cache 0.20.1 made: same name and size, and it loaded from it in 0.3 s.
 - YNNPACK is experimental. LiteRT-LM left it off for this model on x86; the app turns it off
-  explicitly (`App.useXnnpack`), so that phones run what was measured and keep the cache.
+  explicitly (`NoteModel.useXnnpack`), so that phones run what was measured and keep the cache.
 - `litertlm-android` now depends on `litert-ynnpack` and `litert-gpu` 2.5.0. Neither they nor
   `litert-api` depend on Google Play any more, so the exclusions are gone from the build.
 - The [release notes](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.21.0) promise less GPU memory
