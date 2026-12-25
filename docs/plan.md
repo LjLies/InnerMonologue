@@ -158,16 +158,17 @@ Then the things that need a design first:
         compare. A "Finishing the live transcription" entry in the Timings says how the speech
         engine and the microphone did, and how much was read. To look at, with and without: the
         time to finish, the longest wait for text, sound recorded against time passed, and
-        whether memory was enough. If it slows the speech recognition: start when recording
-        stops, or lower the priority of the model's threads (`Process.setThreadPriority` works on
-        the app's own native threads, by their ids in `/proc/self/task`; not tried).
+        whether memory was enough. It runs at a low priority (nice 9) until the speech engine is
+        done; the entry says how many threads had it, since that relies on the runtime's threads
+        inheriting it (1 would mean they don't). If it still slows the speech recognition: start
+        when recording stops.
      1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
         With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
         do early. Without it, it repacks the weights: 18 s of CPU and 3.5 GB, the worst thing to
         run beside a recognizer. So warm only when the cache is complete (`cacheReady`).
      2. Early LOAD alone, through `LoadedModel.warm` (the assistant already uses it): a few
         seconds into a recording, when `ActivityManager.MemoryInfo` isn't `lowMemory` and
-        `availMem` leaves room. The native threads can't be reniced from the app, so measure:
+        `availMem` leaves room. Measure:
         the live transcript's delay and dropped audio, with and without, on both phones.
      3. Only if that works, early PRIME of the tidy instructions (8 s of prefill, the biggest
         part of the wait after a load). That is real CPU work, so try it right when recording

@@ -201,7 +201,11 @@ start (`App.recoverInterrupted`).
   cache; and when the free memory, above the level where Android stops other apps (the speech
   engine is one), holds half the model's file size (Gemma 4 E2B took 1.1 GB of its 2.6). In the
   assistant it waits until the words look like a note, since a question would have to wait for
-  instructions it doesn't need. A recording thrown away reads nothing more. It is on by default,
+  instructions it doesn't need. A recording thrown away reads nothing more. The speech engine comes
+  first (LjL): until it has finished, the loading and reading run at nice 9, on a thread whose
+  priority the runtime's own threads inherit when loading starts them; then all go back to normal,
+  even in the middle of a reading. A model already loaded for something else keeps its threads'
+  normal priority. It is on by default,
   with a switch on the Timings screen to compare; each dictation's DICTATE entry says how long the
   speech engine took to finish, how it and the microphone kept up, and what was read.
 - **Timings** (`Timings`, Settings → Timings): the last 100 model loads, requests (with time to
