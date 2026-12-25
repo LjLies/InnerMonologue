@@ -87,6 +87,7 @@ class BenchService : Service() {
         val model = Model.writer(this)
         val cache = model.cacheSetting(this, gpu)
         val t0 = SystemClock.elapsedRealtime()
+        NoteModel.useXnnpack()
         val engine = Engine(
             EngineConfig(
                 modelPath = model.file(this).absolutePath,

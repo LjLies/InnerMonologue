@@ -8,8 +8,6 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
-import com.google.ai.edge.litertlm.ExperimentalApi
-import com.google.ai.edge.litertlm.ExperimentalFlags
 import io.github.ljlies.innerspeech.ai.Model
 import io.github.ljlies.innerspeech.audio.Recorder
 import io.github.ljlies.innerspeech.audio.Wav
@@ -29,7 +27,6 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        useXnnpack()
         // The speed test's process (BenchService) needs none of this
         if (!isMainProcess()) return
         store = NoteStore(this)
@@ -40,16 +37,6 @@ class App : Application() {
         createChannels()
         recoverInterrupted()
         Reminders.follow(this, scope)
-    }
-
-    /**
-     * Runs the models on the CPU with XNNPACK, not LiteRT-LM's experimental YNNPACK: on a computer
-     * YNNPACK was slower with Gemma 4 E2B and took 0.8 GB more memory, since it doesn't use the
-     * cache of the weights (docs/research.md §2). In every process, the speed test's too.
-     */
-    @OptIn(ExperimentalApi::class)
-    private fun useXnnpack() {
-        ExperimentalFlags.enableYnnpack = false
     }
 
     private fun isMainProcess(): Boolean {

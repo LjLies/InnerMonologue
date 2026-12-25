@@ -14,6 +14,7 @@ import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.ExperimentalApi
+import com.google.ai.edge.litertlm.ExperimentalFlags
 import com.google.ai.edge.litertlm.InputData
 import com.google.ai.edge.litertlm.Message
 import com.google.ai.edge.litertlm.ResponseCallback
@@ -237,6 +238,15 @@ class NoteModel private constructor(
         private const val TIMEOUT_MS = 6 * 60_000L
 
         /**
+         * Has the engines created from now on, in this process, run on the CPU with XNNPACK, not
+         * LiteRT-LM's experimental YNNPACK: on a computer YNNPACK was slower with Gemma 4 E2B and
+         * took 0.8 GB more memory, without the cache of the weights (docs/research.md §2).
+         */
+        fun useXnnpack() {
+            ExperimentalFlags.enableYnnpack = false
+        }
+
+        /**
          * Loads the model (takes seconds; not on the main thread). On the GPU if [gpu], falling
          * back to the CPU if the GPU won't start. The Timings entry says whether the cache was
          * used, made or left out (and why), and whether the GPU failed: a load without the cache
@@ -244,6 +254,7 @@ class NoteModel private constructor(
          * the constructor (the LOAD entry is still recorded).
          */
         fun load(context: Context, gpu: Boolean, quiet: Boolean = false): NoteModel {
+            useXnnpack()
             val startedAt = System.currentTimeMillis()
             val how = mutableListOf<String>()
             val model = loadEngine(context, gpu, how, quiet)
