@@ -183,7 +183,7 @@ class NoteModel private constructor(
         var looped: String? = null
         try {
             withTimeout(TIMEOUT_MS) {
-                conversation.sendMessageAsync(prompt)
+                conversation.sendMessageStream(prompt)
                     .takeWhile { message ->
                         for (c in message.contents.contents) if (c is Content.Text) out.append(c.text)
                         if (firstAt == null && out.isNotEmpty()) firstAt = System.currentTimeMillis()

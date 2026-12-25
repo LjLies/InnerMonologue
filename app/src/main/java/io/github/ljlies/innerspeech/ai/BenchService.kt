@@ -122,7 +122,7 @@ class BenchService : Service() {
         val sent = SystemClock.elapsedRealtime()
         try {
             runBlocking {
-                conversation.sendMessageAsync(NotePrompt.user(SAMPLE, listOf("Casa", "Lavoro", "Salute"))).collect {
+                conversation.sendMessageStream(NotePrompt.user(SAMPLE, listOf("Casa", "Lavoro", "Salute"))).collect {
                     if (chunks++ == 0) first = SystemClock.elapsedRealtime()
                 }
             }
