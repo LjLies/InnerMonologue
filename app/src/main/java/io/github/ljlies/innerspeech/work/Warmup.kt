@@ -135,36 +135,32 @@ object Warmup {
             report = "didn't get ready: no slow cores to read on"
             return
         }
-        val all = instructions(Settings(app))
+        val system = instructions(Settings(app)) ?: return
         if (LoadedModel.loaded) {
             // Loaded with normal priority, by threads this doesn't know: reading now would hold up
             // the speech engine
-            val left = LoadedModel.use(app) { m -> all.count { !m.hasRead(it) } }
-            report = if (left == 0) "instructions already read" else "didn't get ready: the model was already loaded, with $left of ${all.size} instructions not read"
+            val read = LoadedModel.use(app) { it.hasRead(system) }
+            report = if (read) "instructions already read" else "didn't get ready: the model was already loaded, without these instructions"
             return
         }
         val startedAt = SystemClock.elapsedRealtime()
-        report = "getting ready: 0 of ${all.size} instructions read"
+        report = "getting ready: not done yet"
         Process.setThreadPriority(LOW)
         // The recording may have ended just before that
         if (!listening) normalPriority()
-        // The most seen: none are left there once the speech engine is done
-        var moved = 0
-        for ((i, system) in all.withIndex()) {
-            // One use of the model for each: a note already waiting for it goes in between
-            val read = LoadedModel.use(app) {
-                // Only now that it's loaded: loading with few cores to run on, the runtime might
-                // start fewer threads, and the model would be slow for as long as it's loaded
-                moved = maxOf(moved, withContext(cores) { toSlowCores(slow) })
-                if (moved == 0 && listening) false else { it.read(system, thread); true }
-            }
-            if (!read) {
+        LoadedModel.use(app) {
+            // Only now that it's loaded: loading with few cores to run on, the runtime might
+            // start fewer threads, and the model would be slow for as long as it's loaded
+            val moved = withContext(cores) { toSlowCores(slow) }
+            if (moved == 0 && listening) {
                 report = "didn't get ready: couldn't move to the slow cores"
-                return
+                return@use
             }
+            val where = "$moved threads on ${java.lang.Long.bitCount(slow)} slow cores"
+            report = "getting ready: still reading, $where"
+            it.read(system, thread)
             val s = (SystemClock.elapsedRealtime() - startedAt) / 1000.0
-            report = "getting ready: ${i + 1} of ${all.size} instructions read, in ${"%.1f".format(java.util.Locale.ROOT, s)} s, " +
-                "$moved threads on ${java.lang.Long.bitCount(slow)} slow cores"
+            report = "getting ready: instructions read, in ${"%.1f".format(java.util.Locale.ROOT, s)} s, $where"
         }
     }
 
@@ -202,13 +198,15 @@ object Warmup {
     }
 
     /**
-     * The instructions a new note will need, in the order it needs them: the same texts as in
-     * [ProcessingService] and [Understand], since what was read is found by its text. A note too
-     * long for one request uses others for the tidying; most aren't.
+     * The first instructions a new note will need: the same text as in [ProcessingService] and
+     * [Understand], since what was read is found by its text. Not also those for the to-dos: a
+     * reading can't be interrupted, and a note done during that one waited for it before its title
+     * was written (docs/research.md §2). A note too long for one request uses others; most aren't.
      */
-    internal fun instructions(settings: Settings): List<String> = buildList {
-        if (settings.tidy) add(NotePrompt.system(settings.writingStyle ?: NotePrompt.DEFAULT_STYLE, counts = settings.actions))
-        if (settings.actions) add(Understand.INSTRUCTIONS)
+    internal fun instructions(settings: Settings): String? = when {
+        settings.tidy -> NotePrompt.system(settings.writingStyle ?: NotePrompt.DEFAULT_STYLE, counts = settings.actions)
+        settings.actions -> Understand.INSTRUCTIONS
+        else -> null
     }
 
     private fun whyNot(app: Context): String? {

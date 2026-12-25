@@ -23,15 +23,17 @@ class WarmupTest {
     private val actions = ActionPrompt.system(ActionPrompt.TimeMethod.F)
 
     @Test
-    fun readsWhatAShortNoteWillNeed() {
-        assertEquals(listOf(NotePrompt.system(counts = true), actions), Warmup.instructions(settings))
+    fun readsWhatAShortNoteNeedsFirst() {
+        assertEquals(NotePrompt.system(counts = true), Warmup.instructions(settings))
         settings.writingStyle = "- Short."
-        assertEquals(listOf(NotePrompt.system("- Short.", counts = true), actions), Warmup.instructions(settings))
+        assertEquals(NotePrompt.system("- Short.", counts = true), Warmup.instructions(settings))
         settings.actions = false
-        assertEquals(listOf(NotePrompt.system("- Short.")), Warmup.instructions(settings))
+        assertEquals(NotePrompt.system("- Short."), Warmup.instructions(settings))
         settings.actions = true
         settings.tidy = false
-        assertEquals(listOf(actions), Warmup.instructions(settings))
+        assertEquals(actions, Warmup.instructions(settings))
+        settings.actions = false
+        assertNull(Warmup.instructions(settings))
     }
 
     @Test
