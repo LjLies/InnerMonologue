@@ -303,6 +303,28 @@ Now (`ai/Model.kt`): the cache is made only if it leaves 300 MB free, is marked 
 successful load, incomplete caches are deleted at start, and downloads need room for the model,
 its cache and the 300 MB.
 
+*2026-12-25, LiteRT-LM 0.21.0 with LiteRT 2.5.0* (was 0.20.1 with 2.4.1). Python packages, x86
+CPU (4 cores), Gemma 4 E2B, greedy, one run each: the speed test's sample note with a one-line
+request. "Peak" is the process's peak memory.
+
+| | First load | Later load | First word | Whole answer | Peak | Cache |
+|---|---|---|---|---|---|---|
+| 0.20.1 | 3.4 s | 0.3 s | 1.0-1.1 s | 13.5-13.8 s (1,084 characters) | 1.95-1.97 GB | 788 MB |
+| 0.21.0, default (XNNPACK) | 3.7 s | 0.3 s | 1.3-1.4 s | 15.2-16.5 s (1,107) | 1.96 GB | 788 MB |
+| 0.21.0, YNNPACK | 0.4 s | 0.4 s | 1.3-1.7 s | 19.6-20.0 s (1,118) | 2.78-2.79 GB | 160 bytes |
+
+- 0.21.0 was no faster here, perhaps a little slower; the answers differ slightly in length, so
+  the wording can change with the version. Phones (ARM, and the GPU) can behave differently: to be
+  measured on one, before and after.
+- 0.21.0 uses the cache 0.20.1 made: same name and size, and it loaded from it in 0.3 s.
+- YNNPACK is experimental. LiteRT-LM left it off for this model on x86; the app turns it off
+  explicitly (`App.useXnnpack`), so that phones run what was measured and keep the cache.
+- `litertlm-android` now depends on `litert-ynnpack` and `litert-gpu` 2.5.0. Neither they nor
+  `litert-api` depend on Google Play any more, so the exclusions are gone from the build.
+- The [release notes](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.21.0) promise less GPU memory
+  and a faster GPU start, and fix a deadlock when an answer is cancelled while it's written and
+  crashes in `Session` callbacks (the app uses both).
+
 ### Runtime: LiteRT-LM or llama.cpp
 
 | | LiteRT-LM | llama.cpp |
@@ -1155,7 +1177,7 @@ instructions and requests): `docs/results/phone/replay-2026-12-12.txt`.*
   - Only `com.google.ai.edge.litert.deployment.AiPackModelProvider` uses them (models delivered
     through the Play Store). No class of `litertlm-android` refers to Play, Google services or
     LiteRT's Kotlin API.
-  - Excluded in `app/build.gradle.kts`: the release build passes R8, and its APK has no Play,
+  - Gone in LiteRT 2.5.0 (§2, 2026-12-25). Until then excluded in `app/build.gradle.kts`: the release build passes R8, and its APK has no Play,
     Google services or WorkManager classes.
   - Not yet run on a phone without them (CPU and GPU).
   - Gemma 4 E2B is 2.58 GB as `.litertlm` and 2.84 GB as llama.cpp's Q4_0 GGUF (§2): not smaller.
