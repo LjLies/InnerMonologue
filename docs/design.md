@@ -209,7 +209,9 @@ start (`App.recoverInterrupted`).
   `taskset` moves them, and they return to all cores and normal priority as soon as the speech
   engine is done, even in the middle of a reading (if they can't, the model is unloaded). Nothing
   is read ahead on phones whose cores are all the same, or if the move fails, or if the model was
-  already loaded for something else. It is on by default,
+  already loaded for something else. A second way is being compared with the slow cores (a switch
+  on the Timings screen, on for now): all cores, loading included, with Linux's idle policy, set
+  with `chrt`. It is on by default,
   with a switch on the Timings screen to compare; each dictation's DICTATE entry says how long the
   speech engine took to finish, how it and the microphone kept up, and what was read.
 - **Timings** (`Timings`, Settings → Timings): the last 100 model loads, requests (with time to

@@ -427,6 +427,21 @@ notes of 37-43 s), at nice 9 on all cores:
   were being read, and waited 5 and 3 s for that before the tidying began; without reading ahead it
   would have been 8-10 s. Afterwards the model was as fast as ever (first words after 0.9 s), so
   its threads did return to all cores.
+- **Only the tidying instructions ahead, on the slow cores** (notes of 40 and 10 s, mostly counting
+  aloud, one of each):
+
+  | | Longest wait for more live text | Engine done after the end | Title starts after the end |
+  |---|---|---|---|
+  | OnePlus 8T, 40 s | 3.6 s | 1.0 s | ~2.5 s |
+  | OnePlus 8T, 10 s | 2.2 s | 1.1 s | ~6 s |
+  | Pixel, 40 s | 19.7 s | 6.9 s | ~8.5 s |
+  | Pixel, 10 s | 7.2 s | 2.4 s | ~6 s |
+  | Pixel, 40 s, nothing read ahead | 14.1 s | 2.8 s | ~10.5 s |
+
+  So on the Pixel most of the waiting is Marmalade's own, but reading ahead seems to add to it.
+- **Idle priority** (`SCHED_IDLE`): the kernel lets any normal thread that wakes up take the core of
+  an idle one, before it looks at groups (`check_preempt_wakeup` in Linux 5.15's `fair.c`). Android's
+  toybox has `chrt` (and `taskset`) at least since Android 11. Not measured yet.
 - Since Android 13 `Process.setThreadPriority` only sets the nice value; up to 12, 10 or more also
   moved the thread to the background group (AOSP, `libutils/Threads.cpp`).
 - Marmalade keeps 4 to 6 threads busy on a OnePlus 8T, 5 or 6 in continuous speech (`top -H`). The

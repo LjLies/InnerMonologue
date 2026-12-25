@@ -163,7 +163,9 @@ Then the things that need a design first:
         Second try, on the slow cores only: the live text slows down a
         little, bearably (LjL), and the title comes sooner, but less so when the note is done
         while the to-do instructions are being read. **Now only the tidying's are read ahead; to
-        be tested, also with short notes and on the other phone.** llama.cpp's saved instructions would do away with
+        be tested, also with short notes and on the other phone.** Tried
+        (research.md §2): good on one phone, doubtful on the other. **Third try, to be tested:
+        all cores at idle priority**, with a switch to compare. llama.cpp's saved instructions would do away with
         the wait, but LjL isn't changing runtime now (2026-12-25).
      1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
         With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
