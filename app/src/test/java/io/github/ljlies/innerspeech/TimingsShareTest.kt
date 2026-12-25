@@ -5,6 +5,7 @@ package io.github.ljlies.innerspeech
 
 import io.github.ljlies.innerspeech.ai.Compare
 import io.github.ljlies.innerspeech.ai.NotePrompt
+import io.github.ljlies.innerspeech.ai.Processor
 import io.github.ljlies.innerspeech.ai.Timings
 import io.github.ljlies.innerspeech.ai.Timings.About
 import io.github.ljlies.innerspeech.ai.Timings.Entry
@@ -133,8 +134,8 @@ class TimingsShareTest {
     fun aboutIsKept() {
         assertEquals(all, Timings.fromJson(Timings.toJson(all)))
         val asked = listOf(
-            Compare.Asked("s", "p", Kind.ASK, "p", "a", true, About(listOf(1, 2), 70)),
-            Compare.Asked("s", "p", Kind.OTHER, "p", "a", true),
+            Compare.Asked("s", "p", Kind.ASK, "p", "a", Processor.GPU, About(listOf(1, 2), 70)),
+            Compare.Asked("s", "p", Kind.OTHER, "p", "a", Processor.GPU),
         )
         assertEquals(asked, Compare.fromJson(Compare.toJson(asked)))
     }
