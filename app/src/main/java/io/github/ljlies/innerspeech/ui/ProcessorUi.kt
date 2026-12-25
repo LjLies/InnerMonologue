@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
@@ -114,7 +116,7 @@ fun ProcessorDialog(choice: String, onChoice: (String) -> Unit, onDismiss: () ->
         onDismissRequest = { if (!running) onDismiss() },
         title = { Text(stringResource(R.string.settings_processor)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 for ((value, label) in listOf(
                     Settings.PROCESSOR_AUTO to R.string.processor_auto,
                     Settings.PROCESSOR_CPU to R.string.processor_cpu,
