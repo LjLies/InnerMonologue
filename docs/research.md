@@ -324,8 +324,8 @@ the other machines on the host took at most 0.5% of the time. Medians (range):
   load after an upgrade is slow, though the LOAD entry says "cache used".
 - YNNPACK is experimental. It loaded in 0.4 s but kept no weights in its cache (a 160-byte file,
   every time), and given XNNPACK's cache it took as much memory. LiteRT-LM leaves it off for this
-  model on x86; the app turns it off explicitly (`NoteModel.cpuEngine`), since the default on
-  phones wasn't checked. The speed test also measures it, for the Timings only.
+  model on x86; the app says which engine it wants (`NoteModel.cpuEngine`), since the default on
+  phones wasn't checked. On phones it's the faster one (below).
 - `litertlm-android` now depends on `litert-ynnpack` and `litert-gpu` 2.5.0. Neither they nor
   `litert-api` depend on Google Play any more, so the exclusions are gone from the build.
 - The [release notes](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.21.0) promise less GPU memory
@@ -345,7 +345,7 @@ version, YNNPACK last; then the same six notes tidied and searched for to-dos ag
 
 - **YNNPACK is faster than XNNPACK here** (about 19% once loaded), the opposite of x86. Memory
   with the model loaded: 1.13 GB of its own against XNNPACK's 1.09 GB, plus 1.30 GB of files
-  against 0.86 GB, which Android can take back. Its answers weren't compared yet.
+  against 0.86 GB, which Android can take back.
 - **GPU: 12% faster on real requests, with the same answers** (13 of 13, word for word). It still
   froze the screen for 1.6 s while loading, so Automatic keeps the CPU.
 - **CPU: no faster on real requests, and slower to load**: 4.0-4.9 s all three times, against
@@ -357,6 +357,37 @@ version, YNNPACK last; then the same six notes tidied and searched for to-dos ag
   0.21.0 gave the same answers word for word, and a Pixel on 0.20.1 the same as the OnePlus (13 of 13).
 - CPU against GPU on 0.21.0: the GPU gave times that weren't said to two notes and dropped a to-do
   that the CPU kept.
+
+*2026-12-25, real notes on a OnePlus 8T and a Pixel* (Gemma 4 E2B, 0.21.0; seven notes, each
+tidied and searched for to-dos on every processor). "After a break" is loading the model, reading
+both sets of instructions and the first note; "in a row" the average of the notes after it (the
+Pixel's leave out one note, on which YNNPACK stalled for 30 s instead of about 4; the phone's
+screen may have gone off then, and it didn't happen on the OnePlus):
+
+| | OnePlus, after a break | in a row | Pixel, after a break | in a row |
+|---|---|---|---|---|
+| XNNPACK | 18.5 s | 8.0 s | 16.6 s | 8.0 s |
+| YNNPACK | 13.6 s | 6.7 s | 12.5 s | 7.1 s |
+| GPU | 15.4 s | 13.1 s | 11.8 s | 11.7 s |
+| XNNPACK on 0.20.1 | ~15.3 s | 8.1 s | ~13.5 s | 7.7 s |
+
+(OnePlus in a row: the four notes measured everywhere. 0.20.1 after a break is estimated: the
+0.21.0 figure with 0.20.1's loading time.)
+
+- **YNNPACK is the best choice on both phones**, and what makes 0.21.0 worth having: with
+  XNNPACK alone it would be a step back, for its loading (4-5 s on the Pixel too, which has
+  plenty of free space, against about 1 s on 0.20.1).
+- The GPU takes about as long either way: it reads the instructions fast, so it gains little from
+  having read them. It's good after a break and the slowest in a row.
+- **The speed test had it wrong**: on the Pixel it found the GPU 1.9× faster than YNNPACK. It read
+  the instructions again for each note, used a longer note and left out the to-dos. It also wrote
+  at 11 tokens a second on the Pixel's CPU, where real notes got about 18 (on the OnePlus the
+  two agree). Probably Android gave its separate process fewer of the fast cores: to be checked
+  with the reworked test, which asks for the same importance as the app.
+- **Answers**: XNNPACK and YNNPACK each gave the same 14 answers on both phones, word for word; the
+  GPU only 2 of 14. Against XNNPACK's, YNNPACK's to-dos were the same for 6 of 7 notes and its tidied notes for
+  1 of 7, mostly in titles and tags. Where they differ YNNPACK's are at least as good (no reminder
+  nobody asked for, no bullets run together), but for a dictated poem filed under "Dreams".
 
 ### Runtime: LiteRT-LM or llama.cpp
 
