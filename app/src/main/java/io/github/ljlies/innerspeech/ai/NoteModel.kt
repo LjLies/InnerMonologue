@@ -98,6 +98,9 @@ class NoteModel private constructor(
         }
     }
 
+    /** Whether [system] has been read, so that a request with it starts at once. */
+    fun hasRead(system: String): Boolean = system in primed
+
     private fun cantReuse(e: Exception, logged: String) {
         Log.w(TAG, "Reusing the instructions failed; reading them each time from now on", e)
         Timings.record(Timings.Kind.OTHER, System.currentTimeMillis(), model = name, sent = logged, answer = "Reusing the instructions failed: $e")

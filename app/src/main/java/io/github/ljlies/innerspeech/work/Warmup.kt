@@ -14,7 +14,6 @@ import io.github.ljlies.innerspeech.ai.LoadedModel
 import io.github.ljlies.innerspeech.ai.Model
 import io.github.ljlies.innerspeech.ai.NotePrompt
 import io.github.ljlies.innerspeech.ai.Processor
-import java.io.File
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -22,12 +21,14 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Loads the writing model and has it read its instructions while a note is still being dictated,
  * so that less of that wait (about 10 s after a break) is left when the note is done
- * (docs/plan.md G7). Speech recognition runs at the same time and comes first: this runs at a low
- * priority until it's done ([listened]), and [report] goes into the Timings with how that went.
+ * (docs/plan.md G7). Speech recognition runs at the same time and comes first: until it's done
+ * ([listened]) this runs at a low priority, and reads on the phone's slow cores only. [report] goes
+ * into the Timings with how that went.
  */
 object Warmup {
     /**
@@ -37,9 +38,9 @@ object Warmup {
     const val START_AFTER_MS = 1000L
 
     /**
-     * The nice value while the speech engine works: where both want a core, the engine gets nearly
-     * all of it, and cores it leaves free are used in full. Not 10 or more
-     * ([Process.THREAD_PRIORITY_BACKGROUND]), which can also confine threads to the slow cores.
+     * The nice value while the speech engine works. Not enough by itself: on a phone the live text
+     * still stopped for up to 15 s (docs/research.md §2), so the reading also keeps to the slow
+     * cores ([Cores]). It also marks the model's threads, for them to be found.
      */
     private const val LOW = 9
 
@@ -49,6 +50,18 @@ object Warmup {
      */
     private val thread = Executors.newSingleThreadExecutor { Thread(it, "Warmup").apply { isDaemon = true } }.asCoroutineDispatcher()
     private val scope = CoroutineScope(SupervisorJob() + thread)
+
+    /**
+     * Another, for moving the model's threads between cores, one move at a time and also while a
+     * reading keeps [thread] busy. It must not be moved itself: it may be started by [thread], so
+     * it sets its own priority.
+     */
+    private val cores = Executors.newSingleThreadExecutor {
+        Thread({ Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT); it.run() }, "WarmupCores").apply { isDaemon = true }
+    }.asCoroutineDispatcher()
+
+    /** Some threads may be on the slow cores; only for [cores]'s thread. */
+    private var onSlowCores = false
 
     /** Whether the speech engine is working on a recording. */
     @Volatile
@@ -70,10 +83,11 @@ object Warmup {
     fun listened() {
         listening = false
         normalPriority()
+        CoroutineScope(cores).launch { toAllCores() }
     }
 
     /** The app's threads that have the low priority now. */
-    private fun lowThreads(): List<Int> = File("/proc/self/task").list().orEmpty().mapNotNull { it.toIntOrNull() }
+    private fun lowThreads(): List<Int> = Cores.threads()
         .filter { tid -> runCatching { Process.getThreadPriority(tid) }.getOrNull() == LOW }
 
     /**
@@ -116,24 +130,75 @@ object Warmup {
 
     private suspend fun getReady(app: Context) {
         whyNot(app)?.let { report = "didn't get ready: $it"; return }
+        val slow = Cores.slow
+        if (slow == null) {
+            report = "didn't get ready: no slow cores to read on"
+            return
+        }
         val all = instructions(Settings(app))
+        if (LoadedModel.loaded) {
+            // Loaded with normal priority, by threads this doesn't know: reading now would hold up
+            // the speech engine
+            val left = LoadedModel.use(app) { m -> all.count { !m.hasRead(it) } }
+            report = if (left == 0) "instructions already read" else "didn't get ready: the model was already loaded, with $left of ${all.size} instructions not read"
+            return
+        }
         val startedAt = SystemClock.elapsedRealtime()
         report = "getting ready: 0 of ${all.size} instructions read"
         Process.setThreadPriority(LOW)
         // The recording may have ended just before that
         if (!listening) normalPriority()
-        // The most seen: none are left once the speech engine is done
-        var low = 0
+        // The most seen: none are left there once the speech engine is done
+        var moved = 0
         for ((i, system) in all.withIndex()) {
             // One use of the model for each: a note already waiting for it goes in between
-            LoadedModel.use(app) {
-                low = maxOf(low, lowThreads().size)
-                it.read(system, thread)
+            val read = LoadedModel.use(app) {
+                // Only now that it's loaded: loading with few cores to run on, the runtime might
+                // start fewer threads, and the model would be slow for as long as it's loaded
+                moved = maxOf(moved, withContext(cores) { toSlowCores(slow) })
+                if (moved == 0 && listening) false else { it.read(system, thread); true }
             }
-            low = maxOf(low, lowThreads().size)
+            if (!read) {
+                report = "didn't get ready: couldn't move to the slow cores"
+                return
+            }
             val s = (SystemClock.elapsedRealtime() - startedAt) / 1000.0
-            report = "getting ready: ${i + 1} of ${all.size} instructions read, in ${"%.1f".format(java.util.Locale.ROOT, s)} s, $low threads at low priority"
+            report = "getting ready: ${i + 1} of ${all.size} instructions read, in ${"%.1f".format(java.util.Locale.ROOT, s)} s, " +
+                "$moved threads on ${java.lang.Long.bitCount(slow)} slow cores"
         }
+    }
+
+    /**
+     * On [cores]'s thread: moves the model's threads to the slow cores while the speech engine
+     * works; how many are there. They are those with the low priority, which they took from the
+     * thread that loaded the model.
+     */
+    private fun toSlowCores(slow: Long): Int {
+        if (!listening) return 0
+        val there = Cores.threadsOn(slow).toSet()
+        val rest = lowThreads().filter { it !in there }
+        if (rest.isEmpty()) return there.size
+        onSlowCores = true
+        Cores.move(rest, slow)
+        return Cores.threadsOn(slow).size
+    }
+
+    /** On [cores]'s thread: back to every core, also in the middle of a reading. */
+    private fun toAllCores() {
+        val slow = Cores.slow
+        if (!onSlowCores || slow == null) return
+        onSlowCores = false
+        repeat(3) {
+            val there = Cores.threadsOn(slow)
+            if (there.isEmpty()) return
+            Cores.free(there)
+        }
+        val left = Cores.threadsOn(slow)
+        // This thread was never moved: if it's there too, Android keeps the whole app there for now
+        if (left.isEmpty() || Process.myTid() in left) return
+        // It would stay slow: better load it again
+        Log.w(TAG, "The model's threads didn't leave the slow cores; unloading it")
+        LoadedModel.releaseThen { }
     }
 
     /**

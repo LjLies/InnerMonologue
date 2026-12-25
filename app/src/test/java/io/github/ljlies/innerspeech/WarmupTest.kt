@@ -7,9 +7,11 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.innerspeech.ai.ActionPrompt
 import io.github.ljlies.innerspeech.ai.NotePrompt
 import io.github.ljlies.innerspeech.record.Listening
+import io.github.ljlies.innerspeech.work.Cores
 import io.github.ljlies.innerspeech.work.Warmup
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -38,6 +40,25 @@ class WarmupTest {
         assertTrue(Warmup.roomFor(size, available = 2_000_000_000, threshold = 500_000_000, low = false))
         assertFalse(Warmup.roomFor(size, available = 1_700_000_000, threshold = 500_000_000, low = false))
         assertFalse(Warmup.roomFor(size, available = 2_000_000_000, threshold = 500_000_000, low = true))
+    }
+
+    @Test
+    fun findsTheSlowCores() {
+        val oneThreeFour = (0..3).associateWith { 1_804_800L } + (4..6).associateWith { 2_419_200L } + (7 to 2_841_600L)
+        assertEquals(0x0fL, Cores.slowest(oneThreeFour))
+        // The slow ones last
+        assertEquals(0x0cL, Cores.slowest(mapOf(0 to 3_000L, 1 to 3_000L, 2 to 2_000L, 3 to 2_000L)))
+        // All the same, or not known: nowhere to go
+        assertNull(Cores.slowest((0..7).associateWith { 2_000L }))
+        assertNull(Cores.slowest(oneThreeFour + (7 to null)))
+        assertNull(Cores.slowest(emptyMap()))
+    }
+
+    @Test
+    fun readsWhereAThreadMayRun() {
+        assertEquals(0x0fL, Cores.allowed("Name:\tmodel\nCpus_allowed:\t0f\nCpus_allowed_list:\t0-3\n"))
+        assertEquals(0xffL, Cores.allowed("Cpus_allowed:\t00000000,000000ff\n"))
+        assertNull(Cores.allowed("Name:\tmodel\n"))
     }
 
     @Test
