@@ -78,11 +78,15 @@ start (`App.recoverInterrupted`).
   freeze (over 1 s while it loads the model: a stutter once is bearable; LjL, 2026-12-13), and the
   screen is kept on while it runs. A GPU that froze the screen isn't chosen; if the dialog was
   left, a freeze can't be ruled out and the GPU isn't chosen either. The result is kept per model
-  revision and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU with XNNPACK
-  until it's run), CPU with either engine, GPU. The processing waits while a test runs, so two
+  revision and LiteRT-LM version. Settings: Automatic (the test's choice; YNNPACK until
+  it's run), CPU with either engine, GPU. The processing waits while a test runs, so two
   copies of the model are never loaded.
-- **No cache kept for YNNPACK** (2026-12-25): it works without one, so once the notes run on it the
-  files made for XNNPACK and the GPU (0.8 GB or more) are deleted, unless the comparison is on.
+- **YNNPACK until the test has run** (LjL, 2026-12-25): it won on both phones tried, and needs no
+  cache (0.8 GB). There's no way to know about other phones, and it's experimental: if the app dies
+  twice in a row while using it, Automatic goes to XNNPACK until the test is run (once could be
+  Android stopping the app). If it won't start, that load uses XNNPACK.
+- **No cache kept for YNNPACK** (2026-12-25): once notes run on it, the files made for XNNPACK and
+  the GPU are deleted, at the next note or when the comparison, which needs them, is turned off.
   Going back to those, or testing again, makes them anew, and that first load is slow.
 - **Not adapting to how the notes come** (2026-12-25): LjL suggested choosing by habit, one note
   after a break or many in a row, if different processors won. On the two phones measured
