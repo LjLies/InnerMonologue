@@ -78,6 +78,11 @@ object LoadedModel {
             // Not two copies of the model at once: the speed test's ends within minutes
             while (Bench.running(app)) delay(2000)
             NoteModel.load(app, on).also { model = it; loadedAs = wanted }
+                .also {
+                    // YNNPACK uses no cache: what the speed test made for the others, 0.8 GB or more,
+                    // would only take room. Comparing needs it, so it's kept while that's on
+                    if (it.processor == Processor.YNNPACK && !Compare.enabled(app)) Model.writer(app).deleteCache(app)
+                }
         }
         if (Compare.enabled(app)) m.onAnswer = { asked ->
             synchronized(pending) {
