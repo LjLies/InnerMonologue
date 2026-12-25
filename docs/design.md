@@ -293,10 +293,11 @@ start (`App.recoverInterrupted`).
   note and takes its requests. A list that only informs may still become to-dos when the count
   says several; LjL: a fair suggestion, better offered than added (plan.md G9).
 - **The speed test's result goes to Timings** (2026-12-13), with the longest waits for the screen,
-  so it can be shared without screenshots. The processor setting sits under the models.
-- **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brings Play's model delivery through
-  LiteRT 2.4.1, used only by a class the app never touches; `app/build.gradle.kts` excludes the
-  `com.google.android.play` and `com.google.android.gms` groups (research.md §6).
+  so it can be shared without screenshots. The processor setting sits under the models. Since
+  LiteRT-LM 0.21.0 it also measures the CPU with YNNPACK, last, and only for Timings: Automatic
+  still chooses between the GPU and the CPU with XNNPACK.
+- **No Google Play libraries** (2026-12-12): LiteRT-LM 0.20 brought Play's model delivery through
+  LiteRT 2.4.1, and the build excluded it; LiteRT 2.5.0 no longer has it (research.md §2, §6).
 - **Reminders ring with `USE_EXACT_ALARM`** (Android 13+; `SCHEDULE_EXACT_ALARM` on 12): reminders
   are what the app is for. Alarms follow the table (`Reminders.follow`), so editing or deleting a
   reminder anywhere is enough; a restart, a time change or an update only needs the process to

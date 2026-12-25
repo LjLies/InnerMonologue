@@ -304,21 +304,28 @@ successful load, incomplete caches are deleted at start, and downloads need room
 its cache and the 300 MB.
 
 *2026-12-25, LiteRT-LM 0.21.0 with LiteRT 2.5.0* (was 0.20.1 with 2.4.1). Python packages, x86
-CPU (4 cores), Gemma 4 E2B, greedy, one run each: the speed test's sample note with a one-line
-request. "Peak" is the process's peak memory.
+CPU (a cloud machine with 4 cores), Gemma 4 E2B, greedy: the speed test's sample note with a
+one-line request, 121 chunks of answer. Six rounds with the order of the three changed each time;
+the other machines on the host took at most 0.5% of the time. Medians (range):
 
-| | First load | Later load | First word | Whole answer | Peak | Cache |
-|---|---|---|---|---|---|---|
-| 0.20.1 | 3.4 s | 0.3 s | 1.0-1.1 s | 13.5-13.8 s (1,084 characters) | 1.95-1.97 GB | 788 MB |
-| 0.21.0, default (XNNPACK) | 3.7 s | 0.3 s | 1.3-1.4 s | 15.2-16.5 s (1,107) | 1.96 GB | 788 MB |
-| 0.21.0, YNNPACK | 0.4 s | 0.4 s | 1.3-1.7 s | 19.6-20.0 s (1,118) | 2.78-2.79 GB | 160 bytes |
+| | First word | Chunks a second | Peak memory |
+|---|---|---|---|
+| 0.20.1 | 1.25 s (1.15-1.39) | 20.8 (14.2-22.6) | 1.56-1.57 GB |
+| 0.21.0, default (XNNPACK) | 1.37 s (1.31-1.45) | 21.5 (20.4-22.3) | 1.54-1.55 GB |
+| 0.21.0, YNNPACK | 1.96 s (1.40-2.02) | 17.3 (16.5-18.4) | 2.32-2.36 GB |
 
-- 0.21.0 was no faster here, perhaps a little slower; the answers differ slightly in length, so
-  the wording can change with the version. Phones (ARM, and the GPU) can behave differently: to be
-  measured on one, before and after.
-- 0.21.0 uses the cache 0.20.1 made: same name and size, and it loaded from it in 0.3 s.
-- YNNPACK is experimental. LiteRT-LM left it off for this model on x86; the app turns it off
-  explicitly (`NoteModel.useXnnpack`), so that phones run what was measured and keep the cache.
+(Left out: the first round's 0.21.0 runs, reading the model from disk. XNNPACK's timed out after
+60 s, so it has five runs; YNNPACK's first word took 36 s.)
+
+- 0.21.0 is about as fast as 0.20.1. Answers differ slightly, so the wording can change with the
+  version. Phones (ARM, and the GPU) can behave differently: to be measured before and after.
+- **Each version rebuilds XNNPACK's cache made by the other**, under the same name (788 MB):
+  loading took 3.5-5.6 s after a change of version, 0.3-0.4 s after the same one. So the first
+  load after an upgrade is slow, though the LOAD entry says "cache used".
+- YNNPACK is experimental. It loaded in 0.4 s but kept no weights in its cache (a 160-byte file,
+  every time), and given XNNPACK's cache it took as much memory. LiteRT-LM leaves it off for this
+  model on x86; the app turns it off explicitly (`NoteModel.cpuEngine`), since the default on
+  phones wasn't checked. The speed test also measures it, for the Timings only.
 - `litertlm-android` now depends on `litert-ynnpack` and `litert-gpu` 2.5.0. Neither they nor
   `litert-api` depend on Google Play any more, so the exclusions are gone from the build.
 - The [release notes](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.21.0) promise less GPU memory
