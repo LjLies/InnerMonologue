@@ -336,11 +336,14 @@
     <string name="timings_when">Lettura dell\'ora di un promemoria</string>
     <string name="timings_ask">Risposta a una domanda</string>
     <string name="timings_keywords">Parole da cercare</string>
+    <string name="timings_dictate">Fine della trascrizione dal vivo</string>
     <string name="timings_transcribe">Trascrizione di una registrazione</string>
     <string name="timings_index">Indicizzazione di una nota</string>
     <string name="timings_time">Lettura dell\'ora di un promemoria</string>
     <string name="timings_bench">Test di velocità</string>
     <string name="timings_compare">Confronto tra CPU e GPU</string>
+    <string name="timings_ahead_switch">Prepara l’assistente mentre detti</string>
+    <string name="timings_ahead_desc">L’assistente di scrittura si carica e legge le sue istruzioni mentre detti, se c’è abbastanza memoria, così la nota è scritta prima. Disattivalo per vedere se senza il riconoscimento vocale va meglio.</string>
     <string name="timings_compare_switch">Confronta CPU e GPU</string>
     <string name="timings_compare_desc">Per i test. Ogni richiesta all’assistente di scrittura viene rimandata sul processore grafico e sul processore con ciascuno dei suoi motori (XNNPACK e YNNPACK), tranne quello su cui è già passata, quando l’assistente verrebbe comunque scaricato, 10 minuti dopo l’ultimo uso, o quando tocchi Confronta ora, e l’elenco dice se le risposte erano uguali. Una nota che arriva mentre è in corso aspetta.</string>
     <string name="timings_same">stessa risposta</string>

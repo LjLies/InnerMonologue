@@ -37,7 +37,7 @@ class AssistActivity : AppCompatActivity() {
     private val micRefused = mutableStateOf(false)
 
     private val askMic = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { granted ->
-        if (granted[Manifest.permission.RECORD_AUDIO] == true) RecordingService.start(this) else micRefused.value = true
+        if (granted[Manifest.permission.RECORD_AUDIO] == true) RecordingService.start(this, assistant = true) else micRefused.value = true
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,7 +79,7 @@ class AssistActivity : AppCompatActivity() {
         if (RecordingService.state.value.phase != RecordingState.Phase.IDLE) return
         if (RecordingService.state.value.request != null) return
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-            RecordingService.start(this)
+            RecordingService.start(this, assistant = true)
         } else {
             // With the microphone, the notifications: a note's to-dos and reminders are told in one,
             // since the assistant doesn't show the note (optional, as in the app)

@@ -1,0 +1,126 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.innerspeech.work
+
+import android.app.ActivityManager
+import android.content.Context
+import android.os.SystemClock
+import android.util.Log
+import io.github.ljlies.innerspeech.Settings
+import io.github.ljlies.innerspeech.ai.Bench
+import io.github.ljlies.innerspeech.ai.LoadedModel
+import io.github.ljlies.innerspeech.ai.Model
+import io.github.ljlies.innerspeech.ai.NotePrompt
+import io.github.ljlies.innerspeech.ai.Processor
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+
+/**
+ * Loads the writing model and has it read its instructions while a note is still being dictated,
+ * so that less of that wait (about 10 s after a break) is left when the note is done
+ * (docs/plan.md G7). Speech recognition runs at the same time, so [report] goes into the Timings
+ * with how that went.
+ */
+object Warmup {
+    /**
+     * Not at once: a recording thrown away right after starting shouldn't load anything, and the
+     * speech engine gets a moment to load first.
+     */
+    const val START_AFTER_MS = 1000L
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private var job: Job? = null
+
+    /** What was done for the current recording, for its Timings entry. */
+    @Volatile
+    var report = NOTHING
+        private set
+
+    /** A recording starts: nothing done for it yet. */
+    fun reset() {
+        report = NOTHING
+    }
+
+    /** Starts getting ready in the background, if that's turned on and there's room. */
+    @Synchronized
+    fun start(context: Context) {
+        if (job?.isActive == true) return
+        val app = context.applicationContext
+        job = scope.launch {
+            try {
+                getReady(app)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Throwable) {
+                // Throwable: a model that can't load may fail with an Error from native code. The
+                // note's own processing will try again, and tell the user if it fails too
+                Log.w(TAG, "Couldn't get the model ready", e)
+                report = "getting ready failed: $e"
+            }
+        }
+    }
+
+    /** Not needed after all: reads nothing more (what is being read now can't be interrupted). */
+    @Synchronized
+    fun stop() {
+        job?.cancel()
+    }
+
+    private suspend fun getReady(app: Context) {
+        whyNot(app)?.let { report = "didn't get ready: $it"; return }
+        val all = instructions(Settings(app))
+        val startedAt = SystemClock.elapsedRealtime()
+        report = "getting ready: 0 of ${all.size} instructions read"
+        for ((i, system) in all.withIndex()) {
+            // One use of the model for each: a note already waiting for it goes in between
+            LoadedModel.use(app) { it.read(system) }
+            val s = (SystemClock.elapsedRealtime() - startedAt) / 1000.0
+            report = "getting ready: ${i + 1} of ${all.size} instructions read, in ${"%.1f".format(java.util.Locale.ROOT, s)} s"
+        }
+    }
+
+    /**
+     * The instructions a new note will need, in the order it needs them: the same texts as in
+     * [ProcessingService] and [Understand], since what was read is found by its text. A note too
+     * long for one request uses others for the tidying; most aren't.
+     */
+    internal fun instructions(settings: Settings): List<String> = buildList {
+        if (settings.tidy) add(NotePrompt.system(settings.writingStyle ?: NotePrompt.DEFAULT_STYLE, counts = settings.actions))
+        if (settings.actions) add(Understand.INSTRUCTIONS)
+    }
+
+    private fun whyNot(app: Context): String? {
+        val settings = Settings(app)
+        if (!settings.readAhead) return "turned off"
+        if (!settings.tidy && !settings.actions) return "notes aren't written"
+        val model = Model.writer(app)
+        if (!model.installed(app)) return "no model"
+        if (Bench.running(app)) return "the speed test is running"
+        if (LoadedModel.loaded) return null
+        // Without its cache, XNNPACK and the GPU take many seconds of all the processor and twice
+        // the memory to load: too much beside the speech recognition
+        val on = Bench.processor(app)
+        if (on != Processor.YNNPACK && !model.cacheReady(app, on == Processor.GPU)) return "no cache"
+        val memory = ActivityManager.MemoryInfo().also { app.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }
+        if (!roomFor(model.size, memory.availMem, memory.threshold, memory.lowMemory)) {
+            return "${memory.availMem / 1_000_000} MB of memory free"
+        }
+        return null
+    }
+
+    /**
+     * Whether a model of [size] fits in memory without Android having to stop other apps, such as
+     * the speech engine. Loaded, it takes a little under half its file (1.1 GB for Gemma 4 E2B on
+     * the phones tried); [threshold] is where Android starts stopping apps.
+     */
+    internal fun roomFor(size: Long, available: Long, threshold: Long, low: Boolean): Boolean =
+        !low && available - threshold >= size / 2
+
+    private const val NOTHING = "didn't get ready"
+    private const val TAG = "Warmup"
+}

@@ -83,8 +83,8 @@ class NoteModel private constructor(
     }
 
     /**
-     * Reads [system] now, as the first request with it would: for the speed test, to time it apart.
-     * If that fails, requests read their instructions each time.
+     * Reads [system] now, as the first request with it would: for the speed test, to time it apart, and
+     * while a note is dictated ([io.github.ljlies.innerspeech.work.Warmup]). If that fails, requests read their instructions each time.
      */
     suspend fun read(system: String) = withContext(Dispatchers.IO) {
         if (!sessionsWork) return@withContext

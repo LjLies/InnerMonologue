@@ -32,6 +32,12 @@ import java.time.ZoneId
 
 /** Finds what a voice note asks for (to-dos, reminders, things done) and does it. */
 object Understand {
+    /** F, the method the phone settled on: the test setting to pick another is gone (LjL, 20 December). */
+    private val METHOD = ActionPrompt.TimeMethod.F
+
+    /** The instructions of the request for to-dos and reminders. */
+    val INSTRUCTIONS = ActionPrompt.system(METHOD)
+
     /** How many times to come InTime finds: exclude past mentions and durations on their own. */
     private fun futureTimes(reading: Reading, said: LocalDateTime): Int =
         reading.times.count { t ->
@@ -138,8 +144,7 @@ object Understand {
     suspend fun run(context: Context, store: NoteStore, model: NoteModel, note: Note, expand: Boolean, initial: Doable? = null): Boolean {
         // No open to-dos go with the note: a note doesn't cross them off (docs/plan.md G1)
         val items = emptyList<Doable>()
-        // F, the method the phone settled on: the test setting to pick another is gone (LjL, 20 December)
-        val method = ActionPrompt.TimeMethod.F
+        val method = METHOD
         val language = languageOf(context, store, note)
         // Tidying's counts steer the request: nothing counted asks for suggestions (the card is
         // unpinned, so nothing rings until it is pinned); looking again names what was counted
@@ -166,7 +171,7 @@ object Understand {
             else -> null
         }
         val prompt = ActionPrompt.user(note.transcript, language, hint)
-        val output = model.generate(ActionPrompt.system(method), prompt, Timings.Kind.ACTIONS)
+        val output = model.generate(INSTRUCTIONS, prompt, Timings.Kind.ACTIONS)
         // A reminder the note doesn't ask for in words stays when it is a suggestion, or when
         // tidying counted one ("I must go to the dentist tomorrow at 15", LjL, 20 December)
         val remindersWanted = hint == ActionPrompt.Hint.Suggest || hint == ActionPrompt.Hint.Timed || initial is Reminder ||
