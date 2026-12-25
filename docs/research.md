@@ -382,12 +382,29 @@ screen may have gone off then, and it didn't happen on the OnePlus):
 - **The speed test had it wrong**: on the Pixel it found the GPU 1.9× faster than YNNPACK. It read
   the instructions again for each note, used a longer note and left out the to-dos. It also wrote
   at 11 tokens a second on the Pixel's CPU, where real notes got about 18 (on the OnePlus the
-  two agree). Probably Android gave its separate process fewer of the fast cores: to be checked
-  with the reworked test, which asks for the same importance as the app.
+  two agree): Android gave its separate process fewer of the fast cores. The reworked test, which
+  asks for the same importance as the app, writes at 17-18.
 - **Answers**: XNNPACK and YNNPACK each gave the same 14 answers on both phones, word for word; the
   GPU only 2 of 14. Against XNNPACK's, YNNPACK's to-dos were the same for 6 of 7 notes and its tidied notes for
   1 of 7, mostly in titles and tags. Where they differ YNNPACK's are at least as good (no reminder
   nobody asked for, no bullets run together), but for a dictated poem filed under "Dreams".
+
+*The reworked speed test on the same two phones* (2026-12-25; 91-106 s in all). It picks YNNPACK on
+both, as real notes do:
+
+| | Loading | Instructions | The note | The next | In all |
+|---|---|---|---|---|---|
+| OnePlus, XNNPACK | 6.1 s | 14.1 s | 9.9 s | 7.9 s | 38.1 s |
+| OnePlus, YNNPACK | 0.8 s | 11.0 s | 8.7 s | 7.0 s | 27.5 s |
+| OnePlus, GPU (froze the screen for 1.6 s) | 5.5 s | 4.4 s | 16.3 s | 13.4 s | 39.6 s |
+| Pixel, XNNPACK | 4.5 s | 8.8 s | 8.9 s | 7.5 s | 29.8 s |
+| Pixel, YNNPACK | 0.6 s | 9.3 s | 8.4 s | 7.1 s | 25.4 s |
+| Pixel, GPU | 4.2 s | 3.5 s | 14.6 s | 11.9 s | 34.2 s |
+
+Reading the instructions is now the biggest part of a note after a break. **LiteRT-LM 0.21.0 still
+can't save what it has read to a file**, on any engine: the state's `Serialize()` and `Load()`
+exist in the source (`runtime/executor/litert/state.h`) but only answer "Not implemented", and
+the Kotlin API has just `Session.clone()`, in memory.
 
 ### Runtime: LiteRT-LM or llama.cpp
 

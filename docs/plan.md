@@ -150,6 +150,8 @@ Then the things that need a design first:
      on `codex/gemma-warmup-notes`, `docs/gemma-warmup-experiment.md`, not merged, no code). The
      model will be needed, so load it once recording starts, only if memory allows and at low
      priority, so that speech recognition stays fast. Order:
+     0. (2026-12-25) YNNPACK makes this easier: it loads in 0.6-1.4 s without a cache, and what is
+        left of the wait after a break is mostly the instructions (9-11 s for both sets).
      1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
         With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
         do early. Without it, it repacks the weights: 18 s of CPU and 3.5 GB, the worst thing to
