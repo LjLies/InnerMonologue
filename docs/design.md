@@ -81,6 +81,9 @@ start (`App.recoverInterrupted`).
   revision and LiteRT-LM version. Settings: Automatic (the test's choice; the CPU with XNNPACK
   until it's run), CPU with either engine, GPU. The processing waits while a test runs, so two
   copies of the model are never loaded.
+- **No cache kept for YNNPACK** (2026-12-25): it works without one, so once the notes run on it the
+  files made for XNNPACK and the GPU (0.8 GB or more) are deleted, unless the comparison is on.
+  Going back to those, or testing again, makes them anew, and that first load is slow.
 - **Not adapting to how the notes come** (2026-12-25): LjL suggested choosing by habit, one note
   after a break or many in a row, if different processors won. On the two phones measured
   YNNPACK wins or nearly ties both ways, so it isn't built; the test keeps the parts apart, should
