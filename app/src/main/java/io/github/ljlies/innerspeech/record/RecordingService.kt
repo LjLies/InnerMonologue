@@ -312,6 +312,7 @@ class RecordingService : Service(), LiveListener {
     private fun finishService(finishedNote: Long?, request: HeldRequest? = null) {
         _state.value = RecordingState(finishedNoteId = finishedNote, error = _state.value.error, request = request)
         noteId = 0
+        Warmup.listened()
         listening = null
         listened = null
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)

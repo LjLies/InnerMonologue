@@ -22,6 +22,7 @@ import com.google.ai.edge.litertlm.SamplerConfig
 import com.google.ai.edge.litertlm.Session
 import com.google.ai.edge.litertlm.SessionConfig
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.takeWhile
@@ -85,8 +86,9 @@ class NoteModel private constructor(
     /**
      * Reads [system] now, as the first request with it would: for the speed test, to time it apart, and
      * while a note is dictated ([io.github.ljlies.innerspeech.work.Warmup]). If that fails, requests read their instructions each time.
+     * [on]: where, for a caller with a thread of its own.
      */
-    suspend fun read(system: String) = withContext(Dispatchers.IO) {
+    suspend fun read(system: String, on: CoroutineDispatcher = Dispatchers.IO) = withContext(on) {
         if (!sessionsWork) return@withContext
         try {
             primedFor(system)
