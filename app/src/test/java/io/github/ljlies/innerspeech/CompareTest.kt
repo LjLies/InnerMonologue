@@ -42,6 +42,11 @@ class CompareTest {
     }
 
     @Test
+    fun theSecondCanBeTheCpuWithYnnpack() {
+        assertEquals("ACTIONS: same answer on CPU and CPU with YNNPACK\n--- both:\n[]", Compare.report(asked("[]", onGpu = false), "[]", Compare.YNNPACK).second)
+    }
+
+    @Test
     fun longAnswersAreCutAroundTheDifference() {
         val a = "x".repeat(100) + "A" + "y".repeat(100)
         val b = "x".repeat(100) + "B" + "y".repeat(100)

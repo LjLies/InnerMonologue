@@ -340,7 +340,7 @@
     <string name="timings_bench">Test di velocità</string>
     <string name="timings_compare">Confronto tra CPU e GPU</string>
     <string name="timings_compare_switch">Confronta CPU e GPU</string>
-    <string name="timings_compare_desc">Per i test. Ogni richiesta all’assistente di scrittura viene rimandata sull’altro processore quando l’assistente verrebbe comunque scaricato, 10 minuti dopo l’ultimo uso, o quando tocchi Confronta ora, e l’elenco dice se le risposte erano uguali. Una nota che arriva mentre è in corso aspetta.</string>
+    <string name="timings_compare_desc">Per i test. Ogni richiesta all’assistente di scrittura viene rimandata sull’altro processore, e sulla CPU con YNNPACK (un motore più nuovo), quando l’assistente verrebbe comunque scaricato, 10 minuti dopo l’ultimo uso, o quando tocchi Confronta ora, e l’elenco dice se le risposte erano uguali. Una nota che arriva mentre è in corso aspetta.</string>
     <string name="timings_same">stessa risposta</string>
     <string name="timings_different">risposta diversa</string>
     <string name="timings_compare_now">Confronta ora</string>

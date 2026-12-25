@@ -167,6 +167,9 @@ object Bench {
         private var ynnpack: Run? = null
         private var ynnpackError: String? = null
         private var onYnnpack = false
+
+        /** Each run's memory and whether it wrote its cache again, for the Timings. */
+        private val notes = mutableMapOf<String, String>()
         private var problem: Problem? = null
         private var pid = 0
         private var bound = false
@@ -209,7 +212,7 @@ object Bench {
 
         fun start() {
             if (_state.value is State.Running) return
-            cpu = null; cpuError = null; ynnpack = null; ynnpackError = null; onYnnpack = false; gpu = null; problem = null; finished = false; worstGap = 0; worstLoadingGap = 0; gpuLoaded = false
+            cpu = null; cpuError = null; ynnpack = null; ynnpackError = null; onYnnpack = false; notes.clear(); gpu = null; problem = null; finished = false; worstGap = 0; worstLoadingGap = 0; gpuLoaded = false
             startedAt = System.currentTimeMillis()
             _state.value = State.Running(gpu = false)
             // The app's own copy of the model goes first: not two copies at once
@@ -246,6 +249,7 @@ object Bench {
                 BenchService.MSG_RUN_DONE -> {
                     val run = Run(data.getLong("load"), data.getLong("first"), data.getLong("total"), data.getInt("tokens"), data.getLong("again"))
                     if (data.getBoolean("gpu")) gpu = run else if (data.getBoolean("ynnpack")) ynnpack = run else cpu = run
+                    data.getString("note")?.let { notes[if (data.getBoolean("gpu")) "GPU" else if (data.getBoolean("ynnpack")) Compare.YNNPACK else "CPU"] = it }
                 }
                 BenchService.MSG_RUN_FAILED -> {
                     failed(Problem.FAILED, data.getString("error") ?: "?")
@@ -273,13 +277,13 @@ object Bench {
             fun line(name: String, run: Run?, error: String?) = "$name: " + (
                 run?.let {
                     "loading ${s(it.loadMs)}, answer ${s(it.totalMs)} (first word ${s(it.firstMs)}, " +
-                        String.format(java.util.Locale.ROOT, "%.0f", it.perSecond) + " a second), again ${s(it.againMs)}; in all ${s(it.costMs)}"
+                        String.format(java.util.Locale.ROOT, "%.0f", it.perSecond) + " a second), again ${s(it.againMs)}; in all ${s(it.costMs)}" + (notes[name]?.let { n -> "; $n" } ?: "")
                 } ?: (error ?: "no result")
                 )
             return listOf(
                 line("CPU", r.cpu, r.cpuError),
                 line("GPU", r.gpu, r.gpuProblem?.name),
-                line("CPU with YNNPACK", ynnpack, ynnpackError),
+                line(Compare.YNNPACK, ynnpack, ynnpackError),
                 "Longest wait for the screen on the GPU: ${worstLoadingGap} ms while loading, ${worstGap} ms while writing" +
                     " (limits $FREEZE_LOADING_MS and $FREEZE_MS ms)",
                 "Problem: ${r.gpuProblem?.name ?: "none"}. Automatic uses the ${if (r.gpuBetter) "GPU" else "CPU"}.",

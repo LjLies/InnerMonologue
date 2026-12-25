@@ -103,7 +103,8 @@ object LoadedModel {
      * [Compare]'s debug mode, run when the model would be unloaded anyway ([KEEP_LOADED_MS] after
      * its last use), so that notes in between keep the instructions it has read: unloads the
      * model, loads it on the other processor, sends it the requests the first one answered and
-     * records whether the answers are the same. Holds the model while it runs (a minute or more):
+     * records whether the answers are the same, then does so with YNNPACK.
+     * Holds the model while it runs (minutes):
      * whoever needs it next waits. Nothing to do if no request is waiting.
      */
     suspend fun comparePending(context: Context) = lock.withLock {
@@ -137,34 +138,41 @@ object LoadedModel {
         closeModel()
         while (Bench.running(app)) delay(2000)
         for ((gpu, group) in asked.groupBy { it.onGpu }) {
-            val startedAt = System.currentTimeMillis()
-            val other = try {
-                NoteModel.load(app, gpu = !gpu, quiet = true)
-            } catch (e: Exception) {
-                Timings.record(Timings.Kind.COMPARE, startedAt, answer = "Couldn't load the model to compare: $e")
-                continue
+            compareOn(app, group, gpu = !gpu)
+            compareOn(app, group, gpu = false, ynnpack = true)
+        }
+    }
+
+    /** Sends [group] again to the model on the GPU or the CPU, there with [ynnpack] or not. */
+    private suspend fun compareOn(app: Context, group: List<Compare.Asked>, gpu: Boolean, ynnpack: Boolean = false) {
+        val on = if (ynnpack) Compare.YNNPACK else Compare.processor(gpu)
+        val startedAt = System.currentTimeMillis()
+        val other = try {
+            NoteModel.load(app, gpu, quiet = true, ynnpack = ynnpack)
+        } catch (e: Exception) {
+            Timings.record(Timings.Kind.COMPARE, startedAt, answer = "Couldn't load the model to compare on the $on: $e")
+            return
+        }
+        try {
+            if (other.onGpu != gpu) {
+                Timings.record(Timings.Kind.COMPARE, startedAt, gpu = other.onGpu, model = other.name, answer = "The GPU didn't start: nothing to compare with")
+                return
             }
-            try {
-                if (other.onGpu == gpu) {
-                    Timings.record(Timings.Kind.COMPARE, startedAt, gpu = other.onGpu, model = other.name, answer = "The GPU didn't start: nothing to compare with")
+            for (a in group) {
+                val start = System.currentTimeMillis()
+                val answer = try {
+                    Timings.about(a.about) { other.generate(a.system, a.prompt, a.kind, a.logged) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timings.record(Timings.Kind.COMPARE, start, gpu = other.onGpu, model = other.name, sent = a.logged, answer = "${a.kind.name}: failed on the $on: $e", about = a.about)
                     continue
                 }
-                for (a in group) {
-                    val start = System.currentTimeMillis()
-                    val answer = try {
-                        Timings.about(a.about) { other.generate(a.system, a.prompt, a.kind, a.logged) }
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Timings.record(Timings.Kind.COMPARE, start, gpu = other.onGpu, model = other.name, sent = a.logged, answer = "${a.kind.name}: failed on the other processor: $e", about = a.about)
-                        continue
-                    }
-                    val (same, text) = Compare.report(a, answer)
-                    Timings.record(Timings.Kind.COMPARE, start, chars = answer.length, gpu = other.onGpu, model = other.name, sent = a.logged, answer = text, same = same, about = a.about)
-                }
-            } finally {
-                other.close()
+                val (same, text) = Compare.report(a, answer, on)
+                Timings.record(Timings.Kind.COMPARE, start, chars = answer.length, gpu = other.onGpu, model = other.name, sent = a.logged, answer = text, same = same, about = a.about)
             }
+        } finally {
+            other.close()
         }
     }
 

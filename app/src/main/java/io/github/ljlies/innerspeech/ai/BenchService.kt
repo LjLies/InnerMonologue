@@ -64,7 +64,7 @@ class BenchService : Service() {
         for ((gpu, ynnpack) in listOf(false to false, true to false, false to true)) {
             send(reply, MSG_PHASE, Bundle().apply { putBoolean("gpu", gpu); putBoolean("ynnpack", ynnpack); putInt("pid", Process.myPid()) })
             try {
-                val run = runOne(gpu, ynnpack) { send(reply, MSG_LOADED, Bundle().apply { putBoolean("gpu", gpu) }) }
+                val (run, note) = runOne(gpu, ynnpack) { send(reply, MSG_LOADED, Bundle().apply { putBoolean("gpu", gpu) }) }
                 send(reply, MSG_RUN_DONE, Bundle().apply {
                     putBoolean("gpu", gpu)
                     putBoolean("ynnpack", ynnpack)
@@ -73,6 +73,7 @@ class BenchService : Service() {
                     putLong("total", run.totalMs)
                     putInt("tokens", run.tokens)
                     putLong("again", run.againMs)
+                    putString("note", note)
                 })
             } catch (e: Throwable) {
                 Log.w(TAG, "Test on ${if (gpu) "GPU" else if (ynnpack) "CPU with YNNPACK" else "CPU"} failed", e)
@@ -86,10 +87,11 @@ class BenchService : Service() {
         Handler(Looper.getMainLooper()).postDelayed({ Process.killProcess(Process.myPid()) }, 500)
     }
 
-    private fun runOne(gpu: Boolean, ynnpack: Boolean, onLoaded: () -> Unit): Bench.Run {
+    private fun runOne(gpu: Boolean, ynnpack: Boolean, onLoaded: () -> Unit): Pair<Bench.Run, String> {
         val model = Model.writer(this)
         // YNNPACK keeps no cache of the weights: it stays away from XNNPACK's
         val cache = if (ynnpack) Model.NO_CACHE else model.cacheSetting(this, gpu)
+        val before = model.cacheWritten(this)
         val t0 = SystemClock.elapsedRealtime()
         NoteModel.cpuEngine(ynnpack)
         val engine = Engine(
@@ -107,10 +109,21 @@ class BenchService : Service() {
             // Once just loaded, then again on the loaded model, as the next note finds it
             val (first, total, chunks) = answer(engine)
             val (_, again, _) = answer(engine)
-            return Bench.Run(loaded - t0, first, total, chunks, again)
+            return Bench.Run(loaded - t0, first, total, chunks, again) to
+                memory() + NoteModel.rewritten(before, model.cacheWritten(this)).replace(", but", "; cache")
         } finally {
             runCatching { engine.close() }
         }
+    }
+
+    /**
+     * The memory this process holds with the model loaded: its own, and that of files, which
+     * Android can take back. What the GPU's driver holds outside the process isn't in it.
+     */
+    private fun memory(): String {
+        val status = runCatching { java.io.File("/proc/self/status").readLines() }.getOrDefault(emptyList())
+        fun mb(key: String) = status.firstOrNull { it.startsWith("$key:") }?.filter { it.isDigit() }?.toLongOrNull()?.let { "${it / 1000} MB" } ?: "?"
+        return "memory ${mb("RssAnon")}, files ${mb("RssFile")}"
     }
 
     /** The sample note through [engine] in a new conversation: time to the first word, total, chunks. */

@@ -13,8 +13,8 @@ import org.json.JSONObject
  * Later; docs/design.md "Comparing the processors"). The app keeps using the answers of the
  * processor it runs on; once the model is idle, [LoadedModel] unloads it, loads it on the other
  * processor, sends it the same requests and records a [Timings.Kind.COMPARE] entry for each,
- * saying whether the answers were the same. Never both copies at once: the phones haven't the
- * memory for two.
+ * saying whether the answers were the same; then the same on the CPU with [YNNPACK]. Never two
+ * copies at once: the phones haven't the memory for them.
  *
  * Nothing here is tied to one runtime: it compares the text a [NoteModel] gave for a request.
  */
@@ -64,7 +64,10 @@ object Compare {
         }
     }
 
-    private fun processor(gpu: Boolean) = if (gpu) "GPU" else "CPU"
+    /** The CPU with LiteRT-LM's newer engine ([NoteModel.cpuEngine]), as the entries call it. */
+    const val YNNPACK = "CPU with YNNPACK"
+
+    fun processor(gpu: Boolean) = if (gpu) "GPU" else "CPU"
 
     /** Where [a] and [b] first differ, or null if they're the same. */
     fun firstDifference(a: String, b: String): Int? {
@@ -76,10 +79,9 @@ object Compare {
      * The Timings entry's text for one request: same or different, and if different both answers
      * and where they part.
      */
-    fun report(asked: Asked, otherAnswer: String): Pair<Boolean, String> {
+    fun report(asked: Asked, otherAnswer: String, second: String = processor(!asked.onGpu)): Pair<Boolean, String> {
         val at = firstDifference(asked.answer, otherAnswer)
         val first = processor(asked.onGpu)
-        val second = processor(!asked.onGpu)
         // Each entry stands on its own: the original request's entry may be far back in the log
         if (at == null) return true to "${asked.kind.name}: same answer on $first and $second\n--- both:\n${asked.answer}"
         val text = buildString {

@@ -87,6 +87,9 @@ enum class Model(
 
     fun cacheSize(context: Context): Long = cacheFiles(context).sumOf { it.length() }
 
+    /** When each of the cache's files was last written. */
+    fun cacheWritten(context: Context): Map<String, Long> = cacheFiles(context).associate { it.name to it.lastModified() }
+
     fun deleteCache(context: Context) {
         cacheFiles(context).forEach { it.delete() }
         okMarker(context, false).delete()

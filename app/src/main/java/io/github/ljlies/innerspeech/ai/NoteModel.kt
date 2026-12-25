@@ -239,7 +239,7 @@ class NoteModel private constructor(
 
         /**
          * Has the engines created from now on, in this process, run on the CPU with XNNPACK, not
-         * LiteRT-LM's experimental YNNPACK ([ynnpack], for the speed test only): on a computer
+         * LiteRT-LM's experimental YNNPACK ([ynnpack], for the speed test and [Compare] only): on a computer
          * YNNPACK was slower with Gemma 4 E2B and took 0.8 GB more memory (docs/research.md §2).
          */
         fun cpuEngine(ynnpack: Boolean = false) {
@@ -251,32 +251,33 @@ class NoteModel private constructor(
          * back to the CPU if the GPU won't start. The Timings entry says whether the cache was
          * used, made or left out (and why), and whether the GPU failed: a load without the cache
          * takes several times as long, and LjL's shared Timings are how that shows. [quiet]: see
-         * the constructor (the LOAD entry is still recorded).
+         * the constructor (the LOAD entry is still recorded). [ynnpack]: see [cpuEngine].
          */
-        fun load(context: Context, gpu: Boolean, quiet: Boolean = false): NoteModel {
-            cpuEngine()
+        fun load(context: Context, gpu: Boolean, quiet: Boolean = false, ynnpack: Boolean = false): NoteModel {
+            cpuEngine(ynnpack)
             val startedAt = System.currentTimeMillis()
             val how = mutableListOf<String>()
-            val model = loadEngine(context, gpu, how, quiet)
+            val model = loadEngine(context, gpu, how, quiet, ynnpack)
             Timings.record(Timings.Kind.LOAD, startedAt, gpu = model.onGpu, model = model.name, answer = how.joinToString("\n"))
             return model
         }
 
-        private fun loadEngine(context: Context, gpu: Boolean, how: MutableList<String>, quiet: Boolean): NoteModel {
+        private fun loadEngine(context: Context, gpu: Boolean, how: MutableList<String>, quiet: Boolean, ynnpack: Boolean): NoteModel {
             val model = Model.writer(context)
             val path = model.file(context).absolutePath
             fun engine(backend: Backend): Engine {
                 val onGpu = backend is Backend.GPU
                 val ready = model.cacheReady(context, onGpu)
-                val cache = model.cacheSetting(context, onGpu)
-                if (cache == Model.NO_CACHE) tellNoCacheRoom(context, model)
+                val cache = if (ynnpack) Model.NO_CACHE else model.cacheSetting(context, onGpu)
+                val before = model.cacheWritten(context)
+                if (cache == Model.NO_CACHE && !ynnpack) tellNoCacheRoom(context, model)
                 val engine = Engine(
                     EngineConfig(modelPath = path, backend = backend, maxNumTokens = MAX_TOKENS, cacheDir = cache),
                 ).apply {
                     initialize()
                     model.cacheOk(context, cache, onGpu)
                 }
-                how += cacheReport(model, context, cache, ready)
+                how += if (ynnpack) "YNNPACK, which keeps no cache" else cacheReport(model, context, cache, ready, before)
                 return engine
             }
             if (gpu) {
@@ -287,7 +288,7 @@ class NoteModel private constructor(
                     how += "GPU didn't start, CPU used: ${e.message ?: e}"
                 }
             }
-            return NoteModel(engine(Backend.CPU()), onGpu = false, name = model.title, quiet = quiet)
+            return NoteModel(engine(Backend.CPU()), onGpu = false, name = model.title + if (ynnpack) " (YNNPACK)" else "", quiet = quiet)
         }
 
         /** A load without the cache is several times slower: say why, and what would help. */
@@ -299,15 +300,23 @@ class NoteModel private constructor(
             }
         }
 
+        /**
+         * Which of the cache's files a load that found it complete wrote all the same: LiteRT-LM
+         * does so when they don't suit it (made by another version), and the load is then slow.
+         */
+        fun rewritten(before: Map<String, Long>, after: Map<String, Long>): String =
+            after.filter { (name, time) -> before[name] != time }.keys.sorted()
+                .let { if (it.isEmpty()) "" else ", but written again: " + it.joinToString() }
+
         private fun mb(bytes: Long) = "${bytes / 1_000_000} MB"
 
         /** One line on the cache for the LOAD entry. */
-        private fun cacheReport(model: Model, context: Context, setting: String, wasReady: Boolean): String {
+        private fun cacheReport(model: Model, context: Context, setting: String, wasReady: Boolean, before: Map<String, Long>): String {
             val free = Model.freeBytes(Model.cacheDir(context))
             return when {
                 setting == Model.NO_CACHE ->
                     "no cache: ${mb(free)} free, it needs ${mb(model.cacheBytes + Model.RESERVE_BYTES)}"
-                wasReady -> "cache used (${mb(model.cacheSize(context))})"
+                wasReady -> "cache used (${mb(model.cacheSize(context))})" + rewritten(before, model.cacheWritten(context))
                 else -> "cache made (${mb(model.cacheSize(context))}, ${mb(free)} left free)"
             }
         }
