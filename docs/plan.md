@@ -152,6 +152,15 @@ Then the things that need a design first:
      priority, so that speech recognition stays fast. Order:
      0. (2026-12-25) YNNPACK makes this easier: it loads in 0.6-1.4 s without a cache, and what is
         left of the wait after a break is mostly the instructions (9-11 s for both sets).
+        **Built (2026-12-25), to be tried on both phones** (`Warmup`; design.md): loading and
+        reading both sets of instructions start one second into a recording, skipping the steps
+        below, since YNNPACK's load is short and LjL can turn it off in the Timings screen to
+        compare. A "Finishing the live transcription" entry in the Timings says how the speech
+        engine and the microphone did, and how much was read. To look at, with and without: the
+        time to finish, the longest wait for text, sound recorded against time passed, and
+        whether memory was enough. If it slows the speech recognition: start when recording
+        stops, or lower the priority of the model's threads (`Process.setThreadPriority` works on
+        the app's own native threads, by their ids in `/proc/self/task`; not tried).
      1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
         With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
         do early. Without it, it repacks the weights: 18 s of CPU and 3.5 GB, the worst thing to
