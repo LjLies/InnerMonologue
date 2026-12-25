@@ -344,6 +344,8 @@
     <string name="timings_compare">Confronto tra CPU e GPU</string>
     <string name="timings_ahead_switch">Prepara l’assistente mentre detti</string>
     <string name="timings_ahead_desc">L’assistente di scrittura si carica e legge le sue istruzioni mentre detti, se c’è abbastanza memoria, così la nota è scritta prima. Disattivalo per vedere se senza il riconoscimento vocale va meglio.</string>
+    <string name="timings_idle_switch">Prepara su tutti i core</string>
+    <string name="timings_idle_desc">Per i test. Attivo: l’assistente si prepara su tutti i core del processore, ma solo quando non servono ad altro. Disattivato: legge le istruzioni solo sui core lenti.</string>
     <string name="timings_compare_switch">Confronta CPU e GPU</string>
     <string name="timings_compare_desc">Per i test. Ogni richiesta all’assistente di scrittura viene rimandata sul processore grafico e sul processore con ciascuno dei suoi motori (XNNPACK e YNNPACK), tranne quello su cui è già passata, quando l’assistente verrebbe comunque scaricato, 10 minuti dopo l’ultimo uso, o quando tocchi Confronta ora, e l’elenco dice se le risposte erano uguali. Una nota che arriva mentre è in corso aspetta.</string>
     <string name="timings_same">stessa risposta</string>

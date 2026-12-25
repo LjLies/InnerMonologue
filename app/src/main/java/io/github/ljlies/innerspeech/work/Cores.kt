@@ -8,9 +8,9 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 
 /**
- * Which of the phone's cores the app's own threads may run on. Android has no call for it, but
- * its `taskset` command can set it for threads of the same app; the kernel's files under /proc
- * tell whether it did. Not on the main thread: it runs a command.
+ * Where the app's own threads run, and whether only when nothing else wants to. Android has no
+ * call for either, but its `taskset` and `chrt` commands can set them for threads of the same app;
+ * the kernel's files under /proc tell whether they did. Not on the main thread: it runs a command.
  */
 internal object Cores {
     private const val TAG = "Cores"
@@ -49,24 +49,55 @@ internal object Cores {
     fun allowed(status: String): Long? = status.lineSequence().firstOrNull { it.startsWith("Cpus_allowed:") }
         ?.substringAfter(':')?.trim()?.replace(",", "")?.toLongOrNull(16)
 
-    /** The app's threads that may run only on [cores]. */
-    fun threadsOn(cores: Long): List<Int> = threads().filter { tid ->
-        runCatching { allowed(File("/proc/self/task/$tid/status").readText()) }.getOrNull() == cores
+    /** The scheduling policy in [stat], a thread's stat file: its 41st field, after a name that can contain anything. */
+    fun policy(stat: String): Int? = stat.substringAfterLast(')', "").trim().split(' ').getOrNull(41 - 3)?.toIntOrNull()
+
+    private fun read(tid: Int, file: String): String? = runCatching { File("/proc/self/task/$tid/$file").readText() }.getOrNull()
+
+    /** A way to keep the model's threads out of the speech engine's way, and to undo it. */
+    interface Aside {
+        /** For the Timings: "9 threads" and this. */
+        val where: String
+
+        /** The app's threads that are out of the way now: whether [put] and [back] worked. */
+        fun there(): List<Int>
+        fun put(threads: List<Int>)
+        fun back(threads: List<Int>)
     }
 
-    /** Lets [threads] run only on [cores]. Whether it worked is for [threadsOn] to say. */
-    fun move(threads: List<Int>, cores: Long) {
-        if (threads.isEmpty()) return
-        val hex = java.lang.Long.toHexString(cores)
-        try {
-            val command = threads.joinToString("; ") { "/system/bin/taskset -p $hex $it" }
-            val p = ProcessBuilder("/system/bin/sh", "-c", command).redirectErrorStream(true).redirectOutput(File("/dev/null")).start()
-            if (!p.waitFor(TIMEOUT_S, TimeUnit.SECONDS)) p.destroy()
-        } catch (e: Exception) {
-            Log.w(TAG, "Couldn't choose the cores", e)
+    /** Only on the slow cores, those of the mask [cores]. */
+    class OnSlowCores(private val cores: Long) : Aside {
+        override val where = "on ${java.lang.Long.bitCount(cores)} slow cores"
+        override fun there() = threads().filter { tid -> read(tid, "status")?.let(::allowed) == cores }
+        override fun put(threads: List<Int>) = move(threads, cores)
+        override fun back(threads: List<Int>) = move(threads, all)
+
+        private fun move(threads: List<Int>, cores: Long) {
+            val hex = java.lang.Long.toHexString(cores)
+            command(threads.map { "/system/bin/taskset -p $hex $it" })
         }
     }
 
-    /** Lets [threads] run on every core again. */
-    fun free(threads: List<Int>) = move(threads, all)
+    /**
+     * On every core, with Linux's idle policy: a normal thread that wakes up on a core takes it
+     * from an idle one at once, whichever app or group it's in, unlike with a nice value.
+     */
+    object Idle : Aside {
+        private const val SCHED_IDLE = 5
+        override val where = "on all cores at idle priority"
+        override fun there() = threads().filter { tid -> read(tid, "stat")?.let(::policy) == SCHED_IDLE }
+        override fun put(threads: List<Int>) = command(threads.map { "/system/bin/chrt -i -p $it 0" })
+        override fun back(threads: List<Int>) = command(threads.map { "/system/bin/chrt -o -p $it 0" })
+    }
+
+    /** Runs [commands]. Whether they worked is for [Aside.there] to say. */
+    private fun command(commands: List<String>) {
+        if (commands.isEmpty()) return
+        try {
+            val p = ProcessBuilder("/system/bin/sh", "-c", commands.joinToString("; ")).redirectErrorStream(true).redirectOutput(File("/dev/null")).start()
+            if (!p.waitFor(TIMEOUT_S, TimeUnit.SECONDS)) p.destroy()
+        } catch (e: Exception) {
+            Log.w(TAG, "Couldn't change where or when the threads run", e)
+        }
+    }
 }

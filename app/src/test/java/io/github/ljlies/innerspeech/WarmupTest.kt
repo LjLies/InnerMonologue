@@ -64,6 +64,15 @@ class WarmupTest {
     }
 
     @Test
+    fun readsAThreadsPolicy() {
+        // The fields from the 3rd on; the name (2nd) can have spaces and brackets
+        fun stat(policy: Int) = "123 (a (b) c) S " + (4..40).joinToString(" ") { "0" } + " $policy 0 0"
+        assertEquals(5, Cores.policy(stat(5)))
+        assertEquals(0, Cores.policy(stat(0)))
+        assertNull(Cores.policy("123 (a) S 1"))
+    }
+
+    @Test
     fun saysHowTheListeningWent() {
         val l = Listening(1_000)
         l.text(3_000)

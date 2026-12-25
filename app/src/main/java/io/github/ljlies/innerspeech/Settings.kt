@@ -64,6 +64,11 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("read_ahead", true)
         set(v) = prefs.edit { putBoolean("read_ahead", v) }
 
+    /** While it gets ready, it runs on all cores at idle priority; if not, it reads on the slow cores only. To compare. */
+    var readAheadIdle: Boolean
+        get() = prefs.getBoolean("read_ahead_idle", true)
+        set(v) = prefs.edit { putBoolean("read_ahead_idle", v) }
+
     /** What was last chosen to share of the Timings ([io.github.ljlies.innerspeech.ai.TimingsShare]). */
     var timingsShare: TimingsShare.Choice
         get() = prefs.getString("timings_share", null)?.let { runCatching { TimingsShare.Choice.fromJson(it) }.getOrNull() }
