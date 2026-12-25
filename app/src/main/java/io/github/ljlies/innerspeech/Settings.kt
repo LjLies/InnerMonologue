@@ -40,7 +40,8 @@ class Settings(context: Context) {
 
     /**
      * Where the language model runs: [PROCESSOR_AUTO] (as the speed test found; the CPU until
-     * it's run), [PROCESSOR_CPU] or [PROCESSOR_GPU] (falling back to the CPU if it won't start).
+     * it's run), [PROCESSOR_CPU] (XNNPACK), [PROCESSOR_YNNPACK] or [PROCESSOR_GPU] (both falling
+     * back to the CPU with XNNPACK if they won't start).
      */
     var processor: String
         get() = prefs.getString("processor", null)
@@ -112,6 +113,7 @@ class Settings(context: Context) {
 
         const val PROCESSOR_AUTO = "auto"
         const val PROCESSOR_CPU = "cpu"
+        const val PROCESSOR_YNNPACK = "ynnpack"
         const val PROCESSOR_GPU = "gpu"
     }
 }

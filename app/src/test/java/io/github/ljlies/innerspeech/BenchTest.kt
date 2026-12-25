@@ -6,10 +6,9 @@ package io.github.ljlies.innerspeech
 import io.github.ljlies.innerspeech.ai.Bench
 import io.github.ljlies.innerspeech.ai.Bench.Problem
 import io.github.ljlies.innerspeech.ai.Bench.Run
+import io.github.ljlies.innerspeech.ai.Processor
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -19,48 +18,70 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class BenchTest {
-    private val cpu = Run(loadMs = 400, firstMs = 3000, totalMs = 9000, tokens = 64, againMs = 9000)
+    /** A run that costs [after] for a note after a break and [next] for the one after it. */
+    private fun run(after: Long, next: Long) = Run(loadMs = after / 4, readMs = after / 4, noteMs = after / 2, nextMs = next, tokens = 200, writeMs = 10_000)
+
+    private val xnnpack = run(16_000, 8_000)
+    private val ynnpack = run(12_000, 7_000)
+    private val fastGpu = run(6_000, 4_000)
 
     @Test
     fun gpuOnlyIfClearlyFasterAndHarmless() {
-        assertTrue(Bench.decide(cpu, Run(2000, 800, 4000, 64, 4000), null))
-        // Faster, but not by 1.3x
-        assertFalse(Bench.decide(cpu, Run(2000, 2000, 7500, 64, 7500), null))
-        for (p in Problem.entries) assertFalse(Bench.decide(cpu, Run(2000, 800, 4000, 64, 4000), p))
-        assertFalse(Bench.decide(cpu, null, Problem.CRASHED))
+        assertEquals(Processor.GPU, Bench.decide(xnnpack, ynnpack, fastGpu, null))
+        for (p in Problem.entries) assertEquals(Processor.YNNPACK, Bench.decide(xnnpack, ynnpack, fastGpu, p))
+        assertEquals(Processor.YNNPACK, Bench.decide(xnnpack, ynnpack, null, Problem.CRASHED))
+        // 1.3x faster than XNNPACK, but not than YNNPACK
+        assertEquals(Processor.YNNPACK, Bench.decide(xnnpack, ynnpack, run(10_000, 8_000), null))
+        // As fast after a break, slower in a row (a phone's GPU on real notes): not chosen
+        assertEquals(Processor.YNNPACK, Bench.decide(xnnpack, ynnpack, run(12_000, 12_000), null))
         // The CPU failed, the GPU worked
-        assertTrue(Bench.decide(null, Run(2000, 800, 4000, 64, 4000), null))
-        // Writing twice as fast, but slow to load (LjL's phone: GPU 15 s, CPU 6 s): not chosen
-        assertFalse(Bench.decide(Run(6000, 2000, 9000, 64, 8000), Run(15000, 800, 4500, 64, 3500), null))
+        assertEquals(Processor.GPU, Bench.decide(null, null, fastGpu, null))
     }
 
     @Test
-    fun aResultWithoutTheSecondAnswerIsTestedAgain() {
+    fun theFasterOfTheCpusEngines() {
+        assertEquals(Processor.YNNPACK, Bench.decide(xnnpack, ynnpack, null, null))
+        assertEquals(Processor.CPU, Bench.decide(ynnpack, xnnpack, null, null))
+        assertEquals(Processor.CPU, Bench.decide(xnnpack, null, null, null))
+        assertEquals(Processor.YNNPACK, Bench.decide(null, ynnpack, null, null))
+        assertEquals(Processor.CPU, Bench.decide(null, null, null, Problem.FAILED))
+    }
+
+    @Test
+    fun aResultWithoutTheInstructionsApartIsTestedAgain() {
         val context = RuntimeEnvironment.getApplication()
         val key = Bench.key(context)
-        Settings(context).benchResult = """{"key":"$key","cpu":{"load":400,"first":3000,"total":9000,"tokens":64},"gpu":{"load":2000,"first":800,"total":4000,"tokens":64}}"""
+        Settings(context).benchResult = """{"key":"$key","cpu":{"load":400,"first":3000,"total":9000,"tokens":64,"again":9000},"gpu":{"load":2000,"first":800,"total":4000,"tokens":64,"again":4000}}"""
         assertNull(Bench.saved(context))
+        assertEquals(Processor.CPU, Bench.processor(context))
     }
 
     @Test
-    fun wordsPerSecond() {
-        assertEquals(10.5, cpu.perSecond, 0.01) // 63 tokens in 6 s
+    fun whatANoteCosts() {
+        val r = Run(loadMs = 1000, readMs = 5000, noteMs = 7000, nextMs = 6000, tokens = 180, writeMs = 9000)
+        assertEquals(13_000, r.afterBreakMs)
+        assertEquals(19_000, r.costMs)
+        assertEquals(20.0, r.perSecond, 0.01)
     }
 
     @Test
     fun resultKeptAndFollowsTheSetting() {
         val context = RuntimeEnvironment.getApplication()
-        val r = Bench.Result(Bench.key(androidx.test.core.app.ApplicationProvider.getApplicationContext()), cpu, Run(2000, 800, 4000, 64, 4000), null)
+        val r = Bench.Result(Bench.key(context), xnnpack, ynnpack, fastGpu, null)
         Bench.save(context, r)
         assertEquals(r, Bench.saved(context))
-        assertTrue(Bench.useGpu(context))
-        Settings(context).processor = Settings.PROCESSOR_CPU
-        assertFalse(Bench.useGpu(context))
+        assertEquals(Processor.GPU, Bench.processor(context))
+        for ((setting, on) in listOf(Settings.PROCESSOR_CPU to Processor.CPU, Settings.PROCESSOR_YNNPACK to Processor.YNNPACK, Settings.PROCESSOR_GPU to Processor.GPU)) {
+            Settings(context).processor = setting
+            assertEquals(on, Bench.processor(context))
+        }
         Settings(context).processor = Settings.PROCESSOR_AUTO
         // A test made with another model or runtime doesn't count
         Bench.save(context, r.copy(key = "old"))
-        assertFalse(Bench.useGpu(context))
-        Bench.save(context, r.copy(gpuProblem = Problem.FROZE))
-        assertFalse(Bench.useGpu(context))
+        assertEquals(Processor.CPU, Bench.processor(context))
+        val failed = r.copy(cpu = null, gpuProblem = Problem.FROZE, cpuError = "crashed", ynnpackError = "x")
+        Bench.save(context, failed)
+        assertEquals(failed, Bench.saved(context))
+        assertEquals(Processor.YNNPACK, Bench.processor(context))
     }
 }
