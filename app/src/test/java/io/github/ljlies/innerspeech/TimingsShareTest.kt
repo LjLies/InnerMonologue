@@ -94,6 +94,20 @@ class TimingsShareTest {
     }
 
     @Test
+    fun startsWithTheVersionsAndThePhone() {
+        org.robolectric.shadows.ShadowBuild.setManufacturer("maker")
+        org.robolectric.shadows.ShadowBuild.setModel("Phone 1")
+        val start = "Inner Speech ${BuildConfig.VERSION_NAME}\nAndroid ${android.os.Build.VERSION.RELEASE}\n"
+        for (words in listOf(false, true)) {
+            val text = TimingsShare.text(all, notes, Choice(words = words))
+            assertTrue(text, text.startsWith(start + "Maker Phone 1\n\n"))
+        }
+        // Some phones' model already names the maker
+        org.robolectric.shadows.ShadowBuild.setModel("MAKER Phone 1")
+        assertEquals(start + "MAKER Phone 1", TimingsShare.header())
+    }
+
+    @Test
     fun categoriesLeftOutAreNotNamedInOtherNotesRequests() {
         val request = NotePrompt.user("My health, Health", listOf("Health", "Work, home", "Healthy food"), "English")
         val e = Entry(1, Kind.TIDY, 1, sent = request, answer = "", about = About(listOf(2)))

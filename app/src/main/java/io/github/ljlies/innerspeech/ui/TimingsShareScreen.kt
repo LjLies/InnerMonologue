@@ -128,6 +128,10 @@ fun TimingsShareContent(
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            Text(
+                stringResource(R.string.timings_share_header_desc), modifier = Modifier.padding(horizontal = 16.dp),
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             SwitchRow(
                 stringResource(R.string.timings_share_words),
                 stringResource(if (choice.words) R.string.timings_share_words_on else R.string.timings_share_words_off),
