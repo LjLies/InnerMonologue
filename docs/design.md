@@ -228,7 +228,8 @@ start (`App.recoverInterrupted`).
   away from Share and asks first: it could lose a long CPU and GPU comparison by mistake.
   The shared text starts with the app's version, the Android version and the phone's model
   (2026-12-26): LjL wants sharing logs to work the same way in all the apps, as in LjL-Droid's
-  docs/app-guidelines.md. The screen says that these are always included.
+  docs/app-guidelines.md ("Sharing logs"), which also sets the layout and wording of both screens:
+  change them there first. The Share screen starts with what the shared text tells about the user.
 - **An unsure time is checked, not guessed** (LjL's plan, 2026-12-11): the model may end a
   reminder's "when" with "?", and a "when" the app can't read is unsure too. Such a reminder is
   kept with the best guess (or the next day at 9:00) in state `CHECK`: it doesn't ring; the note
