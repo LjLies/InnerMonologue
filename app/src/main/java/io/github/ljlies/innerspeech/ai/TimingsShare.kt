@@ -3,6 +3,8 @@
 
 package io.github.ljlies.innerspeech.ai
 
+import android.os.Build
+import io.github.ljlies.innerspeech.BuildConfig
 import io.github.ljlies.innerspeech.ai.Timings.Entry
 import io.github.ljlies.innerspeech.ai.Timings.Kind
 import io.github.ljlies.innerspeech.data.Note
@@ -100,11 +102,22 @@ object TimingsShare {
         return entries.takeLast(choice.last).filter { e -> keyOf(e)?.let { included[it] } ?: true }
     }
 
-    /** The text to share: [chosen], as numbers only or with the words. */
+    /**
+     * What the shared text starts with, as in LjL's other apps (LjL-Droid's docs/app-guidelines.md,
+     * "Sharing logs"): the app's version, the Android version and the phone's model. In English, like
+     * the rest of the text.
+     */
+    fun header(): String {
+        val maker = Build.MANUFACTURER.replaceFirstChar { it.uppercaseChar() }
+        val phone = if (Build.MODEL.startsWith(maker, ignoreCase = true)) Build.MODEL else "$maker ${Build.MODEL}"
+        return "Inner Speech ${BuildConfig.VERSION_NAME}\nAndroid ${Build.VERSION.RELEASE}\n$phone"
+    }
+
+    /** The text to share: [header], then [chosen], as numbers only or with the words. */
     fun text(entries: List<Entry>, notes: List<Note>, choice: Choice): String {
         val list = chosen(entries, notes, choice)
         // Every request to write a note lists the categories: not those left out
-        return Timings.asText(
+        return header() + "\n\n" + Timings.asText(
             if (choice.words) list.map { e -> e.copy(sent = e.sent?.let { NotePrompt.withoutCategories(it, choice.leftOut) }) }
             else list.map(::numbersOnly),
         )

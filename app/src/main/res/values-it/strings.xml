@@ -306,6 +306,7 @@
     <string name="timings_clear">Cancella</string>
     <string name="timings_desc">Gli ultimi 100 passaggi: caricamento dei modelli, ogni richiesta all’assistente di scrittura, trascrizione di una registrazione, indicizzazione di una nota per la ricerca. “Istruzioni già lette” vuol dire che l’assistente ha riusato istruzioni lette per una nota precedente. Quando condividi scegli quali note escludere e se includere le loro parole.</string>
     <string name="timings_share_title">Condividi i tempi</string>
+    <string name="timings_share_header_desc">La versione dell’app, la versione di Android e il modello del telefono sono sempre inclusi.</string>
     <string name="timings_share_words">Includi le parole</string>
     <string name="timings_share_words_on">Condivide ciò che ogni richiesta ha mandato all’assistente e ciò che ha risposto: le parole delle tue note, i titoli e le categorie.</string>
     <string name="timings_share_words_off">Solo numeri: quando è avvenuto ogni passaggio, quanto è durato e quanto testo ha letto e scritto.</string>

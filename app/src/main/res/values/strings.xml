@@ -304,6 +304,7 @@
     <string name="timings_clear">Clear</string>
     <string name="timings_desc">The last 100 steps: loading the models, each request to the writing assistant, transcribing a recording, indexing a note for search. “Instructions already read” means the assistant reused instructions it had read for an earlier note. When sharing you choose which notes to leave out, and whether to include their words.</string>
     <string name="timings_share_title">Share timings</string>
+    <string name="timings_share_header_desc">The app’s version, the Android version and the phone’s model are always included.</string>
     <string name="timings_share_words">Include the words</string>
     <string name="timings_share_words_on">Shares what each request sent the assistant and what it answered: your notes’ words, their titles and categories.</string>
     <string name="timings_share_words_off">Only numbers: when each step was, how long it took, and how much text it read and wrote.</string>
