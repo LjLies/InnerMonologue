@@ -78,15 +78,14 @@ fun TimingsContent(
     var clearing by remember { mutableStateOf(false) }
     if (clearing) AlertDialog(
         onDismissRequest = { clearing = false },
+        title = { Text(stringResource(R.string.timings_clear_title)) },
         text = { Text(stringResource(R.string.timings_clear_ask)) },
         confirmButton = { TextButton(onClick = { clearing = false; onClear() }) { Text(stringResource(R.string.timings_clear)) } },
         dismissButton = { TextButton(onClick = { clearing = false }) { Text(stringResource(R.string.cancel)) } },
     )
     Scaffold(topBar = {
         BackTopBar(stringResource(R.string.timings_title), onBack) {
-            if (entries.isNotEmpty()) {
-                IconButton(onClick = onShare) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share)) }
-            }
+            IconButton(onClick = onShare, enabled = entries.isNotEmpty()) { Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share)) }
         }
     }) { padding ->
         Column(
@@ -111,11 +110,7 @@ fun TimingsContent(
                     Text(stringResource(R.string.timings_compare_now))
                 }
             }
-            if (entries.isEmpty()) {
-                Text(stringResource(R.string.timings_none), style = MaterialTheme.typography.bodyLarge)
-                return@Column
-            }
-            SoftCard {
+            if (entries.isNotEmpty()) SoftCard {
                 Text(stringResource(R.string.timings_average), style = MaterialTheme.typography.titleSmall)
                 for (s in Timings.summary(entries)) TimingLine(
                     kindName(s.kind, s.reused) + (s.model?.let { " · $it" } ?: "") + " ×" + s.count,
@@ -125,8 +120,9 @@ fun TimingsContent(
             SoftCard {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.timings_recent), style = MaterialTheme.typography.titleSmall)
-                    TextButton(onClick = { clearing = true }) { Text(stringResource(R.string.timings_clear)) }
+                    TextButton(onClick = { clearing = true }, enabled = entries.isNotEmpty()) { Text(stringResource(R.string.timings_clear)) }
                 }
+                if (entries.isEmpty()) Text(stringResource(R.string.timings_none), style = MaterialTheme.typography.bodyMedium)
                 val time = DateFormat.getTimeInstance(DateFormat.SHORT, locale)
                 for (e in entries.asReversed()) TimingLine(
                     time.format(Date(e.at)) + "  " + kindName(e.kind, e.reused) + (e.model?.let { " · $it" } ?: "") + (if (e.gpu == true) " · GPU" else "") +

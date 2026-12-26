@@ -304,10 +304,9 @@
     <string name="timings_clear">Clear</string>
     <string name="timings_desc">The last 100 steps: loading the models, each request to the writing assistant, transcribing a recording, indexing a note for search. “Instructions already read” means the assistant reused instructions it had read for an earlier note. When sharing you choose which notes to leave out, and whether to include their words.</string>
     <string name="timings_share_title">Share timings</string>
-    <string name="timings_share_header_desc">The app’s version, the Android version and the phone’s model are always included.</string>
+    <string name="timings_share_desc">What you share says when each step was, how long it took, and how much text it read and wrote, so it shows when you recorded notes and asked questions. It starts with the app’s version, the Android version and the phone’s model.</string>
     <string name="timings_share_words">Include the words</string>
-    <string name="timings_share_words_on">Shares what each request sent the assistant and what it answered: your notes’ words, their titles and categories.</string>
-    <string name="timings_share_words_off">Only numbers: when each step was, how long it took, and how much text it read and wrote.</string>
+    <string name="timings_share_words_desc">Adds what each request sent the assistant and what it answered: your notes’ words, their titles and categories.</string>
     <string name="timings_share_categories">Categories</string>
     <string name="timings_share_categories_desc">Tap one to leave its notes out. Deleted notes, and others whose category isn’t known, are then left out too, unless you tick them below.</string>
     <string name="timings_share_notes">Notes and questions</string>
@@ -317,12 +316,13 @@
     <string name="timings_share_last">The last %1$d of %2$d steps</string>
     <string name="timings_share_file">As file</string>
     <string name="timings_share_text">As text</string>
-    <string name="timings_clear_ask">Clear all the timings, CPU and GPU comparisons included? They can’t be brought back.</string>
+    <string name="timings_clear_title">Clear the timings?</string>
+    <string name="timings_clear_ask">They can’t be brought back. The CPU and GPU comparisons are cleared too.</string>
     <plurals name="timings_share_steps">
         <item quantity="one">Share %1$d step</item>
         <item quantity="other">Share %1$d steps</item>
     </plurals>
-    <string name="timings_none">Nothing measured yet.</string>
+    <string name="timings_none">Nothing yet</string>
     <string name="timings_average">Averages</string>
     <string name="timings_recent">Most recent first</string>
     <string name="timings_first">first words %1$s</string>
