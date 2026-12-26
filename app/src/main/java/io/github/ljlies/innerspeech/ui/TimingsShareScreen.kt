@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
@@ -54,7 +55,10 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** Chooses what of the Timings log to share (ai/TimingsShare.kt). */
+/**
+ * Chooses what of the Timings log to share (ai/TimingsShare.kt). The layout and the wording are the
+ * same in all of LjL's apps: LjL-Droid's docs/app-guidelines.md, "Sharing logs".
+ */
 @Composable
 fun TimingsShareScreen(onBack: () -> Unit) {
     val context = LocalContext.current
@@ -118,7 +122,7 @@ fun TimingsShareContent(
             Column(Modifier.navigationBarsPadding().fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(pluralStringResource(R.plurals.timings_share_steps, count, count), style = MaterialTheme.typography.titleSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    FilledTonalButton(onClick = onShareFile, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_share_file)) }
+                    Button(onClick = onShareFile, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_share_file)) }
                     FilledTonalButton(onClick = onShare, enabled = count > 0, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.timings_share_text)) }
                 }
             }
@@ -129,12 +133,12 @@ fun TimingsShareContent(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                stringResource(R.string.timings_share_header_desc), modifier = Modifier.padding(horizontal = 16.dp),
+                stringResource(R.string.timings_share_desc), modifier = Modifier.padding(horizontal = 16.dp),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             SwitchRow(
                 stringResource(R.string.timings_share_words),
-                stringResource(if (choice.words) R.string.timings_share_words_on else R.string.timings_share_words_off),
+                stringResource(R.string.timings_share_words_desc),
                 choice.words,
             ) { onChoice(choice.copy(words = it)) }
             if (entries.size > 1) {
