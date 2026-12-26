@@ -197,22 +197,18 @@ start (`App.recoverInterrupted`).
   8 s of waiting before the title appears. Those for the to-dos are read after the tidying, as
   before: a reading can't be interrupted, and a note done during that one had to wait for it. The
   text comes from the same place as the note's own request, since what was read is found by it; a
-  note over one request's length needs other instructions, and reads them then. Only when loading is light: YNNPACK, or a complete
-  cache; and when the free memory, above the level where Android stops other apps (the speech
-  engine is one), holds half the model's file size (Gemma 4 E2B took 1.1 GB of its 2.6). In the
-  assistant it waits until the words look like a note, since a question would have to wait for
-  instructions it doesn't need. A recording thrown away reads nothing more. The speech engine comes
-  first (LjL): until it has finished, all this runs at nice 9, and the reading only on the phone's
-  slowest cores (`Cores`), since the low priority alone wasn't enough (research.md §2). The model
-  is loaded on all cores first: loaded with few, the runtime might start fewer threads and stay
-  slow. Its threads are known by the priority they inherit from the thread that loads it; Android's
-  `taskset` moves them, and they return to all cores and normal priority as soon as the speech
+  note over one request's length needs other instructions, and reads them then. Only when loading is
+  light: YNNPACK, or a complete cache; and when the free memory, above the level where Android
+  stops other apps (the speech engine is one), holds half the model's file size (Gemma 4 E2B took
+  1.1 GB of its 2.6). In the assistant it waits until the words look like a note, since a question
+  would have to wait for instructions it doesn't need. A recording thrown away reads nothing more.
+  The speech engine comes first (LjL): until it has finished, all this runs with Linux's idle
+  policy (`IdlePriority`), since a low priority alone (nice 9) wasn't enough, and reading on the
+  slow cores only did worse (research.md §2). The runtime's threads take both from the thread that
+  loads the model; Android's `chrt` sets the policy. They return to normal as soon as the speech
   engine is done, even in the middle of a reading (if they can't, the model is unloaded). Nothing
-  is read ahead on phones whose cores are all the same, or if the move fails, or if the model was
-  already loaded for something else. A second way is being compared with the slow cores (a switch
-  on the Timings screen, on for now): all cores, loading included, with Linux's idle policy, set
-  with `chrt`. It is on by default,
-  with a switch on the Timings screen to compare; each dictation's DICTATE entry says how long the
+  is read ahead if the policy can't be set, or if the model was already loaded for something else.
+  On by default, with a switch on the Timings screen; each dictation's DICTATE entry says how long the
   speech engine took to finish, how it and the microphone kept up, and what was read.
 - **Timings** (`Timings`, Settings → Timings): the last 100 model loads, requests (with time to
   the first words, and whether the instructions were already read), transcriptions and

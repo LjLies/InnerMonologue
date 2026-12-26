@@ -152,21 +152,13 @@ Then the things that need a design first:
      priority, so that speech recognition stays fast. Order:
      0. (2026-12-25) YNNPACK makes this easier: it loads in 0.6-1.4 s without a cache, and what is
         left of the wait after a break is mostly the instructions (9-11 s for both sets).
-        **Built (2026-12-25), to be tried on both phones** (`Warmup`; design.md): loading and
-        reading the instructions start one second into a recording, skipping the steps
-        below, since YNNPACK's load is short and LjL can turn it off in the Timings screen to
-        compare. A "Finishing the live transcription" entry in the Timings says how the speech
-        engine and the microphone did, and how much was read. To look at, with and without: the
-        time to finish, the longest wait for text, sound recorded against time passed, and
-        whether memory was enough. First try, at nice 9
-        on all cores: the wait was gone, but the live text stopped for up to 15 s (research.md §2).
-        Second try, on the slow cores only: the live text slows down a
-        little, bearably (LjL), and the title comes sooner, but less so when the note is done
-        while the to-do instructions are being read. **Now only the tidying's are read ahead; to
-        be tested, also with short notes and on the other phone.** Tried
-        (research.md §2): good on one phone, doubtful on the other. **Third try, to be tested:
-        all cores at idle priority**, with a switch to compare. llama.cpp's saved instructions would do away with
-        the wait, but LjL isn't changing runtime now (2026-12-25).
+        **Built (2026-12-25/26)** (`Warmup`; design.md), skipping the steps below: loading and
+        reading the tidying instructions, from one second into a recording, at idle priority.
+        Tried on both phones, after nice 9 and the slow cores only (research.md §2). Left: the
+        to-do instructions too, when the note is long enough. A reading can't be interrupted, so
+        the note could have to wait for it; reading in small pieces would avoid that, if LiteRT-LM
+        can and the answers stay the same (not checked). llama.cpp's saved instructions would do
+        away with the wait, but LjL isn't changing runtime now (2026-12-25).
      1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
         With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
         do early. Without it, it repacks the weights: 18 s of CPU and 3.5 GB, the worst thing to

@@ -406,8 +406,8 @@ can't save what it has read to a file**, on any engine: the state's `Serialize()
 exist in the source (`runtime/executor/litert/state.h`) but only answer "Not implemented", and
 the Kotlin API has just `Session.clone()`, in memory.
 
-*Reading them while a note is dictated* (2026-12-25, one of the two phones, Marmalade STT; three
-notes of 37-43 s), at nice 9 on all cores:
+*Reading them while a note is dictated* (2026-12-25 and 26, Marmalade STT). At nice 9 on
+all cores, on one of the two phones, three notes of 37-43 s:
 
 | | Longest wait for more live text | Loading and reading |
 |---|---|---|
@@ -441,7 +441,19 @@ notes of 37-43 s), at nice 9 on all cores:
   So on the Pixel most of the waiting is Marmalade's own, but reading ahead seems to add to it.
 - **Idle priority** (`SCHED_IDLE`): the kernel lets any normal thread that wakes up take the core of
   an idle one, before it looks at groups (`check_preempt_wakeup` in Linux 5.15's `fair.c`). Android's
-  toybox has `chrt` (and `taskset`) at least since Android 11. Not measured yet.
+  toybox has `chrt` (and `taskset`) at least since Android 11. Both phones allow it, and the 9 threads had it:
+
+  | | Longest wait for more live text | Engine done after the end | Reading took | Title starts after the end |
+  |---|---|---|---|---|
+  | OnePlus 8T, 42 s | 2.6 s | 0.4 s | 13.5 s | ~2 s |
+  | OnePlus 8T, 11 s | 1.0 s | 0.3 s | 9.9 s | ~3 s |
+  | Pixel, 17 s, engine restarted | 10.4 s | 3.6 s | 7.3 s | ~4.5 s |
+  | Pixel, 30 s | 5.1 s | 1.2 s | 8.6 s | ~2 s |
+  | Pixel, 42 s, nothing read ahead (1.4 GB of memory free) | 7.9 s | 3.4 s | | ~11.5 s |
+  | Pixel, 37 s, model already loaded | 10.2 s | 0.03 s | | ~1 s |
+
+  Better than the slow cores on every count on the OnePlus. On the Pixel, Marmalade's live text
+  stops as long with nothing else running, so that isn't from reading ahead. One note each.
 - Since Android 13 `Process.setThreadPriority` only sets the nice value; up to 12, 10 or more also
   moved the thread to the background group (AOSP, `libutils/Threads.cpp`).
 - Marmalade keeps 4 to 6 threads busy on a OnePlus 8T, 5 or 6 in continuous speech (`top -H`). The
