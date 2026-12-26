@@ -27,8 +27,8 @@ import kotlinx.coroutines.withContext
  * Loads the writing model and has it read its instructions while a note is still being dictated,
  * so that less of that wait (about 10 s after a break) is left when the note is done
  * (docs/plan.md G7). Speech recognition runs at the same time and comes first: until it's done
- * ([listened]) this runs at idle priority, or reads on the phone's slow cores only. [report] goes
- * into the Timings with how that went.
+ * ([listened]) this runs at idle priority ([IdlePriority]). [report] goes into the Timings with how
+ * that went.
  */
 object Warmup {
     /**
@@ -39,8 +39,8 @@ object Warmup {
 
     /**
      * The nice value while the speech engine works. Not enough by itself: on a phone the live text
-     * still stopped for up to 15 s (docs/research.md §2), so the threads are also put out of its
-     * way ([Cores.Aside]). It also marks the model's threads, for them to be found.
+     * still stopped for up to 15 s (docs/research.md §2), so they also get the idle policy
+     * ([IdlePriority]). It also marks the model's threads, for them to be found.
      */
     private const val LOW = 9
 
@@ -52,16 +52,16 @@ object Warmup {
     private val scope = CoroutineScope(SupervisorJob() + thread)
 
     /**
-     * Another, for putting the model's threads aside and back, one move at a time and also while a
-     * reading keeps [thread] busy. It must not be moved itself: it may be started by [thread], so
+     * Another, for switching the model's threads to the idle policy and back, also while a reading
+     * keeps [thread] busy. It must not become idle itself: it may be started by [thread], so
      * it sets its own priority.
      */
-    private val cores = Executors.newSingleThreadExecutor {
-        Thread({ Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT); it.run() }, "WarmupCores").apply { isDaemon = true }
+    private val switcher = Executors.newSingleThreadExecutor {
+        Thread({ Process.setThreadPriority(Process.THREAD_PRIORITY_DEFAULT); it.run() }, "WarmupSwitcher").apply { isDaemon = true }
     }.asCoroutineDispatcher()
 
-    /** How some threads were put out of the way, if they were; only for [cores]'s thread. */
-    private var aside: Cores.Aside? = null
+    /** Whether some threads may have the idle policy; only for [switcher]'s thread. */
+    private var someIdle = false
 
     /** Whether the speech engine is working on a recording. */
     @Volatile
@@ -83,11 +83,11 @@ object Warmup {
     fun listened() {
         listening = false
         normalPriority()
-        CoroutineScope(cores).launch { stepBack() }
+        CoroutineScope(switcher).launch { fromIdle() }
     }
 
     /** The app's threads that have the low priority now. */
-    private fun lowThreads(): List<Int> = Cores.threads()
+    private fun lowThreads(): List<Int> = IdlePriority.allThreads()
         .filter { tid -> runCatching { Process.getThreadPriority(tid) }.getOrNull() == LOW }
 
     /**
@@ -130,12 +130,6 @@ object Warmup {
 
     private suspend fun getReady(app: Context) {
         whyNot(app)?.let { report = "didn't get ready: $it"; return }
-        val idle = Settings(app).readAheadIdle
-        val way = if (idle) Cores.Idle else Cores.slow?.let { Cores.OnSlowCores(it) }
-        if (way == null) {
-            report = "didn't get ready: no slow cores to read on"
-            return
-        }
         val system = instructions(Settings(app)) ?: return
         if (LoadedModel.loaded) {
             // Loaded with normal priority, by threads this doesn't know: reading now would hold up
@@ -150,52 +144,49 @@ object Warmup {
         // The recording may have ended just before that
         if (!listening) normalPriority()
         // The threads started by loading take the idle policy from this one, as they do the priority
-        if (idle) withContext(cores) { stepAside(way) }
+        withContext(switcher) { toIdle() }
         LoadedModel.use(app) {
-            // To the slow cores only now that it's loaded: loading with few cores to run on, the
-            // runtime might start fewer threads, and the model be slow for as long as it's loaded
-            val moved = withContext(cores) { stepAside(way) }
-            if (moved == 0 && listening) {
-                report = "didn't get ready: couldn't put the threads ${way.where}"
+            val idle = withContext(switcher) { toIdle() }
+            if (idle == 0 && listening) {
+                report = "didn't get ready: couldn't get the idle priority"
                 return@use
             }
-            val where = "$moved threads ${way.where}"
-            report = "getting ready: still reading, $where"
+            val how = "$idle threads at idle priority"
+            report = "getting ready: still reading, $how"
             it.read(system, thread)
             val s = (SystemClock.elapsedRealtime() - startedAt) / 1000.0
-            report = "getting ready: instructions read, in ${"%.1f".format(java.util.Locale.ROOT, s)} s, $where"
+            report = "getting ready: instructions read, in ${"%.1f".format(java.util.Locale.ROOT, s)} s, $how"
         }
     }
 
     /**
-     * On [cores]'s thread: puts the model's threads out of the way while the speech engine works;
-     * how many are. They are those with the low priority, which they took from the thread that
-     * loaded the model.
+     * On [switcher]'s thread: gives the model's threads the idle policy while the speech engine
+     * works; how many have it. They are those with the low priority, which they took from the
+     * thread that loaded the model.
      */
-    private fun stepAside(way: Cores.Aside): Int {
+    private fun toIdle(): Int {
         if (!listening) return 0
-        val there = way.there().toSet()
+        val there = IdlePriority.threads().toSet()
         val rest = lowThreads().filter { it !in there }
-        aside = way
+        someIdle = true
         if (rest.isEmpty()) return there.size
-        way.put(rest)
-        return way.there().size
+        IdlePriority.give(rest)
+        return IdlePriority.threads().size
     }
 
-    /** On [cores]'s thread: back to normal, also in the middle of a reading. */
-    private fun stepBack() {
-        val way = aside ?: return
-        aside = null
+    /** On [switcher]'s thread: back to normal, also in the middle of a reading. */
+    private fun fromIdle() {
+        if (!someIdle) return
+        someIdle = false
         repeat(3) {
-            val there = way.there()
+            val there = IdlePriority.threads()
             if (there.isEmpty()) return
-            way.back(there)
+            IdlePriority.takeBack(there)
         }
-        val left = way.there()
-        // This thread was never moved: if it's there too, Android keeps the whole app there for now
-        if (left.isEmpty() || Process.myTid() in left) return
+        val left = IdlePriority.threads()
+        if (left.isEmpty()) return
         // It would stay slow: better load it again
-        Log.w(TAG, "${left.size} threads of the model are still ${way.where}; unloading it")
+        Log.w(TAG, "${left.size} threads of the model still have the idle policy; unloading it")
         LoadedModel.releaseThen { }
     }
 

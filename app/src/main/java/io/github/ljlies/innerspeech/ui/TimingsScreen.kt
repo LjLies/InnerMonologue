@@ -49,14 +49,12 @@ fun TimingsScreen(onBack: () -> Unit, onShare: () -> Unit) {
     val settings = Settings(LocalContext.current)
     var compare by remember { mutableStateOf(settings.compareProcessors) }
     var readAhead by remember { mutableStateOf(settings.readAhead) }
-    var idle by remember { mutableStateOf(settings.readAheadIdle) }
     val waiting by LoadedModel.waiting.collectAsState()
     val comparing by LoadedModel.comparing.collectAsState()
     val context = LocalContext.current
     TimingsContent(
         entries, onBack, onClear = { Timings.clear() }, onShare = onShare,
         readAhead = readAhead, onReadAhead = { readAhead = it; settings.readAhead = it },
-        idle = idle, onIdle = { idle = it; settings.readAheadIdle = it },
         compare = compare, onCompare = { compare = it; settings.compareProcessors = it; if (!it) LoadedModel.comparingOff(context) },
         waiting = waiting, comparing = comparing, onCompareNow = { LoadedModel.compareNow(context) },
     )
@@ -70,8 +68,6 @@ fun TimingsContent(
     onShare: () -> Unit = {},
     readAhead: Boolean = true,
     onReadAhead: (Boolean) -> Unit = {},
-    idle: Boolean = true,
-    onIdle: (Boolean) -> Unit = {},
     compare: Boolean = false,
     onCompare: (Boolean) -> Unit = {},
     waiting: Int = 0,
@@ -99,7 +95,6 @@ fun TimingsContent(
         ) {
             Text(stringResource(R.string.timings_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             SwitchRow(stringResource(R.string.timings_ahead_switch), stringResource(R.string.timings_ahead_desc), readAhead, onReadAhead)
-            if (readAhead) SwitchRow(stringResource(R.string.timings_idle_switch), stringResource(R.string.timings_idle_desc), idle, onIdle)
             SwitchRow(stringResource(R.string.timings_compare_switch), stringResource(R.string.timings_compare_desc), compare, onCompare)
             if (compare || waiting > 0 || comparing) Row(
                 Modifier.fillMaxWidth(),
