@@ -226,6 +226,9 @@ start (`App.recoverInterrupted`).
   A slider takes only the latest steps, and the log can be shared as a .txt file instead of text: 100
   steps with their words were too much for KDE Connect and for a Matrix message (LjL). Clear is
   away from Share and asks first: it could lose a long CPU and GPU comparison by mistake.
+  The shared text starts with the app's version, the Android version and the phone's model
+  (2026-12-26): LjL wants sharing logs to work the same way in all the apps, as in LjL-Droid's
+  docs/app-guidelines.md. The screen says that these are always included.
 - **An unsure time is checked, not guessed** (LjL's plan, 2026-12-11): the model may end a
   reminder's "when" with "?", and a "when" the app can't read is unsure too. Such a reminder is
   kept with the best guess (or the next day at 9:00) in state `CHECK`: it doesn't ring; the note
