@@ -406,6 +406,60 @@ can't save what it has read to a file**, on any engine: the state's `Serialize()
 exist in the source (`runtime/executor/litert/state.h`) but only answer "Not implemented", and
 the Kotlin API has just `Session.clone()`, in memory.
 
+*Reading them while a note is dictated* (2026-12-25 and 26, Marmalade STT). At nice 9 on
+all cores, on one of the two phones, three notes of 37-43 s:
+
+| | Longest wait for more live text | Loading and reading |
+|---|---|---|
+| Model not loaded | 7.8 s | 24.7 s |
+| Model loaded, instructions read | 2.1 s | nothing to do |
+| Model not loaded, app restarted | 15.0 s | 24.1 s |
+
+- No sound was lost, the speech engine was done 0.03 s after the end of each note, and the tidying
+  started at once. But the live text stopping for that long isn't acceptable (LjL).
+- The 11 threads had the low priority, inherited from the thread that loaded the model. Why it
+  didn't help isn't known: a nice value only counts within a scheduling group, and Android may
+  well keep the two apps in different ones; or they compete for memory rather than cores.
+- **On the slow cores only** (the same day, same phone; loading on all cores, then 9 threads moved
+  to the 4 slow ones), two notes of 28 and 37 s after restarting the app: the longest wait for more
+  live text was 3.6 and 6.4 s, against 1.8-2.8 s in three notes with the model ready. Reading the
+  tidying instructions took 24-26 s instead of about 6. Both notes ended while the to-do instructions
+  were being read, and waited 5 and 3 s for that before the tidying began; without reading ahead it
+  would have been 8-10 s. Afterwards the model was as fast as ever (first words after 0.9 s), so
+  its threads did return to all cores.
+- **Only the tidying instructions ahead, on the slow cores** (notes of 40 and 10 s, mostly counting
+  aloud, one of each):
+
+  | | Longest wait for more live text | Engine done after the end | Title starts after the end |
+  |---|---|---|---|
+  | OnePlus 8T, 40 s | 3.6 s | 1.0 s | ~2.5 s |
+  | OnePlus 8T, 10 s | 2.2 s | 1.1 s | ~6 s |
+  | Pixel, 40 s | 19.7 s | 6.9 s | ~8.5 s |
+  | Pixel, 10 s | 7.2 s | 2.4 s | ~6 s |
+  | Pixel, 40 s, nothing read ahead | 14.1 s | 2.8 s | ~10.5 s |
+
+  So on the Pixel most of the waiting is Marmalade's own, but reading ahead seems to add to it.
+- **Idle priority** (`SCHED_IDLE`): the kernel lets any normal thread that wakes up take the core of
+  an idle one, before it looks at groups (`check_preempt_wakeup` in Linux 5.15's `fair.c`). Android's
+  toybox has `chrt` (and `taskset`) at least since Android 11. Both phones allow it, and the 9 threads had it:
+
+  | | Longest wait for more live text | Engine done after the end | Reading took | Title starts after the end |
+  |---|---|---|---|---|
+  | OnePlus 8T, 42 s | 2.6 s | 0.4 s | 13.5 s | ~2 s |
+  | OnePlus 8T, 11 s | 1.0 s | 0.3 s | 9.9 s | ~3 s |
+  | Pixel, 17 s, engine restarted | 10.4 s | 3.6 s | 7.3 s | ~4.5 s |
+  | Pixel, 30 s | 5.1 s | 1.2 s | 8.6 s | ~2 s |
+  | Pixel, 42 s, nothing read ahead (1.4 GB of memory free) | 7.9 s | 3.4 s | | ~11.5 s |
+  | Pixel, 37 s, model already loaded | 10.2 s | 0.03 s | | ~1 s |
+
+  Better than the slow cores on every count on the OnePlus. On the Pixel, Marmalade's live text
+  stops as long with nothing else running, so that isn't from reading ahead. One note each.
+- Since Android 13 `Process.setThreadPriority` only sets the nice value; up to 12, 10 or more also
+  moved the thread to the background group (AOSP, `libutils/Threads.cpp`).
+- Marmalade keeps 4 to 6 threads busy on a OnePlus 8T, 5 or 6 in continuous speech (`top -H`). The
+  phone has 4 fast cores and 4 slow ones, so it likely uses one or two of the slow ones too. ONNX
+  Runtime's default is a thread per physical core (its threading documentation).
+
 ### Runtime: LiteRT-LM or llama.cpp
 
 | | LiteRT-LM | llama.cpp |

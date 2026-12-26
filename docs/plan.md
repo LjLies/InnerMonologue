@@ -152,13 +152,20 @@ Then the things that need a design first:
      priority, so that speech recognition stays fast. Order:
      0. (2026-12-25) YNNPACK makes this easier: it loads in 0.6-1.4 s without a cache, and what is
         left of the wait after a break is mostly the instructions (9-11 s for both sets).
+        **Built (2026-12-25/26)** (`Warmup`; design.md), skipping the steps below: loading and
+        reading the tidying instructions, from one second into a recording, at idle priority.
+        Tried on both phones, after nice 9 and the slow cores only (research.md §2). Left: the
+        to-do instructions too, when the note is long enough. A reading can't be interrupted, so
+        the note could have to wait for it; reading in small pieces would avoid that, if LiteRT-LM
+        can and the answers stay the same (not checked). llama.cpp's saved instructions would do
+        away with the wait, but LjL isn't changing runtime now (2026-12-25).
      1. First find out why LOAD now takes 18 s (#53's LOAD line, research.md §6, 19 December).
         With the cache, a load is mostly reading a file (0.5–1.4 s, 7 s cold) and is cheap to
         do early. Without it, it repacks the weights: 18 s of CPU and 3.5 GB, the worst thing to
         run beside a recognizer. So warm only when the cache is complete (`cacheReady`).
      2. Early LOAD alone, through `LoadedModel.warm` (the assistant already uses it): a few
         seconds into a recording, when `ActivityManager.MemoryInfo` isn't `lowMemory` and
-        `availMem` leaves room. The native threads can't be reniced from the app, so measure:
+        `availMem` leaves room. Measure:
         the live transcript's delay and dropped audio, with and without, on both phones.
      3. Only if that works, early PRIME of the tidy instructions (8 s of prefill, the biggest
         part of the wait after a load). That is real CPU work, so try it right when recording

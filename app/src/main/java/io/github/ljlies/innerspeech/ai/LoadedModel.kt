@@ -29,7 +29,11 @@ object LoadedModel {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val lock = Mutex()
+    @Volatile
     private var model: NoteModel? = null
+
+    /** Whether the model is in memory now. */
+    val loaded: Boolean get() = model != null
 
     /** Which file and backend [model] was loaded with: a change in the settings loads anew. */
     private var loadedAs: String? = null

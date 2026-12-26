@@ -58,6 +58,7 @@ import io.github.ljlies.innerspeech.ui.formatWhen
 import io.github.ljlies.innerspeech.voice.RequestDetector
 import io.github.ljlies.innerspeech.voice.RequestDetector.Kind
 import io.github.ljlies.innerspeech.voice.Speaker
+import io.github.ljlies.innerspeech.work.Warmup
 
 /** A request ends by itself once the words have stopped this long. */
 private const val REQUEST_END_MS = 1500L
@@ -95,8 +96,13 @@ fun AssistScreen(
             detected = RequestDetector.next(detected, rec.text, SystemClock.elapsedRealtime() - rec.startedAt)
         }
     }
-    // The model starts loading as soon as it looks like a question, so the answer comes sooner
-    LaunchedEffect(kind) { if (kind == Kind.QUESTION) LoadedModel.warm(context) }
+    // The model starts loading as soon as it looks like a question, so the answer comes sooner. Once
+    // it looks like a note, it also reads what a note needs, which a question would only wait for
+    LaunchedEffect(kind) {
+        if (kind.isRequest) Warmup.stop()
+        if (kind == Kind.QUESTION) LoadedModel.warm(context)
+        if (kind == Kind.NOTE && rec.phase == RecordingState.Phase.RECORDING) Warmup.start(context)
+    }
     LaunchedEffect(rec.phase) { if (rec.phase != RecordingState.Phase.IDLE) listened = true }
     // A note saved, or the recording thrown away (or too short): nothing left to show
     LaunchedEffect(rec.phase, rec.finishedNoteId, rec.request) {

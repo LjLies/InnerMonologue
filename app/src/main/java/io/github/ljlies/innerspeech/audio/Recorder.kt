@@ -67,6 +67,7 @@ class Recorder(
     companion object {
         private const val TAG = "Recorder"
         const val SAMPLE_RATE = 16_000
+        const val CHUNK_MS = 100L
         const val CHUNK_BYTES = SAMPLE_RATE / 10 * 2
 
         /** RMS level of 16-bit little-endian samples, in dBFS (-90 for silence). */

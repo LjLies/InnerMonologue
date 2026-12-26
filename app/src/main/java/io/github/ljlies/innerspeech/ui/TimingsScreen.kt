@@ -48,11 +48,13 @@ fun TimingsScreen(onBack: () -> Unit, onShare: () -> Unit) {
     val entries by Timings.entries.collectAsState()
     val settings = Settings(LocalContext.current)
     var compare by remember { mutableStateOf(settings.compareProcessors) }
+    var readAhead by remember { mutableStateOf(settings.readAhead) }
     val waiting by LoadedModel.waiting.collectAsState()
     val comparing by LoadedModel.comparing.collectAsState()
     val context = LocalContext.current
     TimingsContent(
         entries, onBack, onClear = { Timings.clear() }, onShare = onShare,
+        readAhead = readAhead, onReadAhead = { readAhead = it; settings.readAhead = it },
         compare = compare, onCompare = { compare = it; settings.compareProcessors = it; if (!it) LoadedModel.comparingOff(context) },
         waiting = waiting, comparing = comparing, onCompareNow = { LoadedModel.compareNow(context) },
     )
@@ -64,6 +66,8 @@ fun TimingsContent(
     onBack: () -> Unit,
     onClear: () -> Unit,
     onShare: () -> Unit = {},
+    readAhead: Boolean = true,
+    onReadAhead: (Boolean) -> Unit = {},
     compare: Boolean = false,
     onCompare: (Boolean) -> Unit = {},
     waiting: Int = 0,
@@ -90,6 +94,7 @@ fun TimingsContent(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(stringResource(R.string.timings_desc), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SwitchRow(stringResource(R.string.timings_ahead_switch), stringResource(R.string.timings_ahead_desc), readAhead, onReadAhead)
             SwitchRow(stringResource(R.string.timings_compare_switch), stringResource(R.string.timings_compare_desc), compare, onCompare)
             if (compare || waiting > 0 || comparing) Row(
                 Modifier.fillMaxWidth(),
@@ -159,6 +164,7 @@ private fun kindName(kind: Timings.Kind, reused: Boolean?): String {
             Timings.Kind.WHEN -> R.string.timings_when
             Timings.Kind.ASK -> R.string.timings_ask
             Timings.Kind.KEYWORDS -> R.string.timings_keywords
+            Timings.Kind.DICTATE -> R.string.timings_dictate
             Timings.Kind.TRANSCRIBE -> R.string.timings_transcribe
             Timings.Kind.INDEX -> R.string.timings_index
             Timings.Kind.TIME -> R.string.timings_time

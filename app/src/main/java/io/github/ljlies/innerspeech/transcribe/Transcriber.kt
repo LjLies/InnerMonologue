@@ -6,6 +6,7 @@ package io.github.ljlies.innerspeech.transcribe
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import io.github.ljlies.innerspeech.audio.Recorder
 import io.github.ljlies.innerspeech.data.Segment
 import java.io.File
 import java.util.concurrent.LinkedBlockingQueue
@@ -32,6 +33,9 @@ interface LiveListener {
 interface LiveSession {
     /** Queues 16-bit mono PCM (copied). Never blocks. */
     fun write(buf: ByteArray, len: Int)
+
+    /** The most audio that has waited for the engine to take it, in ms. */
+    val mostQueuedMs: Long
 
     /** No more audio: the engine finishes, then [LiveListener.onEnd]. */
     fun finish()
@@ -76,12 +80,19 @@ abstract class QueuedSession(name: String, protected val listener: LiveListener)
     protected var allSent = false
         private set
 
+    /** Set on the recorder's thread, which hands over [Recorder.CHUNK_MS] at a time. */
+    @Volatile
+    final override var mostQueuedMs = 0L
+        private set
+
     private val thread = Thread({ run() }, name)
 
     protected fun startThread() = thread.start()
 
     override fun write(buf: ByteArray, len: Int) {
-        if (!cancelled && !ended && len > 0) queue.put(buf.copyOf(len))
+        if (cancelled || ended || len <= 0) return
+        queue.put(buf.copyOf(len))
+        mostQueuedMs = maxOf(mostQueuedMs, queue.size * Recorder.CHUNK_MS)
     }
 
     override fun finish() {

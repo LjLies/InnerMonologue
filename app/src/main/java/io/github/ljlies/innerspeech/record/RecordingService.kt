@@ -23,6 +23,7 @@ import io.github.ljlies.innerspeech.App
 import io.github.ljlies.innerspeech.MainActivity
 import io.github.ljlies.innerspeech.R
 import io.github.ljlies.innerspeech.Settings
+import io.github.ljlies.innerspeech.ai.Timings
 import io.github.ljlies.innerspeech.audio.Recorder
 import io.github.ljlies.innerspeech.audio.WavWriter
 import io.github.ljlies.innerspeech.data.Note
@@ -33,6 +34,7 @@ import io.github.ljlies.innerspeech.transcribe.LiveListener
 import io.github.ljlies.innerspeech.transcribe.LiveSession
 import io.github.ljlies.innerspeech.transcribe.TranscriptResult
 import io.github.ljlies.innerspeech.work.ProcessingService
+import io.github.ljlies.innerspeech.work.Warmup
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -94,16 +96,21 @@ class RecordingService : Service(), LiveListener {
     private var recorder: Recorder? = null
     private var wav: WavWriter? = null
     private var live: LiveSession? = null
+
+    /** How the live transcription went, and its session, kept for the Timings once it has ended. */
+    private var listening: Listening? = null
+    private var listened: LiveSession? = null
     private var noteId = 0L
     private var lastLevelAt = 0L
     private var lastSyncAt = 0L
     private val timeout = Runnable { live?.cancel(); live = null; save(null, complete = false, problem = null) }
+    private val warmUp = Runnable { Warmup.start(this) }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
-            ACTION_START -> start()
+            ACTION_START -> start(intent.getBooleanExtra(EXTRA_ASSISTANT, false))
             ACTION_STOP -> stop()
             ACTION_REQUEST -> {
                 if (_state.value.phase == RecordingState.Phase.RECORDING) _state.value = _state.value.copy(asRequest = true)
@@ -114,7 +121,7 @@ class RecordingService : Service(), LiveListener {
         return START_NOT_STICKY
     }
 
-    private fun start() {
+    private fun start(assistant: Boolean) {
         if (_state.value.phase != RecordingState.Phase.IDLE) {
             promote()
             return
@@ -163,6 +170,12 @@ class RecordingService : Service(), LiveListener {
             phase = RecordingState.Phase.RECORDING, noteId = noteId,
             startedAt = SystemClock.elapsedRealtime(), transcribing = session != null,
         )
+        listened = session
+        listening = session?.let { Listening(_state.value.startedAt) }
+        Warmup.reset()
+        // The assistant first finds out whether it's a note (AssistScreen): a question would have
+        // to wait for instructions it doesn't need
+        if (!assistant) main.postDelayed(warmUp, Warmup.START_AFTER_MS)
     }
 
     /** On the recorder's thread. */
@@ -183,8 +196,10 @@ class RecordingService : Service(), LiveListener {
     /** Done: stop the microphone, let the engine finish, save the note. */
     private fun stop(problem: String? = null) {
         if (_state.value.phase != RecordingState.Phase.RECORDING) return
+        main.removeCallbacks(warmUp)
         recorder?.stop()
         recorder = null
+        listening?.stopped(SystemClock.elapsedRealtime())
         val writer = wav ?: return
         wav = null
         runCatching { writer.close() }
@@ -192,6 +207,7 @@ class RecordingService : Service(), LiveListener {
         if (durationMs < MIN_DURATION_MS) {
             live?.cancel()
             live = null
+            Warmup.stop()
             store.delete(noteId)
             finishService(null)
             return
@@ -211,6 +227,8 @@ class RecordingService : Service(), LiveListener {
 
     private fun discard() {
         main.removeCallbacks(timeout)
+        main.removeCallbacks(warmUp)
+        Warmup.stop()
         recorder?.stop()
         recorder = null
         live?.cancel()
@@ -222,6 +240,7 @@ class RecordingService : Service(), LiveListener {
     }
 
     override fun onText(text: String) {
+        listening?.text(SystemClock.elapsedRealtime())
         _state.value = _state.value.copy(text = text)
     }
 
@@ -270,6 +289,14 @@ class RecordingService : Service(), LiveListener {
             return
         }
         val whole = result != null && complete
+        listening?.let { l ->
+            val ms = l.finishMs(SystemClock.elapsedRealtime())
+            Timings.record(
+                Timings.Kind.DICTATE, System.currentTimeMillis() - ms,
+                answer = l.report(_state.value.durationMs, listened?.mostQueuedMs ?: 0, whole) + "\n" + Warmup.report,
+                about = Timings.About(listOf(noteId)),
+            )
+        }
         store.update(noteId) {
             it.copy(
                 transcript = heard,
@@ -285,6 +312,9 @@ class RecordingService : Service(), LiveListener {
     private fun finishService(finishedNote: Long?, request: HeldRequest? = null) {
         _state.value = RecordingState(finishedNoteId = finishedNote, error = _state.value.error, request = request)
         noteId = 0
+        Warmup.listened()
+        listening = null
+        listened = null
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
@@ -324,6 +354,7 @@ class RecordingService : Service(), LiveListener {
 
     override fun onDestroy() {
         main.removeCallbacks(timeout)
+        main.removeCallbacks(warmUp)
         recorder?.stop()
         wav?.let { runCatching { it.close() } }
         super.onDestroy()
@@ -335,6 +366,7 @@ class RecordingService : Service(), LiveListener {
         private const val ACTION_STOP = "stop"
         private const val ACTION_DISCARD = "discard"
         private const val ACTION_REQUEST = "request"
+        private const val EXTRA_ASSISTANT = "assistant"
         private const val REQUEST_TIMEOUT_MS = 5_000L
         private const val MIN_DURATION_MS = 400L
         private const val FINISH_TIMEOUT_MS = 30_000L
@@ -345,13 +377,16 @@ class RecordingService : Service(), LiveListener {
         private val _state = MutableStateFlow(RecordingState())
         val state: StateFlow<RecordingState> = _state.asStateFlow()
 
-        /** Starts a note; false if the microphone permission is missing (ask for it first). */
-        fun start(context: Context): Boolean {
+        /**
+         * Starts a note, or for the [assistant] what may be one; false if the microphone
+         * permission is missing (ask for it first).
+         */
+        fun start(context: Context, assistant: Boolean = false): Boolean {
             // Checked here: a foreground service must not stop before it has gone foreground
             if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
                 return false
             }
-            send(context, ACTION_START, foreground = true)
+            send(context, ACTION_START, foreground = true, assistant = assistant)
             return true
         }
         fun stop(context: Context) = send(context, ACTION_STOP)
@@ -372,8 +407,8 @@ class RecordingService : Service(), LiveListener {
             _state.value = _state.value.copy(error = null)
         }
 
-        private fun send(context: Context, action: String, foreground: Boolean = false) {
-            val intent = Intent(context, RecordingService::class.java).setAction(action)
+        private fun send(context: Context, action: String, foreground: Boolean = false, assistant: Boolean = false) {
+            val intent = Intent(context, RecordingService::class.java).setAction(action).putExtra(EXTRA_ASSISTANT, assistant)
             if (foreground) ContextCompat.startForegroundService(context, intent)
             else if (_state.value.phase != RecordingState.Phase.IDLE) context.startService(intent)
         }

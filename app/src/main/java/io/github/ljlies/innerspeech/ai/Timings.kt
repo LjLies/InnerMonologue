@@ -21,10 +21,11 @@ import java.io.File
  */
 object Timings {
     /**
+     * DICTATE: the speech engine finishing after a recording, and how it kept up during it;
      * TIME: InTime reading a reminder's time; BENCH: a speed test's result; COMPARE: a request
      * sent again on the other processor, and whether the answer was the same ([Compare]).
      */
-    enum class Kind { LOAD, PRIME, TIDY, TIDY_PART, ACTIONS, WHEN, ASK, KEYWORDS, TRANSCRIBE, INDEX, TIME, BENCH, COMPARE, OTHER }
+    enum class Kind { LOAD, PRIME, TIDY, TIDY_PART, ACTIONS, WHEN, ASK, KEYWORDS, DICTATE, TRANSCRIBE, INDEX, TIME, BENCH, COMPARE, OTHER }
 
     /**
      * Whose steps these are: the note being processed, or a question (by when it was asked) and

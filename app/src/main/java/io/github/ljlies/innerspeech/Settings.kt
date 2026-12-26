@@ -56,6 +56,14 @@ class Settings(context: Context) {
         get() = prefs.getBoolean("compare_processors", false)
         set(v) = prefs.edit { putBoolean("compare_processors", v) }
 
+    /**
+     * The writing model gets ready while a note is dictated ([io.github.ljlies.innerspeech.work.Warmup]).
+     * Can be turned off to compare how the speech recognition does without it.
+     */
+    var readAhead: Boolean
+        get() = prefs.getBoolean("read_ahead", true)
+        set(v) = prefs.edit { putBoolean("read_ahead", v) }
+
     /** What was last chosen to share of the Timings ([io.github.ljlies.innerspeech.ai.TimingsShare]). */
     var timingsShare: TimingsShare.Choice
         get() = prefs.getString("timings_share", null)?.let { runCatching { TimingsShare.Choice.fromJson(it) }.getOrNull() }
